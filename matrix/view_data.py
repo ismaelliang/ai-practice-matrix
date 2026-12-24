@@ -164,36 +164,99 @@ def _base_source_label(source: Source) -> str:
     return label
 
 
-def _resolve_source_labels(
-    sources: List[Source], parsed: Dict[str, dict]
-) -> Tuple[Dict[str, str], Dict[str, str], Dict[str, bool]]:
-    bases = {source.id: _base_source_label(source) for source in sources}
-    base_counts = Counter(bases.values())
-    labels = dict(bases)
-    for source in sources:
-        if base_counts[bases[source.id]] <= 1:
+SHORT_TITLE_WIDTH = 26
+
+
+def _char_display_width(char: str) -> int:
+    return 2 if ord(char) > 0x2E80 else 1
+
+
+def _display_width(text: str) -> int:
+    return sum(_char_display_width(char) for char in text)
+
+
+def _truncate_title(text: str, width: int) -> str:
+    if _display_width(text) <= width:
+        return text
+    budget = max(1, width - 1)
+    kept = []
+    used = 0
+    for char in text:
+        step = _char_display_width(char)
+        if used + step > budget:
+            break
+        kept.append(char)
+        used += step
+    return "".join(kept).rstrip() + "…"
+
+
+def _short_title_source(source: Source, base_label: str) -> str:
+    title = re.sub(r"\s+", " ", source.title or "").strip()
+    for candidate in (source.org, source.author, base_label):
+        prefix = re.sub(r"\s+", " ", candidate or "").strip()
+        if not prefix or not title.lower().startswith(prefix.lower()):
             continue
-        info = parsed[source.id]
-        if info is None:
-            suffix = "未注明日期"
-        elif info["precision"] == "year":
-            suffix = info["raw"]
+        rest = title[len(prefix):]
+        match = re.match(r"^\s*[|｜]\s*(.+)$", rest)
+        if match:
+            stripped = match.group(1).strip()
+            if stripped:
+                title = stripped
+                break
+    return title
+
+
+def _unique_short_titles(
+    group_sources: List[Source], titles: Dict[str, str]
+) -> Dict[str, str]:
+    ids = sorted(source.id for source in group_sources)
+    short = {sid: _truncate_title(titles[sid], SHORT_TITLE_WIDTH) for sid in ids}
+    limit = SHORT_TITLE_WIDTH
+    max_width = max((_display_width(titles[sid]) for sid in ids), default=limit)
+    while limit < max_width and len(set(short.values())) < len(short):
+        limit = min(max_width, limit + 2)
+        counts = Counter(short.values())
+        for sid in ids:
+            if counts[short[sid]] > 1:
+                short[sid] = _truncate_title(titles[sid], limit)
+    counts = Counter(short.values())
+    if any(count > 1 for count in counts.values()):
+        for value, count in counts.items():
+            if count <= 1:
+                continue
+            same = sorted(sid for sid in ids if short[sid] == value)
+            for index, sid in enumerate(same, 1):
+                short[sid] = f"{value} ({index})"
+    return short
+
+
+def _resolve_source_labels(
+    sources: List[Source],
+) -> Tuple[Dict[str, str], Dict[str, str], Dict[str, str], Dict[str, bool]]:
+    bases = {source.id: _base_source_label(source) for source in sources}
+    titles = {
+        source.id: _short_title_source(source, bases[source.id]) for source in sources
+    }
+    base_counts = Counter(bases.values())
+    short_titles = {
+        source.id: _truncate_title(titles[source.id], SHORT_TITLE_WIDTH)
+        for source in sources
+    }
+    duplicate_groups: Dict[str, List[Source]] = {}
+    for source in sources:
+        if base_counts[bases[source.id]] > 1:
+            duplicate_groups.setdefault(bases[source.id], []).append(source)
+    for group_sources in duplicate_groups.values():
+        short_titles.update(_unique_short_titles(group_sources, titles))
+    labels = {}
+    for source in sources:
+        base = bases[source.id]
+        if base_counts[base] > 1:
+            labels[source.id] = f"{base} · {short_titles[source.id]}"
         else:
-            suffix = info["raw"][:7]
-        labels[source.id] = f"{bases[source.id]} · {suffix}"
-    label_counts = Counter(labels.values())
-    if any(count > 1 for count in label_counts.values()):
-        for source in sources:
-            if label_counts[labels[source.id]] > 1:
-                info = parsed[source.id]
-                full = info["raw"] if info is not None else "未注明日期"
-                labels[source.id] = f"{bases[source.id]} · {full}"
-        label_counts = Counter(labels.values())
-        for source in sources:
-            if label_counts[labels[source.id]] > 1:
-                labels[source.id] = f"{bases[source.id]} · {source.id}"
+            labels[source.id] = base
     disambiguated = {source_id: labels[source_id] != bases[source_id] for source_id in labels}
-    return bases, labels, disambiguated
+    return bases, labels, short_titles, disambiguated
 
 
 def entity_key_for_source(source: Source) -> str:
@@ -382,7 +445,7 @@ def build_view_data(dataset: Dataset) -> dict:
     for claim in claims:
         tags_by_claim[claim.id] = tag_applies_when(claim.applies_when)
 
-    bases, labels, disambiguated = _resolve_source_labels(sources, parsed)
+    bases, labels, short_titles, disambiguated = _resolve_source_labels(sources)
     scenario_claim_ids: Dict[str, List[str]] = {rule["key"]: [] for rule in SCENARIO_RULES}
     scenario_source_ids: Dict[str, set] = {rule["key"]: set() for rule in SCENARIO_RULES}
     scenario_method_counts: Dict[str, Dict[str, int]] = {
@@ -522,6 +585,7 @@ def build_view_data(dataset: Dataset) -> dict:
                 "id": source.id,
                 "label": labels[source.id],
                 "base_label": bases[source.id],
+                "short_title": short_titles[source.id],
                 "label_disambiguated": disambiguated[source.id],
                 "group": source.group.value,
                 "evidence": source.evidence.value,

@@ -94,10 +94,19 @@
   }
 
   function labelBox(item, cx) {
+    var lh = item.lh || 9;
     if (item.x < cx) {
-      return { x1: item.x - item.r - 7 - item.lw, x2: item.x - item.r - 7, y1: item.y - 9, y2: item.y + 9, side: -1 };
+      return { x1: item.x - item.r - 7 - item.lw, x2: item.x - item.r - 7, y1: item.y - lh, y2: item.y + lh, side: -1 };
     }
-    return { x1: item.x + item.r + 7, x2: item.x + item.r + 7 + item.lw, y1: item.y - 9, y2: item.y + 9, side: 1 };
+    return { x1: item.x + item.r + 7, x2: item.x + item.r + 7 + item.lw, y1: item.y - lh, y2: item.y + lh, side: 1 };
+  }
+
+  function itemYMin(item, pad) {
+    return pad + Math.max(item.r, item.lh || 9);
+  }
+
+  function itemYMax(item, height, pad) {
+    return height - pad - Math.max(item.r, item.lh || 9);
   }
 
   function relaxSources(items, methods, cx, cy, width, height, pad) {
@@ -188,7 +197,7 @@
         }
         if (p.x < cx) p.x = clamp(p.x, pad + p.r + 7 + p.lw, cx - 6);
         else p.x = clamp(p.x, cx + 6, width - pad - p.r - 7 - p.lw);
-        p.y = clamp(p.y, pad + p.r, height - pad - p.r);
+        p.y = clamp(p.y, itemYMin(p, pad), itemYMax(p, height, pad));
       }
     }
   }
@@ -204,8 +213,8 @@
       var i, j, k, p, q, pb, qb;
       for (i = 0; i < count; i++) {
         p = items[i];
-        var minY = pad + p.r;
-        var maxY = height - pad - p.r;
+        var minY = itemYMin(p, pad);
+        var maxY = itemYMax(p, height, pad);
         for (j = 0; j < count; j++) {
           if (i === j) continue;
           q = items[j];
@@ -215,12 +224,12 @@
             var ox = Math.min(pb.x2, qb.x2) - Math.max(pb.x1, qb.x1);
             if (ox > -1) {
               var dy = p.y - q.y;
-              var need = 24;
+              var need = Math.max(24, (p.lh || 9) + (q.lh || 9) + 4);
               if (Math.abs(dy) < need) {
                 var gap = need - Math.abs(dy);
                 if (dy <= 0) {
                   var capUp = p.y - minY;
-                  var capDown = (height - pad - q.r) - q.y;
+                  var capDown = itemYMax(q, height, pad) - q.y;
                   var up = Math.min(gap / 2, capUp);
                   var down = Math.min(gap - up, capDown);
                   up += Math.min(gap - up - down, capUp - up);
@@ -229,7 +238,7 @@
                   if (up + down > 0.01) moved = true;
                 } else {
                   var capDownP = maxY - p.y;
-                  var capUpQ = q.y - (pad + q.r);
+                  var capUpQ = q.y - itemYMin(q, pad);
                   var downP = Math.min(gap / 2, capDownP);
                   var upQ = Math.min(gap - downP, capUpQ);
                   downP += Math.min(gap - downP - upQ, capDownP - downP);
@@ -285,8 +294,8 @@
             if (hx > 0) {
               var hy = Math.min(pb.y2, hb.y2) - Math.max(pb.y1, hb.y1);
               if (hy > 0) {
-                var hubAbove = hb.y1 - 10;
-                var hubBelow = hb.y2 + 10;
+                var hubAbove = hb.y1 - (p.lh || 9) - 1;
+                var hubBelow = hb.y2 + (p.lh || 9) + 1;
                 if (hubAbove >= minY) { p.y = hubAbove; moved = true; }
                 else if (hubBelow <= maxY) { p.y = hubBelow; moved = true; }
                 pb = labelBox(p, cx);
@@ -334,10 +343,16 @@
 
     var maxR = 5;
     var maxLabelW = 0;
+    var labelSpecs = sources.map(function (s) {
+      var main = s.base_label || s.label || s.id || '';
+      var sub = s.label_disambiguated && s.short_title ? s.short_title : '';
+      var lw = Math.max(textWidth(main, 11.5), sub ? textWidth(sub, 9) : 0);
+      maxLabelW = Math.max(maxLabelW, lw);
+      return { main: main, sub: sub, lw: lw, lh: sub ? 13 : 9 };
+    });
     var radii = sources.map(function (s) {
       var r = nodeRadius(s.claim_count);
       maxR = Math.max(maxR, r);
-      maxLabelW = Math.max(maxLabelW, textWidth(s.label || s.id || '', 11.5));
       return r;
     });
 
@@ -419,16 +434,18 @@
       var jitter = jitters[index % jitters.length];
       var tx = cx + (rxS + jitter) * Math.cos(angle);
       var ty = cy + (ryS + jitter * 0.75) * Math.sin(angle);
-      var label = s.label || s.id || '';
+      var meta = labelSpecs[index];
       return {
         id: s.id,
-        label: label,
+        label: meta.main,
+        sub: meta.sub,
         x: tx,
         y: ty,
         tx: tx,
         ty: ty,
         r: radii[index],
-        lw: textWidth(label, 11.5)
+        lw: meta.lw,
+        lh: meta.lh
       };
     });
 
@@ -443,6 +460,9 @@
         y: item.y,
         r: item.r,
         lw: item.lw,
+        lh: item.lh,
+        label: item.label,
+        sub: item.sub,
         lx: left ? item.x - item.r - 7 : item.x + item.r + 7,
         anchor: left ? 'end' : 'start'
       };
@@ -611,7 +631,7 @@
       if (hit) matches.add('method:' + method.id);
     });
     (DATA.sources || []).forEach(function (source) {
-      var hit = test([source.label, source.title, source.org, source.author || '', source.id].join(' '));
+      var hit = test([source.base_label, source.short_title || '', source.title, source.org, source.author || '', source.id, source.label].join(' '));
       if (!hit && scenarioHits.length) {
         hit = scenarioHits.some(function (scenario) {
           return ((source.scenario_counts && source.scenario_counts[scenario.id]) || 0) > 0;
@@ -729,11 +749,18 @@
       if (!source) return;
       var color = MV.sourceColor(data, source, state.dim);
       var cls = 'node node-source' + (source.claim_count === 0 ? ' zero-claim' : '');
+      var labelMarkup;
+      if (sl.sub) {
+        labelMarkup = '<text class="b-label" x="' + num(sl.lx) + '" y="' + num(sl.y - 2) + '" text-anchor="' + sl.anchor + '">' + esc(sl.label) + '</text>' +
+          '<text class="b-sub" x="' + num(sl.lx) + '" y="' + num(sl.y + 11) + '" text-anchor="' + sl.anchor + '">' + esc(sl.sub) + '</text>';
+      } else {
+        labelMarkup = '<text class="b-label" x="' + num(sl.lx) + '" y="' + num(sl.y + 4) + '" text-anchor="' + sl.anchor + '">' + esc(sl.label) + '</text>';
+      }
       out += '<g class="' + cls + '" data-type="source" data-id="' + esc(source.id) + '" data-claim-count="' + source.claim_count +
         '" role="button" tabindex="0" aria-label="' + esc(source.label + '，' + source.claim_count + ' 条主张') + '">' +
         '<circle class="hit" cx="' + num(sl.x) + '" cy="' + num(sl.y) + '" r="' + num(sl.r + 10) + '" fill="transparent"/>' +
         '<circle class="dot" cx="' + num(sl.x) + '" cy="' + num(sl.y) + '" r="' + num(sl.r) + '" fill="' + color + '"/>' +
-        '<text class="b-label" x="' + num(sl.lx) + '" y="' + num(sl.y + 4) + '" text-anchor="' + sl.anchor + '">' + esc(source.label) + '</text>' +
+        labelMarkup +
         '</g>';
     });
     out += '</g>';
@@ -1031,10 +1058,40 @@
       '<span class="bar-num">' + value + '</span></div>';
   }
 
-  function sourceInfoHtml(source) {
+  function sourceAuthorBase(author) {
+    var label = String(author || '').trim();
+    if (!label) return '';
+    if (label.indexOf(',') !== -1) {
+      var first = label.split(',')[0].trim();
+      if (first) label = first + ' 等';
+    }
+    var marks = [['（', '）'], ['(', ')']];
+    for (var i = 0; i < marks.length; i++) {
+      var start = label.indexOf(marks[i][0]);
+      if (start !== -1 && label.indexOf(marks[i][1], start + 1) !== -1) {
+        var head = label.slice(0, start).trim();
+        if (head) {
+          label = head;
+          break;
+        }
+      }
+    }
+    return label;
+  }
+
+  function sourceAffiliationParts(source) {
+    var base = source.base_label || source.label || '';
     var parts = [];
-    if (source.org) parts.push(esc(source.org));
-    if (source.author && source.author !== source.org) parts.push(esc(source.author));
+    if (source.org && source.org !== base) parts.push(source.org);
+    if (source.author && source.author !== source.org && source.author !== base &&
+        sourceAuthorBase(source.author) !== base) {
+      parts.push(source.author);
+    }
+    return parts;
+  }
+
+  function sourceInfoHtml(source) {
+    var parts = sourceAffiliationParts(source).map(esc);
     parts.push(esc(source.published || '未注明日期'));
     return parts.join(' · ');
   }
@@ -1235,7 +1292,7 @@
       var source = IDX.sources.get(sid);
       if (!source) return;
       html += '<div class="src-block"><div class="src-head" data-select-source="' + esc(sid) + '" role="button" tabindex="0">' +
-        '<b>' + esc(source.label) + '</b><span class="muted">' + sourceInfoHtml(source) + '</span>' +
+        '<b>' + esc(source.base_label || source.label) + '</b><span class="muted">' + sourceInfoHtml(source) + '</span>' +
         '<span class="badge"><i class="dot" style="background:' + MV.colorFor(DATA, 'evidence', source.evidence) + '"></i>' +
         esc(evidenceLabel(source.evidence)) + '</span></div>';
       bySource.get(sid).forEach(function (claim) {
@@ -1273,7 +1330,7 @@
       return (scenarioCounts[scenario.id] || 0) > 0;
     }).length;
 
-    var html = detailHeadHtml('来源 · SOURCE', source.label, false);
+    var html = detailHeadHtml('来源 · SOURCE', source.base_label || source.label, false);
     if (source.title) html += '<div class="d-desc">' + esc(source.title) + '</div>';
     html += '<div class="badge-row">' +
       '<span class="badge"><i class="dot" style="background:' + MV.colorFor(DATA, 'group', source.group) + '"></i>' + esc(groupLabel(source.group)) + '</span>' +
@@ -1452,10 +1509,9 @@
     if (entity.type === 'source') {
       var source = IDX.sources.get(entity.id);
       if (!source) return '';
-      var out = '<b>' + esc(source.label) + '</b>';
-      var sub = [];
-      if (source.org) sub.push(esc(source.org));
-      if (source.author && source.author !== source.org) sub.push(esc(source.author));
+      var baseLabel = source.base_label || source.label;
+      var out = '<b>' + esc(baseLabel) + '</b>';
+      var sub = sourceAffiliationParts(source).map(esc);
       if (sub.length) out += '<div class="tip-sub">' + sub.join(' · ') + '</div>';
       if (source.title) out += '<div class="tip-line">' + esc(source.title) + '</div>';
       out += '<div class="tip-line">' + esc(groupLabel(source.group)) + ' · ' + esc(evidenceLabel(source.evidence)) +

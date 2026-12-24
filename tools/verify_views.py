@@ -907,10 +907,13 @@ GRAPH_SNAPSHOT_JS = r"""(function(){
   var svg = document.getElementById('graph');
   var vb = (svg.getAttribute('viewBox') || '0 0 0 0').split(/\s+/).map(Number);
   var labelBoxes = srcNodes.map(function(n){
-    var t = n.querySelector('.b-label');
-    if (!t) return null;
-    var b = t.getBBox();
-    return {id: n.dataset.id, x1: b.x, y1: b.y, x2: b.x + b.width, y2: b.y + b.height};
+    var texts = Array.from(n.querySelectorAll('.b-label,.b-sub')).map(function(t){ return t.getBBox(); });
+    if (!texts.length) return null;
+    var x1 = Math.min.apply(null, texts.map(function(b){ return b.x; }));
+    var y1 = Math.min.apply(null, texts.map(function(b){ return b.y; }));
+    var x2 = Math.max.apply(null, texts.map(function(b){ return b.x + b.width; }));
+    var y2 = Math.max.apply(null, texts.map(function(b){ return b.y + b.height; }));
+    return {id: n.dataset.id, x1: x1, y1: y1, x2: x2, y2: y2};
   }).filter(Boolean);
   var overlaps = 0;
   var overlapPairs = [];
@@ -924,7 +927,7 @@ GRAPH_SNAPSHOT_JS = r"""(function(){
   }
   var dots = srcNodes.map(function(n){
     var c = n.querySelector('.dot');
-    return {id: n.dataset.id, cx: parseFloat(c.getAttribute('cx')), cy: parseFloat(c.getAttribute('cy')), r: parseFloat(c.getAttribute('r')), fill: c.getAttribute('fill'), label: (n.querySelector('.b-label')||{}).textContent || ''};
+    return {id: n.dataset.id, cx: parseFloat(c.getAttribute('cx')), cy: parseFloat(c.getAttribute('cy')), r: parseFloat(c.getAttribute('r')), fill: c.getAttribute('fill'), label: (n.querySelector('.b-label')||{}).textContent || '', sub: (n.querySelector('.b-sub')||{}).textContent || '', ariaLabel: n.getAttribute('aria-label') || ''};
   });
   var dotOverlaps = 0;
   var dotPairs = [];
@@ -981,6 +984,8 @@ GRAPH_SNAPSHOT_JS = r"""(function(){
     selectedNodes: rows('.node.selected').map(function(n){ return {type: n.dataset.type, id: n.dataset.id}; }),
     tooltipVisible: document.getElementById('tooltip').style.display === 'block',
     tooltipText: document.getElementById('tooltip').textContent,
+    tooltipBold: (document.querySelector('#tooltip b')||{}).textContent || '',
+    tooltipSub: (document.querySelector('#tooltip .tip-sub')||{}).textContent || '',
     detail: {
       title: (detail.querySelector('.d-title')||{}).textContent || '',
       text: detail.textContent,
@@ -1057,11 +1062,12 @@ def verify_graph(cdp, chk, base, api, out_dir):
     chk.check("graph: count subtitle from data", all(x in s["countSub"] for x in ["%d 个方法" % counts["methods"], "%d 个来源" % counts["sources"], "%d 条主张" % counts["claims"], "%d 个临时场景" % len(present_scenarios)]), s["countSub"])
 
     dot_by_id = {d["id"]: d for d in s["dots"]}
-    chk.check("graph: source labels come from contract", all(dot_by_id[sid]["label"] == src["label"] for sid, src in sources.items()), [sid for sid, src in sources.items() if dot_by_id[sid]["label"] != src["label"]][:5])
-    chk.check("graph: duplicate display labels disambiguated", len({d["label"] for d in s["dots"]}) == len(s["dots"]), sorted([d["label"] for d in s["dots"]])[:5])
-    dup_sources = [src for src in sources.values() if src["label_disambiguated"]]
-    if dup_sources:
-        chk.check("graph: disambiguated labels include suffix", all(dot_by_id[src["id"]]["label"] == src["label"] and src["label"].startswith(src["base_label"] + " · ") and len(src["label"]) > len(src["base_label"]) + 3 for src in dup_sources), [dot_by_id[src["id"]]["label"] for src in dup_sources])
+    chk.check("graph: source main labels use clean base_label", all(dot_by_id[sid]["label"] == src["base_label"] for sid, src in sources.items()), [sid for sid, src in sources.items() if dot_by_id[sid]["label"] != src["base_label"]][:5])
+    chk.check("graph: disambiguated sources show short title subtitle", all(dot_by_id[sid]["sub"] == (src["short_title"] if src["label_disambiguated"] else "") for sid, src in sources.items()) and all(dot_by_id[src["id"]]["sub"] for src in sources.values() if src["label_disambiguated"]), [sid for sid, src in sources.items() if dot_by_id[sid]["sub"] != (src["short_title"] if src["label_disambiguated"] else "")][:5])
+    chk.check("graph: source labels and aria labels unique", len({(d["label"], d["sub"]) for d in s["dots"]}) == len(s["dots"]) and len({d["ariaLabel"] for d in s["dots"]}) == len(s["dots"]) and all(src["label"] in dot_by_id[src["id"]]["ariaLabel"] for src in sources.values()), sorted([d["ariaLabel"] for d in s["dots"]])[:5])
+    for id_prefix, clean_label in (("andrew-ng-", "吴恩达"), ("addy-osmani-", "Addy Osmani"), ("claude-dev-", "Claude")):
+        same_author = [src for src in sources.values() if src["id"].startswith(id_prefix)]
+        chk.check("graph: %s sources share clean main label" % id_prefix.rstrip("-"), bool(same_author) and all(dot_by_id[src["id"]]["label"] == clean_label and src["base_label"] == clean_label and "·" not in dot_by_id[src["id"]]["label"] and "2024" not in dot_by_id[src["id"]]["label"] and "2026" not in dot_by_id[src["id"]]["label"] for src in same_author), [(src["id"], dot_by_id[src["id"]]["label"]) for src in same_author][:4])
     labels_norm = {"".join(m["text"].split()): m["id"] for m in s["methodLabels"]}
     chk.check("graph: method hub labels match contract", all("".join(method_by_id[mid]["label"].split()) in labels_norm for mid in method_by_id), s["methodLabels"])
     radii = {d["id"]: d["r"] for d in s["dots"]}
@@ -1117,7 +1123,7 @@ def verify_graph(cdp, chk, base, api, out_dir):
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     n_methods = len(source_with_claims["method_counts"])
     chk.check("graph: hover source highlights neighborhood", s["state"]["hovered"] == {"type": "source", "id": source_with_claims["id"]} and s["hotMethods"] == n_methods and s["hotEdges"] == n_methods and s["hotSources"] == 1, (s["state"]["hovered"], s["hotMethods"], s["hotEdges"], s["hotSources"]))
-    chk.check("graph: hover source tooltip", s["tooltipVisible"] and source_with_claims["label"] in s["tooltipText"], s["tooltipText"][:80])
+    chk.check("graph: hover source tooltip", s["tooltipVisible"] and s["tooltipBold"] == source_with_claims["base_label"] and source_with_claims["base_label"] not in s["tooltipSub"] and source_with_claims["label"] not in s["tooltipText"], (s["tooltipBold"], s["tooltipSub"]))
     mouse_move(cdp, 5, 5)
     time.sleep(0.15)
 
@@ -1143,7 +1149,7 @@ def verify_graph(cdp, chk, base, api, out_dir):
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     chk.check("graph: click source selects", s["state"]["selected"] == {"type": "source", "id": dup_pick["id"]}, s["state"]["selected"])
-    chk.check("graph: source detail title uses disambiguated label", s["detail"]["title"] == dup_pick["label"], s["detail"]["title"])
+    chk.check("graph: source detail title uses clean base label", s["detail"]["title"] == dup_pick["base_label"], s["detail"]["title"])
     chk.check("graph: source detail shows title, org, url", dup_pick["title"] in s["detail"]["text"] and dup_pick["org"] in s["detail"]["text"] and dup_pick["url"] in s["detail"]["text"], s["detail"]["text"][:100])
     chk.check("graph: source detail claims count", len(s["detail"]["claims"]) == dup_pick["claim_count"], (len(s["detail"]["claims"]), dup_pick["claim_count"]))
     s_claims = [c for c in api["claims"] if c["source_id"] == dup_pick["id"]]
@@ -1154,6 +1160,40 @@ def verify_graph(cdp, chk, base, api, out_dir):
     time.sleep(0.2)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     chk.check("graph: clear selection restores overview", s["state"]["selected"] is None and s["detail"]["title"] == "从一个节点开始探索", s["detail"]["title"])
+
+    # Author labels stay clean; article short titles distinguish duplicate authors.
+    ng_sources = [src for src in api["sources"] if src["id"].startswith("andrew-ng-") and src["claim_count"] > 0]
+    chk.check("graph: andrew-ng clean source available", bool(ng_sources), len(ng_sources))
+    ng_source = ng_sources[0]
+    hover_el(cdp, js_find(".node-source", "id", ng_source["id"]) + ".querySelector('.dot')")
+    time.sleep(0.2)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: andrew-ng tooltip shows clean author once", s["tooltipVisible"] and s["tooltipBold"] == "吴恩达" and s["tooltipSub"] == ng_source["org"] and s["tooltipText"].count("吴恩达") == 1 and s["tooltipText"].count("Snowflake") == 1, (s["tooltipBold"], s["tooltipSub"]))
+    mouse_move(cdp, 5, 5)
+    time.sleep(0.15)
+    click_el(cdp, js_find(".node-source", "id", ng_source["id"]) + ".querySelector('.dot')")
+    time.sleep(0.25)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: andrew-ng source detail title is clean author", s["detail"]["title"] == "吴恩达" and "2024" not in s["detail"]["title"] and "2026" not in s["detail"]["title"], s["detail"]["title"])
+    chk.check("graph: andrew-ng claim cards use clean source name", len(s["detail"]["claims"]) == ng_source["claim_count"] and all("吴恩达" in c and "2024-06" not in c and "2026-06" not in c for c in s["detail"]["claims"]), [c[:50] for c in s["detail"]["claims"][:2]])
+    click_el(cdp, js_find("[data-clear-selection]"))
+    time.sleep(0.2)
+    box = element_box(cdp, "document.getElementById('search')", scroll=False)
+    click(cdp, box["x"], box["y"])
+    type_text(cdp, ng_source["base_label"])
+    time.sleep(0.25)
+    hot_sources = cdp.evaluate("Array.from(document.querySelectorAll('.node-source:not(.faded)')).map(function(n){return n.dataset.id;})")
+    chk.check("graph: search matches clean base label", all(src["id"] in hot_sources for src in ng_sources) and ng_source["id"] in hot_sources, hot_sources[:5])
+    press_escape(cdp)
+    time.sleep(0.2)
+    box = element_box(cdp, "document.getElementById('search')", scroll=False)
+    click(cdp, box["x"], box["y"])
+    type_text(cdp, ng_source["short_title"])
+    time.sleep(0.25)
+    hot_sources = cdp.evaluate("Array.from(document.querySelectorAll('.node-source:not(.faded)')).map(function(n){return n.dataset.id;})")
+    chk.check("graph: search matches short title", ng_source["id"] in hot_sources, hot_sources[:5])
+    press_escape(cdp)
+    time.sleep(0.2)
 
     # Dimension toggles
     for dim in ("evidence", "scenario", "group"):
@@ -1267,7 +1307,7 @@ def verify_graph(cdp, chk, base, api, out_dir):
     click_el(cdp, js_find(".node-source", "id", outside_source["id"]) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("graph: source outside group shows filtered empty message", s["detail"]["title"] == outside_source["label"] and len(s["detail"]["claims"]) == 0 and "当前筛选下暂无命中的主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
+    chk.check("graph: source outside group shows filtered empty message", s["detail"]["title"] == outside_source["base_label"] and len(s["detail"]["claims"]) == 0 and "当前筛选下暂无命中的主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
     click_el(cdp, js_find("[data-clear-selection]"))
     time.sleep(0.2)
     click_el(cdp, js_find("[data-group-filter]", "groupFilter", ""))
@@ -1507,7 +1547,8 @@ def verify_edge(cdp, chk, edge_base, api, out_dir):
         % (json.dumps(zero_method["id"]), json.dumps(zero_source["id"]))
     ), zero_method["id"])
     chk.check("edge graph: zero-claim node smaller than claimed", dot_by_id[zero_source["id"]]["r"] < min(d["r"] for sid, d in dot_by_id.items() if sid != zero_source["id"]), (dot_by_id[zero_source["id"]]["r"], [d["r"] for d in s["dots"]]))
-    chk.check("edge graph: duplicate names disambiguated with year", all(dot_by_id[src["id"]]["label"] == src["label"] for src in api["sources"]) and len({d["label"] for d in s["dots"]}) == len(s["dots"]), [d["label"] for d in s["dots"]])
+    edge_dupes = [src for src in api["sources"] if src["label_disambiguated"]]
+    chk.check("edge graph: duplicate names disambiguated with short title", bool(edge_dupes) and len({dot_by_id[src["id"]]["label"] for src in edge_dupes}) == 1 and len({dot_by_id[src["id"]]["sub"] for src in edge_dupes}) == len(edge_dupes) and all(dot_by_id[src["id"]]["label"] == src["base_label"] and dot_by_id[src["id"]]["sub"] == src["short_title"] and src["label"] == f"{src['base_label']} · {src['short_title']}" for src in edge_dupes) and len({(d["label"], d["sub"]) for d in s["dots"]}) == len(s["dots"]) and len({d["ariaLabel"] for d in s["dots"]}) == len(s["dots"]), [(d["label"], d["sub"]) for d in s["dots"]])
     chk.check("edge graph: no label or dot overlap", s["labelOverlaps"] == 0 and s["dotOverlaps"] == 0, (s["labelOverlaps"], s["labelOverlapPairs"], s["dotOverlaps"]))
     chk.check("edge graph: scenario chips omit absent scenarios", [c["id"] for c in s["scenarioChips"]] == [""] + [sc["id"] for sc in present_scenarios] and all(sc["id"] not in [c["id"] for c in s["scenarioChips"]] for sc in absent_scenarios), [c["id"] for c in s["scenarioChips"]])
     chk.check("edge graph: header counts present scenarios from data", "%d 个临时场景" % len(present_scenarios) in s["countSub"], s["countSub"])
@@ -1536,12 +1577,12 @@ def verify_edge(cdp, chk, edge_base, api, out_dir):
     click_el(cdp, js_find(".node-source", "id", zero_source["id"]) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("edge graph: zero-claim source detail", s["detail"]["title"] == zero_source["label"] and len(s["detail"]["claims"]) == 0 and "暂无主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
+    chk.check("edge graph: zero-claim source detail", s["detail"]["title"] == zero_source["base_label"] and len(s["detail"]["claims"]) == 0 and "暂无主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
     untagged_source = next(src for src in api["sources"] if src["dominant_scenario"] is None and src["claim_count"] > 0)
     click_el(cdp, js_find(".node-source", "id", untagged_source["id"]) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("edge graph: untagged claim shows 未标记场景 chip", s["detail"]["title"] == untagged_source["label"] and len(s["detail"]["claims"]) == 1 and "未标记场景" in s["detail"]["text"], s["detail"]["text"][:100])
+    chk.check("edge graph: untagged claim shows 未标记场景 chip", s["detail"]["title"] == untagged_source["base_label"] and len(s["detail"]["claims"]) == 1 and "未标记场景" in s["detail"]["text"], s["detail"]["text"][:100])
     press_escape(cdp)
     time.sleep(0.15)
     cdp.evaluate("window.scrollTo(0, 0)")

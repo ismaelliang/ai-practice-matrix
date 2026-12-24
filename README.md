@@ -215,6 +215,8 @@ python3 -m matrix views export --data data --out view-data.json
 
 来源主体由视图层从 `data/` 派生，不需要在数据里额外维护：`kol` 来源按 `author` 归并（缺少 `author` 时用 `org`），其他来源类别按 `org` 归并（缺少 `org` 时用 `author`）；同一归并键的来源合为一个主体，可跨来源类别。因此两个吴恩达来源、两个 Addy Osmani 来源、Meta 的两个来源、腾讯的两个来源分别合成一个主体，而 KOL Lauren Tan（组织为 Cursor）仍是个人主体。每个主体有按归并键稳定生成的 URL 安全 `id`，并带来源/主张数、覆盖方法、首末日期和有无日期来源计数；归并规则与字段见 `docs/views-architecture.md`。
 
+来源显示名保持干净的作者/机构名（`base_label`）：重名来源用简短的文章标题（`short_title`）区分，绝不把发布日期、年份、日期或来源 id 拼进作者名。图谱来源节点主标签只显示作者/机构名，重名来源在下方用小字显示文章短标题；来源详情标题、提示和主张卡片的来源名也使用干净的 `base_label`，场景详情里的来源芯片仍保留唯一组合名以便区分同名文章。
+
 临时场景是视图层的分类，不是 `data/` 字段：`matrix/scenarios.py` 按 `applies_when` 关键词规则给每条主张最多 2 个标签，没有命中的主张保持未标记，页面上标注待负责人确认。设计取舍见 `docs/views-architecture.md`。
 
 ## 交互简报与本地预览
