@@ -3,6 +3,7 @@
   method_id: verify-inside-loop
   quote: 先定义可量化的验收目标，再让 agent 动手。
   quote_kind: direct
+  translation: 先锁定可量化的验收标准，再让 agent 开始工作。
   locator: 第 1 节
   meaning: card-claim-a 的含义。
   applies_when: card-claim-a 的适用条件。

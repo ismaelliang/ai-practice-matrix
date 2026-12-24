@@ -135,6 +135,22 @@ OK: 1 cards, 4 entries, 3 sources, 2 comparisons
 
 `method_cards/` 不存在或为空时输出 `OK: 0 cards, 0 entries, 0 sources, 0 comparisons` 并退出 0。错误按现有格式写到 stderr，每条带文件路径、记录 id 与字段名，一次报告全部错误，退出码 1。
 
+把每张方法卡渲染成 Markdown，默认从 `data` 读取、写到 `docs/method-cards/<method-id>.md`：
+
+```
+python3 -m matrix cards build --data tests/fixtures/cards/valid --out docs/method-cards
+```
+
+生成的文档依次包含卡头与覆盖计数、按来源分组的原文与译文、可执行条目（按 kind 分组）、共同点、固定维度对比表、nstack 候选与可选 Trial 结果。每个条目和差异项都带 `claim_id`、来源与定位，可回查原文。输出不含时间戳，重复生成结果逐字节相同；数据里没有方法卡时不写文件并退出 0。
+
+检查已生成文件是否与当前数据一致，不一致或文件缺失时退出 1：
+
+```
+python3 -m matrix cards build --check --data data --out docs/method-cards
+```
+
+`--data` 默认 `data`，`--out` 默认 `docs/method-cards`。`build` 先校验数据，校验失败时不写任何文件。
+
 ## 命令
 
 校验数据目录，`--data` 默认 `data`：
