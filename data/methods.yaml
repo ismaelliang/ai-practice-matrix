@@ -1,0 +1,18 @@
+- id: align-goal-before-building
+  problem: Agent 不清楚要做什么，容易直接写偏。
+  method: 先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。
+- id: provide-project-context
+  problem: Agent 不懂项目的约定和隐性知识。
+  method: 给够用且可维护的上下文：代码导航、关键约定、依赖关系和领域知识按需提供。
+- id: verify-inside-loop
+  problem: 生成结果无法确认是否真的可用。
+  method: 让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。
+- id: human-owns-direction
+  problem: 代理能执行，但不掌握用户需求和产品取舍。
+  method: 人把握方向，Agent 承担执行：人补充场景、优先级和验收判断，Agent 完成可检查的工作。
+- id: parallelize-after-boundaries
+  problem: 单个 Agent 处理复杂任务慢，或越做越乱。
+  method: 在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。
+- id: measure-outcomes-not-usage
+  problem: 团队把使用量误当成实际收益。
+  method: 看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。
