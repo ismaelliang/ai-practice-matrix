@@ -1,0 +1,330 @@
+- id: lingma-ai-programmer-understand-and-split
+  source_id: alibaba-lingma-ai-programmer
+  method_id: align-goal-before-building
+  quote: "针对从 0 到 1 的开发任务，用户也只需输入自然语言描述需求，即可自动完成理解需求、拆解开发任务、编码、测试和修复等全链路开发过程。"
+  quote_kind: direct
+  locator: "正文「AI 程序员，数十倍提效」一节，云栖大会现场演示段"
+  meaning: "用户给出自然语言需求后，AI 先把需求理解清楚并拆成开发任务，再进入编码、测试和修复；先对齐目标与任务拆解再动手。"
+  applies_when: "需求能用自然语言较完整描述、任务边界相对清晰的 0 到 1 开发任务。"
+  limits: "产品文章描述的是能力演示；没有说明需求有歧义时如何澄清，也不能证明阿里内部团队实际按此流程工作。"
+
+- id: lingma-ai-programmer-repo-knowledge-graph
+  source_id: alibaba-lingma-ai-programmer
+  method_id: provide-project-context
+  quote: "采用了阿里云首创的代码仓库知识图结构，支持 64K 上下文，具备跨文件感知、检索增强式生成（RAG）和自适应生成能力"
+  quote_kind: direct
+  locator: "正文「背靠通义大模型，能力全面升级」一节，具体能力段"
+  meaning: "用代码仓库知识图、跨文件感知和检索增强把项目结构与代码上下文提供给编码助手。"
+  applies_when: "代码分布在多个文件、Agent 需要理解仓库结构和既有约定的项目。"
+  limits: "属于产品能力描述（64K 上下文、知识图结构），不是团队实践证据；知识图的构建和维护成本、上下文仍不足时的表现未说明。"
+
+- id: lingma-ai-programmer-full-process-tasks
+  source_id: alibaba-lingma-ai-programmer
+  method_id: verify-inside-loop
+  quote: "现在能够自主执行任务拆解、代码编写、缺陷修复、测试等开发全过程任务"
+  quote_kind: direct
+  locator: "正文「AI 程序员，数十倍提效」一节，第 2 段"
+  meaning: "Agent 在交付前把缺陷修复和测试纳入同一执行过程，而不只生成代码。"
+  applies_when: "缺陷明确、测试可运行，或能从问题描述直接复现的修复与开发任务。"
+  limits: "产品文章只说能执行测试和缺陷修复，没有说明测试是否由 Agent 自主运行、如何反馈修正；不能据此推断团队实际验证流程。"
+
+- id: qoder-quest-breakdown
+  source_id: alibaba-qoder-docs
+  method_id: align-goal-before-building
+  quote: "Quest 2.0 upgrade: This major upgrade to task planning and execution allows Quest to automatically break down complex development tasks into executable steps, delivering project-level results from end to end."
+  quote_kind: direct
+  translation: "Quest 2.0 升级：这次任务规划与执行的重大升级让 Quest 能自动把复杂开发任务拆解成可执行步骤，端到端交付项目级结果。"
+  locator: "Qoder CN suite features > Software development > Qoder CN > Quest 2.0 upgrade"
+  meaning: "先把复杂开发任务拆成可执行步骤再执行，以项目级结果为目标。"
+  applies_when: "任务较大、可以分步实施并能按步骤检查的复杂开发需求。"
+  limits: "产品文档只说明 Quest 2.0 的能力，不证明团队实际使用方式；拆解后的步骤质量与人工确认环节未描述。"
+
+- id: qoder-orchestratable-workflows
+  source_id: alibaba-qoder-docs
+  method_id: provide-project-context
+  quote: "Orchestratable agent workflows: Integrate your organization's internal capabilities into the agent by using PATs, Skills, and file resources."
+  quote_kind: direct
+  translation: "可编排的 Agent 工作流：通过 PAT、Skills 和文件资源，把组织内部能力集成进 Agent。"
+  locator: "Qoder CN suite features > Cloud-hosted execution > Cloud Agents CN > Orchestratable agent workflows"
+  meaning: "把组织内部能力、技能和文件资源接给 Agent，让 Agent 使用团队已有的上下文与工具。"
+  applies_when: "Agent 需要调用企业内部系统、复用团队技能或读取内部资料时。"
+  limits: "产品文档描述的是集成机制，未说明内部能力如何整理、权限如何控制，也不证明团队日常如何维护上下文。"
+
+- id: qoder-batch-parallel-execution
+  source_id: alibaba-qoder-docs
+  method_id: parallelize-after-boundaries
+  quote: "Batch parallel execution: Submit a task once and run it across multiple instances in parallel."
+  quote_kind: direct
+  translation: "批量并行执行：提交一次任务，在多个实例中并行运行。"
+  locator: "Qoder CN suite features > Cloud-hosted execution > Cloud Agents CN > Batch parallel execution"
+  meaning: "把同一类任务复制到多个独立实例并行执行，适合原本就能拆开、可独立处理的批量任务。"
+  applies_when: "批量代码评审、批量文档生成、合规扫描等各实例互不依赖的任务。"
+  limits: "产品能力说明，不是团队实践；并行实例之间是否隔离、结果如何汇总与复核未说明，任务有共享状态时并不适用。"
+
+- id: qoder-high-risk-confirmation
+  source_id: alibaba-qoder-docs
+  method_id: human-owns-direction
+  quote: "Multiple digital employees work together as a team with clear roles. You can manage the entire operation from a task board, with high-risk actions requiring your confirmation and every action being traceable."
+  quote_kind: direct
+  translation: "多个数字员工以清晰角色组成团队协作。你可以从任务板管理整个运行，高风险操作需要你确认，且每个动作可追溯。"
+  locator: "Qoder CN suite features > Digital employees > QoderWake CN > Multi-Waker collaboration, one person leads a team"
+  meaning: "Agent 团队执行具体工作，人在任务板把握关键决策，高风险动作必须由人确认并留痕。"
+  applies_when: "Agent 能自主推进多步任务、但其中包含高风险或难以回滚操作的场景。"
+  limits: "产品能力说明，只覆盖高风险动作的确认，不说明人如何设定目标、优先级和验收标准；不能视为团队实践证据。"
+
+- id: tencent-identify-right-problem
+  source_id: tencent-codebuddy
+  method_id: align-goal-before-building
+  quote: "Yao said AI is entering a new phase, with the focus shifting from finding the right methods to identifying the right problems to solve."
+  quote_kind: direct
+  translation: "姚顺雨表示，AI 正进入新阶段，重点正从寻找正确的方法转向确定要解决的正确问题。"
+  locator: "Dowson Tong and Shunyu Yao Share a Stage for a Dialogue on AI > paragraph 3"
+  meaning: "先把要解决的问题选对、定义清楚，再谈方法和执行。"
+  applies_when: "AI 能力不再稀缺、团队容易直接开始做方案而忽略问题本身时。"
+  limits: "公司高管的战略判断，不是团队开发流程细节；没有说明如何在具体项目中判断问题是否选对。"
+
+- id: tencent-meeting-context-mcp
+  source_id: tencent-codebuddy
+  method_id: provide-project-context
+  quote: "Tencent Meeting also uses AI to capture and structure meeting context, enabling different AI agents to understand and retrieve meeting content through interfaces such as Model Context Protocol (MCP), Skills and Command-Line Interface (CLI)."
+  quote_kind: direct
+  translation: "腾讯会议还用 AI 捕获并结构化会议上下文，让不同 AI Agent 能通过 MCP、Skills 和 CLI 等接口理解并检索会议内容。"
+  locator: "Setting a New Standard for AI-Powered Efficiency > paragraph 5"
+  meaning: "把会议等团队过程中的信息整理成 Agent 可读取的上下文，并通过标准接口提供给不同 Agent。"
+  applies_when: "需求、决策或讨论分散在会议和文档中，需要让 Agent 接手后续工作时。"
+  limits: "腾讯官网对产品能力的说明，不是内部团队实际采用方式的证据；会议内容结构化后的准确性、权限和隐私边界未说明。"
+
+- id: tencent-real-world-scenarios
+  source_id: tencent-codebuddy
+  method_id: human-owns-direction
+  quote: "The key is to build AI around real-world scenarios. These scenarios capture real user needs and provide the data needed for models to keep improving."
+  quote_kind: direct
+  translation: "关键是要围绕真实场景构建 AI。真实场景捕捉真实用户需求，并提供模型持续改进所需的数据。"
+  locator: "Dowson Tong and Shunyu Yao Share a Stage for a Dialogue on AI > paragraph 2"
+  meaning: "AI 的方向由真实场景和用户需求决定，而不是只由模型能力或技术方法推动。"
+  applies_when: "决定 AI 产品方向、任务优先级或投入重点时。"
+  limits: "高管在发布会上的战略表述，不是团队级开发工作流；不能据此推断具体项目里由谁补充需求和验收判断。"
+
+- id: tencent-codebuddy-self-reported-efficiency
+  source_id: tencent-codebuddy
+  method_id: measure-outcomes-not-usage
+  quote: "CodeBuddy has helped reshape Tencent’s software development workflow, supporting more than 95% of Tencent engineers and reducing overall coding time by 40%."
+  quote_kind: direct
+  translation: "CodeBuddy 帮助重塑了腾讯的软件开发流程，支持了超过 95% 的腾讯工程师，并把整体编码时间减少了 40%。"
+  locator: "Setting a New Standard for AI-Powered Efficiency > paragraph 9"
+  meaning: "腾讯用工程师覆盖率与编码时间衡量 CodeBuddy 的成效；这是采用与局部效率指标，不能单独代表端到端交付或质量结果。"
+  applies_when: "介绍或评估 AI 编码工具在组织内的采用规模与编码环节节省时。"
+  limits: "公司自报数据，未经独立验证；指标是使用覆盖率与编码时间，不是端到端交付周期、缺陷率或业务结果，不能直接当作方法有效性的证据。"
+
+- id: kuaishou-goal-driven-agent
+  source_id: kuaishou-ai-delivery-salon
+  method_id: align-goal-before-building
+  quote: "最终的方向是“目标驱动”：告诉AI明确的交付目标，流程只是参考路径而不是完成条件"
+  quote_kind: direct
+  locator: "多端交付：一个人做完三端，老业务搬进新平台 > 「日不落」交付方案段"
+  meaning: "给 Agent 明确交付目标，把预设流程当作参考而不是硬性完成条件，避免长会话偏离目标。"
+  applies_when: "Agent 需要长时间自主执行、流程步骤多且会话变长容易偏离目标的任务。"
+  limits: "快手演讲者在技术沙龙上的经验总结（媒体报道，信息为自报）；目标如何写清、如何验证是否达成，原文只给了方向。"
+
+- id: kuaishou-handoff-context
+  source_id: kuaishou-ai-delivery-salon
+  method_id: provide-project-context
+  quote: "傍晚交接时交给 AI三样代码参考：主端代码Diff、澄清后的Spec、一份描述两端模块与功能映射的转译知识库，以及一样验收参考：主端真机的实际表现。"
+  quote_kind: direct
+  locator: "多端交付：一个人做完三端，老业务搬进新平台 > 「日不落」交付方案段"
+  meaning: "把人机交接所需的上下文备齐：代码改动、澄清后的规格、跨端模块映射知识，以及可参照的真机表现。"
+  applies_when: "同一功能需要从一个平台迁移或复制到其他平台，Agent 缺少另一端上下文时。"
+  limits: "媒体报道的演讲案例，非一手文档；转译知识库需要人工预先整理和维护，且锁屏截图、通话等系统权限场景仍需人工验证。"
+
+- id: kuaishou-night-real-device-loop
+  source_id: kuaishou-ai-delivery-salon
+  method_id: verify-inside-loop
+  quote: "夜间，AI据此生成另外两端的代码，再驱动两台真机逐条对比，发现不一致就回到代码里修改、复跑，并留下带截图、布局树、日志和埋点的报告供工程师次日审阅。"
+  quote_kind: direct
+  locator: "多端交付：一个人做完三端，老业务搬进新平台 > 「日不落」交付方案段"
+  meaning: "Agent 生成后先在真机上逐条对比，发现差异就改代码重跑，并留下截图、布局树、日志等证据交人审阅。"
+  applies_when: "结果能在真机或可观察环境里自动检查、失败后可以回到代码修正的任务。"
+  limits: "媒体报道的演讲案例，数据与效果为演讲者自报；系统权限相关场景仍需人工验证，交期紧的需求仍适合多端并行，平台差异大的性能优化由各端分别实现。"
+
+- id: kuaishou-human-ai-division
+  source_id: kuaishou-ai-delivery-salon
+  method_id: human-owns-direction
+  quote: "首先要改变人和AI的分工，解放工程师的注意力：前期以高注意力做意图澄清与方案设计，后期以少量注意力做最终验收，中间执行尽量交给AI。"
+  quote_kind: direct
+  locator: "编码快了，交付没快：复杂任务怎样真正托付给AI > 李思分享段"
+  meaning: "人把注意力放在前期的意图澄清、方案设计和后期的最终验收，中间执行尽量交给 Agent。"
+  applies_when: "复杂开发任务中，人容易既当执行者又当验收者、注意力被中间环节占满时。"
+  limits: "演讲者经验总结（媒体报道）；如何保证前期澄清充分、后期验收有效，原文没有给出检查清单；不等于人可以完全不介入中间过程。"
+
+- id: kuaishou-team-boundary-split
+  source_id: kuaishou-ai-delivery-salon
+  method_id: parallelize-after-boundaries
+  quote: "团队由此分成两层：按需求组织、负责跨端交付的虚拟小组，以及按端建设、守护架构与质量的实体小组。"
+  quote_kind: direct
+  locator: "多端交付：一个人做完三端，老业务搬进新平台 > 吴潇轩分享段末"
+  meaning: "按交付边界和架构守护边界拆分团队：一类小组按需求组织跨端交付，另一类小组按端维护架构和质量。"
+  applies_when: "多端或多平台交付中，单个人难以同时精通多端，同时又要有人守住架构和质量时。"
+  limits: "单个公司的组织调整（媒体报道）；不是 Agent 并行本身的证据，是否适用于更小团队或不同业务边界未经验证。"
+
+- id: kuaishou-end-to-end-not-improved
+  source_id: kuaishou-ai-delivery-salon
+  method_id: measure-outcomes-not-usage
+  quote: "编码耗时明显下降，但端到端交付周期却没有同比改善，编码省下来的时间，被验证和交接环节重新吃掉了。"
+  quote_kind: direct
+  locator: "编码快了，交付没快：复杂任务怎样真正托付给AI > 李思分享段"
+  meaning: "只看编码耗时下降会误判收益；端到端交付周期没改善时，验证和交接会吃掉编码省下的时间。"
+  applies_when: "评估 AI 编程效果、团队把编码速度当成主要成功指标时。"
+  limits: "演讲者的行业观察与内部经验（媒体报道），没有给出统计口径、样本量和基线；端到端口径本身需要结合团队交付阶段定义。"
+
+- id: kuaishou-delivery-efficiency-half-day-test
+  source_id: kuaishou-ai-delivery-salon
+  method_id: measure-outcomes-not-usage
+  quote: "目前在快手采用日不落交付的团队中，对端的交付效率提升了41%；经日不落交付的需求，有63%在AI交付后的半天内提测。"
+  quote_kind: direct
+  locator: "多端交付：一个人做完三端，老业务搬进新平台 > 吴潇轩分享段"
+  meaning: "用交付效率和提测时间等交付结果衡量效果，而不是只看生成了多少代码。"
+  applies_when: "评估采用自动化交付方案后的实际交付表现时。"
+  limits: "演讲者在技术沙龙上自报的数据（媒体报道），只覆盖采用日不落交付的团队，未说明基线、样本量和是否独立统计。"
+
+- id: iqiyi-analysis-acceptance-cases
+  source_id: iqiyi-kiwi-dev-hub
+  method_id: align-goal-before-building
+  quote: "要求分析 Agent 除输出设计方案之外，同时需注影响范围和验收Case"
+  quote_kind: direct
+  locator: "03 体系化破局：构建可信研发交付平台 > 3.2 适配多项目异构流程 > KiwiSpec 交接规范段"
+  meaning: "在开发前先由分析 Agent 产出设计方案、影响范围和验收 Case，作为后续开发的约束。"
+  applies_when: "需求进入开发前，需要先对齐改动范围和可验收标准时。"
+  limits: "第三方转载的爱奇艺团队文章（secondary）；原文此处的“需注”疑为笔误，引文保持原样。验收 Case 是否真的被开发 Agent 使用未给出独立数据。"
+
+- id: iqiyi-role-loaded-skills
+  source_id: iqiyi-kiwi-dev-hub
+  method_id: provide-project-context
+  quote: "开发 Agent 动手前会先用需求QA Skill检索历史需求，查清既有交互当初为何保留，同时在工程中寻找相似案例和可复用的架构、在组件库查找可复用控件，并顺着模块索引核对当前分支代码；评审 Agent 则挂载项目专属的质量检查规则。"
+  quote_kind: direct
+  locator: "03 体系化破局：构建可信研发交付平台 > 3.1 屏蔽配置门槛，拉齐交付水位"
+  meaning: "按 Agent 角色加载项目 Skill，让开发前先查历史需求、相似案例、组件和模块索引，评审时加载项目质量规则。"
+  applies_when: "成员对模块或项目不熟、Agent 需要先补齐项目背景和规范时。"
+  limits: "第三方转载的爱奇艺团队文章（secondary）；依赖团队持续整理和维护 Skill 与规则，原文未给出错误上下文导致误判的统计。"
+
+- id: iqiyi-real-device-acceptance
+  source_id: iqiyi-kiwi-dev-hub
+  method_id: verify-inside-loop
+  quote: "验收 Agent 则借助奇异果真机验收平台，对 App 进行真机验收，除了编译和在设备上安装之外，结合需求和代码改动，生成测试Case、及对应的操作步骤和检查点。"
+  quote_kind: direct
+  locator: "03 体系化破局：构建可信研发交付平台 > 3.3 责任人把关与真机验收"
+  meaning: "用验收 Agent 在真机上执行生成的测试 Case 和检查点，并留下证据供人复核。"
+  applies_when: "改动需要在真实设备或接近真实环境中验证，且验收步骤可以描述成检查点时。"
+  limits: "第三方转载的爱奇艺团队文章（secondary）；复杂多步操作、异步加载、非视觉可验证的码流切换和强依赖线上配置的需求仍需补白盒测试或 Mock。"
+
+- id: iqiyi-human-key-nodes
+  source_id: iqiyi-kiwi-dev-hub
+  method_id: human-owns-direction
+  quote: "该流程主要由平台推进，人作为关键节点决定继续推进、打回返工还是补充更多信息（图 1）。"
+  quote_kind: direct
+  locator: "03 体系化破局：构建可信研发交付平台 > 总体架构段"
+  meaning: "流程可以自动推进，但人在关键节点决定继续、打回返工还是补充信息，保留方向与验收控制权。"
+  applies_when: "多 Agent 和多阶段流程中，需要明确哪些节点必须由人确认时。"
+  limits: "第三方转载的爱奇艺团队文章（secondary）；哪些节点必须等人确认、人需要看多少证据，原文只举例说明，未给出统一规则。"
+
+- id: iqiyi-vibe-coding-rejected
+  source_id: iqiyi-kiwi-dev-hub
+  method_id: human-owns-direction
+  quote: "在真实的需求交付中，我们仍然拒绝Vibe Coding交付，AI 把代码改出来、界面看起来正常，但离真正达到上线标准还隔着一层，所以前期设计和后期review仍然至关重要。"
+  quote_kind: direct
+  locator: "02 规模化协作的四道门槛 > 2.3 交付验收标准：需求实现和项目架构之间的平衡"
+  meaning: "AI 能把代码改出来不代表达到上线标准；前期设计和后期人工 review 仍不能省。"
+  applies_when: "AI 改动需要合入并上线、存在架构、规范或验收风险时。"
+  limits: "第三方转载的爱奇艺团队文章（secondary）；属于团队立场，未量化拒绝或返工的比例；如何判断“达到上线标准”仍需项目自己定义。"
+
+- id: iqiyi-cross-end-multi-agent-planned
+  source_id: iqiyi-kiwi-dev-hub
+  method_id: parallelize-after-boundaries
+  quote: "围绕同一条需求拆分子任务，交给多个 Agent 并行推进开发。"
+  quote_kind: direct
+  locator: "05 演进规划 > 5.1 跨端需求的动态规划与多 Agent 并行开发"
+  meaning: "把跨端需求拆成子任务，交给多个 Agent 并行开发；这是正在验证的方向，不是已上线实践。"
+  applies_when: "同一条需求横跨多个端或仓库、子任务之间可以拆分时。"
+  limits: "原文明确处于验证阶段，现有需求大多在单一代码仓库或单端流转；原文还提醒“单纯地实现多 Agent 协同并不是解决问题的万能钥匙”。"
+
+- id: iqiyi-blind-switch-evaluation
+  source_id: iqiyi-kiwi-dev-hub
+  method_id: measure-outcomes-not-usage
+  quote: "平台隐去双方配置名称，由负责人按同一套验收项盲评对比，确认代码规范和边界处理没有退步，才正式切换上线。"
+  quote_kind: direct
+  locator: "03 体系化破局：构建可信研发交付平台 > 3.4 Agent 切换盲评机制"
+  meaning: "更换底层 Agent 或方案前，用同一套验收项做盲评，确认规范和边界处理没有退步再上线，用结果而不是模型版本判断。"
+  applies_when: "升级模型、Agent 或检查规则，担心新方案在旧场景退步时。"
+  limits: "第三方转载的爱奇艺团队文章（secondary）；盲评依赖负责人人工对比，规模和成本原文未给出；适合有固定验收项的任务。"
+
+- id: bitsai-cr-review-rule-taxonomy
+  source_id: bytedance-bitsai-cr
+  method_id: provide-project-context
+  quote: "The foundation of BitsAI-CR is a comprehensive taxonomy of code review rules that integrates code style guides with practical review experience"
+  quote_kind: direct
+  translation: "BitsAI-CR 的基础是一套全面的代码评审规则分类体系，它把代码风格指南与实际评审经验结合起来。"
+  locator: "Section 3.5 Data Flywheel: Continuous Evolution > 3.5.1 Mining Review Rules integrate Code Style Guide"
+  meaning: "把公司的代码规范与评审经验整理成明确的规则体系，作为 Agent 做代码评审时的项目上下文。"
+  applies_when: "希望让 Agent 按团队既有规范和经验检查代码，而不是只凭通用模型知识时。"
+  limits: "论文只覆盖代码评审场景，规则需要持续维护（文中为 219 条、5 种语言）；作者也指出目前主要理解函数级上下文，跨文件评审仍是后续工作。"
+
+- id: bitsai-cr-review-filter-validation
+  source_id: bytedance-bitsai-cr
+  method_id: verify-inside-loop
+  quote: "Through multiple iterations, we eventually opted to introduce the ReviewFilter component to perform a secondary validation on the results generated by RuleChecker, thereby improving the precision of the comments."
+  quote_kind: direct
+  translation: "经过多轮迭代，我们最终引入 ReviewFilter 组件，对 RuleChecker 生成的结果做二次校验，从而提高评审意见的精度。"
+  locator: "Section 3.3 The Pipeline of Review Comment Generation > ReviewFilter"
+  meaning: "生成结果先经过独立的二次校验，过滤幻觉和错误后再交给开发者。"
+  applies_when: "Agent 生成内容存在较高误报代价、开发者会因错误意见失去信任的场景。"
+  limits: "论文报告加入 ReviewFilter 后整体精度从 60% 提升到 75%，仍非 100%；需要额外模型推理成本和标注数据，且只针对代码评审评论。"
+
+- id: bitsai-cr-outdated-rate
+  source_id: bytedance-bitsai-cr
+  method_id: measure-outcomes-not-usage
+  quote: "To address these limitations, particularly the need to measure developer response to comments, we introduce the \"Outdated Rate\" metric, which tracks the percentage of code lines modified after being flagged by BitsAI-CR."
+  quote_kind: direct
+  translation: "为解决这些局限，尤其是衡量开发者对评审意见的响应，我们引入“Outdated Rate”指标，统计被 BitsAI-CR 标记后代码行被修改的比例。"
+  locator: "Section 3.4 Evaluation Metrics > Outdated Rate for Automated Evaluation"
+  meaning: "除了模型精度，还要看开发者是否真的采纳并修改代码，用后续行动而不是生成量或调用量评估效果。"
+  applies_when: "评估代码评审或其他 Agent 建议的实际采纳情况，且能观察到后续改动时。"
+  limits: "论文明确说明 Outdated Rate 不能证明改动一定是直接回应 BitsAI-CR 的意见；需要一周观测窗口和线上埋点，只适用于能追踪后续修改的场景。"
+
+- id: testmate-specified-input
+  source_id: tencent-testmate
+  method_id: align-goal-before-building
+  quote: "规格化输入则通过BDD、测试契约等方式描述前置条件、操作和预期结果，智能体按照既定规格执行，适用于常规回归与明确业务流程。"
+  quote_kind: direct
+  locator: "案例1：腾讯测试智能体TestMate实践 > 两类输入模式段"
+  meaning: "对常规回归和明确流程，用 BDD 或测试契约写清前置条件、操作和预期结果，再让 Agent 执行。"
+  applies_when: "测试路径和预期结果比较明确、需要稳定回归时。"
+  limits: "沙丘智库的第三方总结（secondary），非腾讯官方文档；规格本身需要维护，目标式探索模式则不靠固定规格，两者是取舍。"
+
+- id: testmate-guides-before-execution
+  source_id: tencent-testmate
+  method_id: provide-project-context
+  quote: "前馈控制由知识、规则、提示词、代码风格、质量策略和任务规范等Guides构成，在智能体执行前限定目标和行为边界"
+  quote_kind: direct
+  locator: "案例1：腾讯测试智能体TestMate实践 > Harness Engineering 前馈控制段"
+  meaning: "执行前把知识、规则、风格和质量策略等作为前馈上下文交给 Agent，限定目标与行为边界。"
+  applies_when: "希望 Agent 在明确约束内执行、减少自由发挥时。"
+  limits: "沙丘智库的第三方研究总结（secondary），非腾讯官方发布；Guides 需要持续维护，具体格式和内容原文未展开。"
+
+- id: testmate-quality-loop
+  source_id: tencent-testmate
+  method_id: verify-inside-loop
+  quote: "构建测试智能体TestMate，将规格、感知、执行、记忆、断言、归因和可观测能力纳入质量闭环，探索持续反馈的下一代质量工程体系。"
+  quote_kind: direct
+  locator: "案例1：腾讯测试智能体TestMate实践 > 第 1 段"
+  meaning: "把规格、执行、断言、归因和可观测性放进同一个质量闭环，让测试结果持续反馈并校正。"
+  applies_when: "测试和反馈成为交付瓶颈、需要 Agent 参与验证与归因时。"
+  limits: "沙丘智库的第三方研究总结（secondary）；总结未给出可泛化的统一投入产出数据，落地效果依赖团队已有的测试与可观测基础。"
+
+- id: testmate-observable-metrics
+  source_id: tencent-testmate
+  method_id: measure-outcomes-not-usage
+  quote: "并通过Token消耗、单次成本、成功率和失败分布等可观测数据持续改进系统。"
+  quote_kind: direct
+  locator: "案例1：腾讯测试智能体TestMate实践 > 可观测数据段"
+  meaning: "同时看 Token 消耗、单次成本、成功率和失败分布等可观测数据来改进系统，而不是只看调用量。"
+  applies_when: "运行测试智能体或其他 Agent 系统，需要持续衡量质量与成本时。"
+  limits: "沙丘智库的第三方总结（secondary）；包含成本/用量指标，也包含成功率和失败分布，但未给出跨团队的投入产出或交付结果数据。"
