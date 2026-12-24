@@ -7,6 +7,7 @@ inside the design tokens. Prints a JSON report and exits nonzero on failure.
 """
 
 import json
+import math
 from pathlib import Path
 
 from . import tokens
@@ -654,10 +655,15 @@ def _evaluate_report(html_path, data):
             {"failures": data["contentBounds"]},
         ),
     }
+    canvas_height = scroll["docHeight"]
+    if sheet["height"] < canvas_height:
+        # The page never scrolls shorter than the viewport; report the sheet's
+        # own height so short compact sheets match their content-height PNG.
+        canvas_height = int(math.ceil(sheet["height"]))
     metrics = {
         "canvas": {
             "width": scroll["docWidth"],
-            "height": scroll["docHeight"],
+            "height": canvas_height,
             "viewport_width": viewport["width"],
         },
         "elements": data["counts"]["elements"],

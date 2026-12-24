@@ -57,12 +57,12 @@
     "verify-inside-loop": {
       "module": "diagram_specs.verify_inside_loop",
       "html": "dist/diagrams/verify-inside-loop.html",
-      "html_bytes": 45775,
+      "html_bytes": 39379,
       "png": "diagrams/verify-inside-loop.png",
-      "png_bytes": 617337,
+      "png_bytes": 232230,
       "png_dimensions": {
         "width": 3200,
-        "height": 4084
+        "height": 2026
       },
       "check": {
         "ok": true,
@@ -91,17 +91,17 @@
         "metrics": {
           "canvas": {
             "width": 1600,
-            "height": 2042,
+            "height": 1013,
             "viewport_width": 1600
           },
-          "elements": 254,
-          "svg_shapes": 36,
-          "text_boxes_checked": 90,
+          "elements": 117,
+          "svg_shapes": 27,
+          "text_boxes_checked": 33,
           "content_box": {
             "left": 80,
             "right": 1520,
             "top": 64,
-            "bottom": 1977.94
+            "bottom": 949.39
           }
         }
       }
@@ -109,12 +109,12 @@
     "align-goal-before-building": {
       "module": "diagram_specs.align_goal_before_building",
       "html": "dist/diagrams/align-goal-before-building.html",
-      "html_bytes": 47208,
+      "html_bytes": 39513,
       "png": "diagrams/align-goal-before-building.png",
-      "png_bytes": 713761,
+      "png_bytes": 276259,
       "png_dimensions": {
         "width": 3200,
-        "height": 4862
+        "height": 2202
       },
       "check": {
         "ok": true,
@@ -143,17 +143,17 @@
         "metrics": {
           "canvas": {
             "width": 1600,
-            "height": 2431,
+            "height": 1101,
             "viewport_width": 1600
           },
-          "elements": 282,
-          "svg_shapes": 38,
-          "text_boxes_checked": 103,
+          "elements": 126,
+          "svg_shapes": 29,
+          "text_boxes_checked": 36,
           "content_box": {
             "left": 80,
             "right": 1520,
             "top": 64,
-            "bottom": 2366.95
+            "bottom": 1037.39
           }
         }
       }
@@ -161,12 +161,12 @@
     "human-owns-direction": {
       "module": "diagram_specs.human_owns_direction",
       "html": "dist/diagrams/human-owns-direction.html",
-      "html_bytes": 46965,
+      "html_bytes": 39437,
       "png": "diagrams/human-owns-direction.png",
-      "png_bytes": 739474,
+      "png_bytes": 246496,
       "png_dimensions": {
         "width": 3200,
-        "height": 4388
+        "height": 1878
       },
       "check": {
         "ok": true,
@@ -195,17 +195,17 @@
         "metrics": {
           "canvas": {
             "width": 1600,
-            "height": 2194,
+            "height": 939,
             "viewport_width": 1600
           },
-          "elements": 294,
-          "svg_shapes": 26,
-          "text_boxes_checked": 104,
+          "elements": 142,
+          "svg_shapes": 15,
+          "text_boxes_checked": 42,
           "content_box": {
             "left": 80,
             "right": 1520,
             "top": 64,
-            "bottom": 2129.64
+            "bottom": 874.27
           }
         }
       }
@@ -213,12 +213,12 @@
     "provide-project-context": {
       "module": "diagram_specs.provide_project_context",
       "html": "dist/diagrams/provide-project-context.html",
-      "html_bytes": 45807,
+      "html_bytes": 37396,
       "png": "diagrams/provide-project-context.png",
-      "png_bytes": 698514,
+      "png_bytes": 209378,
       "png_dimensions": {
         "width": 3200,
-        "height": 3914
+        "height": 1428
       },
       "check": {
         "ok": true,
@@ -247,17 +247,17 @@
         "metrics": {
           "canvas": {
             "width": 1600,
-            "height": 1957,
+            "height": 714,
             "viewport_width": 1600
           },
-          "elements": 254,
-          "svg_shapes": 27,
-          "text_boxes_checked": 94,
+          "elements": 83,
+          "svg_shapes": 13,
+          "text_boxes_checked": 25,
           "content_box": {
             "left": 80,
             "right": 1520,
             "top": 64,
-            "bottom": 1893.36
+            "bottom": 649.72
           }
         }
       }
@@ -265,12 +265,12 @@
     "measure-outcomes-not-usage": {
       "module": "diagram_specs.measure_outcomes_not_usage",
       "html": "dist/diagrams/measure-outcomes-not-usage.html",
-      "html_bytes": 47274,
+      "html_bytes": 37585,
       "png": "diagrams/measure-outcomes-not-usage.png",
-      "png_bytes": 906647,
+      "png_bytes": 181778,
       "png_dimensions": {
         "width": 3200,
-        "height": 4642
+        "height": 1334
       },
       "check": {
         "ok": true,
@@ -299,17 +299,17 @@
         "metrics": {
           "canvas": {
             "width": 1600,
-            "height": 2321,
+            "height": 667,
             "viewport_width": 1600
           },
-          "elements": 271,
-          "svg_shapes": 23,
-          "text_boxes_checked": 104,
+          "elements": 89,
+          "svg_shapes": 12,
+          "text_boxes_checked": 24,
           "content_box": {
             "left": 80,
             "right": 1520,
             "top": 64,
-            "bottom": 2256.94
+            "bottom": 602.64
           }
         }
       }
@@ -317,12 +317,12 @@
     "parallelize-after-boundaries": {
       "module": "diagram_specs.parallelize_after_boundaries",
       "html": "dist/diagrams/parallelize-after-boundaries.html",
-      "html_bytes": 46037,
+      "html_bytes": 38455,
       "png": "diagrams/parallelize-after-boundaries.png",
-      "png_bytes": 706192,
+      "png_bytes": 239094,
       "png_dimensions": {
         "width": 3200,
-        "height": 4924
+        "height": 2122
       },
       "check": {
         "ok": true,
@@ -351,17 +351,17 @@
         "metrics": {
           "canvas": {
             "width": 1600,
-            "height": 2462,
+            "height": 1061,
             "viewport_width": 1600
           },
-          "elements": 250,
-          "svg_shapes": 31,
-          "text_boxes_checked": 92,
+          "elements": 99,
+          "svg_shapes": 22,
+          "text_boxes_checked": 28,
           "content_box": {
             "left": 80,
             "right": 1520,
             "top": 64,
-            "bottom": 2398.06
+            "bottom": 997.39
           }
         }
       }
