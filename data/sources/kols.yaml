@@ -1,0 +1,142 @@
+- id: poteto-pstack
+  group: kol
+  org: Cursor
+  author: Lauren Tan (Poteto)
+  title: pstack
+  url: https://github.com/cursor/plugins/tree/main/pstack
+  format: repo
+  evidence: first-party
+  accessed: '2026-12-24'
+  note: Poteto 本人维护的 agent 技能集与指南；引文取自仓库 main 分支的 README.md、docs/guide/ 与 skills/ 原始文件。
+- id: matt-pocock-workflow
+  group: kol
+  org: AI Hero
+  author: Matt Pocock
+  title: How I use Claude Code for real engineering
+  url: https://www.youtube.com/watch?v=kZ-zzHVUrO4
+  format: video
+  evidence: first-party
+  published: '2025-10-27'
+  accessed: '2026-12-24'
+  note: YouTube 演示视频；引文来自 YouTube 自动生成英文字幕，保留自动字幕的拼写与断句，定位为字幕时间点。
+- id: karpathy-how-i-use-llms
+  group: kol
+  org: Independent
+  author: Andrej Karpathy
+  title: How I use LLMs
+  url: https://www.youtube.com/watch?v=EWvNQjAaOHw
+  format: video
+  evidence: first-party
+  published: '2025-02-27'
+  accessed: '2026-12-24'
+  note: 个人日常用法分享（非团队流程）；只摘录与编程及方法直接对应的片段。引文来自 YouTube 自动生成英文字幕。
+- id: andrew-ng-snowflake-talk
+  group: kol
+  org: Snowflake
+  author: 吴恩达 (Andrew Ng)
+  title: Andrew Ng On AI Agentic Workflows And Their Potential For Driving AI Progress
+  url: https://www.youtube.com/watch?v=q1XFm21I-VQ
+  format: talk
+  evidence: first-party
+  published: '2024-06-11'
+  accessed: '2026-12-24'
+  note: Snowflake Summit 2024 Dev Day 现场演讲；引文来自 YouTube 自动生成英文字幕，定位为字幕时间点。
+- id: andrew-ng-three-key-loops
+  group: kol
+  org: DeepLearning.AI
+  author: 吴恩达 (Andrew Ng)
+  title: Three Key Loops for Building Great Software
+  url: https://www.deeplearning.ai/the-batch/three-key-loops-for-building-great-software
+  format: article
+  evidence: first-party
+  published: '2026-06-26'
+  accessed: '2026-12-24'
+  note: The Batch 公开信，吴恩达本人署名。
+- id: boris-cherny-lex-507
+  group: kol
+  org: Anthropic
+  author: Boris Cherny
+  title: 'Anthropic, Claude, Claude Code, AI Agents & the Future of Programming | Lex Fridman Podcast #507'
+  url: https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/
+  format: talk
+  evidence: first-party
+  published: '2026-12-20'
+  accessed: '2026-12-24'
+  note: 与 Katelyn Lesse 的对谈官方文字稿；页面注明文字稿由人工生成且可能有错误，定位为时间戳。
+- id: simon-willison-using-llms-for-code
+  group: kol
+  org: Independent
+  author: Simon Willison
+  title: Here’s how I use LLMs to help me write code
+  url: https://simonwillison.net/2025/Mar/11/using-llms-for-code/
+  format: article
+  evidence: first-party
+  published: '2025-03-11'
+  accessed: '2026-12-24'
+  note: 个人博客，含提示词实录；写作时间早于重度 agent 循环普及期。
+- id: addy-osmani-ai-coding-workflow
+  group: kol
+  org: Google
+  author: Addy Osmani
+  title: My LLM coding workflow going into 2026
+  url: https://addyosmani.com/blog/ai-coding-workflow/
+  format: article
+  evidence: first-party
+  published: '2026-01-04'
+  accessed: '2026-12-24'
+  note: 个人博客，非 Google 官方材料。
+- id: addy-osmani-outer-loop
+  group: kol
+  org: Google
+  author: Addy Osmani
+  title: Own the Outer Loop
+  url: https://addyosmani.com/blog/own-the-outer-loop/
+  format: article
+  evidence: first-party
+  published: '2026-07-15'
+  accessed: '2026-12-24'
+  note: AI Engineer World’s Fair 2026 闭幕演讲的文字版，个人博客，非 Google 官方材料。
+- id: kent-beck-augmented-coding
+  group: kol
+  org: Independent
+  author: Kent Beck
+  title: 'Augmented Coding: Beyond the Vibes'
+  url: https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes
+  format: article
+  evidence: first-party
+  published: '2025-06-25'
+  accessed: '2026-12-24'
+  note: 含作者实际使用的系统提示词（Appendix 1）。
+- id: geoffrey-huntley-ralph
+  group: kol
+  org: Independent
+  author: Geoffrey Huntley
+  title: Ralph
+  url: https://ghuntley.com/ralph
+  format: article
+  evidence: first-party
+  published: '2025-07-14'
+  accessed: '2026-12-24'
+  note: 页面标注 2025-07-14 发布、2026-02-19 更新；含完整循环提示词。
+- id: thorsten-ball-how-i-use-ai
+  group: kol
+  org: Zed
+  author: Thorsten Ball
+  title: How I Use AI
+  url: https://registerspill.thorstenball.com/p/how-i-use-ai
+  format: article
+  evidence: first-party
+  published: '2024-03-02'
+  accessed: '2026-12-24'
+  note: 两天 AI 使用日记；写作于 2024 年，早于当前编码 agent 工具。
+- id: mitchell-hashimoto-ai-adoption
+  group: kol
+  org: Independent
+  author: Mitchell Hashimoto
+  title: My AI Adoption Journey
+  url: https://mitchellh.com/writing/my-ai-adoption-journey
+  format: article
+  evidence: first-party
+  published: '2026-02-05'
+  accessed: '2026-12-24'
+  note: 作者声明全文手写；含 Ghostty 的 AGENTS.md 示例链接。
