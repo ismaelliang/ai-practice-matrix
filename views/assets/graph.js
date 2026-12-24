@@ -1266,12 +1266,13 @@
     updateDebug();
   }
 
-  function sourceLabelSvgBox(sl) {
+  function labelSvgBox(sl, placement) {
     var padX = 3;
-    var y1 = sl.y - sl.lh / 2 - 3;
-    var y2 = sl.y + sl.lh / 2 + 4;
-    if (sl.anchor === 'end') return { x1: sl.lx - sl.lw - padX, x2: sl.lx + 2, y1: y1, y2: y2 };
-    return { x1: sl.lx - 2, x2: sl.lx + sl.lw + padX, y1: y1, y2: y2 };
+    var dy = placement.dy || 0;
+    var y1 = sl.y + dy - sl.lh / 2 - 3;
+    var y2 = sl.y + dy + sl.lh / 2 + 4;
+    if (placement.anchor === 'end') return { x1: placement.lx - sl.lw - padX, x2: placement.lx + 2, y1: y1, y2: y2 };
+    return { x1: placement.lx - 2, x2: placement.lx + sl.lw + padX, y1: y1, y2: y2 };
   }
 
   function screenBoxFromSvg(x1, y1, x2, y2, cam, cw, ch) {
@@ -1283,15 +1284,100 @@
     };
   }
 
-  function sourceLabelScreenBox(sl, cam, cw, ch) {
-    var b = sourceLabelSvgBox(sl);
+  function labelScreenBoxAt(sl, placement, cam, cw, ch) {
+    var b = labelSvgBox(sl, placement);
     return screenBoxFromSvg(b.x1, b.y1, b.x2, b.y2, cam, cw, ch);
+  }
+
+  function sourceLabelScreenBox(sl, cam, cw, ch) {
+    return labelScreenBoxAt(sl, { lx: sl.lx, anchor: sl.anchor, dy: 0 }, cam, cw, ch);
   }
 
   function screenDistanceToCenter(x, y, cam, cw, ch) {
     var sx = (x - cam.x) * cam.k + cw / 2;
     var sy = (y - cam.y) * cam.k + ch / 2;
     return Math.hypot(sx - cw / 2, sy - ch / 2);
+  }
+
+  function boxesOverlap(a, b) {
+    return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+  }
+
+  function boxHitsCircle(box, circle) {
+    var nx = Math.max(box.x1, Math.min(circle.cx, box.x2));
+    var ny = Math.max(box.y1, Math.min(circle.cy, box.y2));
+    return Math.hypot(circle.cx - nx, circle.cy - ny) < circle.r;
+  }
+
+  function sourceDotCircle(sl, cam, cw, ch) {
+    return {
+      id: sl.id,
+      cx: (sl.x - cam.x) * cam.k + cw / 2,
+      cy: (sl.y - cam.y) * cam.k + ch / 2,
+      r: sl.r * cam.k + 2
+    };
+  }
+
+  function labelPlacementCandidates(sl) {
+    var inward = { lx: sl.lx, anchor: sl.anchor };
+    var outwardAnchor = sl.anchor === 'end' ? 'start' : 'end';
+    var outwardLx = outwardAnchor === 'start' ? sl.x + sl.r + 6 : sl.x - sl.r - 6;
+    var outward = { lx: outwardLx, anchor: outwardAnchor };
+    var step = sl.lh + 6;
+    var nudge = Math.max(6, sl.lh * 0.5 + 2);
+    var offsets = [0, nudge, -nudge, step, -step, step * 2, -step * 2, step * 3, -step * 3];
+    var out = [];
+    for (var i = 0; i < offsets.length; i++) {
+      out.push({ lx: inward.lx, anchor: inward.anchor, dy: offsets[i] });
+      out.push({ lx: outward.lx, anchor: outward.anchor, dy: offsets[i] });
+    }
+    return out;
+  }
+
+  function chooseSelectedLabelPlacement(sl, cam, cw, ch, methodBoxes, dotCircles) {
+    var detail = $('detail');
+    var sheetBox = null;
+    if (detail && detail.dataset.open === 'true') {
+      var sh = detail.getBoundingClientRect().height || 0;
+      if (sh > 0) sheetBox = { x1: 0, y1: ch - sh - 2, x2: cw, y2: ch };
+    }
+    var candidates = labelPlacementCandidates(sl);
+    for (var i = 0; i < candidates.length; i++) {
+      var placement = candidates[i];
+      var box = labelScreenBoxAt(sl, placement, cam, cw, ch);
+      if (box.x1 < 0 || box.y1 < 0 || box.x2 > cw || box.y2 > ch) continue;
+      if (sheetBox && boxesOverlap(box, sheetBox)) continue;
+      var blocked = false;
+      for (var m = 0; m < methodBoxes.length; m++) {
+        if (boxesOverlap(box, methodBoxes[m])) { blocked = true; break; }
+      }
+      if (blocked) continue;
+      for (var d = 0; d < dotCircles.length; d++) {
+        if (dotCircles[d].id === sl.id) continue;
+        if (boxHitsCircle(box, dotCircles[d])) { blocked = true; break; }
+      }
+      if (!blocked) return placement;
+    }
+    return { lx: sl.lx, anchor: sl.anchor, dy: 0 };
+  }
+
+  function applyLabelPlacement(group, sl, placement) {
+    var key = placement.anchor + '|' + placement.lx.toFixed(2) + '|' + (placement.dy || 0).toFixed(2);
+    if (group.__labelPlacementKey === key) return;
+    group.__labelPlacementKey = key;
+    var dy = placement.dy || 0;
+    var main = group.querySelector('.b-label');
+    var sub = group.querySelector('.b-sub');
+    if (main) {
+      main.setAttribute('x', num(placement.lx));
+      main.setAttribute('y', num((sub ? sl.y - 2 : sl.y + 4) + dy));
+      main.setAttribute('text-anchor', placement.anchor);
+    }
+    if (sub) {
+      sub.setAttribute('x', num(placement.lx));
+      sub.setAttribute('y', num(sl.y + 11 + dy));
+      sub.setAttribute('text-anchor', placement.anchor);
+    }
   }
 
   function updateSourceLabels() {
@@ -1313,15 +1399,21 @@
     var focus = computeFocus(state.hovered || state.selected, model);
     var search = state.matches;
     var hasFilter = model.active;
+
+    function sourceVisible(sl) {
+      var key = 'source:' + sl.id;
+      if (focus && !focus.nodes.has(key)) return false;
+      if (search && !search.has(key)) return false;
+      if (hasFilter && !((model.sourceHits.get(sl.id) || 0) > 0)) return false;
+      return true;
+    }
+
     var candidates = [];
     LAYOUT.sources.forEach(function (sl) {
       var selected = !!(state.selected && state.selected.type === 'source' && state.selected.id === sl.id);
       if (!selected) {
         if (!zoomed) return;
-        var key = 'source:' + sl.id;
-        if (focus && !focus.nodes.has(key)) return;
-        if (search && !search.has(key)) return;
-        if (hasFilter && !((model.sourceHits.get(sl.id) || 0) > 0)) return;
+        if (!sourceVisible(sl)) return;
       }
       candidates.push({ sl: sl, selected: selected, dist: screenDistanceToCenter(sl.x, sl.y, cam, cw, ch) });
     });
@@ -1330,28 +1422,60 @@
       if (a.dist !== b.dist) return a.dist - b.dist;
       return rankOf(SOURCE_RANK, a.sl.id) - rankOf(SOURCE_RANK, b.sl.id);
     });
-    var occupied = [];
+
+    var methodBoxes = [];
+    var allMethodBoxes = [];
     LAYOUT.methods.forEach(function (m) {
+      var box = screenBoxFromSvg(m.x - m.w / 2 - 2, m.y - m.h / 2 - 2, m.x + m.w / 2 + 2, m.y + m.h / 2 + 2, cam, cw, ch);
+      allMethodBoxes.push(box);
       if (focus && !focus.nodes.has('method:' + m.id)) return;
       if (search && !search.has('method:' + m.id)) return;
       if (hasFilter && !((model.methodHits.get(m.id) || 0) > 0)) return;
-      occupied.push(screenBoxFromSvg(m.x - m.w / 2 - 2, m.y - m.h / 2 - 2, m.x + m.w / 2 + 2, m.y + m.h / 2 + 2, cam, cw, ch));
+      methodBoxes.push(box);
     });
+    var allDotCircles = LAYOUT.sources.map(function (sl) { return sourceDotCircle(sl, cam, cw, ch); });
+    var visibleDots = [];
+    LAYOUT.sources.forEach(function (sl, index) {
+      if (sourceVisible(sl)) visibleDots.push(allDotCircles[index]);
+    });
+
+    var occupied = methodBoxes.slice();
     var shown = {};
+    var placements = {};
     candidates.forEach(function (cand) {
-      var box = sourceLabelScreenBox(cand.sl, cam, cw, ch);
-      if (!cand.selected) {
+      var placement;
+      var box;
+      if (cand.selected) {
+        placement = chooseSelectedLabelPlacement(cand.sl, cam, cw, ch, allMethodBoxes, allDotCircles);
+        box = labelScreenBoxAt(cand.sl, placement, cam, cw, ch);
+      } else {
+        placement = { lx: cand.sl.lx, anchor: cand.sl.anchor, dy: 0 };
+        box = labelScreenBoxAt(cand.sl, placement, cam, cw, ch);
         if (box.x1 < 2 || box.y1 < 2 || box.x2 > cw - 2 || box.y2 > ch - 2) return;
+        var hit = false;
         for (var i = 0; i < occupied.length; i++) {
-          var o = occupied[i];
-          if (box.x1 < o.x2 && box.x2 > o.x1 && box.y1 < o.y2 && box.y2 > o.y1) return;
+          if (boxesOverlap(box, occupied[i])) { hit = true; break; }
         }
+        if (!hit) {
+          for (var d = 0; d < visibleDots.length; d++) {
+            if (visibleDots[d].id === cand.sl.id) continue;
+            if (boxHitsCircle(box, visibleDots[d])) { hit = true; break; }
+          }
+        }
+        if (hit) return;
       }
       occupied.push(box);
+      placements[cand.sl.id] = placement;
       shown[cand.sl.id] = true;
     });
+
     for (var n = 0; n < groups.length; n++) {
-      groups[n].classList.toggle('label-shown', !!shown[groups[n].dataset.id]);
+      var group = groups[n];
+      var sl = LAYOUT.sourceMap.get(group.dataset.id);
+      if (!sl) continue;
+      var placement = placements[sl.id] || { lx: sl.lx, anchor: sl.anchor, dy: 0 };
+      applyLabelPlacement(group, sl, placement);
+      group.classList.toggle('label-shown', !!shown[sl.id]);
     }
     state.labelsShown = Object.keys(shown).length;
   }
@@ -1635,7 +1759,7 @@
         '<button type="button" class="panel-close" data-close-overlay aria-label="关闭图例">×</button></div>'
       : '';
     var help = isCompact()
-      ? '<div class="legend-help legend-mobile-only">' + howToReadHtml() + '</div>'
+      ? '<div class="legend-help legend-mobile-only">' + compactHowToReadHtml() + '</div>'
       : '';
     bar.innerHTML = compactHead +
       '<div class="legend-group"><span class="legend-title">着色：' + esc(dimensionLabel(dim)) + '</span>' +
@@ -1900,6 +2024,20 @@
       '<li><b>来源分组筛选</b>：上方' + esc(dimensionLabel('group')) + '可多选，' + groupFilterExample() +
       '；可与' + esc(dimensionLabel('scenario')) + '筛选组合，每一行的「全部」只清除本行筛选。</li>' +
       '<li><b>场景筛选</b>：点击上方临时场景，只保留命中该场景的连线与主张。</li>' +
+      '</ul>';
+  }
+
+  function compactHowToReadHtml() {
+    var groupLabel = esc(dimensionLabel('group'));
+    var scenarioLabel = esc(dimensionLabel('scenario'));
+    return '<h3 class="section-title">怎么读</h3><ul class="hint-list">' +
+      '<li><b>点按节点</b>：高亮相邻节点与连线，并在底部打开详情。</li>' +
+      '<li><b>点按方法、作者或机构</b>：在底部详情查看统计、分布与全部主张。</li>' +
+      '<li><b>拖动平移、双指缩放</b>：放大后显示来源名称；点底栏「全览」回到整张图。</li>' +
+      '<li><b>搜索与筛选</b>：从底栏打开。搜索按名称、作者、机构、方法文本或当前' + scenarioLabel + '筛选节点；' +
+      groupLabel + '可多选，' + groupFilterExample() + '；可与' + scenarioLabel +
+      '筛选组合，每一行的「全部」只清除本行筛选。</li>' +
+      '<li><b>' + scenarioLabel + '筛选</b>：只保留命中该' + scenarioLabel + '的连线与主张。</li>' +
       '</ul>';
   }
 
@@ -2374,6 +2512,7 @@
       filterBtn.setAttribute('aria-label', count ? '筛选，' + count + ' 项已启用' : '筛选');
     }
     syncToolbar();
+    if (compact && LAYOUT && LAYOUT.compact) updateSourceLabels();
     updateDebug();
   }
 

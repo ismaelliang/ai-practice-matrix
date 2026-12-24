@@ -1120,6 +1120,7 @@ def verify_graph(cdp, chk, base, api, out_dir):
     chk.check("graph: group chips initial state", s["state"]["groups"] == [] and [(c["id"], c["pressed"]) for c in s["groupChips"]] == [("", "true")] + [(it["value"], "false") for it in group_items] and [c["id"] for c in s["groupChips"] if c["active"]] == [""], [(c["id"], c["active"], c["pressed"]) for c in s["groupChips"]])
     chk.check("graph: legend shows group dimension from data", api["dimensions"]["group"]["label"] in s["legendText"] and all(it["label"] in s["legendText"] for it in api["dimensions"]["group"]["items"]), s["legendText"][:120])
     chk.check("graph: provisional caveat shown", "待负责人确认" in s["legendText"] and api["meta"]["provisional_note"][:12] in s["legendText"], s["legendText"][-120:])
+    chk.check("graph: desktop overview keeps desktop 怎么读 copy", all(x in s["detail"]["text"] for x in ("悬停节点", "在右侧查看统计", "上方" + api["dimensions"]["group"]["label"])), s["detail"]["text"][:120])
 
     size = screenshot(cdp, os.path.join(out_dir, "graph.png"))
     chk.check("graph: screenshot saved", size > 30000, size)
@@ -1573,6 +1574,24 @@ MOBILE_SNAPSHOT_JS = r"""(function(){
       if (la.x1 < lb.x2 - 0.5 && la.x2 > lb.x1 + 0.5 && la.y1 < lb.y2 - 0.5 && la.y2 > lb.y1 + 0.5) labelOverlaps.push([labelled[li].id, labelled[lj].id]);
     }
   }
+  var labelPillOverlaps = [];
+  var labelDotOverlaps = [];
+  labelled.forEach(function(src){
+    var box = src.labelBox;
+    methods.forEach(function(m){
+      var p = m.pill;
+      if (box.x1 < p.x2 - 0.5 && box.x2 > p.x1 + 0.5 && box.y1 < p.y2 - 0.5 && box.y2 > p.y1 + 0.5) {
+        labelPillOverlaps.push([src.id, m.id]);
+      }
+    });
+    sources.forEach(function(other){
+      if (other.id === src.id) return;
+      var cx = other.dot.cx, cy = other.dot.cy, r = other.dot.w / 2;
+      var nx = Math.max(box.x1, Math.min(cx, box.x2));
+      var ny = Math.max(box.y1, Math.min(cy, box.y2));
+      if (Math.hypot(cx - nx, cy - ny) < r - 0.5) labelDotOverlaps.push([src.id, other.id]);
+    });
+  });
   var detail = document.getElementById('detail');
   var st = window.__graphState || {};
   var toolbarButtons = Array.from(document.querySelectorAll('.mobile-toolbar [data-toolbar]')).map(function(b){
@@ -1645,6 +1664,8 @@ MOBILE_SNAPSHOT_JS = r"""(function(){
     dotOverlaps: dotOverlaps,
     hubDotOverlaps: hubDotOverlaps,
     labelOverlaps: labelOverlaps,
+    labelPillOverlaps: labelPillOverlaps,
+    labelDotOverlaps: labelDotOverlaps,
     edges: Array.from(document.querySelectorAll('.edge')).map(function(e){ return {source: e.dataset.source, method: e.dataset.method, weight: parseInt(e.dataset.weight, 10)}; }),
     legendText: document.getElementById('legendBar').textContent,
     filterNoteText: document.getElementById('filterNote').textContent,
@@ -1851,12 +1872,28 @@ def expected_overview_label_ids(layout, cam, cw, ch):
         (sx(m["x"] - m["w"] / 2 - 2), sy(m["y"] - m["h"] / 2 - 2), sx(m["x"] + m["w"] / 2 + 2), sy(m["y"] + m["h"] / 2 + 2))
         for m in layout["methods"]
     ]
+    dots = [
+        (src["id"], sx(src["x"]), sy(src["y"]), src["r"] * cam["k"] + 2)
+        for src in layout["sources"]
+    ]
+    def hits_dot(box, dot_id):
+        x1, y1, x2, y2 = box
+        for (did, cx, cy, r) in dots:
+            if did == dot_id:
+                continue
+            nx = max(x1, min(cx, x2))
+            ny = max(y1, min(cy, y2))
+            if math.hypot(cx - nx, cy - ny) < r:
+                return True
+        return False
     shown = set()
     for dist, index, source_id, box in cands:
         x1, y1, x2, y2 = box
         if x1 < 2 or y1 < 2 or x2 > cw - 2 or y2 > ch - 2:
             continue
         if any(x1 < ox2 and x2 > ox1 and y1 < oy2 and y2 > oy1 for (ox1, oy1, ox2, oy2) in occupied):
+            continue
+        if hits_dot(box, source_id):
             continue
         occupied.append(box)
         shown.add(source_id)
@@ -2248,7 +2285,10 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     dim_now = s["state"]["dim"]
     dim_labels = list(api["dimensions"][dim_now]["items"])
     chk.check("graph mobile: 图例 opens legend overlay card", s["overlay"] == "legend" and s["legendDisplay"] == "flex" and s["legend"]["top"] >= s["topbar"]["bottom"] - 0.5 and s["legend"]["bottom"] <= s["toolbar"]["top"] + 0.5 and abs(s["svg"]["h"] - summary["canvas_height"]) < 0.6, (s["overlay"], s["legendDisplay"], s["legend"], s["svg"]["h"]))
-    chk.check("graph mobile: legend carries colors, edge widths, node size, caveat and help", api["dimensions"][dim_now]["label"] in s["legendText"] and all(it["label"] in s["legendText"] for it in dim_labels) and "≥3 条" in s["legendText"] and "节点大小" in s["legendText"] and "待负责人确认" in s["legendText"] and api["meta"]["provisional_note"][:12] in s["legendText"] and all(x in s["legendText"] for x in ("怎么读", "悬停节点", "搜索", "来源分组筛选", "场景筛选")), s["legendText"][:160])
+    group_label_text = api["dimensions"]["group"]["label"]
+    scenario_label_text = api["dimensions"]["scenario"]["label"]
+    touch_help_ok = all(x in s["legendText"] for x in ("怎么读", "点按节点", "底部", "拖动平移", "双指缩放", "全览", "搜索与筛选", group_label_text, scenario_label_text)) and all(x not in s["legendText"] for x in ("悬停节点", "在右侧", "上方", "点击上方"))
+    chk.check("graph mobile: legend carries colors, edge widths, node size, caveat and touch help", api["dimensions"][dim_now]["label"] in s["legendText"] and all(it["label"] in s["legendText"] for it in dim_labels) and "≥3 条" in s["legendText"] and "节点大小" in s["legendText"] and "待负责人确认" in s["legendText"] and api["meta"]["provisional_note"][:12] in s["legendText"] and touch_help_ok, s["legendText"][:200])
     size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-legend.png"))
     chk.check("graph mobile: legend screenshot saved", size > 20000, size)
     legend_close = mobile_center(cdp, "document.querySelector('#legendBar .panel-close')")
@@ -2283,6 +2323,7 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     )
     chk.check("graph mobile: zoom past threshold reveals source labels", zoom_k >= 1.35 and s["labelsShown"] > 0 and len(shown_ids) > 0 and all(sr["labelVisible"] for sr in s["sources"] if sr["labelShown"]), (zoom_k, s["labelsShown"], sorted(shown_ids)))
     chk.check("graph mobile: revealed source labels do not overlap and stay in canvas", not s["labelOverlaps"] and all(sr["labelBox"]["x1"] >= s["svg"]["x"] - 1 and sr["labelBox"]["x2"] <= s["svg"]["right"] + 1 and sr["labelBox"]["y1"] >= s["svg"]["y"] - 1 and sr["labelBox"]["y2"] <= s["svg"]["bottom"] + 1 for sr in s["sources"] if sr["labelShown"]), (s["labelOverlaps"], [sr["id"] for sr in s["sources"] if sr["labelShown"]]))
+    chk.check("graph mobile: revealed source labels avoid method pills and source dots", not s["labelPillOverlaps"] and not s["labelDotOverlaps"], (s["labelPillOverlaps"], s["labelDotOverlaps"]))
     chk.check("graph mobile: greedy collision hiding matches projected layout boxes", shown_ids == expected_ids and len(shown_ids) < in_bounds_candidates, (sorted(shown_ids), sorted(expected_ids), in_bounds_candidates))
     size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-zoom.png"))
     chk.check("graph mobile: zoom screenshot saved", size > 20000, size)
@@ -2299,6 +2340,33 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     time.sleep(0.25)
     s = mobile_snapshot(cdp)
     chk.check("graph mobile: source labels hide again after 全览", s["labelsShown"] == 0 and not any(sr["labelVisible"] for sr in s["sources"]), (s["labelsShown"], [sr["id"] for sr in s["sources"] if sr["labelVisible"]][:4]))
+
+    # 11b. Crowded selected source (Thorsten Ball at bottom left): label stays visible but avoids pills and dots.
+    crowded_node = next((n for n in node_list if any(sid.startswith("thorsten-ball-") for sid in n.get("source_ids", []))), None)
+    if crowded_node is None:
+        crowded_node = next(n for n in node_list if n["claim_count"] > 0)
+    crowded_dot = next(sr["dot"] for sr in s["sources"] if sr["id"] == crowded_node["id"])
+    touch_tap(cdp, crowded_dot["cx"], crowded_dot["cy"])
+    time.sleep(0.5)
+    s = mobile_snapshot(cdp)
+    crowded_snap = next(sr for sr in s["sources"] if sr["id"] == crowded_node["id"])
+    verify_method = next((m for m in s["methods"] if m["id"] == "verify-inside-loop"), None)
+    verify_pill = verify_method["pill"] if verify_method else None
+    selected_label = crowded_snap["labelBox"]
+    pill_overlap = bool(selected_label and verify_pill and
+                        selected_label["x1"] < verify_pill["x2"] and selected_label["x2"] > verify_pill["x1"] and
+                        selected_label["y1"] < verify_pill["y2"] and selected_label["y2"] > verify_pill["y1"])
+    chk.check("graph mobile: crowded selected source label stays visible above sheet", s["state"]["selected"] == {"type": "source", "id": crowded_node["id"]} and s["detail"]["open"] == "true" and crowded_snap["labelShown"] and crowded_snap["labelVisible"] and selected_label is not None and selected_label["x1"] >= s["svg"]["x"] - 1 and selected_label["x2"] <= s["svg"]["right"] + 1 and selected_label["y1"] >= s["svg"]["y"] - 1 and selected_label["y2"] <= s["detail"]["rect"]["top"] - 1, (s["state"]["selected"], crowded_snap["labelShown"], selected_label, s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: crowded selected source label avoids pills and dots", not pill_overlap and not s["labelPillOverlaps"] and not s["labelDotOverlaps"], (verify_method and verify_method["id"], selected_label, verify_pill, s["labelPillOverlaps"], s["labelDotOverlaps"]))
+    chk.check("graph mobile: crowded selected dot visible above sheet", crowded_snap["dot"]["y2"] <= s["detail"]["rect"]["top"] - 2 and crowded_snap["dot"]["y1"] >= s["svg"]["top"], (crowded_snap["dot"], s["detail"]["rect"]["top"]))
+    size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-selected-label.png"))
+    chk.check("graph mobile: crowded selected label screenshot saved", size > 20000, size)
+    close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
+    touch_tap(cdp, close_box["x"], close_box["y"])
+    time.sleep(0.4)
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
 
     # 12. Camera survives re-renders (dimension switch and filter changes).
     touch_pinch(cdp, dot["cx"], dot["cy"], 30, 55)
