@@ -1,8 +1,10 @@
 import argparse
+import os
 import sys
 
 from .loader import DatasetError, load_dataset
 from .model import QuoteKind
+from .render_html import render_html
 from .render_md import render_markdown
 
 
@@ -61,14 +63,14 @@ def _show(method_id, data_dir):
     return 0
 
 
-def _build(data_dir, out_path, check):
+def _build(data_dir, out_path, html_out_path, check):
     try:
         dataset = load_dataset(data_dir)
     except DatasetError as error:
         for entry in error.errors:
             print(entry, file=sys.stderr)
         return 1
-    content = render_markdown(dataset).encode("utf-8")
+    markdown = render_markdown(dataset).encode("utf-8")
     if check:
         try:
             with open(out_path, "rb") as handle:
@@ -76,18 +78,29 @@ def _build(data_dir, out_path, check):
         except OSError:
             print(f"错误: 无法读取 {out_path}，请先运行 python3 -m matrix build", file=sys.stderr)
             return 1
-        if existing != content:
+        if existing != markdown:
             print(f"错误: {out_path} 与当前数据不一致，请运行 python3 -m matrix build 更新", file=sys.stderr)
             return 1
         print(f"OK: {out_path} 与当前数据一致")
         return 0
+    page = render_html(dataset).encode("utf-8")
     try:
         with open(out_path, "wb") as handle:
-            handle.write(content)
+            handle.write(markdown)
     except OSError as error:
         print(f"错误: 无法写入 {out_path}: {error}", file=sys.stderr)
         return 1
+    html_dir = os.path.dirname(html_out_path)
+    try:
+        if html_dir:
+            os.makedirs(html_dir, exist_ok=True)
+        with open(html_out_path, "wb") as handle:
+            handle.write(page)
+    except OSError as error:
+        print(f"错误: 无法写入 {html_out_path}: {error}", file=sys.stderr)
+        return 1
     print(f"已生成 {out_path}")
+    print(f"已生成 {html_out_path}")
     return 0
 
 
@@ -99,10 +112,11 @@ def _build_parser():
     show = subparsers.add_parser("show", help="查看一个方法及其主张")
     show.add_argument("method_id", help="方法 id")
     show.add_argument("--data", default="data", help="数据目录，默认 data")
-    build = subparsers.add_parser("build", help="生成 Markdown 总矩阵")
-    build.add_argument("--check", action="store_true", help="只检查输出是否与当前数据一致")
+    build = subparsers.add_parser("build", help="生成 Markdown 总矩阵与交互式 HTML 页面")
+    build.add_argument("--check", action="store_true", help="只检查 Markdown 输出是否与当前数据一致")
     build.add_argument("--data", default="data", help="数据目录，默认 data")
-    build.add_argument("--out", default="MATRIX.md", help="输出路径，默认 MATRIX.md")
+    build.add_argument("--out", default="MATRIX.md", help="Markdown 输出路径，默认 MATRIX.md")
+    build.add_argument("--html-out", default="dist/index.html", help="HTML 输出路径，默认 dist/index.html")
     return parser
 
 
@@ -112,4 +126,4 @@ def main(argv=None):
         return _validate(args.data)
     if args.command == "show":
         return _show(args.method_id, args.data)
-    return _build(args.data, args.out, args.check)
+    return _build(args.data, args.out, args.html_out, args.check)

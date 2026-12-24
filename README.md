@@ -123,15 +123,15 @@ python3 -m matrix show align-goal-before-building --data tests/fixtures/minimal
 
 方法不存在时向 stderr 打印错误并退出 1。
 
-生成 Markdown 总矩阵，默认输出到仓库根目录的 `MATRIX.md`：
+生成 Markdown 总矩阵与交互式 HTML 矩阵页，默认输出到 `MATRIX.md` 与 `dist/index.html`：
 
 ```
 python3 -m matrix build
 ```
 
-总览表按来源类别数降序、来源数降序、`data/methods.yaml` 中的顺序排列。输出不含时间戳，重复生成结果逐字节相同。
+总览表按来源类别数降序、来源数降序、`data/methods.yaml` 中的顺序排列。输出不含时间戳，重复生成结果逐字节相同。`MATRIX.md` 的内容不受 HTML 生成影响。
 
-检查 `MATRIX.md` 是否与当前数据一致，不一致或文件不存在时退出 1：
+检查 `MATRIX.md` 是否与当前数据一致，不一致或文件不存在时退出 1；`--check` 只检查 Markdown，不读写 HTML，也不要求 `dist/index.html` 存在：
 
 ```
 python3 -m matrix build --check
@@ -140,8 +140,30 @@ python3 -m matrix build --check
 指定数据目录与输出路径：
 
 ```
-python3 -m matrix build --data data --out MATRIX.md
+python3 -m matrix build --data data --out MATRIX.md --html-out dist/index.html
 ```
+
+`--html-out` 默认 `dist/index.html`，父目录不存在时会自动创建。`dist/` 已加入 `.gitignore`，不提交生成结果。
+
+### 交互式 HTML 矩阵页
+
+`dist/index.html` 是单文件页面，内联 CSS 与 JavaScript，不加载任何外部脚本、样式或字体；除来源链接外，页面没有外链资源。页面包含标题与统计、文本搜索、来源类别复选筛选、证据分级复选筛选，以及按 `build` 排序的方法卡片。每张卡片显示共同问题、归并方法、来源覆盖与证据构成；展开后按来源分组列出主张的原话、译文（有则显示）、转述标记、含义、适用条件、代价、定位、来源标题与链接、证据分级与访问日期。展开按钮是原生按钮，支持键盘操作并带 `aria-expanded`。展开与否不改变筛选结果。
+
+本地查看：
+
+```
+python3 -m matrix build
+python3 -m http.server 8765 --directory dist
+```
+
+浏览器打开 `http://localhost:8765/index.html`。
+
+筛选规则：
+
+- 搜索按空格分词，大小写不敏感；一条主张匹配当且仅当所有词都出现在该主张的文本中。搜索范围是所属方法的问题与方法、来源标题、组织、作者、证据分级，以及主张的原话（含“直接引语”或“转述”标记）、译文、含义、适用条件、代价、定位。
+- 同一组复选框中不勾选表示不限制；勾选一个或多个值时，只保留所选值。搜索与两组筛选同时生效。
+- 筛选时，卡片只在至少有一条主张同时满足全部条件时显示，卡片内只显示匹配的主张与仍有匹配主张的来源分组；没有任何匹配时显示空状态文案。“清空筛选”按钮恢复初始状态。
+- 未启用任何筛选时，所有方法卡片（包括暂无来源主张的方法）都显示。
 
 ## 新增来源
 
@@ -150,7 +172,7 @@ python3 -m matrix build --data data --out MATRIX.md
 3. 在 `data/claims/<批次>.yaml` 中新增一条 claim 记录，填好 `source_id` 与 `method_id`。`direct` 必须抄录原文并写 `locator`；拿不到原文时用 `paraphrase`。
 4. 需要新方法时，在 `data/methods.yaml` 中新增 method 记录，再在 claim 里引用它的 `id`。
 5. 运行 `python3 -m matrix validate --data data`，确认退出码为 0。
-6. 运行 `python3 -m matrix build`，再运行 `python3 -m matrix build --check`，确认 `MATRIX.md` 已更新且检查通过。
+6. 运行 `python3 -m matrix build`，再运行 `python3 -m matrix build --check`，确认 `MATRIX.md` 已更新、检查通过，且 `dist/index.html` 已重新生成。
 7. 运行 `python3 -m matrix show <方法 id> --data data`，确认主张与来源信息显示正确。
 
 ## 运行测试

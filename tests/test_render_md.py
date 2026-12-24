@@ -181,15 +181,15 @@ def test_render_is_byte_for_byte_reproducible(tmp_path):
     out_b = tmp_path / "b.md"
 
     assert first == second
-    assert main(["build", "--data", str(DATA_DIR), "--out", str(out_a)]) == 0
-    assert main(["build", "--data", str(DATA_DIR), "--out", str(out_b)]) == 0
+    assert main(["build", "--data", str(DATA_DIR), "--out", str(out_a), "--html-out", str(tmp_path / "a.html")]) == 0
+    assert main(["build", "--data", str(DATA_DIR), "--out", str(out_b), "--html-out", str(tmp_path / "b.html")]) == 0
     assert out_a.read_bytes() == out_b.read_bytes() == first
 
 
 def test_build_writes_markdown(tmp_path):
     out = tmp_path / "MATRIX.md"
 
-    rc = main(["build", "--data", str(MINIMAL), "--out", str(out)])
+    rc = main(["build", "--data", str(MINIMAL), "--out", str(out), "--html-out", str(tmp_path / "index.html")])
 
     assert rc == 0
     assert out.read_bytes() == render_markdown(load_dataset(str(MINIMAL))).encode("utf-8")
@@ -197,7 +197,7 @@ def test_build_writes_markdown(tmp_path):
 
 def test_build_check_accepts_match_and_rejects_tampering(tmp_path, capsys):
     out = tmp_path / "MATRIX.md"
-    assert main(["build", "--data", str(MINIMAL), "--out", str(out)]) == 0
+    assert main(["build", "--data", str(MINIMAL), "--out", str(out), "--html-out", str(tmp_path / "index.html")]) == 0
     capsys.readouterr()
 
     assert main(["build", "--check", "--data", str(MINIMAL), "--out", str(out)]) == 0
@@ -232,7 +232,7 @@ def test_build_check_fails_when_output_missing(tmp_path, capsys):
 def test_build_reports_invalid_data_without_writing(tmp_path, capsys):
     out = tmp_path / "MATRIX.md"
 
-    rc = main(["build", "--data", str(FIXTURES / "invalid" / "bad-url"), "--out", str(out)])
+    rc = main(["build", "--data", str(FIXTURES / "invalid" / "bad-url"), "--out", str(out), "--html-out", str(tmp_path / "index.html")])
 
     captured = capsys.readouterr()
     assert rc == 1
