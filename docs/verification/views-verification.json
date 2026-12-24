@@ -1,0 +1,2046 @@
+{
+  "base": "http://172.21.21.20:8780",
+  "counts": {
+    "methods": 6,
+    "sources": 29,
+    "dated_sources": 26,
+    "quarter_dated_sources": 26,
+    "year_only_sources": 0,
+    "undated_sources": 3,
+    "claims": 152,
+    "dated_claims": 130,
+    "undated_claims": 22,
+    "source_method_edges": 117,
+    "method_scenario_edges": 37,
+    "scenarios": 9,
+    "scenario_tags": 198,
+    "tagged_claims": 152,
+    "untagged_claims": 0,
+    "sources_without_claims": 0
+  },
+  "checks": [
+    {
+      "name": "timeline: no load error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "timeline: method summary cards in derived order",
+      "ok": true,
+      "detail": [
+        [
+          "verify-inside-loop",
+          "align-goal-before-building",
+          "human-owns-direction",
+          "provide-project-context",
+          "measure-outcomes-not-usage",
+          "parallelize-after-boundaries"
+        ],
+        [
+          "verify-inside-loop",
+          "align-goal-before-building",
+          "human-owns-direction",
+          "provide-project-context",
+          "measure-outcomes-not-usage",
+          "parallelize-after-boundaries"
+        ]
+      ]
+    },
+    {
+      "name": "timeline: method stage cards in derived order",
+      "ok": true,
+      "detail": [
+        "verify-inside-loop",
+        "align-goal-before-building",
+        "human-owns-direction",
+        "provide-project-context",
+        "measure-outcomes-not-usage",
+        "parallelize-after-boundaries"
+      ]
+    },
+    {
+      "name": "timeline: no horizontal overflow",
+      "ok": true,
+      "detail": -15
+    },
+    {
+      "name": "timeline: all requests stay on local server",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline: filter chips come from data",
+      "ok": true,
+      "detail": [
+        [
+          "ai-vendor",
+          "kol",
+          "global-company",
+          "china-company"
+        ],
+        6,
+        [
+          "first-party",
+          "company-official",
+          "product",
+          "secondary"
+        ]
+      ]
+    },
+    {
+      "name": "timeline: undated rows match data",
+      "ok": true,
+      "detail": [
+        [
+          "anthropic-sdlc-playbook",
+          "poteto-pstack",
+          "alibaba-qoder-docs"
+        ],
+        [
+          "anthropic-sdlc-playbook",
+          "poteto-pstack",
+          "alibaba-qoder-docs"
+        ]
+      ]
+    },
+    {
+      "name": "timeline: year-only rows match data",
+      "ok": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "timeline: provisional caveat shown",
+      "ok": true,
+      "detail": "关于临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标签生成，待负责人确认。页面只读取 /a"
+    },
+    {
+      "name": "timeline: header totals present",
+      "ok": true,
+      "detail": "6 个方法29 个来源26 个有日期 · 3 个未注明日期可定位到季度 26152 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 130 条主张 · 未注明日期 22 条主张"
+    },
+    {
+      "name": "timeline: header date range",
+      "ok": true,
+      "detail": "6 个方法29 个来源26 个有日期 · 3 个未注明日期可定位到季度 26152 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 130 条主张 · 未注明日期 22 条主张"
+    },
+    {
+      "name": "timeline[verify-inside-loop]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "kol": "thorsten-ball-how-i-use-ai",
+          "china-company": "alibaba-lingma-ai-programmer",
+          "global-company": "amazon-genai-dev-workflows",
+          "ai-vendor": "cursor-agent-best-practices"
+        },
+        {
+          "kol": "thorsten-ball-how-i-use-ai",
+          "china-company": "alibaba-lingma-ai-programmer",
+          "global-company": "amazon-genai-dev-workflows",
+          "ai-vendor": "cursor-agent-best-practices"
+        }
+      ]
+    },
+    {
+      "name": "timeline[verify-inside-loop]: at most four stages",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "timeline[verify-inside-loop]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "1让代理在循环里自测并修正让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。23 来源 · 31 主张 · 4 类别首现 2024-03-02 · Thorsten Ball"
+    },
+    {
+      "name": "timeline[verify-inside-loop]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        21
+      ]
+    },
+    {
+      "name": "timeline[verify-inside-loop]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 21"
+      ]
+    },
+    {
+      "name": "timeline[align-goal-before-building]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "kol": "andrew-ng-snowflake-talk",
+          "china-company": "alibaba-lingma-ai-programmer",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "google-cloud-code-samples"
+        },
+        {
+          "kol": "andrew-ng-snowflake-talk",
+          "china-company": "alibaba-lingma-ai-programmer",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "google-cloud-code-samples"
+        }
+      ]
+    },
+    {
+      "name": "timeline[align-goal-before-building]: at most four stages",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "timeline[align-goal-before-building]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "2先对齐目标再动手先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。22 来源 · 27 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)061"
+    },
+    {
+      "name": "timeline[align-goal-before-building]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        19
+      ]
+    },
+    {
+      "name": "timeline[align-goal-before-building]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 19"
+      ]
+    },
+    {
+      "name": "timeline[human-owns-direction]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "kol": "karpathy-how-i-use-llms",
+          "global-company": "amazon-genai-dev-workflows",
+          "ai-vendor": "cursor-agent-best-practices",
+          "china-company": "tencent-codebuddy"
+        },
+        {
+          "kol": "karpathy-how-i-use-llms",
+          "global-company": "amazon-genai-dev-workflows",
+          "ai-vendor": "cursor-agent-best-practices",
+          "china-company": "tencent-codebuddy"
+        }
+      ]
+    },
+    {
+      "name": "timeline[human-owns-direction]: at most four stages",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "timeline[human-owns-direction]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "3人把握方向，Agent 承担执行人把握方向，Agent 承担执行：人补充场景、优先级和验收判断，Agent 完成可检查的工作。22 来源 · 30 主张 · 4 类别首现 2025-02-27 · "
+    },
+    {
+      "name": "timeline[human-owns-direction]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        19
+      ]
+    },
+    {
+      "name": "timeline[human-owns-direction]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 19"
+      ]
+    },
+    {
+      "name": "timeline[provide-project-context]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "china-company": "alibaba-lingma-ai-programmer",
+          "kol": "karpathy-how-i-use-llms",
+          "global-company": "amazon-genai-dev-workflows",
+          "ai-vendor": "cursor-agent-best-practices"
+        },
+        {
+          "china-company": "alibaba-lingma-ai-programmer",
+          "kol": "karpathy-how-i-use-llms",
+          "global-company": "amazon-genai-dev-workflows",
+          "ai-vendor": "cursor-agent-best-practices"
+        }
+      ]
+    },
+    {
+      "name": "timeline[provide-project-context]: at most four stages",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "timeline[provide-project-context]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "4给够用且可维护的上下文给够用且可维护的上下文：代码导航、关键约定、依赖关系和领域知识按需提供。21 来源 · 28 主张 · 4 类别首现 2024-09-24 · 中间件小哥06121824202"
+    },
+    {
+      "name": "timeline[provide-project-context]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        18
+      ]
+    },
+    {
+      "name": "timeline[provide-project-context]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 18"
+      ]
+    },
+    {
+      "name": "timeline[measure-outcomes-not-usage]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "kol": "thorsten-ball-how-i-use-ai",
+          "china-company": "bytedance-bitsai-cr",
+          "global-company": "amazon-genai-dev-workflows",
+          "ai-vendor": "anthropic-sdlc-playbook"
+        },
+        {
+          "kol": "thorsten-ball-how-i-use-ai",
+          "china-company": "bytedance-bitsai-cr",
+          "global-company": "amazon-genai-dev-workflows",
+          "ai-vendor": "anthropic-sdlc-playbook"
+        }
+      ]
+    },
+    {
+      "name": "timeline[measure-outcomes-not-usage]: at most four stages",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "timeline[measure-outcomes-not-usage]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "5看交付结果，不追使用量本身看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。15 来源 · 19 主张 · 4 类别首现 2024-03-02 · Thorsten Ball0612"
+    },
+    {
+      "name": "timeline[measure-outcomes-not-usage]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        13
+      ]
+    },
+    {
+      "name": "timeline[measure-outcomes-not-usage]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 13"
+      ]
+    },
+    {
+      "name": "timeline[parallelize-after-boundaries]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "kol": "andrew-ng-snowflake-talk",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "meta-tribal-knowledge",
+          "china-company": "kuaishou-ai-delivery-salon"
+        },
+        {
+          "kol": "andrew-ng-snowflake-talk",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "meta-tribal-knowledge",
+          "china-company": "kuaishou-ai-delivery-salon"
+        }
+      ]
+    },
+    {
+      "name": "timeline[parallelize-after-boundaries]: at most four stages",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "timeline[parallelize-after-boundaries]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "6在任务可拆、结果可验后再并行在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。14 来源 · 17 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)"
+    },
+    {
+      "name": "timeline[parallelize-after-boundaries]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        11
+      ]
+    },
+    {
+      "name": "timeline[parallelize-after-boundaries]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 11"
+      ]
+    },
+    {
+      "name": "timeline summary[verify-inside-loop]: stats",
+      "ok": true,
+      "detail": "1让代理在循环里自测并修正23 来源 · 31 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2024Q3海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[verify-inside-loop]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "thorsten-ball-how-i-use-ai",
+        "date": "2024-03-02",
+        "date_precision": "day",
+        "quarter": "2024Q1",
+        "group": "kol",
+        "org": "Zed",
+        "author": "Thorsten Ball",
+        "title": "How I Use AI"
+      }
+    },
+    {
+      "name": "timeline summary[verify-inside-loop]: arrival quarter kol",
+      "ok": true,
+      "detail": "1让代理在循环里自测并修正23 来源 · 31 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2024Q3海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[verify-inside-loop]: arrival quarter china-company",
+      "ok": true,
+      "detail": "1让代理在循环里自测并修正23 来源 · 31 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2024Q3海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[verify-inside-loop]: arrival quarter global-company",
+      "ok": true,
+      "detail": "1让代理在循环里自测并修正23 来源 · 31 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2024Q3海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[verify-inside-loop]: arrival quarter ai-vendor",
+      "ok": true,
+      "detail": "1让代理在循环里自测并修正23 来源 · 31 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2024Q3海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[align-goal-before-building]: stats",
+      "ok": true,
+      "detail": "2先对齐目标再动手22 来源 · 27 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2国内大厂 2024Q3AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[align-goal-before-building]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "andrew-ng-snowflake-talk",
+        "date": "2024-06-11",
+        "date_precision": "day",
+        "quarter": "2024Q2",
+        "group": "kol",
+        "org": "Snowflake",
+        "author": "吴恩达 (Andrew Ng)",
+        "title": "Andrew Ng On AI Agentic Workflows And Their Potential For Driving AI Progress"
+      }
+    },
+    {
+      "name": "timeline summary[align-goal-before-building]: arrival quarter kol",
+      "ok": true,
+      "detail": "2先对齐目标再动手22 来源 · 27 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2国内大厂 2024Q3AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[align-goal-before-building]: arrival quarter china-company",
+      "ok": true,
+      "detail": "2先对齐目标再动手22 来源 · 27 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2国内大厂 2024Q3AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[align-goal-before-building]: arrival quarter ai-vendor",
+      "ok": true,
+      "detail": "2先对齐目标再动手22 来源 · 27 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2国内大厂 2024Q3AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[align-goal-before-building]: arrival quarter global-company",
+      "ok": true,
+      "detail": "2先对齐目标再动手22 来源 · 27 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2国内大厂 2024Q3AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[human-owns-direction]: stats",
+      "ok": true,
+      "detail": "3人把握方向，Agent 承担执行22 来源 · 30 主张 · 4 类别首现 2025-02-27 · Andrej Karpathy个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1国内大厂 2026Q2"
+    },
+    {
+      "name": "timeline summary[human-owns-direction]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "karpathy-how-i-use-llms",
+        "date": "2025-02-27",
+        "date_precision": "day",
+        "quarter": "2025Q1",
+        "group": "kol",
+        "org": "Independent",
+        "author": "Andrej Karpathy",
+        "title": "How I use LLMs"
+      }
+    },
+    {
+      "name": "timeline summary[human-owns-direction]: arrival quarter kol",
+      "ok": true,
+      "detail": "3人把握方向，Agent 承担执行22 来源 · 30 主张 · 4 类别首现 2025-02-27 · Andrej Karpathy个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1国内大厂 2026Q2"
+    },
+    {
+      "name": "timeline summary[human-owns-direction]: arrival quarter global-company",
+      "ok": true,
+      "detail": "3人把握方向，Agent 承担执行22 来源 · 30 主张 · 4 类别首现 2025-02-27 · Andrej Karpathy个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1国内大厂 2026Q2"
+    },
+    {
+      "name": "timeline summary[human-owns-direction]: arrival quarter ai-vendor",
+      "ok": true,
+      "detail": "3人把握方向，Agent 承担执行22 来源 · 30 主张 · 4 类别首现 2025-02-27 · Andrej Karpathy个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1国内大厂 2026Q2"
+    },
+    {
+      "name": "timeline summary[human-owns-direction]: arrival quarter china-company",
+      "ok": true,
+      "detail": "3人把握方向，Agent 承担执行22 来源 · 30 主张 · 4 类别首现 2025-02-27 · Andrej Karpathy个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1国内大厂 2026Q2"
+    },
+    {
+      "name": "timeline summary[provide-project-context]: stats",
+      "ok": true,
+      "detail": "4给够用且可维护的上下文21 来源 · 28 主张 · 4 类别首现 2024-09-24 · 中间件小哥国内大厂 2024Q3个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[provide-project-context]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "alibaba-lingma-ai-programmer",
+        "date": "2024-09-24",
+        "date_precision": "day",
+        "quarter": "2024Q3",
+        "group": "china-company",
+        "org": "阿里云",
+        "author": "中间件小哥",
+        "title": "通义灵码 AI 程序员正式上线！"
+      }
+    },
+    {
+      "name": "timeline summary[provide-project-context]: arrival quarter china-company",
+      "ok": true,
+      "detail": "4给够用且可维护的上下文21 来源 · 28 主张 · 4 类别首现 2024-09-24 · 中间件小哥国内大厂 2024Q3个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[provide-project-context]: arrival quarter kol",
+      "ok": true,
+      "detail": "4给够用且可维护的上下文21 来源 · 28 主张 · 4 类别首现 2024-09-24 · 中间件小哥国内大厂 2024Q3个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[provide-project-context]: arrival quarter global-company",
+      "ok": true,
+      "detail": "4给够用且可维护的上下文21 来源 · 28 主张 · 4 类别首现 2024-09-24 · 中间件小哥国内大厂 2024Q3个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[provide-project-context]: arrival quarter ai-vendor",
+      "ok": true,
+      "detail": "4给够用且可维护的上下文21 来源 · 28 主张 · 4 类别首现 2024-09-24 · 中间件小哥国内大厂 2024Q3个人 KOL 2025Q1海外大厂 2025Q2AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[measure-outcomes-not-usage]: stats",
+      "ok": true,
+      "detail": "5看交付结果，不追使用量本身15 来源 · 19 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2025Q1海外大厂 2025Q2AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[measure-outcomes-not-usage]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "thorsten-ball-how-i-use-ai",
+        "date": "2024-03-02",
+        "date_precision": "day",
+        "quarter": "2024Q1",
+        "group": "kol",
+        "org": "Zed",
+        "author": "Thorsten Ball",
+        "title": "How I Use AI"
+      }
+    },
+    {
+      "name": "timeline summary[measure-outcomes-not-usage]: arrival quarter kol",
+      "ok": true,
+      "detail": "5看交付结果，不追使用量本身15 来源 · 19 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2025Q1海外大厂 2025Q2AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[measure-outcomes-not-usage]: arrival quarter china-company",
+      "ok": true,
+      "detail": "5看交付结果，不追使用量本身15 来源 · 19 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2025Q1海外大厂 2025Q2AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[measure-outcomes-not-usage]: arrival quarter global-company",
+      "ok": true,
+      "detail": "5看交付结果，不追使用量本身15 来源 · 19 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2025Q1海外大厂 2025Q2AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[measure-outcomes-not-usage]: undated group marker",
+      "ok": true,
+      "detail": "5看交付结果，不追使用量本身15 来源 · 19 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2025Q1海外大厂 2025Q2AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[parallelize-after-boundaries]: stats",
+      "ok": true,
+      "detail": "6在任务可拆、结果可验后再并行14 来源 · 17 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2AI 厂商 2026Q1海外大厂 2026Q2国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline summary[parallelize-after-boundaries]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "andrew-ng-snowflake-talk",
+        "date": "2024-06-11",
+        "date_precision": "day",
+        "quarter": "2024Q2",
+        "group": "kol",
+        "org": "Snowflake",
+        "author": "吴恩达 (Andrew Ng)",
+        "title": "Andrew Ng On AI Agentic Workflows And Their Potential For Driving AI Progress"
+      }
+    },
+    {
+      "name": "timeline summary[parallelize-after-boundaries]: arrival quarter kol",
+      "ok": true,
+      "detail": "6在任务可拆、结果可验后再并行14 来源 · 17 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2AI 厂商 2026Q1海外大厂 2026Q2国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline summary[parallelize-after-boundaries]: arrival quarter ai-vendor",
+      "ok": true,
+      "detail": "6在任务可拆、结果可验后再并行14 来源 · 17 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2AI 厂商 2026Q1海外大厂 2026Q2国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline summary[parallelize-after-boundaries]: arrival quarter global-company",
+      "ok": true,
+      "detail": "6在任务可拆、结果可验后再并行14 来源 · 17 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2AI 厂商 2026Q1海外大厂 2026Q2国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline summary[parallelize-after-boundaries]: arrival quarter china-company",
+      "ok": true,
+      "detail": "6在任务可拆、结果可验后再并行14 来源 · 17 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2AI 厂商 2026Q1海外大厂 2026Q2国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline: has stage items",
+      "ok": true,
+      "detail": 24
+    },
+    {
+      "name": "timeline: found stage with claims",
+      "ok": true,
+      "detail": {
+        "sourceId": "thorsten-ball-how-i-use-ai",
+        "methodId": "verify-inside-loop",
+        "group": "kol",
+        "active": false
+      }
+    },
+    {
+      "name": "timeline: stage expands",
+      "ok": true,
+      "detail": "thorsten-ball-how-i-use-ai"
+    },
+    {
+      "name": "timeline: active stage marked",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "timeline: stage detail claim cards count",
+      "ok": true,
+      "detail": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "timeline: stage detail shows quote",
+      "ok": true,
+      "detail": "// TODO: I want to use TDD and have tests first, b"
+    },
+    {
+      "name": "timeline: stage detail shows meaning",
+      "ok": true,
+      "detail": "人先写出测试骨架并明确 TDD 模式，让 AI 补全测试与实现，明确任务契约。"
+    },
+    {
+      "name": "timeline: stage detail shows applies_when",
+      "ok": true,
+      "detail": "交给 agent 一个契约清晰的小型实现任务时。"
+    },
+    {
+      "name": "timeline: stage detail shows limits",
+      "ok": true,
+      "detail": "他第一次说“fix these tests”时，模型写了“Bitbucket is not supp"
+    },
+    {
+      "name": "timeline: stage detail shows locator or fallback",
+      "ok": true,
+      "detail": "Thursday, 11:35am entry"
+    },
+    {
+      "name": "timeline: stage detail shows translation or fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "timeline: stage detail links source",
+      "ok": true,
+      "detail": [
+        "https://registerspill.thorstenball.com/p/how-i-use-ai",
+        "https://registerspill.thorstenball.com/p/how-i-use-ai",
+        "https://registerspill.thorstenball.com/p/how-i-use-ai"
+      ]
+    },
+    {
+      "name": "timeline: state tracks open stage",
+      "ok": true,
+      "detail": "thorsten-ball-how-i-use-ai|verify-inside-loop"
+    },
+    {
+      "name": "timeline: stage collapses",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "timeline: group filter active",
+      "ok": true,
+      "detail": {
+        "group": [
+          "ai-vendor"
+        ],
+        "method": [],
+        "evidence": []
+      }
+    },
+    {
+      "name": "timeline: group filter restricts stages",
+      "ok": true,
+      "detail": [
+        "ai-vendor",
+        "ai-vendor",
+        "ai-vendor",
+        "ai-vendor",
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline: group filter restricts undated rows",
+      "ok": true,
+      "detail": [
+        "anthropic-sdlc-playbook"
+      ]
+    },
+    {
+      "name": "timeline[verify-inside-loop]: filtered cumulative 1",
+      "ok": true,
+      "detail": [
+        "累计 1"
+      ]
+    },
+    {
+      "name": "timeline[verify-inside-loop]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline[align-goal-before-building]: filtered cumulative 2",
+      "ok": true,
+      "detail": [
+        "累计 2"
+      ]
+    },
+    {
+      "name": "timeline[align-goal-before-building]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline[human-owns-direction]: filtered cumulative 2",
+      "ok": true,
+      "detail": [
+        "累计 2"
+      ]
+    },
+    {
+      "name": "timeline[human-owns-direction]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline[provide-project-context]: filtered cumulative 2",
+      "ok": true,
+      "detail": [
+        "累计 2"
+      ]
+    },
+    {
+      "name": "timeline[provide-project-context]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline[measure-outcomes-not-usage]: filtered chart empty",
+      "ok": true,
+      "detail": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "timeline[measure-outcomes-not-usage]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline[parallelize-after-boundaries]: filtered cumulative 1",
+      "ok": true,
+      "detail": [
+        "累计 1"
+      ]
+    },
+    {
+      "name": "timeline[parallelize-after-boundaries]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline: evidence filter active",
+      "ok": true,
+      "detail": {
+        "group": [
+          "ai-vendor"
+        ],
+        "method": [],
+        "evidence": [
+          "first-party"
+        ]
+      }
+    },
+    {
+      "name": "timeline: filtered stage source matches filters",
+      "ok": true,
+      "detail": [
+        "anthropic-sdlc-playbook",
+        "ai-vendor",
+        "first-party"
+      ]
+    },
+    {
+      "name": "timeline[verify-inside-loop]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline: filtered stage source matches filters",
+      "ok": true,
+      "detail": [
+        "anthropic-sdlc-playbook",
+        "ai-vendor",
+        "first-party"
+      ]
+    },
+    {
+      "name": "timeline[align-goal-before-building]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline: filtered stage source matches filters",
+      "ok": true,
+      "detail": [
+        "anthropic-sdlc-playbook",
+        "ai-vendor",
+        "first-party"
+      ]
+    },
+    {
+      "name": "timeline[human-owns-direction]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline: filtered stage source matches filters",
+      "ok": true,
+      "detail": [
+        "anthropic-sdlc-playbook",
+        "ai-vendor",
+        "first-party"
+      ]
+    },
+    {
+      "name": "timeline[provide-project-context]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline: filtered stage source matches filters",
+      "ok": true,
+      "detail": [
+        "anthropic-sdlc-playbook",
+        "ai-vendor",
+        "first-party"
+      ]
+    },
+    {
+      "name": "timeline[measure-outcomes-not-usage]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline: filtered stage source matches filters",
+      "ok": true,
+      "detail": [
+        "anthropic-sdlc-playbook",
+        "ai-vendor",
+        "first-party"
+      ]
+    },
+    {
+      "name": "timeline[parallelize-after-boundaries]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline: reset clears filters",
+      "ok": true,
+      "detail": {
+        "group": [],
+        "method": [],
+        "evidence": []
+      }
+    },
+    {
+      "name": "timeline: empty filter state",
+      "ok": true,
+      "detail": [
+        "ai-vendor",
+        "secondary"
+      ]
+    },
+    {
+      "name": "timeline: method filter leaves one card",
+      "ok": true,
+      "detail": [
+        "verify-inside-loop"
+      ]
+    },
+    {
+      "name": "timeline: method filter result line",
+      "ok": true,
+      "detail": "显示 1 / 6 个方法 · 有日期来源 21 / 26 · 未注明日期 2 / 3 · 主张 31 / 152"
+    },
+    {
+      "name": "timeline: reset after method filter",
+      "ok": true,
+      "detail": 6
+    },
+    {
+      "name": "timeline: undated row expands",
+      "ok": true,
+      "detail": [
+        {
+          "id": "anthropic-sdlc-playbook",
+          "bodyText": "来源备注：Anthropic Applied AI 团队的一手实践手册，PDF 共 54 页；正文未标注发布日期，PDF 元数据创建日期为 2026-09-23。来源 ID anthropic-sdlc-playbook · 访问日期 2026-12-24查看来源原文 ↗让代理在循环里自测并修正2 条主张verify-inside-loop直接引语测试与构建验证Always give Claude a way to verify its own work, whether tests, a build, or a screenshot diff. A session checks its own work and fixes its own mistakes before an engineer sees them.译文始终给 Claude 一种验证自己工作的方式，不管是测试、构建还是截图对比。会话在工程师看到结果之前先检查并修正自己的错误。含义让 Agent 在交给人之前跑测试、构建或做视觉检查，并自行修正错误。适用条件任务有能在本地运行的测试、构建，或有可观察的界面结果时。代价 / 限制需要测试套件和构建都能用单条命令在本地运行；界面工作还需要浏览器或截图工具，否则循环无法闭合。定位Stage 4: Test — Give Claude a feedback loop, p. 31出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-feedback-loop直接引语测试与构建验证State a target and make it quantifiable so Claude can check the work without asking you, for example: \"All tests in test_status.py pass,\" \"the screenshot matches the attached mock,\" or \"the endpoint returns 200 with the new field\".译文设定一个可量化的目标，让 Claude 不用问你就能检查工作，例如：“test_status.py 里的所有测试通过”“截图与附上的设计稿一致”或“端点返回 200 并包含新字段”。含义把验收条件写成可量化的可观察结果，Agent 才能不打断人地自检。适用条件测试、构建或接口行为可以用程序或截图明确判定时。代价 / 限制量化目标只覆盖写下来的条件；视觉、体验等模糊质量仍可能需要人判断。定位Stage 4: Test — How to execute it (step 3), p. 32出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-quantifiable-target先对齐目标再动手2 条主张align-goal-before-building直接引语复杂改动与新功能规划The originator brainstorms with Claude and writes the result down as intent.md, a proto-spec in the originator's own terms. The artifact contains what is wanted, why, and under which constraints.译文提出者与 Claude 一起头脑风暴，把结果写成 intent.md，一份用提出者自己的话写的准规格文档。这份文档包含想要什么、为什么，以及在哪些约束下完成。含义动手前先把意图、原因和约束写成可读、可提交的文档，作为后续阶段的输入。适用条件需求来自业务方或产品方，需要先澄清目标与边界再进入设计和实现时。代价 / 限制需要产品或提出者审阅确认；前置条件是模板、共享版本库和提交权限，前期搭建有一次性成本。定位Stage 1: Plan — Capture as intent.md (AI-native), p. 11出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-intent-artifact直接引语测试与构建验证复杂改动与新功能规划Engineers start Claude Code sessions in plan mode, give Claude the approved spec.md from Stage 2: Design, and let it interview them, iterating on the plan until the engineer is happy with it.译文工程师在 plan mode 下启动 Claude Code 会话，把 Stage 2 设计阶段批准的 spec.md 交给 Claude，让它向自己提问，并不断迭代计划，直到工程师满意。含义实现前先由 Agent 读取代码、反问并写出计划，人迭代到满意后再开始编码。适用条件改动跨文件、需要明确实施顺序和验证方式时。代价 / 限制需要已有 intent.md 或 spec.md 及仓库访问权限；实现偏离计划时，手册要求同步更新 plan.md，否则计划与 diff 会脱节。定位Stage 3: Build — Claude Code plan mode as the default starting point, p. 19出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-plan-mode-default人把握方向，Agent 承担执行3 条主张human-owns-direction直接引语复杂改动与新功能规划A human team mate always makes this call, and accepting the spec is what starts the plan mode play in Stage 3: Build.译文这个决定始终由人类同事做出；接受 spec 之后，才会启动 Stage 3 构建阶段的 plan mode 环节。含义是否从设计进入构建由人拍板，人的接受是 Agent 继续执行的闸门。适用条件方案需要明确的负责人确认，或组织要求阶段审批时。代价 / 限制手册要求组织先划分风险等级并指定技术负责人；风险分级不清时，审批可能流于形式或成为瓶颈。定位Stage 2: Design — How to execute it (step 6), p. 16出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-human-accepts-spec直接引语代码审查与合入生产测试与构建验证Human attention moves up a level, to whether the change does what the plan intended and whether the risk is acceptable.译文人的注意力上移一层，转向判断改动是否实现了计划的意图，以及风险是否可以接受。含义Agent 承担逐行检查和修改，人专注于意图、与计划的一致性和风险判断。适用条件Agent 已产出改动并有自动检查或审查结果，需要人做最终判断时。代价 / 限制仍需要分支保护和代码负责人审批；审查规则写在 REVIEW.md 并由技术负责人维护，规则本身也需要持续调优。定位Stage 5: Deploy — AI in the PR review loop (AI-native), p. 37出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-human-reviews-intent-risk直接引语代码审查与合入生产The engineer corrects the plan before code is written, and the approved version is committed as plan.md for later stages to check against.译文工程师在写代码之前修正计划，批准后的版本提交为 plan.md，供后续阶段对照检查。含义人修改并批准计划后才允许生成代码，批准的计划作为后续核对的依据。适用条件团队希望设计评审发生在代码生成之前，并能追溯批准了什么时。代价 / 限制需要工程师投入时间审阅和迭代计划；手册建议用 hook 强制 plan.md 与实现同步，增加配置成本。定位Stage 3: Build — Claude Code plan mode as the default starting point (AI-native), p. 19出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-engineer-corrects-plan给够用且可维护的上下文1 条主张provide-project-context直接引语测试与构建验证不熟悉的代码库与上下文CLAUDE.md gives Claude the context a new joiner would need, covering conventions, commands, architecture, and the mistakes the team sees most often.译文CLAUDE.md 给 Claude 提供一名新成员所需要的上下文，涵盖约定、命令、架构，以及团队最常看到的错误。含义把项目约定、命令、架构和常见错误写进 Agent 每次会话都会读取的文件。适用条件团队有稳定的开发约定、构建测试命令和架构知识时。代价 / 限制手册建议控制在一页以内，因为 Claude 每次会话都全量读取，过时内容会占用上下文；需要随错误重复出现而持续更新并像代码一样评审。定位Stage 3: Build — The CLAUDE.md, p. 23出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-claude-md-context看交付结果，不追使用量本身2 条主张measure-outcomes-not-usage直接引语团队度量与采用评估代码审查与合入生产Defects and vulnerabilities caught before merge set against those escaping to production, from the PR history and the incident tracker.译文滞后指标：合并前发现并修复的缺陷与漏洞数量，对照逃逸到生产环境的缺陷与漏洞数量，数据来自 PR 历史和事故跟踪系统。含义用合并前拦截与逃逸到生产的缺陷、漏洞等质量结果判断 AI 审查是否有效。适用条件评估某个 AI 编码或审查环节是否真正改善交付质量时。代价 / 限制依赖 PR 历史和事故跟踪数据；手册没有直接说不要统计 token 或调用次数等使用量，只是把衡量落在交付结果上。定位Stage 5: Deploy — AI in the PR review loop — How to measure it, p. 39出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-outcome-metrics直接引语团队度量与采用评估DevOps Research and Assessment (DORA) measures, which the CI system and deployment tooling already emit.译文滞后指标：DevOps 研究与评估（DORA）指标，CI 系统和部署工具本来就会产出这些数据。含义用已有的 DORA 交付指标衡量 AI 进入 CI/CD 后的效果，而不是另造使用量指标。适用条件团队已有 CI 和部署工具，想评估端到端交付变化时。代价 / 限制DORA 指标偏宏观，局部改进可能被其他因素掩盖；仍需要配合质量指标一起看。定位Stage 5: Deploy — CI/CD integration and deployment — How to measure it, p. 46出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-dora-outcomes在任务可拆、结果可验后再并行2 条主张parallelize-after-boundaries直接引语多 Agent 并行与长时自治复杂改动与新功能规划The engineer splits the work into tasks that touch different files, using the plan from the plan mode play (Stage 3: Build) to see where the work is independent. Tasks that share files run in a single session, one after another.译文工程师借助 plan mode 环节的计划，把工作拆成触及不同文件的任务，看清哪些工作相互独立。共享文件的任务放在同一个会话里依次执行。含义先按文件或模块边界拆出独立任务，再让多个会话分别在独立 worktree 中并行。适用条件计划已把工作拆开，且并行任务不会修改同一批文件时。代价 / 限制共享文件的任务必须串行；需要 git 仓库和合适的权限配置，否则会话会卡在审批提示。手册建议从两三个会话起步，上限取决于一个人能认真审查多少条工作流。定位Stage 3: Build — Parallel sessions and subagents — How to execute it (step 1), p. 28出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-parallel-worktrees直接引语多 Agent 并行与长时自治代码审查与合入生产The feedback loop (Stage 4: Test) also helps here, because less supervision from the engineer is needed when a session can verify its own work.译文反馈循环（Stage 4：测试）在这里也有帮助，因为当会话能自行验证工作时，工程师需要的监督就更少。含义并行前先让每个会话能验证自己的结果，减少人对每个会话的监督需求。适用条件准备同时运行多个 Agent 会话，希望控制人的审查负担时。代价 / 限制反馈循环只覆盖可自动验证的结果；手册仍要求工程师统筹并审查所有并行会话。定位Stage 3: Build — Parallel sessions and subagents — Getting started (Prerequisites), p. 28出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-feedback-loop-before-parallel",
+          "claims": 12
+        }
+      ]
+    },
+    {
+      "name": "timeline: undated claims count",
+      "ok": true,
+      "detail": [
+        12,
+        12
+      ]
+    },
+    {
+      "name": "timeline: undated detail shows claim fields",
+      "ok": true,
+      "detail": "来源备注：Anthropic Applied AI 团队的一手实践手册，PDF 共 54 页；正文未标注发布日期，PDF 元数据创建日期为 2026-09-23"
+    },
+    {
+      "name": "timeline: undated detail links source",
+      "ok": true,
+      "detail": "anthropic-sdlc-playbook"
+    },
+    {
+      "name": "timeline: undated row collapses",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline: screenshot saved",
+      "ok": true,
+      "detail": 846136
+    },
+    {
+      "name": "timeline: median render under fail line 3000ms",
+      "ok": true,
+      "detail": {
+        "runs_ms": [
+          220.4,
+          175.8,
+          163.8,
+          205.6,
+          217.2
+        ],
+        "median_ms": 205.6,
+        "min_ms": 163.8,
+        "max_ms": 220.4,
+        "count": 5
+      }
+    },
+    {
+      "name": "graph: method nodes",
+      "ok": true,
+      "detail": [
+        6,
+        6
+      ]
+    },
+    {
+      "name": "graph: source nodes",
+      "ok": true,
+      "detail": [
+        29,
+        29
+      ]
+    },
+    {
+      "name": "graph: edges and weights match contract",
+      "ok": true,
+      "detail": [
+        117,
+        117
+      ]
+    },
+    {
+      "name": "graph: no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "graph: all requests stay on local server",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "graph: count subtitle from data",
+      "ok": true,
+      "detail": "6 个方法 · 29 个来源 · 152 条主张 · 9 个临时场景"
+    },
+    {
+      "name": "graph: source labels come from contract",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "graph: duplicate display labels disambiguated",
+      "ok": true,
+      "detail": [
+        "Addy Osmani · 2026-01",
+        "Addy Osmani · 2026-07",
+        "Andrej Karpathy",
+        "Boris Cherny",
+        "Divyansh Chaturvedi 等"
+      ]
+    },
+    {
+      "name": "graph: disambiguated labels include year suffix",
+      "ok": true,
+      "detail": [
+        "Addy Osmani · 2026-01",
+        "Addy Osmani · 2026-07",
+        "吴恩达 · 2024-06",
+        "吴恩达 · 2026-06"
+      ]
+    },
+    {
+      "name": "graph: method hub labels match contract",
+      "ok": true,
+      "detail": [
+        {
+          "id": "verify-inside-loop",
+          "text": "让代理在循环里自测并修正"
+        },
+        {
+          "id": "align-goal-before-building",
+          "text": "先对齐目标再动手"
+        },
+        {
+          "id": "human-owns-direction",
+          "text": "人把握方向，Agent 承担执行"
+        },
+        {
+          "id": "provide-project-context",
+          "text": "给够用且可维护的上下文"
+        },
+        {
+          "id": "measure-outcomes-not-usage",
+          "text": "看交付结果，不追使用量本身"
+        },
+        {
+          "id": "parallelize-after-boundaries",
+          "text": "在任务可拆、结果可验后再并行"
+        }
+      ]
+    },
+    {
+      "name": "graph: node size follows claim count",
+      "ok": true,
+      "detail": [
+        13,
+        7.8
+      ]
+    },
+    {
+      "name": "graph: source labels do not overlap",
+      "ok": true,
+      "detail": [
+        0,
+        []
+      ]
+    },
+    {
+      "name": "graph: source dots do not overlap",
+      "ok": true,
+      "detail": [
+        0,
+        []
+      ]
+    },
+    {
+      "name": "graph: all source nodes inside viewBox",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "graph: dimension buttons labelled from data",
+      "ok": true,
+      "detail": [
+        {
+          "dim": "group",
+          "active": true,
+          "text": "来源分组"
+        },
+        {
+          "dim": "evidence",
+          "active": false,
+          "text": "证据等级"
+        },
+        {
+          "dim": "scenario",
+          "active": false,
+          "text": "临时场景"
+        }
+      ]
+    },
+    {
+      "name": "graph: scenario chips only present scenarios plus all",
+      "ok": true,
+      "detail": [
+        "",
+        "new-project-0to1",
+        "migration-batch",
+        "parallel-autonomy",
+        "agent-workflow-setup",
+        "outcome-metrics",
+        "review-production",
+        "verify-testing",
+        "context-codebase",
+        "complex-change-planning"
+      ]
+    },
+    {
+      "name": "graph: legend shows group dimension from data",
+      "ok": true,
+      "detail": "着色：来源分组AI 厂商3个人 KOL13海外大厂6国内大厂7连线1 条2 条≥3 条（越粗越多）节点大小 = 来源主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标"
+    },
+    {
+      "name": "graph: provisional caveat shown",
+      "ok": true,
+      "detail": "维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标签生成，待负责人确认。 每条主张按规则优先级匹配 applies_when 中的关键词，最多取前 2 个命中；没有命中的主张保持未标记。"
+    },
+    {
+      "name": "graph: screenshot saved",
+      "ok": true,
+      "detail": 450301
+    },
+    {
+      "name": "graph: hover method highlights neighborhood",
+      "ok": true,
+      "detail": [
+        {
+          "type": "method",
+          "id": "verify-inside-loop"
+        },
+        1,
+        23,
+        23
+      ]
+    },
+    {
+      "name": "graph: hover method shows tooltip",
+      "ok": true,
+      "detail": "让代理在循环里自测并修正verify-inside-loop23 个来源 · 31 条主张生成结果无法确认是否真的可用。悬停高亮邻居，点击查看详情与全部主张"
+    },
+    {
+      "name": "graph: hover clears away",
+      "ok": true,
+      "detail": [
+        null,
+        0
+      ]
+    },
+    {
+      "name": "graph: hover source highlights neighborhood",
+      "ok": true,
+      "detail": [
+        {
+          "type": "source",
+          "id": "addy-osmani-ai-coding-workflow"
+        },
+        5,
+        5,
+        1
+      ]
+    },
+    {
+      "name": "graph: hover source tooltip",
+      "ok": true,
+      "detail": "Addy Osmani · 2026-01Google · Addy OsmaniMy LLM coding workflow going into 2026个"
+    },
+    {
+      "name": "graph: click method selects",
+      "ok": true,
+      "detail": {
+        "type": "method",
+        "id": "verify-inside-loop"
+      }
+    },
+    {
+      "name": "graph: selected method detail title",
+      "ok": true,
+      "detail": "让代理在循环里自测并修正"
+    },
+    {
+      "name": "graph: method detail shows problem and method",
+      "ok": true,
+      "detail": "方法 · METHOD让代理在循环里自测并修正清除选择verify-inside-loop共同问题生成结果无法确认是否真的可用。归并方法让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。23来源31主张4来源分组7"
+    },
+    {
+      "name": "graph: method detail claim cards count",
+      "ok": true,
+      "detail": [
+        31,
+        31
+      ]
+    },
+    {
+      "name": "graph: method detail shows quote",
+      "ok": true,
+      "detail": "Always give Claude a way to verify its own work, w"
+    },
+    {
+      "name": "graph: method detail shows meaning",
+      "ok": true,
+      "detail": "让 Agent 在交给人之前跑测试、构建或做视觉检查，并自行修正错误。"
+    },
+    {
+      "name": "graph: method detail shows applies_when",
+      "ok": true,
+      "detail": "任务有能在本地运行的测试、构建，或有可观察的界面结果时。"
+    },
+    {
+      "name": "graph: method detail shows limits",
+      "ok": true,
+      "detail": "需要测试套件和构建都能用单条命令在本地运行；界面工作还需要浏览器或截图工具，否则循环无法闭合。"
+    },
+    {
+      "name": "graph: method detail shows locator or fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "graph: method detail shows translation or fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "graph: method detail links claim source",
+      "ok": true,
+      "detail": "anthropic-sdlc-playbook"
+    },
+    {
+      "name": "graph: click source selects",
+      "ok": true,
+      "detail": {
+        "type": "source",
+        "id": "addy-osmani-ai-coding-workflow"
+      }
+    },
+    {
+      "name": "graph: source detail title uses disambiguated label",
+      "ok": true,
+      "detail": "Addy Osmani · 2026-01"
+    },
+    {
+      "name": "graph: source detail shows title, org, url",
+      "ok": true,
+      "detail": "来源 · SOURCEAddy Osmani · 2026-01清除选择My LLM coding workflow going into 2026个人实践者（KOL）一手材料文章GoogleAddy"
+    },
+    {
+      "name": "graph: source detail claims count",
+      "ok": true,
+      "detail": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "graph: source detail shows quote",
+      "ok": true,
+      "detail": "For a new project, I’ll describe the idea and ask "
+    },
+    {
+      "name": "graph: source detail shows meaning",
+      "ok": true,
+      "detail": "先让模型反问补齐需求与边界，再固化为可加载的 spec.md，之后按计划执行。"
+    },
+    {
+      "name": "graph: source detail shows applies_when",
+      "ok": true,
+      "detail": "任何非平凡功能或新项目。"
+    },
+    {
+      "name": "graph: source detail shows limits",
+      "ok": true,
+      "detail": "他把计划视为自己的工件，会亲自迭代并让 AI 批评修改；计划必须加载进上下文才算落地，写码阶段还要拆"
+    },
+    {
+      "name": "graph: clear selection restores overview",
+      "ok": true,
+      "detail": "从一个节点开始探索"
+    },
+    {
+      "name": "graph[evidence]: dimension active",
+      "ok": true,
+      "detail": "evidence"
+    },
+    {
+      "name": "graph[evidence]: legend regenerated from data",
+      "ok": true,
+      "detail": "着色：证据等级一手材料19公司官方3产品材料4二手转述3连线1 条2 条≥3 条（越粗越多）节点大小 = 来源主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标签生成"
+    },
+    {
+      "name": "graph[evidence]: node colors follow data palette",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "graph[scenario]: dimension active",
+      "ok": true,
+      "detail": "scenario"
+    },
+    {
+      "name": "graph[scenario]: legend regenerated from present scenarios",
+      "ok": true,
+      "detail": "着色：临时场景新项目 0 到 15迁移重构与批量改造5多 Agent 并行与长时自治12搭建与配置 Agent 工作流8团队度量与采用评估15代码审查与合入生产14测试与构建验证19不熟悉的代码库与上下文20复杂改动与新功能规划19来源按主"
+    },
+    {
+      "name": "graph[scenario]: absent scenarios not in legend",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "graph[scenario]: node colors follow data palette",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "graph[group]: dimension active",
+      "ok": true,
+      "detail": "group"
+    },
+    {
+      "name": "graph[group]: legend regenerated from data",
+      "ok": true,
+      "detail": "着色：来源分组AI 厂商3个人 KOL13海外大厂6国内大厂7连线1 条2 条≥3 条（越粗越多）节点大小 = 来源主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标"
+    },
+    {
+      "name": "graph[group]: node colors follow data palette",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "graph: search no-match empty state",
+      "ok": true,
+      "detail": [
+        "没有匹配“zzzzzz”的节点",
+        "无匹配节点"
+      ]
+    },
+    {
+      "name": "graph: search no-match fades nodes",
+      "ok": true,
+      "detail": 35
+    },
+    {
+      "name": "graph: clear empty state restores",
+      "ok": true,
+      "detail": [
+        false,
+        "",
+        0
+      ]
+    },
+    {
+      "name": "graph: search matches expected node",
+      "ok": true,
+      "detail": [
+        [
+          "addy-osmani-ai-coding-workflow"
+        ],
+        "匹配 1 个节点"
+      ]
+    },
+    {
+      "name": "graph: Escape clears search",
+      "ok": true,
+      "detail": [
+        "",
+        0
+      ]
+    },
+    {
+      "name": "graph: scenario chip active",
+      "ok": true,
+      "detail": "new-project-0to1"
+    },
+    {
+      "name": "graph: scenario filter keeps matching edges and weights",
+      "ok": true,
+      "detail": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "graph: scenario filter banner",
+      "ok": true,
+      "detail": "临时场景筛选：新项目 0 到 1 · 仅显示命中的 5 条主张与 5 条连线清除筛选"
+    },
+    {
+      "name": "graph: scenario filter opens scenario detail",
+      "ok": true,
+      "detail": "新项目 0 到 1"
+    },
+    {
+      "name": "graph: scenario detail claims count",
+      "ok": true,
+      "detail": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "graph: scenario detail shows rule patterns",
+      "ok": true,
+      "detail": [
+        "0\\s*到\\s*1",
+        "新项目",
+        "新产品"
+      ]
+    },
+    {
+      "name": "graph: filtered method detail claims",
+      "ok": true,
+      "detail": [
+        "先对齐目标再动手",
+        4,
+        "临时场景筛选：新项目 0 到 1 · 仅显示命中的 5 条主张（共 27 条主张"
+      ]
+    },
+    {
+      "name": "graph: all chip resets filter and edges",
+      "ok": true,
+      "detail": [
+        null,
+        117
+      ]
+    },
+    {
+      "name": "graph: filter banner hidden after reset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "graph: all chip restores full method claims",
+      "ok": true,
+      "detail": [
+        27,
+        27
+      ]
+    },
+    {
+      "name": "graph: median render under fail line 3000ms",
+      "ok": true,
+      "detail": {
+        "runs_ms": [
+          298.1,
+          260.5,
+          205.8,
+          240.5,
+          287.1
+        ],
+        "median_ms": 260.5,
+        "min_ms": 205.8,
+        "max_ms": 298.1,
+        "count": 5
+      }
+    },
+    {
+      "name": "extra: api has additional method",
+      "ok": true,
+      "detail": 7
+    },
+    {
+      "name": "extra timeline: renders all methods",
+      "ok": true,
+      "detail": [
+        7,
+        7
+      ]
+    },
+    {
+      "name": "extra timeline: new method visible with derived label",
+      "ok": true,
+      "detail": "第七个方法"
+    },
+    {
+      "name": "extra timeline: new method has stage and chart",
+      "ok": true,
+      "detail": [
+        1,
+        true
+      ]
+    },
+    {
+      "name": "extra timeline: date range extends to new data",
+      "ok": true,
+      "detail": "2027-02-15"
+    },
+    {
+      "name": "extra timeline: new method stage expands claims",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "extra timeline: screenshot saved",
+      "ok": true,
+      "detail": 888962
+    },
+    {
+      "name": "extra graph: renders all method and source nodes",
+      "ok": true,
+      "detail": [
+        7,
+        30
+      ]
+    },
+    {
+      "name": "extra graph: new method node present",
+      "ok": true,
+      "detail": [
+        "verify-inside-loop",
+        "align-goal-before-building",
+        "human-owns-direction",
+        "provide-project-context",
+        "measure-outcomes-not-usage",
+        "parallelize-after-boundaries",
+        "extra-verification-method"
+      ]
+    },
+    {
+      "name": "extra graph: new method label rendered",
+      "ok": true,
+      "detail": [
+        {
+          "id": "verify-inside-loop",
+          "text": "让代理在循环里自测并修正"
+        },
+        {
+          "id": "align-goal-before-building",
+          "text": "先对齐目标再动手"
+        },
+        {
+          "id": "human-owns-direction",
+          "text": "人把握方向，Agent 承担执行"
+        },
+        {
+          "id": "provide-project-context",
+          "text": "给够用且可维护的上下文"
+        },
+        {
+          "id": "measure-outcomes-not-usage",
+          "text": "看交付结果，不追使用量本身"
+        },
+        {
+          "id": "parallelize-after-boundaries",
+          "text": "在任务可拆、结果可验后再并行"
+        },
+        {
+          "id": "extra-verification-method",
+          "text": "第七个方法"
+        }
+      ]
+    },
+    {
+      "name": "extra graph: new source node present",
+      "ok": true,
+      "detail": [
+        [
+          "extra-verification-source"
+        ],
+        [
+          "addy-osmani-ai-coding-workflow",
+          "addy-osmani-outer-loop",
+          "alibaba-lingma-ai-programmer",
+          "alibaba-qoder-docs",
+          "amazon-genai-dev-workflows"
+        ]
+      ]
+    },
+    {
+      "name": "extra graph: new method detail opens",
+      "ok": true,
+      "detail": [
+        "第七个方法",
+        1
+      ]
+    },
+    {
+      "name": "extra graph: new claim text visible",
+      "ok": true,
+      "detail": [
+        "直接引语新项目 0 到 1多 Agent 并行与长时自治Extra verification quote.译文未提供含义Extra verification meaning.适用条件新项目并行验证时。代价 / 限制Extra verification limits.定位Section 1出处Extra Verification Source ↗ · Extra Authorextra-verification-claim"
+      ]
+    },
+    {
+      "name": "extra graph: screenshot saved",
+      "ok": true,
+      "detail": 431819
+    },
+    {
+      "name": "edge timeline: renders all methods",
+      "ok": true,
+      "detail": [
+        [
+          "edge-main",
+          "edge-empty"
+        ],
+        [
+          "edge-main",
+          "edge-empty"
+        ]
+      ]
+    },
+    {
+      "name": "edge timeline: no quarter chart when only year-only dates",
+      "ok": true,
+      "detail": [
+        [
+          "edge-main",
+          false,
+          true
+        ],
+        [
+          "edge-empty",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "edge timeline: year-only sources listed separately",
+      "ok": true,
+      "detail": [
+        [
+          "edge-year",
+          "edge-year-duplicate"
+        ],
+        [
+          "edge-year",
+          "edge-year-duplicate"
+        ]
+      ]
+    },
+    {
+      "name": "edge timeline: undated sources listed separately",
+      "ok": true,
+      "detail": [
+        [
+          "edge-undated",
+          "edge-undated-zero"
+        ],
+        [
+          "edge-undated",
+          "edge-undated-zero"
+        ]
+      ]
+    },
+    {
+      "name": "edge timeline: header shows year-only and no-range-safe totals",
+      "ok": true,
+      "detail": "2 个方法4 个来源2 个有日期 · 2 个未注明日期可定位到季度 0仅注明年份 23 条主张发布日期 2024 → 2026有日期来源 2 条主张 · 未注明日期 1 条主张 · 1 个来源暂无主张"
+    },
+    {
+      "name": "edge timeline: no overflow or load error",
+      "ok": true,
+      "detail": [
+        -15,
+        ""
+      ]
+    },
+    {
+      "name": "edge timeline: zero-claim method renders empty states",
+      "ok": true,
+      "detail": "2暂无主张的问题。没有冒号的零主张方法0 来源 · 0 主张 · 0 类别暂无来源数据中没有可定位到季度的有日期来源，无法绘制季度曲线。该方法还没有来源与主张。"
+    },
+    {
+      "name": "edge timeline: year-only and undated stages present",
+      "ok": true,
+      "detail": [
+        {
+          "sourceId": "edge-year",
+          "methodId": "edge-main",
+          "group": "global-company",
+          "active": false
+        },
+        {
+          "sourceId": "edge-year-duplicate",
+          "methodId": "edge-main",
+          "group": "ai-vendor",
+          "active": false
+        },
+        {
+          "sourceId": "edge-undated",
+          "methodId": "edge-main",
+          "group": "kol",
+          "active": false
+        }
+      ]
+    },
+    {
+      "name": "edge timeline: year-only stage exists",
+      "ok": true,
+      "detail": [
+        {
+          "sourceId": "edge-year",
+          "methodId": "edge-main",
+          "group": "global-company",
+          "active": false
+        },
+        {
+          "sourceId": "edge-year-duplicate",
+          "methodId": "edge-main",
+          "group": "ai-vendor",
+          "active": false
+        },
+        {
+          "sourceId": "edge-undated",
+          "methodId": "edge-main",
+          "group": "kol",
+          "active": false
+        }
+      ]
+    },
+    {
+      "name": "edge timeline: year-only stage expands with 仅年份 label",
+      "ok": true,
+      "detail": "海外大厂 · 首现同名作者的 2024 年来源 ↗海外大厂二手转述文章边界主要方法1 条主张Edge Org · 同名作者 · 2024仅年份 · 访问日期 2"
+    },
+    {
+      "name": "edge timeline: year-only stage shows full claim fields",
+      "ok": true,
+      "detail": "海外大厂 · 首现同名作者的 2024 年来源 ↗海外大厂二手转述文章边界主要方法1 条主张Edge Org · 同名作者 · 2024仅年份 · 访问日期 2026-12-24 · 来源 ID edge-year直接引语迁移重构与批量改造"
+    },
+    {
+      "name": "edge timeline: zero-claim undated source expands without crash",
+      "ok": true,
+      "detail": "来源 ID edge-undated-zero · 访问日期 2026-12-24查看来源原文 ↗当前筛选下没有可显示的主张。"
+    },
+    {
+      "name": "edge timeline: screenshot saved",
+      "ok": true,
+      "detail": 326327
+    },
+    {
+      "name": "edge graph: node and edge counts",
+      "ok": true,
+      "detail": [
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "name": "edge graph: zero-claim nodes marked",
+      "ok": true,
+      "detail": "edge-empty"
+    },
+    {
+      "name": "edge graph: zero-claim node smaller than claimed",
+      "ok": true,
+      "detail": [
+        5,
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ]
+    },
+    {
+      "name": "edge graph: duplicate names disambiguated with year",
+      "ok": true,
+      "detail": [
+        "Edge Author",
+        "Edge China",
+        "同名作者 · 2024",
+        "同名作者 · 2026"
+      ]
+    },
+    {
+      "name": "edge graph: no label or dot overlap",
+      "ok": true,
+      "detail": [
+        0,
+        [],
+        0
+      ]
+    },
+    {
+      "name": "edge graph: scenario chips omit absent scenarios",
+      "ok": true,
+      "detail": [
+        "",
+        "migration-batch",
+        "verify-testing"
+      ]
+    },
+    {
+      "name": "edge graph: header counts present scenarios from data",
+      "ok": true,
+      "detail": "2 个方法 · 4 个来源 · 3 条主张 · 2 个临时场景"
+    },
+    {
+      "name": "edge graph[scenario]: legend lists only present scenarios",
+      "ok": true,
+      "detail": [
+        {
+          "id": "new-project-0to1",
+          "label": "新项目 0 到 1",
+          "description": "从零搭建或启动新项目时适用",
+          "priority": 0,
+          "patterns": [
+            "0\\s*到\\s*1",
+            "新项目",
+            "新产品",
+            "个人应用",
+            "原型",
+            "从零",
+            "启动.{0,8}项目"
+          ],
+          "claim_count": 0,
+          "source_count": 0,
+          "method_counts": {
+            "edge-main": 0,
+            "edge-empty": 0
+          },
+          "claim_ids": []
+        },
+        {
+          "id": "parallel-autonomy",
+          "label": "多 Agent 并行与长时自治",
+          "description": "多个 Agent 并行分工或长时间自治运行时适用",
+          "priority": 2,
+          "patterns": [
+            "并行",
+            "多\\s*Agent",
+            "子代理",
+            "worker",
+            "fan-?out",
+            "长时间",
+            "长时",
+            "自治",
+            "后台",
+            "自主执行",
+            "自动分派",
+            "同时运行",
+            "多阶段",
+            "编排",
+            "循环",
+            "自动迭代",
+            "多个\\s*Agent"
+          ],
+          "claim_count": 0,
+          "source_count": 0,
+          "method_counts": {
+            "edge-main": 0,
+            "edge-empty": 0
+          },
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "name": "edge graph[scenario]: untagged legend item present",
+      "ok": true,
+      "detail": "着色：临时场景迁移重构与批量改造1测试与构建验证1未标记场景2来源按主导临时场景着色，未标记用中性色连线1 条2 条≥3 条（越粗越多）节点大小 = 来源主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_"
+    },
+    {
+      "name": "edge graph[scenario]: untagged and zero-claim sources use neutral color",
+      "ok": true,
+      "detail": {
+        "edge-undated": "#6E7F2F",
+        "edge-undated-zero": "#8FA9BE",
+        "edge-year": "#C26A00",
+        "edge-year-duplicate": "#8FA9BE"
+      }
+    },
+    {
+      "name": "edge graph: zero-claim method detail",
+      "ok": true,
+      "detail": [
+        "暂无主张的问题。",
+        0
+      ]
+    },
+    {
+      "name": "edge graph: zero-claim source detail",
+      "ok": true,
+      "detail": [
+        "Edge China",
+        0
+      ]
+    },
+    {
+      "name": "edge graph: untagged claim shows 未标记场景 chip",
+      "ok": true,
+      "detail": "来源 · SOURCE同名作者 · 2026清除选择同名作者的 2026 年来源AI 厂商与实验室产品材料文章Edge Org同名作者2026https://example.com/edge-year"
+    },
+    {
+      "name": "edge graph: screenshot saved",
+      "ok": true,
+      "detail": 177574
+    },
+    {
+      "name": "edge graph: deterministic layout scales to 20 methods and 70 sources",
+      "ok": true,
+      "detail": {
+        "finite": true,
+        "methods": 20,
+        "sources": 70,
+        "width": 1572,
+        "height": 1323,
+        "outside": 0,
+        "overlaps": 0,
+        "emptyFinite": true
+      }
+    },
+    {
+      "name": "no console errors, log errors, or JS exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "extra_counts": {
+    "methods": 7,
+    "sources": 30,
+    "dated_sources": 27,
+    "quarter_dated_sources": 27,
+    "year_only_sources": 0,
+    "undated_sources": 3,
+    "claims": 153,
+    "dated_claims": 131,
+    "undated_claims": 22,
+    "source_method_edges": 118,
+    "method_scenario_edges": 39,
+    "scenarios": 9,
+    "scenario_tags": 200,
+    "tagged_claims": 153,
+    "untagged_claims": 0,
+    "sources_without_claims": 0
+  },
+  "edge_counts": {
+    "methods": 2,
+    "sources": 4,
+    "dated_sources": 2,
+    "quarter_dated_sources": 0,
+    "year_only_sources": 2,
+    "undated_sources": 2,
+    "claims": 3,
+    "dated_claims": 2,
+    "undated_claims": 1,
+    "source_method_edges": 3,
+    "method_scenario_edges": 2,
+    "scenarios": 9,
+    "scenario_tags": 2,
+    "tagged_claims": 2,
+    "untagged_claims": 1,
+    "sources_without_claims": 1
+  },
+  "render": {
+    "timeline": {
+      "runs_ms": [
+        220.4,
+        175.8,
+        163.8,
+        205.6,
+        217.2
+      ],
+      "median_ms": 205.6,
+      "min_ms": 163.8,
+      "max_ms": 220.4,
+      "count": 5
+    },
+    "graph": {
+      "runs_ms": [
+        298.1,
+        260.5,
+        205.8,
+        240.5,
+        287.1
+      ],
+      "median_ms": 260.5,
+      "min_ms": 205.8,
+      "max_ms": 298.1,
+      "count": 5
+    },
+    "fail_line_ms": 3000
+  },
+  "total_checks": 244,
+  "passed": 244,
+  "console_errors": [],
+  "exceptions": [],
+  "log_errors": []
+}
