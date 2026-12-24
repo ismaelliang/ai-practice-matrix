@@ -1061,6 +1061,10 @@ body {
   justify-content: center;
 }
 
+.pipeline-section .flow-note {
+  margin-top: var(--space-24);
+}
+
 .pipeline-arrow {
   flex: none;
   width: var(--space-40);

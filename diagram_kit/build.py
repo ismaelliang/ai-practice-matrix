@@ -1,5 +1,6 @@
 """Build HTML and PNG outputs for a diagram spec."""
 
+import math
 import os
 import struct
 import subprocess
@@ -84,8 +85,25 @@ def capture_png(html_path, png_path):
             page.wait_for_timeout(400)
             metrics = page.evaluate(
                 "({width: document.documentElement.scrollWidth, "
-                "height: document.documentElement.scrollHeight})"
+                "height: document.documentElement.scrollHeight, "
+                "sheetHeight: document.querySelector('.sheet').getBoundingClientRect().height})"
             )
+            # Full-page capture never shrinks below the viewport. Short compact
+            # sheets should end at their content height, so lower the viewport
+            # when the sheet is shorter than the default. Taller sheets keep
+            # the same output as before.
+            viewport = page.viewport_size
+            if viewport and metrics["sheetHeight"] < viewport["height"]:
+                page.set_viewport_size(
+                    {
+                        "width": CANVAS["width"],
+                        "height": int(math.ceil(metrics["sheetHeight"])),
+                    }
+                )
+                metrics = page.evaluate(
+                    "({width: document.documentElement.scrollWidth, "
+                    "height: document.documentElement.scrollHeight})"
+                )
             page.screenshot(path=str(png_path), full_page=True)
         finally:
             browser.close()
