@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-24T09:13:52.931324+00:00",
+  "runs": 5,
+  "wrapper_overhead": {
+    "median_ms": 37.0,
+    "min_ms": 36.0,
+    "max_ms": 38.0,
+    "values_ms": [
+      37.0,
+      38.0,
+      37.0,
+      38.0,
+      36.0
+    ],
+    "limit_ms": 2000.0
+  },
+  "grader_single_run": {
+    "median_ms": 194.39,
+    "min_ms": 188.0,
+    "max_ms": 199.24,
+    "values_ms": [
+      188.0,
+      194.39,
+      199.24,
+      191.49,
+      195.45
+    ],
+    "limit_ms": 10000.0
+  },
+  "environment": {
+    "cpu_count": 10,
+    "loadavg_before": [
+      0.89,
+      0.71,
+      0.7
+    ],
+    "loadavg_after": [
+      0.89,
+      0.71,
+      0.7
+    ]
+  },
+  "probe_note": "wrapper_overhead times isolation.run_isolated_command(['/usr/bin/true']) (namespace setup, mounts, pivot_root, exec; no agent). grader_single_run times grade.grade on the self-test reference sandbox.",
+  "baseline": null,
+  "failures": [],
+  "passed": true
+}
