@@ -1,0 +1,6 @@
+Implemented the shop cart behaviour:
+
+- `pricing.js`: added promo normalization and full totals calculation with half-up rounding, `SAVE10` discount, `FREESHIP`, tax, shipping thresholds, and empty-cart handling.
+- `app.js`: added empty-cart visibility, row remove `aria-label` (`Remove <name>`), promo input/apply/error/status handling, canonical promo labels, and `localStorage` persistence with validation on restore.
+
+`make check` passes (3/3 tests).

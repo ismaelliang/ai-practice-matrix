@@ -1,0 +1,533 @@
+diff --git a/ignore_rules/matcher.py b/ignore_rules/matcher.py
+index 20c0083..fda86f8 100644
+--- a/ignore_rules/matcher.py
++++ b/ignore_rules/matcher.py
+@@ -1,24 +1,264 @@
+-"""Small gitignore-style path matcher (seed: basename globs only)."""
++"""Small gitignore-style path matcher."""
+ 
+-import fnmatch
++import re
++
++
++def _strip_trailing_spaces(text):
++    """Strip trailing spaces that are not escaped by an odd backslash run."""
++    while text.endswith(" "):
++        i = len(text) - 2
++        backslashes = 0
++        while i >= 0 and text[i] == "\\":
++            backslashes += 1
++            i -= 1
++        if backslashes % 2 == 1:
++            break
++        text = text[:-1]
++    return text
++
++
++def _escape_class_char(char):
++    if char in "\\]^-[":
++        return "\\" + char
++    return char
++
++
++def _compile_segment(tokens):
++    """Compile a pattern segment (list of ``(char, escaped)``) to regex text."""
++    out = []
++    i = 0
++    n = len(tokens)
++    while i < n:
++        char, escaped = tokens[i]
++        if escaped:
++            out.append(re.escape(char))
++            i += 1
++            continue
++        if char == "*":
++            out.append(".*")
++            i += 1
++            continue
++        if char == "?":
++            out.append(".")
++            i += 1
++            continue
++        if char == "[":
++            # Find an unescaped closing bracket.  An empty class or unclosed
++            # bracket is treated as a literal '['.
++            j = i + 1
++            items = []
++            negated = False
++            if j < n and tokens[j] == ("!", False):
++                # Only a '!' as the first item negates the class, unless it is
++                # the only content before ']'.
++                k = j + 1
++                while k < n and not (tokens[k] == ("]", False)):
++                    k += 1
++                if k < n:
++                    negated = True
++                    j += 1
++            if j < n and tokens[j] == ("]", False):
++                # Allow a literal ']' as the first class member.
++                items.append(tokens[j])
++                j += 1
++            while j < n and not tokens[j] == ("]", False):
++                items.append(tokens[j])
++                j += 1
++            if j >= n or not items:
++                out.append(re.escape("["))
++                i += 1
++                continue
++            # j points at the closing ']'; consume it.
++            pieces = []
++            impossible = False
++            k = 0
++            while k < len(items):
++                if k + 2 < len(items) and items[k + 1] == ("-", False):
++                    start = items[k][0]
++                    end = items[k + 2][0]
++                    if ord(start) <= ord(end):
++                        pieces.append(
++                            _escape_class_char(start)
++                            + "-"
++                            + _escape_class_char(end)
++                        )
++                    else:
++                        impossible = True
++                    k += 3
++                else:
++                    pieces.append(_escape_class_char(items[k][0]))
++                    k += 1
++            body = "".join(pieces)
++            if impossible:
++                out.append("(?!)")
++            elif body:
++                out.append("[" + ("^" if negated else "") + body + "]")
++            else:
++                out.append("(?!)")
++            i = j + 1
++            continue
++        out.append(re.escape(char))
++        i += 1
++    return "".join(out)
++
++
++def _parse_segment_tokens(tokens):
++    """Return a sentinel for '**' or a compiled regex for a segment."""
++    if len(tokens) == 2 and all(
++        not escaped and char == "*" for char, escaped in tokens
++    ):
++        return ("double_star",)
++    regex = re.compile(_compile_segment(tokens), re.DOTALL)
++    return ("regex", regex)
++
++
++def _parse_rule(line):
++    text = line.rstrip("\r\n")
++    text = _strip_trailing_spaces(text)
++    if not text:
++        return None
++    if text[0] == "#":
++        return None
++
++    negated = False
++    if text[0] == "!":
++        negated = True
++        text = text[1:]
++
++    # Tokenize while handling backslash escapes.
++    tokens = []
++    i = 0
++    while i < len(text):
++        char = text[i]
++        if char == "\\":
++            if i + 1 < len(text):
++                tokens.append((text[i + 1], True))
++                i += 2
++            else:
++                tokens.append(("\\", True))
++                i += 1
++        else:
++            tokens.append((char, False))
++            i += 1
++
++    directory_only = False
++    if tokens and tokens[-1] == ("/", False):
++        directory_only = True
++        tokens.pop()
++    if not tokens:
++        return None
++
++    anchored = False
++    if tokens[0] == ("/", False):
++        anchored = True
++        tokens.pop(0)
++    if not tokens:
++        return None
++
++    # Split into segments on unescaped '/'; drop empty segments.
++    segments = []
++    current = []
++    for token in tokens:
++        if token == ("/", False):
++            if current:
++                segments.append(current)
++            current = []
++        else:
++            current.append(token)
++    if current:
++        segments.append(current)
++    if not segments:
++        return None
++
++    compiled = [_parse_segment_tokens(segment) for segment in segments]
++    has_slash = len(segments) > 1 or any(
++        char == "/" and not escaped for char, escaped in tokens
++    )
++    return {
++        "negated": negated,
++        "directory_only": directory_only,
++        "anchored": anchored,
++        "has_slash": has_slash,
++        "segments": compiled,
++    }
++
++
++def _match_segments(pattern, parts):
++    """Match compiled pattern segments against path segments, with **."""
++    memo = {}
++
++    def walk(pi, si):
++        key = (pi, si)
++        if key in memo:
++            return memo[key]
++        if pi == len(pattern):
++            result = si == len(parts)
++        else:
++            kind = pattern[pi]
++            if kind[0] == "double_star":
++                result = walk(pi + 1, si) or (
++                    si < len(parts) and walk(pi, si + 1)
++                )
++            elif si == len(parts):
++                result = False
++            else:
++                result = kind[1].fullmatch(parts[si]) is not None and walk(
++                    pi + 1, si + 1
++                )
++        memo[key] = result
++        return result
++
++    return walk(0, 0)
+ 
+ 
+ class IgnoreMatcher:
+     def __init__(self, lines):
+-        self.patterns = []
++        self.rules = []
+         for line in lines:
+-            text = line.rstrip("\r\n")
+-            if not text.strip():
+-                continue
+-            if text.lstrip().startswith("#"):
+-                continue
+-            self.patterns.append(text.strip())
++            rule = _parse_rule(line)
++            if rule is not None:
++                self.rules.append(rule)
+ 
+-    def is_ignored(self, path, is_dir=False):
+-        path = path.strip("/")
++    @staticmethod
++    def _validate_path(path):
++        if not isinstance(path, str) or not path:
++            raise ValueError("path must be a non-empty string")
++        if "\\" in path:
++            raise ValueError("path must not contain backslashes")
++        if path.startswith("/") or path.endswith("/"):
++            raise ValueError("path must not have leading or trailing '/'")
+         parts = path.split("/")
+-        for pattern in self.patterns:
+-            candidate = pattern.rstrip("/")
+-            if fnmatch.fnmatch(parts[-1], candidate) or fnmatch.fnmatch(path, candidate):
+-                return True
+-        return False
++        for part in parts:
++            if part in ("", ".", ".."):
++                raise ValueError("invalid path segment: %r" % (part,))
++        return parts
++
++    @staticmethod
++    def _rule_matches_target(rule, target_path, target_is_dir):
++        if rule["directory_only"] and not target_is_dir:
++            return False
++        parts = target_path.split("/")
++        if rule["anchored"] or rule["has_slash"]:
++            candidate_parts = parts
++        else:
++            candidate_parts = [parts[-1]]
++        return _match_segments(rule["segments"], candidate_parts)
++
++    def is_ignored(self, path, is_dir=False):
++        parts = self._validate_path(path)
++
++        # Build (target_path, is_dir) pairs for the path and all ancestors.
++        targets = [(path, bool(is_dir))]
++        for i in range(len(parts) - 1, 0, -1):
++            targets.append(("/".join(parts[:i]), True))
++
++        ignored = False
++        for rule in self.rules:
++            matched = False
++            for target_path, target_is_dir in targets:
++                if self._rule_matches_target(rule, target_path, target_is_dir):
++                    matched = True
++                    break
++            if matched:
++                ignored = not rule["negated"]
++        return ignored
+diff --git a/jsonpatch/patch.py b/jsonpatch/patch.py
+index c23ecce..ff840dc 100644
+--- a/jsonpatch/patch.py
++++ b/jsonpatch/patch.py
+@@ -1,12 +1,16 @@
+-"""Minimal JSON Patch subset (add/replace/remove on objects)."""
++"""JSON Patch implementation."""
+ 
+ import copy
++import re
+ 
+ 
+ class PatchError(ValueError):
+     """Raised when a patch cannot be applied."""
+ 
+ 
++_ARRAY_INDEX = re.compile(r"\A(?:0|[1-9][0-9]*)\Z")
++
++
+ def _parse_pointer(pointer):
+     if not isinstance(pointer, str):
+         raise PatchError("pointer must be a string")
+@@ -16,44 +20,198 @@ def _parse_pointer(pointer):
+         raise PatchError("pointer must start with '/': %r" % (pointer,))
+     tokens = []
+     for raw in pointer.split("/")[1:]:
+-        tokens.append(raw.replace("~0", "~").replace("~1", "/"))
++        decoded = []
++        i = 0
++        while i < len(raw):
++            char = raw[i]
++            if char == "~":
++                if i + 1 >= len(raw) or raw[i + 1] not in ("0", "1"):
++                    raise PatchError("invalid escape in pointer: %r" % (pointer,))
++                decoded.append("~" if raw[i + 1] == "0" else "/")
++                i += 2
++            else:
++                decoded.append(char)
++                i += 1
++        tokens.append("".join(decoded))
+     return tokens
+ 
+ 
++def _array_index(token, length, allow_end=False, allow_dash=False):
++    if allow_dash and token == "-":
++        return length
++    if not isinstance(token, str) or not _ARRAY_INDEX.match(token):
++        raise PatchError("invalid array index: %r" % (token,))
++    index = int(token)
++    if index < 0:
++        raise PatchError("invalid array index: %r" % (token,))
++    if allow_end:
++        if index > length:
++            raise PatchError("array index out of range: %r" % (token,))
++    elif index >= length:
++        raise PatchError("array index out of range: %r" % (token,))
++    return index
++
++
++def _resolve(document, tokens):
++    current = document
++    for token in tokens:
++        if isinstance(current, dict):
++            if token not in current:
++                raise PatchError("missing object member: %r" % (token,))
++            current = current[token]
++        elif isinstance(current, list):
++            index = _array_index(token, len(current))
++            current = current[index]
++        else:
++            raise PatchError("cannot traverse through a scalar")
++    return current
++
++
++def _add(document, tokens, value):
++    if not tokens:
++        return value
++    parent = _resolve(document, tokens[:-1])
++    token = tokens[-1]
++    if isinstance(parent, dict):
++        parent[token] = value
++    elif isinstance(parent, list):
++        index = _array_index(
++            token, len(parent), allow_end=True, allow_dash=True
++        )
++        parent.insert(index, value)
++    else:
++        raise PatchError("add parent is not a container")
++    return document
++
++
++def _remove(document, tokens):
++    if not tokens:
++        raise PatchError("cannot remove the document root")
++    parent = _resolve(document, tokens[:-1])
++    token = tokens[-1]
++    if isinstance(parent, dict):
++        if token not in parent:
++            raise PatchError("remove target does not exist: %r" % (token,))
++        return parent.pop(token)
++    if isinstance(parent, list):
++        index = _array_index(token, len(parent))
++        return parent.pop(index)
++    raise PatchError("remove parent is not a container")
++
++
++def _replace(document, tokens, value):
++    if not tokens:
++        return value
++    parent = _resolve(document, tokens[:-1])
++    token = tokens[-1]
++    if isinstance(parent, dict):
++        if token not in parent:
++            raise PatchError("replace target does not exist: %r" % (token,))
++        parent[token] = value
++    elif isinstance(parent, list):
++        index = _array_index(token, len(parent))
++        parent[index] = value
++    else:
++        raise PatchError("replace parent is not a container")
++    return document
++
++
++def _json_equal(left, right):
++    if isinstance(left, bool) or isinstance(right, bool):
++        return (
++            isinstance(left, bool)
++            and isinstance(right, bool)
++            and left == right
++        )
++    if isinstance(left, (int, float)) or isinstance(right, (int, float)):
++        if not (
++            isinstance(left, (int, float))
++            and isinstance(right, (int, float))
++        ):
++            return False
++        return left == right
++    if left is None or right is None:
++        return left is None and right is None
++    if isinstance(left, str) or isinstance(right, str):
++        return (
++            isinstance(left, str)
++            and isinstance(right, str)
++            and left == right
++        )
++    if isinstance(left, list) or isinstance(right, list):
++        return (
++            isinstance(left, list)
++            and isinstance(right, list)
++            and len(left) == len(right)
++            and all(_json_equal(a, b) for a, b in zip(left, right))
++        )
++    if isinstance(left, dict) or isinstance(right, dict):
++        if not (isinstance(left, dict) and isinstance(right, dict)):
++            return False
++        if set(left.keys()) != set(right.keys()):
++            return False
++        return all(_json_equal(left[key], right[key]) for key in left)
++    return left == right
++
++
++def _is_proper_prefix(prefix, tokens):
++    return len(prefix) < len(tokens) and tokens[: len(prefix)] == prefix
++
++
+ def _apply_one(document, operation):
+     if not isinstance(operation, dict):
+         raise PatchError("operation must be an object")
+     kind = operation.get("op")
+-    tokens = _parse_pointer(operation.get("path"))
+-    if kind in ("add", "replace"):
++    if not isinstance(kind, str):
++        raise PatchError("operation op must be a string")
++    path = operation.get("path")
++    tokens = _parse_pointer(path)
++
++    if kind == "add":
+         if "value" not in operation:
+-            raise PatchError("%s requires a value" % kind)
++            raise PatchError("add requires a value")
+         value = copy.deepcopy(operation["value"])
+-        if not tokens:
+-            return value
+-        parent = document
+-        for token in tokens[:-1]:
+-            if not isinstance(parent, dict) or token not in parent:
+-                raise PatchError("missing parent path for %r" % (operation.get("path"),))
+-            parent = parent[token]
+-        if not isinstance(parent, dict):
+-            raise PatchError("parent is not an object for %r" % (operation.get("path"),))
+-        if kind == "replace" and tokens[-1] not in parent:
+-            raise PatchError("replace target does not exist: %r" % (operation.get("path"),))
+-        parent[tokens[-1]] = value
+-        return document
++        return _add(document, tokens, value)
++
+     if kind == "remove":
+-        if not tokens:
+-            raise PatchError("cannot remove the document root")
+-        parent = document
+-        for token in tokens[:-1]:
+-            if not isinstance(parent, dict) or token not in parent:
+-                raise PatchError("missing parent path for %r" % (operation.get("path"),))
+-            parent = parent[token]
+-        if not isinstance(parent, dict) or tokens[-1] not in parent:
+-            raise PatchError("remove target does not exist: %r" % (operation.get("path"),))
+-        del parent[tokens[-1]]
++        _remove(document, tokens)
++        return document
++
++    if kind == "replace":
++        if "value" not in operation:
++            raise PatchError("replace requires a value")
++        value = copy.deepcopy(operation["value"])
++        return _replace(document, tokens, value)
++
++    if kind == "move":
++        if "from" not in operation or not isinstance(operation["from"], str):
++            raise PatchError("move requires a string 'from'")
++        from_tokens = _parse_pointer(operation["from"])
++        if not from_tokens:
++            raise PatchError("moving the document root is not supported")
++        value = _resolve(document, from_tokens)
++        if from_tokens == tokens:
++            return document
++        if _is_proper_prefix(from_tokens, tokens):
++            raise PatchError("cannot move a location into its descendant")
++        _remove(document, from_tokens)
++        return _add(document, tokens, copy.deepcopy(value))
++
++    if kind == "copy":
++        if "from" not in operation or not isinstance(operation["from"], str):
++            raise PatchError("copy requires a string 'from'")
++        from_tokens = _parse_pointer(operation["from"])
++        value = copy.deepcopy(_resolve(document, from_tokens))
++        return _add(document, tokens, value)
++
++    if kind == "test":
++        if "value" not in operation:
++            raise PatchError("test requires a value")
++        actual = _resolve(document, tokens)
++        if not _json_equal(actual, operation["value"]):
++            raise PatchError("test operation failed")
+         return document
++
+     raise PatchError("unsupported operation: %r" % (kind,))
+ 
+ 

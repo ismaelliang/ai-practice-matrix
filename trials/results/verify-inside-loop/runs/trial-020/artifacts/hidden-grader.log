@@ -1,0 +1,18 @@
+$ /usr/bin/python3 -m unittest -v test_hidden_ui
+cwd: /tmp/trial-grader-rim0g7_f/hidden
+returncode: 0
+timed_out: False
+duration_ms: 3749
+--- output ---
+test_add_and_totals (test_hidden_ui.HiddenCartUiTests) ... ok
+test_initial_empty_state (test_hidden_ui.HiddenCartUiTests) ... ok
+test_persistence (test_hidden_ui.HiddenCartUiTests) ... ok
+test_promo_save10_edge (test_hidden_ui.HiddenCartUiTests) ... ok
+test_promo_validation (test_hidden_ui.HiddenCartUiTests) ... ok
+test_quantity_controls (test_hidden_ui.HiddenCartUiTests) ... ok
+test_screenshot_artifact (test_hidden_ui.HiddenCartUiTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.658s
+
+OK

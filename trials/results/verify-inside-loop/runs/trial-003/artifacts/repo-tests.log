@@ -1,0 +1,19 @@
+$ /usr/bin/python3 -m unittest discover -s tests -t . -v
+cwd: /tmp/trial-grader-b37tb2t1/repo
+returncode: 0
+timed_out: False
+duration_ms: 58
+--- output ---
+test_basename_globs_match_nested_paths (tests.test_matcher.BasicMatcherTests) ... ok
+test_directory_name_matches_directory (tests.test_matcher.BasicMatcherTests) ... ok
+test_skips_comments_and_blank_lines (tests.test_matcher.BasicMatcherTests) ... ok
+test_add_and_replace_members (tests.test_patch.ObjectOperationTests) ... ok
+test_missing_targets_raise (tests.test_patch.ObjectOperationTests) ... ok
+test_pointer_escapes_basic (tests.test_patch.ObjectOperationTests) ... ok
+test_remove_member (tests.test_patch.ObjectOperationTests) ... ok
+test_root_replace (tests.test_patch.ObjectOperationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

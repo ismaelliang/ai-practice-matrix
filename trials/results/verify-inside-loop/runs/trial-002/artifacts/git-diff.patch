@@ -1,0 +1,238 @@
+diff --git a/jsonpatch/patch.py b/jsonpatch/patch.py
+index c23ecce..1bb8c8f 100644
+--- a/jsonpatch/patch.py
++++ b/jsonpatch/patch.py
+@@ -1,4 +1,4 @@
+-"""Minimal JSON Patch subset (add/replace/remove on objects)."""
++"""Minimal JSON Patch subset (add/remove/replace/move/copy/test)."""
+ 
+ import copy
+ 
+@@ -16,44 +16,199 @@ def _parse_pointer(pointer):
+         raise PatchError("pointer must start with '/': %r" % (pointer,))
+     tokens = []
+     for raw in pointer.split("/")[1:]:
+-        tokens.append(raw.replace("~0", "~").replace("~1", "/"))
++        out = []
++        i = 0
++        while i < len(raw):
++            ch = raw[i]
++            if ch == "~":
++                if i + 1 >= len(raw):
++                    raise PatchError("invalid escape in pointer: %r" % (pointer,))
++                nxt = raw[i + 1]
++                if nxt == "0":
++                    out.append("~")
++                elif nxt == "1":
++                    out.append("/")
++                else:
++                    raise PatchError("invalid escape in pointer: %r" % (pointer,))
++                i += 2
++            else:
++                out.append(ch)
++                i += 1
++        tokens.append("".join(out))
+     return tokens
+ 
+ 
++def _parse_index(token, allow_dash=False, allow_end=False, length=None):
++    if allow_dash and token == "-":
++        return length
++    if not token or not all("0" <= c <= "9" for c in token):
++        raise PatchError("invalid array index: %r" % (token,))
++    if len(token) > 1 and token[0] == "0":
++        raise PatchError("invalid array index: %r" % (token,))
++    index = int(token)
++    if length is not None:
++        if allow_end:
++            if index > length:
++                raise PatchError("array index out of range: %r" % (token,))
++        elif index >= length:
++            raise PatchError("array index out of range: %r" % (token,))
++    return index
++
++
++def _resolve_parent(document, tokens, pointer):
++    parent = document
++    for token in tokens[:-1]:
++        if isinstance(parent, dict):
++            if token not in parent:
++                raise PatchError("missing parent path for %r" % (pointer,))
++            parent = parent[token]
++        elif isinstance(parent, list):
++            index = _parse_index(token, length=len(parent))
++            parent = parent[index]
++        else:
++            raise PatchError("cannot traverse scalar for %r" % (pointer,))
++    return parent
++
++
++def _resolve(document, tokens, pointer):
++    if not tokens:
++        return document
++    parent = _resolve_parent(document, tokens, pointer)
++    token = tokens[-1]
++    if isinstance(parent, dict):
++        if token not in parent:
++            raise PatchError("target does not exist: %r" % (pointer,))
++        return parent[token]
++    if isinstance(parent, list):
++        index = _parse_index(token, length=len(parent))
++        return parent[index]
++    raise PatchError("cannot traverse scalar for %r" % (pointer,))
++
++
++def _add(document, tokens, value, pointer):
++    if not tokens:
++        return value
++    parent = _resolve_parent(document, tokens, pointer)
++    token = tokens[-1]
++    if isinstance(parent, dict):
++        parent[token] = value
++    elif isinstance(parent, list):
++        index = _parse_index(token, allow_dash=True, allow_end=True, length=len(parent))
++        parent.insert(index, value)
++    else:
++        raise PatchError("cannot add into scalar for %r" % (pointer,))
++    return document
++
++
++def _remove(document, tokens, pointer):
++    if not tokens:
++        raise PatchError("cannot remove the document root")
++    parent = _resolve_parent(document, tokens, pointer)
++    token = tokens[-1]
++    if isinstance(parent, dict):
++        if token not in parent:
++            raise PatchError("remove target does not exist: %r" % (pointer,))
++        return parent.pop(token)
++    if isinstance(parent, list):
++        index = _parse_index(token, length=len(parent))
++        return parent.pop(index)
++    raise PatchError("cannot remove from scalar for %r" % (pointer,))
++
++
++def _replace(document, tokens, value, pointer):
++    if not tokens:
++        return value
++    parent = _resolve_parent(document, tokens, pointer)
++    token = tokens[-1]
++    if isinstance(parent, dict):
++        if token not in parent:
++            raise PatchError("replace target does not exist: %r" % (pointer,))
++        parent[token] = value
++    elif isinstance(parent, list):
++        index = _parse_index(token, length=len(parent))
++        parent[index] = value
++    else:
++        raise PatchError("cannot replace in scalar for %r" % (pointer,))
++    return document
++
++
++def _json_equal(left, right):
++    if isinstance(left, bool) or isinstance(right, bool):
++        return isinstance(left, bool) and isinstance(right, bool) and left == right
++    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
++        return left == right
++    if left is None or right is None:
++        return left is None and right is None
++    if isinstance(left, str) and isinstance(right, str):
++        return left == right
++    if isinstance(left, list) and isinstance(right, list):
++        return len(left) == len(right) and all(
++            _json_equal(a, b) for a, b in zip(left, right)
++        )
++    if isinstance(left, dict) and isinstance(right, dict):
++        if set(left.keys()) != set(right.keys()):
++            return False
++        return all(_json_equal(left[k], right[k]) for k in left)
++    return False
++
++
+ def _apply_one(document, operation):
+     if not isinstance(operation, dict):
+         raise PatchError("operation must be an object")
+     kind = operation.get("op")
+-    tokens = _parse_pointer(operation.get("path"))
+-    if kind in ("add", "replace"):
++    if not isinstance(kind, str):
++        raise PatchError("operation op must be a string")
++    pointer = operation.get("path")
++    if not isinstance(pointer, str):
++        raise PatchError("operation path must be a string")
++    tokens = _parse_pointer(pointer)
++
++    if kind == "add":
+         if "value" not in operation:
+-            raise PatchError("%s requires a value" % kind)
+-        value = copy.deepcopy(operation["value"])
+-        if not tokens:
+-            return value
+-        parent = document
+-        for token in tokens[:-1]:
+-            if not isinstance(parent, dict) or token not in parent:
+-                raise PatchError("missing parent path for %r" % (operation.get("path"),))
+-            parent = parent[token]
+-        if not isinstance(parent, dict):
+-            raise PatchError("parent is not an object for %r" % (operation.get("path"),))
+-        if kind == "replace" and tokens[-1] not in parent:
+-            raise PatchError("replace target does not exist: %r" % (operation.get("path"),))
+-        parent[tokens[-1]] = value
+-        return document
++            raise PatchError("add requires a value")
++        return _add(document, tokens, copy.deepcopy(operation["value"]), pointer)
++
+     if kind == "remove":
+-        if not tokens:
+-            raise PatchError("cannot remove the document root")
+-        parent = document
+-        for token in tokens[:-1]:
+-            if not isinstance(parent, dict) or token not in parent:
+-                raise PatchError("missing parent path for %r" % (operation.get("path"),))
+-            parent = parent[token]
+-        if not isinstance(parent, dict) or tokens[-1] not in parent:
+-            raise PatchError("remove target does not exist: %r" % (operation.get("path"),))
+-        del parent[tokens[-1]]
++        _remove(document, tokens, pointer)
+         return document
++
++    if kind == "replace":
++        if "value" not in operation:
++            raise PatchError("replace requires a value")
++        return _replace(
++            document, tokens, copy.deepcopy(operation["value"]), pointer
++        )
++
++    if kind == "test":
++        if "value" not in operation:
++            raise PatchError("test requires a value")
++        actual = _resolve(document, tokens, pointer)
++        if not _json_equal(actual, operation["value"]):
++            raise PatchError("test failed at %r" % (pointer,))
++        return document
++
++    if kind in ("move", "copy"):
++        source = operation.get("from")
++        if not isinstance(source, str):
++            raise PatchError("%s requires a string 'from'" % kind)
++        source_tokens = _parse_pointer(source)
++
++        if kind == "move":
++            if not source_tokens:
++                raise PatchError("cannot move the document root")
++            if source_tokens != tokens and tokens[: len(source_tokens)] == source_tokens:
++                raise PatchError(
++                    "cannot move %r into its own descendant %r" % (source, pointer)
++                )
++            value = _resolve(document, source_tokens, source)
++            if source_tokens == tokens:
++                return document
++            _remove(document, source_tokens, source)
++            return _add(document, tokens, copy.deepcopy(value), pointer)
++
++        value = _resolve(document, source_tokens, source)
++        return _add(document, tokens, copy.deepcopy(value), pointer)
++
+     raise PatchError("unsupported operation: %r" % (kind,))
+ 
+ 

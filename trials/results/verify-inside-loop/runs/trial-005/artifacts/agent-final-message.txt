@@ -1,0 +1,13 @@
+Updated `jsonpatch/patch.py` with:
+
+- **JSON Pointer parsing**: single-pass left-to-right `~0`/`~1` unescaping, rejection of malformed escapes/dangling `~`, non-string/non-`/`-prefixed paths, and strict array index validation (no leading zeroes, `-` only for add).
+- **General navigation**: shared resolution helpers that traverse dicts and lists and raise `PatchError` on missing members, out-of-range indices, or scalars.
+- **All operations**:
+  - `add`/`replace`/`remove` now support arrays (insert/append/remove/shift) and root paths where applicable; `remove` rejects root.
+  - `move` validates `from`, rejects root moves and moves into descendants, supports self-move no-op, and applies remove-then-add.
+  - `copy` resolves the source and deep-copies it at the destination.
+  - `test` uses recursive JSON equality (bool distinct from numbers, numeric int/float equality, structural list/dict comparison).
+- **Immutability**: document and operations are never mutated; values inserted are deep copies; failures raise `PatchError` without affecting the caller's document.
+- **Validation**: non-dict operations, missing/non-string `op`/`path`/`from`, missing `value` keys, and unknown operations raise `PatchError`.
+
+All existing tests pass via `make check`, plus additional edge-case checks for escapes, arrays, moves, equality, and immutability.

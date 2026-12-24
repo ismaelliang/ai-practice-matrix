@@ -1,0 +1,15 @@
+Implemented the shop cart behaviour:
+
+- **`pricing.js`**
+  - Added `computeTotals` with integer half-up rounding: 10% `SAVE10` discount, 8.25% tax, shipping (`699` cents unless empty, `FREESHIP`, or discounted subtotal ≥ `5000`), and total.
+  - Added promo normalization/validation (case-insensitive, trimmed).
+
+- **`app.js`**
+  - Added `localStorage` persistence under `shop-ui-cart-v1` with restoration and sanitization of invalid JSON, non-object values, unknown SKUs, non-positive/non-integer quantities, and unknown promos; saves on every cart/promo change.
+  - Updated cart mutations to save and re-render; rows remain in catalogue order.
+  - Added empty-state visibility toggling for `empty-cart` and `cart-items`.
+  - Set the remove button’s accessible name to `Remove <name>`.
+  - Wired promo input/apply button: canonical `Promo: SAVE10` / `Promo: FREESHIP` status, `Unknown promo code` error handling that preserves prior promo/totals, and error clearing on the next valid apply.
+  - Prevented rendering error when storage access fails.
+
+Assumptions: persisted promo codes are validated strictly as canonical `SAVE10`/`FREESHIP`; `computeTotals` also accepts mixed-case/whitespace promos defensively. Existing tests pass (`make check`).

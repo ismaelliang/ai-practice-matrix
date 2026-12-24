@@ -1,0 +1,13 @@
+Implemented the extended JSON Patch subset in `jsonpatch/patch.py`.
+
+Changes:
+- Fixed JSON Pointer parsing with single-pass `~0`/`~1` decoding, strict escape validation, and non-string path rejection.
+- Added full array support with strict index validation (`"0"` or no-leading-zero digits, bounds checks, and `"-"` only for `add`).
+- Implemented `add`, `remove`, `replace`, `move`, `copy`, and `test` with deep-copying and root-document semantics.
+- Added JSON-equality comparison where booleans never equal numbers (`True != 1`) while numeric values compare numerically (`1 == 1.0`).
+- Ensured `move` rejects root moves and moves into descendants, supports self-move as a no-op, and applies remove-then-add ordering for arrays.
+- Preserved input immutability on both success and failure.
+
+Verified with `make check` (all existing tests pass) plus additional ad hoc checks covering arrays, escapes, moves, copies, equality, malformed operations, and error immutability.
+
+Assumption: “moving the root” refers to a `from` path of `""`; moving another location to `path == ""` follows the `add` root-replacement behavior.

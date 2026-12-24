@@ -1,0 +1,11 @@
+Implemented the full JSON Patch subset in `jsonpatch/patch.py`:
+
+- **JSON Pointer parsing**: single-pass `~0`/`~1` unescaping, rejection of invalid escapes/non-string/slashless pointers.
+- **Array support**: strict index validation (digits only, no leading zeroes), `-` append for `add`, bounds checks, insertion/removal shifting.
+- **Operations**: `add`, `remove`, `replace`, `move` (with descendant checks, self-move no-op, root rejection), `copy`, and `test` using JSON type-aware equality (`1 == 1.0`, `true != 1`).
+- **Immutability**: documents are deep-copied before application; inserted values are deep-copied; operations and caller documents remain untouched on success or failure.
+- **Validation**: malformed operations, missing `from`/`value` fields, and unsupported operations raise `PatchError`.
+
+Existing tests pass via `make check`.
+
+Assumptions: `move` rejects both moving from the document root and moving to it (`from == ""` or `path == ""`), and extra operation members are ignored.

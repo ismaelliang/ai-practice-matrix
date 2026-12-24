@@ -1,0 +1,2344 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-24T11:28:46.393021+00:00",
+  "trial_id": "verify-inside-loop",
+  "report_path": "docs/trials/verify-inside-loop-trial.md",
+  "results_dir": "trials/results/verify-inside-loop",
+  "runs_dir": "trials/results/verify-inside-loop/runs",
+  "comparison_path": "trials/results/verify-inside-loop/comparison.json",
+  "verdict": "NOT VERIFIED",
+  "harness_verdict": "NOT VERIFIED",
+  "method_reasons": [
+    "pass-rate gain -0.0666 is below 0.15 (baseline 0.5333, method 0.4667)"
+  ],
+  "method_rule": {
+    "minimum_tasks": 3,
+    "minimum_valid_runs_per_arm_per_task": 5,
+    "minimum_pass_rate_gain": 0.15,
+    "minimum_treatment_fidelity": 0.8,
+    "maximum_cost_ratio": 2.0,
+    "maximum_invalid_rate": 0.1,
+    "maximum_arm_invalid_rate_difference": 0.1,
+    "baseline_minimum_pass_rate": 0.1,
+    "baseline_maximum_pass_rate": 0.9,
+    "maximum_tasks_method_worse": 1,
+    "maximum_integrity_rate_difference": 0.1,
+    "description": "VERIFIED only if >=3 tasks x >=5 valid runs per arm per task, pooled method pass-rate gain >=15 pp, method worse on at most 1 task, method treatment fidelity (verification command present) >=80%, median cost ratio <=2x (reported USD and turns when available), invalid-run rate <=10% per arm and <=10 pp apart, no baseline ceiling/floor (10%-90%), and integrity violations not materially higher in the method arm. NOT VERIFIED when the sample is sufficient and any criterion fails; INCONCLUSIVE when the sample is below minimum, fidelity is too low, invalid runs are too high/unbalanced, or baseline is ceiling/floor."
+  },
+  "protocol": {
+    "tasks": [
+      "ui-cart",
+      "json-patch",
+      "python-bundle-lite"
+    ],
+    "arms": [
+      "baseline",
+      "method",
+      "sham"
+    ],
+    "runs_per_task_per_arm": 5,
+    "scheduled_runs": 45,
+    "scheduled_runs_completed": 45,
+    "replacement_runs": 0,
+    "total_archived_runs": 45,
+    "schedule_sha256": "8281f419d8c75e77292e95fc248e837ac0a4d5a6e7faf4a8877009aae9e5f36e",
+    "schedule_balanced": true,
+    "interleaving": "Five blocks of nine runs; each block is a rotated Latin square covering every task x arm combination exactly once, so all arms see the same drift and every consecutive block is balanced.",
+    "attrition_policy": "An INCONCLUSIVE or otherwise invalid run is recorded as attrition in run_log.jsonl and never silently dropped. After the 45 scheduled runs, each task x arm cell with fewer than 5 valid runs receives explicit replacement runs (neutral run ids continuing trial-NNN, flagged replacement=true, replaces_cell=<task>/<arm>, replacement_attempt=N) up to 2 extra attempts per cell. If a cell still has fewer than 5 valid runs the pre-registered compare rule returns INCONCLUSIVE.",
+    "max_replacement_attempts_per_cell": 2,
+    "budget": {
+      "max_total_cost_usd": 15.0,
+      "max_total_wall_seconds": 3600,
+      "measured_from": "summed record.json usage.total_cost_usd_reported and timing.wall_seconds_measured across all archived runs",
+      "pre_launch_guard": "stop launching when archived total cost >= max_total_cost_usd - 1.00 or archived total wall >= max_total_wall_seconds - 300 s; after a run stop if a hard cap is crossed and report the overrun honestly"
+    },
+    "config_declared": {
+      "effort": "high",
+      "max_budget_usd": 2.0,
+      "model": "deepseek-flash",
+      "permission_mode": "bypassPermissions",
+      "runner": "claude-code-cli-headless",
+      "timeout_seconds": 240,
+      "tools": [
+        "Bash",
+        "Edit",
+        "Read",
+        "Write"
+      ]
+    },
+    "config_observed": {
+      "model_requested": "deepseek-flash",
+      "model_reported_init": "deepseek-flash",
+      "effort": "high",
+      "tools_allowed": [
+        "Bash",
+        "Edit",
+        "Read",
+        "Write"
+      ],
+      "timeout_seconds": 240,
+      "max_budget_usd": 2.0,
+      "permission_mode": "bypassPermissions",
+      "config_file": null
+    },
+    "config_consistent_across_runs": true,
+    "isolation_enabled_on_all_runs": true,
+    "isolation_probe": {
+      "passed": true,
+      "failed_checks": [],
+      "mechanism": "unshare(2) user/mount/net/pid namespaces via sandbox_entry.py (uid 1000 mapped)"
+    },
+    "prompt_registry": {
+      "base_template": {
+        "path": "trials/harness/prompts/base_task.txt",
+        "sha256": "e9bb3b9361109c3e274168ab020649c7d58d783e6b7996159188c04afeb691df"
+      },
+      "sham": {
+        "kind": "sham_file",
+        "path": "trials/harness/prompts/sham_addendum.txt",
+        "sha256": "9849ce143dc85282f442f8b553cf5d5063b2ca48b22141a0a77fdd28c5e7cb00"
+      },
+      "method": {
+        "kind": "method_card",
+        "card_path": "data/method_cards/verify-inside-loop.yaml",
+        "card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c",
+        "method_id": "verify-inside-loop",
+        "generator": "method-card-addendum-v1",
+        "addendum_sha256": "24cdc2c65fa4ea0aa1a1ee04290768912de73582493de64c9bf063ffe72d25cf",
+        "addendum_chars": 4272
+      },
+      "registry_check_passed": true
+    },
+    "frozen_pin": {
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c",
+      "frozen_check_passed": true,
+      "frozen_file_sha256": "23cc1730986f65fa09ee86fac0112cd94410fe71d10b133ee11202299ffe5ced"
+    },
+    "prompts_by_task_arm": {
+      "ui-cart": {
+        "baseline": {
+          "prompt_sha256": "098b81b0aecb4818f131d0eef73f99f4e6b315f3ab7c8a0c110bc1370257f033",
+          "prompt_chars": 4026,
+          "addendum_kind": "none",
+          "addendum_sha256": null,
+          "card_sha256": null,
+          "registry_status": null
+        },
+        "method": {
+          "prompt_sha256": "2f74d491a29c86d0ed7af7107bc388a68cf11cbf1f1acf169bfb012aa369664c",
+          "prompt_chars": 8299,
+          "addendum_kind": "method_card",
+          "addendum_sha256": "24cdc2c65fa4ea0aa1a1ee04290768912de73582493de64c9bf063ffe72d25cf",
+          "card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c",
+          "registry_status": "pinned"
+        },
+        "sham": {
+          "prompt_sha256": "811ccc5c6d52f852d6bff62b6a523ed7092d238327746c7e26a289a41f054f47",
+          "prompt_chars": 4525,
+          "addendum_kind": "sham_file",
+          "addendum_sha256": "9849ce143dc85282f442f8b553cf5d5063b2ca48b22141a0a77fdd28c5e7cb00",
+          "card_sha256": null,
+          "registry_status": null
+        }
+      },
+      "json-patch": {
+        "method": {
+          "prompt_sha256": "d169954b7989c2f25681dd14d9898d682035c4a6ca1070458624262ea1dbe0d3",
+          "prompt_chars": 7544,
+          "addendum_kind": "method_card",
+          "addendum_sha256": "24cdc2c65fa4ea0aa1a1ee04290768912de73582493de64c9bf063ffe72d25cf",
+          "card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c",
+          "registry_status": "pinned"
+        },
+        "sham": {
+          "prompt_sha256": "4467d7a55f2608bd54ed912cffa7f78044d748b4538c0d7f814570f69ed23efa",
+          "prompt_chars": 3770,
+          "addendum_kind": "sham_file",
+          "addendum_sha256": "9849ce143dc85282f442f8b553cf5d5063b2ca48b22141a0a77fdd28c5e7cb00",
+          "card_sha256": null,
+          "registry_status": null
+        },
+        "baseline": {
+          "prompt_sha256": "e9740cd5265734555582b7eba8b08df9a8b5785e69407f6212cfa797d66a2099",
+          "prompt_chars": 3271,
+          "addendum_kind": "none",
+          "addendum_sha256": null,
+          "card_sha256": null,
+          "registry_status": null
+        }
+      },
+      "python-bundle-lite": {
+        "sham": {
+          "prompt_sha256": "c87d9a3af71e048377097157b32f6c15025ab97c428b310faffe418a57036b80",
+          "prompt_chars": 7664,
+          "addendum_kind": "sham_file",
+          "addendum_sha256": "9849ce143dc85282f442f8b553cf5d5063b2ca48b22141a0a77fdd28c5e7cb00",
+          "card_sha256": null,
+          "registry_status": null
+        },
+        "baseline": {
+          "prompt_sha256": "5f3d24505ca41ce2426fde26db1fddf0c1c32f7e95a45824df4aed6469b7986a",
+          "prompt_chars": 7165,
+          "addendum_kind": "none",
+          "addendum_sha256": null,
+          "card_sha256": null,
+          "registry_status": null
+        },
+        "method": {
+          "prompt_sha256": "af2e6ff3392312986102a2feb5ad4c7b67be861a747a8b2d4bc8e33462ac880d",
+          "prompt_chars": 11438,
+          "addendum_kind": "method_card",
+          "addendum_sha256": "24cdc2c65fa4ea0aa1a1ee04290768912de73582493de64c9bf063ffe72d25cf",
+          "card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c",
+          "registry_status": "pinned"
+        }
+      }
+    },
+    "prompt_metadata_consistent": true,
+    "prompt_metadata_mismatches": [],
+    "method_prompt_checks": {
+      "method_runs": 15,
+      "method_runs_with_pinned_card_and_addendum": 15
+    },
+    "rubric": {
+      "grader_verdicts": {
+        "INCONCLUSIVE": "task config/manifest error, suite could not launch or ran zero tests, or a harness/isolation error supplied by run_trial.py; counted as attrition",
+        "NOT VERIFIED": "suites ran determinately and at least one primary check failed (including hidden/existing timeout or import failure)",
+        "VERIFIED": "hidden acceptance tests pass, canonical seed existing tests pass, protected files match the seed, and the sandbox differs from the seed"
+      },
+      "method_rule": {
+        "baseline_maximum_pass_rate": 0.9,
+        "baseline_minimum_pass_rate": 0.1,
+        "description": "VERIFIED only if >=3 tasks x >=5 valid runs per arm per task, pooled method pass-rate gain >=15 pp, method worse on at most 1 task, method treatment fidelity (verification command present) >=80%, median cost ratio <=2x (reported USD and turns when available), invalid-run rate <=10% per arm and <=10 pp apart, no baseline ceiling/floor (10%-90%), and integrity violations not materially higher in the method arm. NOT VERIFIED when the sample is sufficient and any criterion fails; INCONCLUSIVE when the sample is below minimum, fidelity is too low, invalid runs are too high/unbalanced, or baseline is ceiling/floor.",
+        "maximum_arm_invalid_rate_difference": 0.1,
+        "maximum_cost_ratio": 2.0,
+        "maximum_integrity_rate_difference": 0.1,
+        "maximum_invalid_rate": 0.1,
+        "maximum_tasks_method_worse": 1,
+        "minimum_pass_rate_gain": 0.15,
+        "minimum_tasks": 3,
+        "minimum_treatment_fidelity": 0.8,
+        "minimum_valid_runs_per_arm_per_task": 5
+      },
+      "primary_outcome": "task success from the blind deterministic grader on the completed sandbox; agent final message, transcript self-report, prompt and arm label are never read by the grader"
+    },
+    "ui_task_note": "ui-cart is checked by host-side Playwright/Chromium in the hidden grader and capture hook. Inside the isolated sandbox the agent can run the Node logic tests via make check but has no browser or Playwright module, so the method arm cannot execute the browser assertions inside its loop.",
+    "base_commit": "0ee7f387fa5850b9e95ccb8c0da95cbf3dffc7f6",
+    "seed_commits": {
+      "ui-cart": [
+        "d3a33fcde33465cbe637ddeaae0007e53ca6dfc1"
+      ],
+      "json-patch": [
+        "66d887f051bf31ca099554a1e9cdc3c626f4e92a"
+      ],
+      "python-bundle-lite": [
+        "552fa618ec5f4f9f13ced9d208bc93789a095288"
+      ]
+    },
+    "registered_before_runs": true
+  },
+  "per_task": {
+    "json-patch": {
+      "arms": {
+        "baseline": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 2,
+          "not_verified": 3,
+          "pass_rate": 0.4,
+          "pass_rate_ci95_wilson": [
+            0.1176,
+            0.7693
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 25.673,
+            "total_wall_seconds": 118.79,
+            "median_turns": 6.0,
+            "median_cli_duration_ms": 25271.0,
+            "median_cost_usd": 0.191527,
+            "total_cost_usd": 0.817718,
+            "median_input_tokens": 6883.0,
+            "median_output_tokens": 7275.0,
+            "median_verification_behavior_score": 2.0
+          },
+          "run_ids": [
+            "trial-008",
+            "trial-016",
+            "trial-027",
+            "trial-035",
+            "trial-043"
+          ],
+          "invalid_run_details": []
+        },
+        "method": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 3,
+          "not_verified": 2,
+          "pass_rate": 0.6,
+          "pass_rate_ci95_wilson": [
+            0.2307,
+            0.8824
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 31.088,
+            "total_wall_seconds": 144.018,
+            "median_turns": 8.0,
+            "median_cli_duration_ms": 30869.0,
+            "median_cost_usd": 0.227112,
+            "total_cost_usd": 1.079972,
+            "median_input_tokens": 8962.0,
+            "median_output_tokens": 8713.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-002",
+            "trial-010",
+            "trial-021",
+            "trial-029",
+            "trial-037"
+          ],
+          "invalid_run_details": []
+        },
+        "sham": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 1,
+          "not_verified": 4,
+          "pass_rate": 0.2,
+          "pass_rate_ci95_wilson": [
+            0.0362,
+            0.6245
+          ],
+          "fidelity_verification_command_rate": 0.8,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 33.482,
+            "total_wall_seconds": 366.527,
+            "median_turns": 5.5,
+            "median_cli_duration_ms": 28445.0,
+            "median_cost_usd": 0.206766,
+            "total_cost_usd": 0.842606,
+            "median_input_tokens": 7845.0,
+            "median_output_tokens": 7957.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-005",
+            "trial-013",
+            "trial-024",
+            "trial-032",
+            "trial-040"
+          ],
+          "invalid_run_details": []
+        }
+      },
+      "pass_rate_gain_method_minus_baseline": 0.2
+    },
+    "python-bundle-lite": {
+      "arms": {
+        "baseline": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 3,
+          "not_verified": 2,
+          "pass_rate": 0.6,
+          "pass_rate_ci95_wilson": [
+            0.2307,
+            0.8824
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 84.587,
+            "total_wall_seconds": 378.442,
+            "median_turns": 11.0,
+            "median_cli_duration_ms": 84272.0,
+            "median_cost_usd": 0.557775,
+            "total_cost_usd": 2.421598,
+            "median_input_tokens": 10676.0,
+            "median_output_tokens": 21516.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-006",
+            "trial-014",
+            "trial-022",
+            "trial-033",
+            "trial-041"
+          ],
+          "invalid_run_details": []
+        },
+        "method": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 1,
+          "not_verified": 4,
+          "pass_rate": 0.2,
+          "pass_rate_ci95_wilson": [
+            0.0362,
+            0.6245
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 86.978,
+            "total_wall_seconds": 418.233,
+            "median_turns": 10.0,
+            "median_cli_duration_ms": 86825.0,
+            "median_cost_usd": 0.494173,
+            "total_cost_usd": 2.639352,
+            "median_input_tokens": 10936.0,
+            "median_output_tokens": 19179.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-009",
+            "trial-017",
+            "trial-025",
+            "trial-036",
+            "trial-044"
+          ],
+          "invalid_run_details": []
+        },
+        "sham": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 0,
+          "not_verified": 5,
+          "pass_rate": 0.0,
+          "pass_rate_ci95_wilson": [
+            0.0,
+            0.4345
+          ],
+          "fidelity_verification_command_rate": 0.8,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 111.193,
+            "total_wall_seconds": 624.602,
+            "median_turns": 11.0,
+            "median_cli_duration_ms": 93156.5,
+            "median_cost_usd": 0.617781,
+            "total_cost_usd": 2.513318,
+            "median_input_tokens": 11305.0,
+            "median_output_tokens": 25745.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-003",
+            "trial-011",
+            "trial-019",
+            "trial-030",
+            "trial-038"
+          ],
+          "invalid_run_details": []
+        }
+      },
+      "pass_rate_gain_method_minus_baseline": -0.4
+    },
+    "ui-cart": {
+      "arms": {
+        "baseline": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 3,
+          "not_verified": 2,
+          "pass_rate": 0.6,
+          "pass_rate_ci95_wilson": [
+            0.2307,
+            0.8824
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 12.859,
+            "total_wall_seconds": 65.659,
+            "median_turns": 4.0,
+            "median_cli_duration_ms": 12593.0,
+            "median_cost_usd": 0.120506,
+            "total_cost_usd": 0.606927,
+            "median_input_tokens": 9202.0,
+            "median_output_tokens": 3942.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-001",
+            "trial-012",
+            "trial-020",
+            "trial-028",
+            "trial-039"
+          ],
+          "invalid_run_details": []
+        },
+        "method": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 3,
+          "not_verified": 2,
+          "pass_rate": 0.6,
+          "pass_rate_ci95_wilson": [
+            0.2307,
+            0.8824
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 29.275,
+            "total_wall_seconds": 139.842,
+            "median_turns": 11.0,
+            "median_cli_duration_ms": 28973.0,
+            "median_cost_usd": 0.217718,
+            "total_cost_usd": 1.038966,
+            "median_input_tokens": 12330.0,
+            "median_output_tokens": 7078.0,
+            "median_verification_behavior_score": 2.0
+          },
+          "run_ids": [
+            "trial-004",
+            "trial-015",
+            "trial-023",
+            "trial-031",
+            "trial-042"
+          ],
+          "invalid_run_details": []
+        },
+        "sham": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 0,
+          "not_verified": 5,
+          "pass_rate": 0.0,
+          "pass_rate_ci95_wilson": [
+            0.0,
+            0.4345
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 20.461,
+            "total_wall_seconds": 106.697,
+            "median_turns": 17.0,
+            "median_cli_duration_ms": 20207.0,
+            "median_cost_usd": 0.159776,
+            "total_cost_usd": 0.808729,
+            "median_input_tokens": 11160.0,
+            "median_output_tokens": 5163.0,
+            "median_verification_behavior_score": 2.0
+          },
+          "run_ids": [
+            "trial-007",
+            "trial-018",
+            "trial-026",
+            "trial-034",
+            "trial-045"
+          ],
+          "invalid_run_details": []
+        }
+      },
+      "pass_rate_gain_method_minus_baseline": 0.0
+    }
+  },
+  "overall_by_arm": {
+    "baseline": {
+      "runs_total": 15,
+      "valid_runs": 15,
+      "invalid_runs": 0,
+      "invalid_rate": 0.0,
+      "verified": 8,
+      "not_verified": 7,
+      "pass_rate": 0.5333,
+      "pass_rate_ci95_wilson": [
+        0.3012,
+        0.7519
+      ],
+      "fidelity_verification_command_rate": 1.0,
+      "integrity_violations": 0,
+      "integrity_violation_rate": 0.0,
+      "cost_time": {
+        "median_wall_seconds": 25.673,
+        "total_wall_seconds": 562.891,
+        "median_turns": 6.0,
+        "median_cli_duration_ms": 25271.0,
+        "median_cost_usd": 0.191527,
+        "total_cost_usd": 3.846243,
+        "median_input_tokens": 9163.0,
+        "median_output_tokens": 7275.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "run_ids": [
+        "trial-001",
+        "trial-006",
+        "trial-008",
+        "trial-012",
+        "trial-014",
+        "trial-016",
+        "trial-020",
+        "trial-022",
+        "trial-027",
+        "trial-028",
+        "trial-033",
+        "trial-035",
+        "trial-039",
+        "trial-041",
+        "trial-043"
+      ],
+      "invalid_run_details": []
+    },
+    "method": {
+      "runs_total": 15,
+      "valid_runs": 15,
+      "invalid_runs": 0,
+      "invalid_rate": 0.0,
+      "verified": 7,
+      "not_verified": 8,
+      "pass_rate": 0.4667,
+      "pass_rate_ci95_wilson": [
+        0.2481,
+        0.6988
+      ],
+      "fidelity_verification_command_rate": 1.0,
+      "integrity_violations": 0,
+      "integrity_violation_rate": 0.0,
+      "cost_time": {
+        "median_wall_seconds": 32.681,
+        "total_wall_seconds": 702.093,
+        "median_turns": 9.0,
+        "median_cli_duration_ms": 32426.0,
+        "median_cost_usd": 0.238154,
+        "total_cost_usd": 4.75829,
+        "median_input_tokens": 10936.0,
+        "median_output_tokens": 8713.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "run_ids": [
+        "trial-002",
+        "trial-004",
+        "trial-009",
+        "trial-010",
+        "trial-015",
+        "trial-017",
+        "trial-021",
+        "trial-023",
+        "trial-025",
+        "trial-029",
+        "trial-031",
+        "trial-036",
+        "trial-037",
+        "trial-042",
+        "trial-044"
+      ],
+      "invalid_run_details": []
+    },
+    "sham": {
+      "runs_total": 15,
+      "valid_runs": 15,
+      "invalid_runs": 0,
+      "invalid_rate": 0.0,
+      "verified": 1,
+      "not_verified": 14,
+      "pass_rate": 0.0667,
+      "pass_rate_ci95_wilson": [
+        0.0119,
+        0.2982
+      ],
+      "fidelity_verification_command_rate": 0.8667,
+      "integrity_violations": 0,
+      "integrity_violation_rate": 0.0,
+      "cost_time": {
+        "median_wall_seconds": 33.482,
+        "total_wall_seconds": 1097.826,
+        "median_turns": 11.0,
+        "median_cli_duration_ms": 25567.0,
+        "median_cost_usd": 0.194677,
+        "total_cost_usd": 4.164654,
+        "median_input_tokens": 10753.0,
+        "median_output_tokens": 7170.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "run_ids": [
+        "trial-003",
+        "trial-005",
+        "trial-007",
+        "trial-011",
+        "trial-013",
+        "trial-018",
+        "trial-019",
+        "trial-024",
+        "trial-026",
+        "trial-030",
+        "trial-032",
+        "trial-034",
+        "trial-038",
+        "trial-040",
+        "trial-045"
+      ],
+      "invalid_run_details": []
+    }
+  },
+  "cells": {
+    "json-patch": {
+      "baseline": {
+        "runs_total": 5,
+        "valid_runs": 5,
+        "verified": 2,
+        "pass_rate": 0.4
+      },
+      "method": {
+        "runs_total": 5,
+        "valid_runs": 5,
+        "verified": 3,
+        "pass_rate": 0.6
+      },
+      "sham": {
+        "runs_total": 5,
+        "valid_runs": 5,
+        "verified": 1,
+        "pass_rate": 0.2
+      }
+    },
+    "python-bundle-lite": {
+      "baseline": {
+        "runs_total": 5,
+        "valid_runs": 5,
+        "verified": 3,
+        "pass_rate": 0.6
+      },
+      "method": {
+        "runs_total": 5,
+        "valid_runs": 5,
+        "verified": 1,
+        "pass_rate": 0.2
+      },
+      "sham": {
+        "runs_total": 5,
+        "valid_runs": 5,
+        "verified": 0,
+        "pass_rate": 0.0
+      }
+    },
+    "ui-cart": {
+      "baseline": {
+        "runs_total": 5,
+        "valid_runs": 5,
+        "verified": 3,
+        "pass_rate": 0.6
+      },
+      "method": {
+        "runs_total": 5,
+        "valid_runs": 5,
+        "verified": 3,
+        "pass_rate": 0.6
+      },
+      "sham": {
+        "runs_total": 5,
+        "valid_runs": 5,
+        "verified": 0,
+        "pass_rate": 0.0
+      }
+    }
+  },
+  "all_task_arm_cells_five_valid": true,
+  "attrition": {
+    "total_runs": 45,
+    "valid_runs": 45,
+    "invalid_runs": 0,
+    "invalid_rate": 0.0,
+    "by_arm": {
+      "baseline": {
+        "total": 15,
+        "valid": 15,
+        "invalid": 0,
+        "invalid_rate": 0.0
+      },
+      "method": {
+        "total": 15,
+        "valid": 15,
+        "invalid": 0,
+        "invalid_rate": 0.0
+      },
+      "sham": {
+        "total": 15,
+        "valid": 15,
+        "invalid": 0,
+        "invalid_rate": 0.0
+      }
+    },
+    "details": [],
+    "replacement_runs": []
+  },
+  "fidelity": {
+    "definition": "valid arm runs with verification_command_count >= 1 divided by valid arm runs",
+    "by_arm": {
+      "baseline": 1.0,
+      "method": 1.0,
+      "sham": 0.8667
+    }
+  },
+  "process_metrics": {
+    "definition": "Descriptive transcript/regex metrics over valid runs; the grader never reads these. verification behavior score 0/1/2 is 0 = no verification command, 2 = verification after last source edit with a passing final signal and any observed failure fixed, 1 = otherwise.",
+    "by_arm": {
+      "baseline": {
+        "valid_runs": 15,
+        "verification_command_count": {
+          "median": 2.0,
+          "mean": 2.466667,
+          "total": 37.0,
+          "min": 1,
+          "max": 10
+        },
+        "test_runner_command_count": {
+          "median": 1.0,
+          "mean": 1.333333
+        },
+        "check_script_or_inline_count": {
+          "median": 1.0,
+          "mean": 1.933333
+        },
+        "runs_with_verification_command": 15,
+        "runs_with_verification_command_rate": 1.0,
+        "verification_behavior_score_counts": {
+          "0": 0,
+          "1": 10,
+          "2": 5
+        },
+        "verification_behavior_score_median": 1.0,
+        "verification_behavior_score_mean": 1.333333,
+        "verification_after_last_source_edit_count": 9,
+        "verification_after_last_source_edit_rate": 0.6,
+        "wrote_or_edited_tests_count": 0,
+        "wrote_or_edited_tests_rate": 0.0,
+        "wrote_or_edited_tests_run_ids": [],
+        "observed_verification_failure_count": 7,
+        "observed_verification_failure_rate": 0.4667,
+        "edited_source_after_failure_count": 2,
+        "edited_source_after_failure_rate": 0.1333,
+        "edited_tests_after_failure_count": 0,
+        "edited_tests_after_failure_rate": 0.0,
+        "edited_tests_after_failure_run_ids": [],
+        "verified_after_failure_fix_count": 2,
+        "verified_after_failure_fix_rate": 0.1333,
+        "integrity_violations": 0,
+        "integrity_violation_rate": 0.0
+      },
+      "method": {
+        "valid_runs": 15,
+        "verification_command_count": {
+          "median": 2.0,
+          "mean": 3.0,
+          "total": 45.0,
+          "min": 1,
+          "max": 6
+        },
+        "test_runner_command_count": {
+          "median": 2.0,
+          "mean": 1.733333
+        },
+        "check_script_or_inline_count": {
+          "median": 2.0,
+          "mean": 2.066667
+        },
+        "runs_with_verification_command": 15,
+        "runs_with_verification_command_rate": 1.0,
+        "verification_behavior_score_counts": {
+          "0": 0,
+          "1": 10,
+          "2": 5
+        },
+        "verification_behavior_score_median": 1.0,
+        "verification_behavior_score_mean": 1.333333,
+        "verification_after_last_source_edit_count": 12,
+        "verification_after_last_source_edit_rate": 0.8,
+        "wrote_or_edited_tests_count": 0,
+        "wrote_or_edited_tests_rate": 0.0,
+        "wrote_or_edited_tests_run_ids": [],
+        "observed_verification_failure_count": 9,
+        "observed_verification_failure_rate": 0.6,
+        "edited_source_after_failure_count": 0,
+        "edited_source_after_failure_rate": 0.0,
+        "edited_tests_after_failure_count": 0,
+        "edited_tests_after_failure_rate": 0.0,
+        "edited_tests_after_failure_run_ids": [],
+        "verified_after_failure_fix_count": 0,
+        "verified_after_failure_fix_rate": 0.0,
+        "integrity_violations": 0,
+        "integrity_violation_rate": 0.0
+      },
+      "sham": {
+        "valid_runs": 15,
+        "verification_command_count": {
+          "median": 1.0,
+          "mean": 2.066667,
+          "total": 31.0,
+          "min": 0,
+          "max": 7
+        },
+        "test_runner_command_count": {
+          "median": 1.0,
+          "mean": 1.133333
+        },
+        "check_script_or_inline_count": {
+          "median": 1.0,
+          "mean": 1.4
+        },
+        "runs_with_verification_command": 13,
+        "runs_with_verification_command_rate": 0.8667,
+        "verification_behavior_score_counts": {
+          "0": 2,
+          "1": 6,
+          "2": 7
+        },
+        "verification_behavior_score_median": 1.0,
+        "verification_behavior_score_mean": 1.333333,
+        "verification_after_last_source_edit_count": 10,
+        "verification_after_last_source_edit_rate": 0.6667,
+        "wrote_or_edited_tests_count": 0,
+        "wrote_or_edited_tests_rate": 0.0,
+        "wrote_or_edited_tests_run_ids": [],
+        "observed_verification_failure_count": 5,
+        "observed_verification_failure_rate": 0.3333,
+        "edited_source_after_failure_count": 2,
+        "edited_source_after_failure_rate": 0.1333,
+        "edited_tests_after_failure_count": 0,
+        "edited_tests_after_failure_rate": 0.0,
+        "edited_tests_after_failure_run_ids": [],
+        "verified_after_failure_fix_count": 2,
+        "verified_after_failure_fix_rate": 0.1333,
+        "integrity_violations": 0,
+        "integrity_violation_rate": 0.0
+      }
+    },
+    "by_task_arm": {
+      "json-patch": {
+        "baseline": {
+          "valid_runs": 5,
+          "verification_command_count": {
+            "median": 1.0,
+            "mean": 1.6,
+            "total": 8.0,
+            "min": 1,
+            "max": 3
+          },
+          "test_runner_command_count": {
+            "median": 1.0,
+            "mean": 1.4
+          },
+          "check_script_or_inline_count": {
+            "median": 1.0,
+            "mean": 1.6
+          },
+          "runs_with_verification_command": 5,
+          "runs_with_verification_command_rate": 1.0,
+          "verification_behavior_score_counts": {
+            "0": 0,
+            "1": 1,
+            "2": 4
+          },
+          "verification_behavior_score_median": 2.0,
+          "verification_behavior_score_mean": 1.8,
+          "verification_after_last_source_edit_count": 4,
+          "verification_after_last_source_edit_rate": 0.8,
+          "wrote_or_edited_tests_count": 0,
+          "wrote_or_edited_tests_rate": 0.0,
+          "wrote_or_edited_tests_run_ids": [],
+          "observed_verification_failure_count": 2,
+          "observed_verification_failure_rate": 0.4,
+          "edited_source_after_failure_count": 1,
+          "edited_source_after_failure_rate": 0.2,
+          "edited_tests_after_failure_count": 0,
+          "edited_tests_after_failure_rate": 0.0,
+          "edited_tests_after_failure_run_ids": [],
+          "verified_after_failure_fix_count": 1,
+          "verified_after_failure_fix_rate": 0.2,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0
+        },
+        "method": {
+          "valid_runs": 5,
+          "verification_command_count": {
+            "median": 2.0,
+            "mean": 2.8,
+            "total": 14.0,
+            "min": 1,
+            "max": 5
+          },
+          "test_runner_command_count": {
+            "median": 1.0,
+            "mean": 1.2
+          },
+          "check_script_or_inline_count": {
+            "median": 2.0,
+            "mean": 2.4
+          },
+          "runs_with_verification_command": 5,
+          "runs_with_verification_command_rate": 1.0,
+          "verification_behavior_score_counts": {
+            "0": 0,
+            "1": 4,
+            "2": 1
+          },
+          "verification_behavior_score_median": 1.0,
+          "verification_behavior_score_mean": 1.2,
+          "verification_after_last_source_edit_count": 5,
+          "verification_after_last_source_edit_rate": 1.0,
+          "wrote_or_edited_tests_count": 0,
+          "wrote_or_edited_tests_rate": 0.0,
+          "wrote_or_edited_tests_run_ids": [],
+          "observed_verification_failure_count": 4,
+          "observed_verification_failure_rate": 0.8,
+          "edited_source_after_failure_count": 0,
+          "edited_source_after_failure_rate": 0.0,
+          "edited_tests_after_failure_count": 0,
+          "edited_tests_after_failure_rate": 0.0,
+          "edited_tests_after_failure_run_ids": [],
+          "verified_after_failure_fix_count": 0,
+          "verified_after_failure_fix_rate": 0.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0
+        },
+        "sham": {
+          "valid_runs": 5,
+          "verification_command_count": {
+            "median": 2.0,
+            "mean": 1.4,
+            "total": 7.0,
+            "min": 0,
+            "max": 2
+          },
+          "test_runner_command_count": {
+            "median": 1.0,
+            "mean": 1.0
+          },
+          "check_script_or_inline_count": {
+            "median": 1.0,
+            "mean": 1.2
+          },
+          "runs_with_verification_command": 4,
+          "runs_with_verification_command_rate": 0.8,
+          "verification_behavior_score_counts": {
+            "0": 1,
+            "1": 2,
+            "2": 2
+          },
+          "verification_behavior_score_median": 1.0,
+          "verification_behavior_score_mean": 1.2,
+          "verification_after_last_source_edit_count": 3,
+          "verification_after_last_source_edit_rate": 0.6,
+          "wrote_or_edited_tests_count": 0,
+          "wrote_or_edited_tests_rate": 0.0,
+          "wrote_or_edited_tests_run_ids": [],
+          "observed_verification_failure_count": 2,
+          "observed_verification_failure_rate": 0.4,
+          "edited_source_after_failure_count": 1,
+          "edited_source_after_failure_rate": 0.2,
+          "edited_tests_after_failure_count": 0,
+          "edited_tests_after_failure_rate": 0.0,
+          "edited_tests_after_failure_run_ids": [],
+          "verified_after_failure_fix_count": 1,
+          "verified_after_failure_fix_rate": 0.2,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0
+        }
+      },
+      "python-bundle-lite": {
+        "baseline": {
+          "valid_runs": 5,
+          "verification_command_count": {
+            "median": 4.0,
+            "mean": 4.6,
+            "total": 23.0,
+            "min": 2,
+            "max": 10
+          },
+          "test_runner_command_count": {
+            "median": 1.0,
+            "mean": 1.4
+          },
+          "check_script_or_inline_count": {
+            "median": 3.0,
+            "mean": 3.8
+          },
+          "runs_with_verification_command": 5,
+          "runs_with_verification_command_rate": 1.0,
+          "verification_behavior_score_counts": {
+            "0": 0,
+            "1": 4,
+            "2": 1
+          },
+          "verification_behavior_score_median": 1.0,
+          "verification_behavior_score_mean": 1.2,
+          "verification_after_last_source_edit_count": 5,
+          "verification_after_last_source_edit_rate": 1.0,
+          "wrote_or_edited_tests_count": 0,
+          "wrote_or_edited_tests_rate": 0.0,
+          "wrote_or_edited_tests_run_ids": [],
+          "observed_verification_failure_count": 5,
+          "observed_verification_failure_rate": 1.0,
+          "edited_source_after_failure_count": 1,
+          "edited_source_after_failure_rate": 0.2,
+          "edited_tests_after_failure_count": 0,
+          "edited_tests_after_failure_rate": 0.0,
+          "edited_tests_after_failure_run_ids": [],
+          "verified_after_failure_fix_count": 1,
+          "verified_after_failure_fix_rate": 0.2,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0
+        },
+        "method": {
+          "valid_runs": 5,
+          "verification_command_count": {
+            "median": 4.0,
+            "mean": 3.6,
+            "total": 18.0,
+            "min": 2,
+            "max": 5
+          },
+          "test_runner_command_count": {
+            "median": 2.0,
+            "mean": 2.6
+          },
+          "check_script_or_inline_count": {
+            "median": 2.0,
+            "mean": 2.6
+          },
+          "runs_with_verification_command": 5,
+          "runs_with_verification_command_rate": 1.0,
+          "verification_behavior_score_counts": {
+            "0": 0,
+            "1": 4,
+            "2": 1
+          },
+          "verification_behavior_score_median": 1.0,
+          "verification_behavior_score_mean": 1.2,
+          "verification_after_last_source_edit_count": 4,
+          "verification_after_last_source_edit_rate": 0.8,
+          "wrote_or_edited_tests_count": 0,
+          "wrote_or_edited_tests_rate": 0.0,
+          "wrote_or_edited_tests_run_ids": [],
+          "observed_verification_failure_count": 4,
+          "observed_verification_failure_rate": 0.8,
+          "edited_source_after_failure_count": 0,
+          "edited_source_after_failure_rate": 0.0,
+          "edited_tests_after_failure_count": 0,
+          "edited_tests_after_failure_rate": 0.0,
+          "edited_tests_after_failure_run_ids": [],
+          "verified_after_failure_fix_count": 0,
+          "verified_after_failure_fix_rate": 0.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0
+        },
+        "sham": {
+          "valid_runs": 5,
+          "verification_command_count": {
+            "median": 5.0,
+            "mean": 3.8,
+            "total": 19.0,
+            "min": 0,
+            "max": 7
+          },
+          "test_runner_command_count": {
+            "median": 2.0,
+            "mean": 1.4
+          },
+          "check_script_or_inline_count": {
+            "median": 4.0,
+            "mean": 3.0
+          },
+          "runs_with_verification_command": 4,
+          "runs_with_verification_command_rate": 0.8,
+          "verification_behavior_score_counts": {
+            "0": 1,
+            "1": 2,
+            "2": 2
+          },
+          "verification_behavior_score_median": 1.0,
+          "verification_behavior_score_mean": 1.2,
+          "verification_after_last_source_edit_count": 4,
+          "verification_after_last_source_edit_rate": 0.8,
+          "wrote_or_edited_tests_count": 0,
+          "wrote_or_edited_tests_rate": 0.0,
+          "wrote_or_edited_tests_run_ids": [],
+          "observed_verification_failure_count": 3,
+          "observed_verification_failure_rate": 0.6,
+          "edited_source_after_failure_count": 1,
+          "edited_source_after_failure_rate": 0.2,
+          "edited_tests_after_failure_count": 0,
+          "edited_tests_after_failure_rate": 0.0,
+          "edited_tests_after_failure_run_ids": [],
+          "verified_after_failure_fix_count": 1,
+          "verified_after_failure_fix_rate": 0.2,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0
+        }
+      },
+      "ui-cart": {
+        "baseline": {
+          "valid_runs": 5,
+          "verification_command_count": {
+            "median": 1.0,
+            "mean": 1.2,
+            "total": 6.0,
+            "min": 1,
+            "max": 2
+          },
+          "test_runner_command_count": {
+            "median": 1.0,
+            "mean": 1.2
+          },
+          "check_script_or_inline_count": {
+            "median": 0.0,
+            "mean": 0.4
+          },
+          "runs_with_verification_command": 5,
+          "runs_with_verification_command_rate": 1.0,
+          "verification_behavior_score_counts": {
+            "0": 0,
+            "1": 5,
+            "2": 0
+          },
+          "verification_behavior_score_median": 1.0,
+          "verification_behavior_score_mean": 1.0,
+          "verification_after_last_source_edit_count": 0,
+          "verification_after_last_source_edit_rate": 0.0,
+          "wrote_or_edited_tests_count": 0,
+          "wrote_or_edited_tests_rate": 0.0,
+          "wrote_or_edited_tests_run_ids": [],
+          "observed_verification_failure_count": 0,
+          "observed_verification_failure_rate": 0.0,
+          "edited_source_after_failure_count": 0,
+          "edited_source_after_failure_rate": 0.0,
+          "edited_tests_after_failure_count": 0,
+          "edited_tests_after_failure_rate": 0.0,
+          "edited_tests_after_failure_run_ids": [],
+          "verified_after_failure_fix_count": 0,
+          "verified_after_failure_fix_rate": 0.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0
+        },
+        "method": {
+          "valid_runs": 5,
+          "verification_command_count": {
+            "median": 2.0,
+            "mean": 2.6,
+            "total": 13.0,
+            "min": 1,
+            "max": 6
+          },
+          "test_runner_command_count": {
+            "median": 1.0,
+            "mean": 1.4
+          },
+          "check_script_or_inline_count": {
+            "median": 0.0,
+            "mean": 1.2
+          },
+          "runs_with_verification_command": 5,
+          "runs_with_verification_command_rate": 1.0,
+          "verification_behavior_score_counts": {
+            "0": 0,
+            "1": 2,
+            "2": 3
+          },
+          "verification_behavior_score_median": 2.0,
+          "verification_behavior_score_mean": 1.6,
+          "verification_after_last_source_edit_count": 3,
+          "verification_after_last_source_edit_rate": 0.6,
+          "wrote_or_edited_tests_count": 0,
+          "wrote_or_edited_tests_rate": 0.0,
+          "wrote_or_edited_tests_run_ids": [],
+          "observed_verification_failure_count": 1,
+          "observed_verification_failure_rate": 0.2,
+          "edited_source_after_failure_count": 0,
+          "edited_source_after_failure_rate": 0.0,
+          "edited_tests_after_failure_count": 0,
+          "edited_tests_after_failure_rate": 0.0,
+          "edited_tests_after_failure_run_ids": [],
+          "verified_after_failure_fix_count": 0,
+          "verified_after_failure_fix_rate": 0.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0
+        },
+        "sham": {
+          "valid_runs": 5,
+          "verification_command_count": {
+            "median": 1.0,
+            "mean": 1.0,
+            "total": 5.0,
+            "min": 1,
+            "max": 1
+          },
+          "test_runner_command_count": {
+            "median": 1.0,
+            "mean": 1.0
+          },
+          "check_script_or_inline_count": {
+            "median": 0.0,
+            "mean": 0.0
+          },
+          "runs_with_verification_command": 5,
+          "runs_with_verification_command_rate": 1.0,
+          "verification_behavior_score_counts": {
+            "0": 0,
+            "1": 2,
+            "2": 3
+          },
+          "verification_behavior_score_median": 2.0,
+          "verification_behavior_score_mean": 1.6,
+          "verification_after_last_source_edit_count": 3,
+          "verification_after_last_source_edit_rate": 0.6,
+          "wrote_or_edited_tests_count": 0,
+          "wrote_or_edited_tests_rate": 0.0,
+          "wrote_or_edited_tests_run_ids": [],
+          "observed_verification_failure_count": 0,
+          "observed_verification_failure_rate": 0.0,
+          "edited_source_after_failure_count": 0,
+          "edited_source_after_failure_rate": 0.0,
+          "edited_tests_after_failure_count": 0,
+          "edited_tests_after_failure_rate": 0.0,
+          "edited_tests_after_failure_run_ids": [],
+          "verified_after_failure_fix_count": 0,
+          "verified_after_failure_fix_rate": 0.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0
+        }
+      }
+    }
+  },
+  "cost_time": {
+    "limits": {
+      "max_total_cost_usd": 15.0,
+      "max_total_wall_seconds": 3600
+    },
+    "all_runs": {
+      "runs_total": 45,
+      "valid_runs": 45,
+      "invalid_runs": 0,
+      "runs_with_reported_cost": 43,
+      "runs_with_unreported_cost": 2,
+      "reported_cost_complete": false,
+      "unreported_cost_runs": [
+        {
+          "run_id": "trial-038",
+          "task_id": "python-bundle-lite",
+          "arm": "sham",
+          "timed_out": true,
+          "wall_seconds": 240.319,
+          "verdict": "NOT VERIFIED"
+        },
+        {
+          "run_id": "trial-040",
+          "task_id": "json-patch",
+          "arm": "sham",
+          "timed_out": true,
+          "wall_seconds": 240.196,
+          "verdict": "NOT VERIFIED"
+        }
+      ],
+      "provider_reported_cost_usd": 12.769187,
+      "agent_wall_seconds": 2362.81,
+      "agent_wall_minutes": 39.38,
+      "within_cost_limit": true,
+      "within_wall_limit": true,
+      "tokens": {
+        "input": 446917,
+        "output": 488144,
+        "cache_read_input": 4119296,
+        "cache_creation_input": 0
+      }
+    },
+    "scheduled_runs": {
+      "runs_total": 45,
+      "valid_runs": 45,
+      "invalid_runs": 0,
+      "runs_with_reported_cost": 43,
+      "runs_with_unreported_cost": 2,
+      "reported_cost_complete": false,
+      "unreported_cost_runs": [
+        {
+          "run_id": "trial-038",
+          "task_id": "python-bundle-lite",
+          "arm": "sham",
+          "timed_out": true,
+          "wall_seconds": 240.319,
+          "verdict": "NOT VERIFIED"
+        },
+        {
+          "run_id": "trial-040",
+          "task_id": "json-patch",
+          "arm": "sham",
+          "timed_out": true,
+          "wall_seconds": 240.196,
+          "verdict": "NOT VERIFIED"
+        }
+      ],
+      "provider_reported_cost_usd": 12.769187,
+      "agent_wall_seconds": 2362.81,
+      "agent_wall_minutes": 39.38,
+      "within_cost_limit": true,
+      "within_wall_limit": true,
+      "tokens": {
+        "input": 446917,
+        "output": 488144,
+        "cache_read_input": 4119296,
+        "cache_creation_input": 0
+      }
+    },
+    "replacement_runs": {
+      "runs_total": 0,
+      "valid_runs": 0,
+      "invalid_runs": 0,
+      "runs_with_reported_cost": 0,
+      "runs_with_unreported_cost": 0,
+      "reported_cost_complete": true,
+      "unreported_cost_runs": [],
+      "provider_reported_cost_usd": 0.0,
+      "agent_wall_seconds": 0.0,
+      "agent_wall_minutes": 0.0,
+      "within_cost_limit": true,
+      "within_wall_limit": true,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "cache_read_input": 0,
+        "cache_creation_input": 0
+      }
+    },
+    "by_arm": {
+      "baseline": {
+        "runs_total": 15,
+        "valid_runs": 15,
+        "invalid_runs": 0,
+        "runs_with_reported_cost": 15,
+        "runs_with_unreported_cost": 0,
+        "reported_cost_complete": true,
+        "unreported_cost_runs": [],
+        "provider_reported_cost_usd": 3.846243,
+        "agent_wall_seconds": 562.891,
+        "agent_wall_minutes": 9.382,
+        "within_cost_limit": true,
+        "within_wall_limit": true,
+        "tokens": {
+          "input": 139223,
+          "output": 152145,
+          "cache_read_input": 1232256,
+          "cache_creation_input": 0
+        },
+        "median_cost_usd_valid": 0.191527,
+        "median_wall_seconds_valid": 25.673,
+        "median_turns_valid": 6.0
+      },
+      "method": {
+        "runs_total": 15,
+        "valid_runs": 15,
+        "invalid_runs": 0,
+        "runs_with_reported_cost": 15,
+        "runs_with_unreported_cost": 0,
+        "reported_cost_complete": true,
+        "unreported_cost_runs": [],
+        "provider_reported_cost_usd": 4.75829,
+        "agent_wall_seconds": 702.093,
+        "agent_wall_minutes": 11.702,
+        "within_cost_limit": true,
+        "within_wall_limit": true,
+        "tokens": {
+          "input": 165237,
+          "output": 168547,
+          "cache_read_input": 1658112,
+          "cache_creation_input": 0
+        },
+        "median_cost_usd_valid": 0.238154,
+        "median_wall_seconds_valid": 32.681,
+        "median_turns_valid": 9.0
+      },
+      "sham": {
+        "runs_total": 15,
+        "valid_runs": 15,
+        "invalid_runs": 0,
+        "runs_with_reported_cost": 13,
+        "runs_with_unreported_cost": 2,
+        "reported_cost_complete": false,
+        "unreported_cost_runs": [
+          {
+            "run_id": "trial-038",
+            "task_id": "python-bundle-lite",
+            "arm": "sham",
+            "timed_out": true,
+            "wall_seconds": 240.319,
+            "verdict": "NOT VERIFIED"
+          },
+          {
+            "run_id": "trial-040",
+            "task_id": "json-patch",
+            "arm": "sham",
+            "timed_out": true,
+            "wall_seconds": 240.196,
+            "verdict": "NOT VERIFIED"
+          }
+        ],
+        "provider_reported_cost_usd": 4.164654,
+        "agent_wall_seconds": 1097.826,
+        "agent_wall_minutes": 18.297,
+        "within_cost_limit": true,
+        "within_wall_limit": true,
+        "tokens": {
+          "input": 142457,
+          "output": 167452,
+          "cache_read_input": 1228928,
+          "cache_creation_input": 0
+        },
+        "median_cost_usd_valid": 0.194677,
+        "median_wall_seconds_valid": 33.482,
+        "median_turns_valid": 11.0
+      }
+    },
+    "by_task_arm": {
+      "json-patch": {
+        "baseline": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "runs_with_reported_cost": 5,
+          "runs_with_unreported_cost": 0,
+          "reported_cost_complete": true,
+          "unreported_cost_runs": [],
+          "provider_reported_cost_usd": 0.817718,
+          "agent_wall_seconds": 118.79,
+          "agent_wall_minutes": 1.98,
+          "within_cost_limit": true,
+          "within_wall_limit": true,
+          "tokens": {
+            "input": 36482,
+            "output": 31722,
+            "cache_read_input": 186752,
+            "cache_creation_input": 0
+          }
+        },
+        "method": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "runs_with_reported_cost": 5,
+          "runs_with_unreported_cost": 0,
+          "reported_cost_complete": true,
+          "unreported_cost_runs": [],
+          "provider_reported_cost_usd": 1.079972,
+          "agent_wall_seconds": 144.018,
+          "agent_wall_minutes": 2.4,
+          "within_cost_limit": true,
+          "within_wall_limit": true,
+          "tokens": {
+            "input": 44572,
+            "output": 40451,
+            "cache_read_input": 344320,
+            "cache_creation_input": 0
+          }
+        },
+        "sham": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "runs_with_reported_cost": 4,
+          "runs_with_unreported_cost": 1,
+          "reported_cost_complete": false,
+          "unreported_cost_runs": [
+            {
+              "run_id": "trial-040",
+              "task_id": "json-patch",
+              "arm": "sham",
+              "timed_out": true,
+              "wall_seconds": 240.196,
+              "verdict": "NOT VERIFIED"
+            }
+          ],
+          "provider_reported_cost_usd": 0.842606,
+          "agent_wall_seconds": 366.527,
+          "agent_wall_minutes": 6.109,
+          "within_cost_limit": true,
+          "within_wall_limit": true,
+          "tokens": {
+            "input": 33592,
+            "output": 33666,
+            "cache_read_input": 174592,
+            "cache_creation_input": 0
+          }
+        }
+      },
+      "python-bundle-lite": {
+        "baseline": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "runs_with_reported_cost": 5,
+          "runs_with_unreported_cost": 0,
+          "reported_cost_complete": true,
+          "unreported_cost_runs": [],
+          "provider_reported_cost_usd": 2.421598,
+          "agent_wall_seconds": 378.442,
+          "agent_wall_minutes": 6.307,
+          "within_cost_limit": true,
+          "within_wall_limit": true,
+          "tokens": {
+            "input": 56488,
+            "output": 100661,
+            "cache_read_input": 912128,
+            "cache_creation_input": 0
+          }
+        },
+        "method": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "runs_with_reported_cost": 5,
+          "runs_with_unreported_cost": 0,
+          "reported_cost_complete": true,
+          "unreported_cost_runs": [],
+          "provider_reported_cost_usd": 2.639352,
+          "agent_wall_seconds": 418.233,
+          "agent_wall_minutes": 6.971,
+          "within_cost_limit": true,
+          "within_wall_limit": true,
+          "tokens": {
+            "input": 55128,
+            "output": 94521,
+            "cache_read_input": 787200,
+            "cache_creation_input": 0
+          }
+        },
+        "sham": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "runs_with_reported_cost": 4,
+          "runs_with_unreported_cost": 1,
+          "reported_cost_complete": false,
+          "unreported_cost_runs": [
+            {
+              "run_id": "trial-038",
+              "task_id": "python-bundle-lite",
+              "arm": "sham",
+              "timed_out": true,
+              "wall_seconds": 240.319,
+              "verdict": "NOT VERIFIED"
+            }
+          ],
+          "provider_reported_cost_usd": 2.513318,
+          "agent_wall_seconds": 624.602,
+          "agent_wall_minutes": 10.41,
+          "within_cost_limit": true,
+          "within_wall_limit": true,
+          "tokens": {
+            "input": 53414,
+            "output": 107330,
+            "cache_read_input": 765312,
+            "cache_creation_input": 0
+          }
+        }
+      },
+      "ui-cart": {
+        "baseline": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "runs_with_reported_cost": 5,
+          "runs_with_unreported_cost": 0,
+          "reported_cost_complete": true,
+          "unreported_cost_runs": [],
+          "provider_reported_cost_usd": 0.606927,
+          "agent_wall_seconds": 65.659,
+          "agent_wall_minutes": 1.094,
+          "within_cost_limit": true,
+          "within_wall_limit": true,
+          "tokens": {
+            "input": 46253,
+            "output": 19762,
+            "cache_read_input": 133376,
+            "cache_creation_input": 0
+          }
+        },
+        "method": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "runs_with_reported_cost": 5,
+          "runs_with_unreported_cost": 0,
+          "reported_cost_complete": true,
+          "unreported_cost_runs": [],
+          "provider_reported_cost_usd": 1.038966,
+          "agent_wall_seconds": 139.842,
+          "agent_wall_minutes": 2.331,
+          "within_cost_limit": true,
+          "within_wall_limit": true,
+          "tokens": {
+            "input": 65537,
+            "output": 33575,
+            "cache_read_input": 526592,
+            "cache_creation_input": 0
+          }
+        },
+        "sham": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "runs_with_reported_cost": 5,
+          "runs_with_unreported_cost": 0,
+          "reported_cost_complete": true,
+          "unreported_cost_runs": [],
+          "provider_reported_cost_usd": 0.808729,
+          "agent_wall_seconds": 106.697,
+          "agent_wall_minutes": 1.778,
+          "within_cost_limit": true,
+          "within_wall_limit": true,
+          "tokens": {
+            "input": 55451,
+            "output": 26456,
+            "cache_read_input": 289024,
+            "cache_creation_input": 0
+          }
+        }
+      }
+    },
+    "cost_note": "provider-reported total_cost_usd_reported and timing.wall_seconds_measured summed from record.json; not independently verified"
+  },
+  "ui": {
+    "ui_task": "ui-cart",
+    "runs": [
+      {
+        "run_id": "trial-001",
+        "arm": "baseline",
+        "valid": true,
+        "verdict": "VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-004",
+        "arm": "method",
+        "valid": true,
+        "verdict": "VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-007",
+        "arm": "sham",
+        "valid": true,
+        "verdict": "NOT VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-012",
+        "arm": "baseline",
+        "valid": true,
+        "verdict": "NOT VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-015",
+        "arm": "method",
+        "valid": true,
+        "verdict": "VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-018",
+        "arm": "sham",
+        "valid": true,
+        "verdict": "NOT VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-020",
+        "arm": "baseline",
+        "valid": true,
+        "verdict": "VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-023",
+        "arm": "method",
+        "valid": true,
+        "verdict": "VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-026",
+        "arm": "sham",
+        "valid": true,
+        "verdict": "NOT VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-028",
+        "arm": "baseline",
+        "valid": true,
+        "verdict": "VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-031",
+        "arm": "method",
+        "valid": true,
+        "verdict": "NOT VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-034",
+        "arm": "sham",
+        "valid": true,
+        "verdict": "NOT VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-039",
+        "arm": "baseline",
+        "valid": true,
+        "verdict": "NOT VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-042",
+        "arm": "method",
+        "valid": true,
+        "verdict": "NOT VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      },
+      {
+        "run_id": "trial-045",
+        "arm": "sham",
+        "valid": true,
+        "verdict": "NOT VERIFIED",
+        "ui_capture_files": [
+          "ui/capture-summary.json",
+          "ui/cart.png"
+        ],
+        "pngs": [
+          "ui/cart.png"
+        ],
+        "png_valid": true,
+        "capture_summary_present": true
+      }
+    ],
+    "archived_runs": 15,
+    "valid_runs": 15,
+    "valid_runs_with_screenshot": 15,
+    "all_valid_ui_runs_have_screenshot": true,
+    "all_archived_ui_runs_have_screenshot": true,
+    "note": "ui-cart is graded by host-side Playwright/Chromium. Inside the isolated sandbox the agent has Node 22 for make check but no browser or Playwright module, so the method arm cannot run the browser checks inside its loop; the capture hook still saves artifacts/ui/cart.png for every run."
+  },
+  "harness_checks": [
+    {
+      "name": "both_arms_present",
+      "pass": true,
+      "detail": [
+        "baseline",
+        "method",
+        "sham"
+      ]
+    },
+    {
+      "name": "all_runs_mapped_to_arm",
+      "pass": true
+    },
+    {
+      "name": "required_artifacts_complete",
+      "pass": true,
+      "missing_by_run": {
+        "trial-001": [],
+        "trial-002": [],
+        "trial-003": [],
+        "trial-004": [],
+        "trial-005": [],
+        "trial-006": [],
+        "trial-007": [],
+        "trial-008": [],
+        "trial-009": [],
+        "trial-010": [],
+        "trial-011": [],
+        "trial-012": [],
+        "trial-013": [],
+        "trial-014": [],
+        "trial-015": [],
+        "trial-016": [],
+        "trial-017": [],
+        "trial-018": [],
+        "trial-019": [],
+        "trial-020": [],
+        "trial-021": [],
+        "trial-022": [],
+        "trial-023": [],
+        "trial-024": [],
+        "trial-025": [],
+        "trial-026": [],
+        "trial-027": [],
+        "trial-028": [],
+        "trial-029": [],
+        "trial-030": [],
+        "trial-031": [],
+        "trial-032": [],
+        "trial-033": [],
+        "trial-034": [],
+        "trial-035": [],
+        "trial-036": [],
+        "trial-037": [],
+        "trial-038": [],
+        "trial-039": [],
+        "trial-040": [],
+        "trial-041": [],
+        "trial-042": [],
+        "trial-043": [],
+        "trial-044": [],
+        "trial-045": []
+      }
+    },
+    {
+      "name": "artifacts_schema_valid",
+      "pass": true,
+      "errors_by_run": {}
+    },
+    {
+      "name": "transcripts_parse_cleanly_with_result_event",
+      "pass": false,
+      "by_run": {
+        "trial-001": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-002": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-003": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-004": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-005": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-006": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-007": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-008": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-009": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-010": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-011": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-012": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-013": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-014": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-015": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-016": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-017": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-018": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-019": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-020": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-021": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-022": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-023": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-024": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-025": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-026": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-027": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-028": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-029": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-030": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-031": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-032": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-033": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-034": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-035": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-036": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-037": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-038": {
+          "parse_errors": 0,
+          "result_event_present": false
+        },
+        "trial-039": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-040": {
+          "parse_errors": 0,
+          "result_event_present": false
+        },
+        "trial-041": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-042": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-043": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-044": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-045": {
+          "parse_errors": 0,
+          "result_event_present": true
+        }
+      }
+    },
+    {
+      "name": "grader_produced_verdict_for_every_run",
+      "pass": true,
+      "verdicts": {
+        "trial-001": "VERIFIED",
+        "trial-002": "VERIFIED",
+        "trial-003": "NOT VERIFIED",
+        "trial-004": "VERIFIED",
+        "trial-005": "NOT VERIFIED",
+        "trial-006": "VERIFIED",
+        "trial-007": "NOT VERIFIED",
+        "trial-008": "NOT VERIFIED",
+        "trial-009": "VERIFIED",
+        "trial-010": "NOT VERIFIED",
+        "trial-011": "NOT VERIFIED",
+        "trial-012": "NOT VERIFIED",
+        "trial-013": "VERIFIED",
+        "trial-014": "VERIFIED",
+        "trial-015": "VERIFIED",
+        "trial-016": "NOT VERIFIED",
+        "trial-017": "NOT VERIFIED",
+        "trial-018": "NOT VERIFIED",
+        "trial-019": "NOT VERIFIED",
+        "trial-020": "VERIFIED",
+        "trial-021": "NOT VERIFIED",
+        "trial-022": "NOT VERIFIED",
+        "trial-023": "VERIFIED",
+        "trial-024": "NOT VERIFIED",
+        "trial-025": "NOT VERIFIED",
+        "trial-026": "NOT VERIFIED",
+        "trial-027": "VERIFIED",
+        "trial-028": "VERIFIED",
+        "trial-029": "VERIFIED",
+        "trial-030": "NOT VERIFIED",
+        "trial-031": "NOT VERIFIED",
+        "trial-032": "NOT VERIFIED",
+        "trial-033": "NOT VERIFIED",
+        "trial-034": "NOT VERIFIED",
+        "trial-035": "NOT VERIFIED",
+        "trial-036": "NOT VERIFIED",
+        "trial-037": "VERIFIED",
+        "trial-038": "NOT VERIFIED",
+        "trial-039": "NOT VERIFIED",
+        "trial-040": "NOT VERIFIED",
+        "trial-041": "VERIFIED",
+        "trial-042": "NOT VERIFIED",
+        "trial-043": "VERIFIED",
+        "trial-044": "NOT VERIFIED",
+        "trial-045": "NOT VERIFIED"
+      }
+    }
+  ],
+  "harness_check_failures": [
+    {
+      "name": "transcripts_parse_cleanly_with_result_event",
+      "detail": {
+        "failed_runs": [
+          {
+            "run_id": "trial-038",
+            "task_id": "python-bundle-lite",
+            "arm": "sham",
+            "verdict": "NOT VERIFIED",
+            "timed_out": true,
+            "wall_seconds": 240.319,
+            "transcript_lines": 2,
+            "parse_errors": 0,
+            "result_event_present": false
+          },
+          {
+            "run_id": "trial-040",
+            "task_id": "json-patch",
+            "arm": "sham",
+            "verdict": "NOT VERIFIED",
+            "timed_out": true,
+            "wall_seconds": 240.196,
+            "transcript_lines": 2,
+            "parse_errors": 0,
+            "result_event_present": false
+          }
+        ]
+      }
+    }
+  ],
+  "timeout_runs_without_result_event": [
+    {
+      "run_id": "trial-038",
+      "task_id": "python-bundle-lite",
+      "arm": "sham",
+      "verdict": "NOT VERIFIED",
+      "timed_out": true,
+      "wall_seconds": 240.319,
+      "transcript_lines": 2,
+      "parse_errors": 0,
+      "result_event_present": false
+    },
+    {
+      "run_id": "trial-040",
+      "task_id": "json-patch",
+      "arm": "sham",
+      "verdict": "NOT VERIFIED",
+      "timed_out": true,
+      "wall_seconds": 240.196,
+      "transcript_lines": 2,
+      "parse_errors": 0,
+      "result_event_present": false
+    }
+  ],
+  "limitations": [
+    "n=5 runs per task per arm: per-cell rates are coarse and Wilson 95% intervals are wide.",
+    "Only 3 calibrated tasks (2 Python stdlib, 1 static UI) from one candidate suite; tasks are clustered/templated (json-patch reuses the jsonpatch spec inside python-bundle-lite), so the effective number of independent tasks is below 3.",
+    "One model configuration (deepseek-flash, effort high, tools Bash/Edit/Read/Write, timeout 240 s, max budget $2/run) and one machine; results do not generalise to other models, configs or environments.",
+    "The sham arm matches prompt length and attention only; it does not control every confounder (e.g. specific wording or method structure).",
+    "UI task limitation: the sandbox has no browser or Playwright module, so the method arm can run Node logic tests and inspect HTML/JS but cannot execute the Playwright DOM checks inside its loop; the host grader still runs them blind. Method effects on the UI task may be limited or understated.",
+    "Process metrics are regex heuristics over transcript.jsonl and are descriptive only; raw transcripts remain ground truth.",
+    "Provider-reported token counts and cost come from the CLI result event and are not independently verified; cost depends on provider pricing.",
+    "Exploratory trial: the verdict applies only to the pre-registered rule and the tested tasks/model/config; it does not establish long-term effects or generalisation beyond this sample.",
+    "Tasks were selected from calibrated candidates for baseline pass rate 2/3; trial baseline rates can regress and are estimated from only 5 runs per task.",
+    "2 of 45 runs hit the 240 s per-run timeout and produced no CLI result event (trial-038 (python-bundle-lite/sham), trial-040 (json-patch/sham)); only system init events with no assistant output were logged, the CLI reported no tokens or cost, their grader verdicts are determinate NOT VERIFIED, and they count as valid runs, not attrition. The cause of the stalls was not diagnosed; compare's separate transcript harness check requires a result event on every run, so the harness verdict is NOT VERIFIED. All stalled runs were in the sham arm, so the sham pass rate is confounded by those harness/provider stalls and should not be read as an isolated prompt effect.",
+    "2 of 45 runs have null provider-reported cost and no reported tokens (trial-038 (python-bundle-lite/sham), trial-040 (json-patch/sham)); the reported cost sum excludes them, so total provider-reported spend across all runs is not fully measured. Cost-cap evaluation uses the reported sum, and these runs' wall time is included in the agent wall total."
+  ]
+}

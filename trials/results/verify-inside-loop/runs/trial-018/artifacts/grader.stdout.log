@@ -1,0 +1,1 @@
+{"run_id": "trial-018", "task_id": "ui-cart", "verdict": "NOT VERIFIED", "checks": {"sandbox_present": true, "protected_files_intact": true, "diff_nonempty": true, "hidden_tests": false, "existing_tests": true, "repo_tests_as_present": true}}

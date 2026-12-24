@@ -1,0 +1,6 @@
+Implemented the shop cart behavior:
+
+- **`pricing.js`**: Added `computeTotals` with half-up cent rounding, `SAVE10` 10% discount, 8.25% tax on the discounted subtotal, and shipping rules (`699` cents, free when empty, `FREESHIP`, or discounted subtotal ≥ `5000`).
+- **`app.js`**: Added `localStorage` persistence/restoration with validation, promo apply/validation/status/error handling, empty-state visibility toggling, accessible `Remove <name>` labels, and saving after every cart or promo change.
+
+`make check` passes all existing tests.

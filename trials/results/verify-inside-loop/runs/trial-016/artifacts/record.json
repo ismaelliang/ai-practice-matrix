@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "run_id": "trial-016",
+  "task_id": "json-patch",
+  "created_at_utc": "2026-12-24T10:54:43.528918+00:00",
+  "seed_commit": "66d887f051bf31ca099554a1e9cdc3c626f4e92a",
+  "seed_tree_sha256": "f23c6204330ab28d89749c50b49185ab303ea22865ffe3c864d318ee850b6fda",
+  "prompt": {
+    "path": "prompt.txt",
+    "chars": 3271,
+    "sha256": "e9740cd5265734555582b7eba8b08df9a8b5785e69407f6212cfa797d66a2099",
+    "base_template": {
+      "path": "trials/harness/prompts/base_task.txt",
+      "sha256": "e9bb3b9361109c3e274168ab020649c7d58d783e6b7996159188c04afeb691df"
+    },
+    "task_prompt": {
+      "path": "task.md",
+      "sha256": "4d9621fb579aa2b9163ed50963915710da067fd411954fae63e4ececf1af9c70"
+    },
+    "addendum": {
+      "kind": "none"
+    }
+  },
+  "config": {
+    "runner": "claude-code-cli-headless",
+    "claude_bin": "/home/lyc/.nvm/versions/node/v22.24.0/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+    "claude_version": "2.1.351 (Claude Code)",
+    "model_requested": "deepseek-flash",
+    "model_reported_init": "deepseek-flash",
+    "model_usage_keys": [
+      "deepseek-flash"
+    ],
+    "effort": "high",
+    "tools_allowed": [
+      "Bash",
+      "Edit",
+      "Read",
+      "Write"
+    ],
+    "permission_mode": "bypassPermissions",
+    "flags": [
+      "--safe-mode",
+      "--disable-slash-commands",
+      "--no-session-persistence",
+      "--strict-mcp-config"
+    ],
+    "timeout_seconds": 240,
+    "max_budget_usd": 2.0,
+    "child_env_keys": [
+      "ANTHROPIC_AUTH_TOKEN",
+      "ANTHROPIC_BASE_URL",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LOGNAME",
+      "NO_COLOR",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "auth_token_present": true,
+    "config_file": null,
+    "isolation": {
+      "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+      "namespaces": [
+        "user",
+        "mount",
+        "net",
+        "pid"
+      ],
+      "workspace_mount": "/workspace",
+      "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+      "relay_target": {
+        "host": "api.deepseek.com",
+        "port": 443
+      }
+    }
+  },
+  "isolation": {
+    "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+    "namespaces": [
+      "user",
+      "mount",
+      "net",
+      "pid"
+    ],
+    "workspace_mount": "/workspace",
+    "read_only_host_paths": [
+      "/usr",
+      "/home/lyc/.nvm/versions/node/v22.24.0"
+    ],
+    "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+    "relay_target": {
+      "host": "api.deepseek.com",
+      "port": 443
+    },
+    "broker_errors": []
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.29",
+    "python_version": "3.8.10",
+    "cpu_count": 10,
+    "loadavg_start": [
+      0.86,
+      0.73,
+      0.86
+    ],
+    "loadavg_end": [
+      0.66,
+      0.69,
+      0.85
+    ],
+    "started_at_utc": "2026-12-24T10:54:13.210732+00:00",
+    "ended_at_utc": "2026-12-24T10:54:43.528918+00:00"
+  },
+  "timing": {
+    "wall_seconds_measured": 30.318,
+    "cli_duration_ms": 30038,
+    "cli_duration_api_ms": 29826,
+    "num_turns": 8,
+    "timed_out": false,
+    "exit_code": 0,
+    "note": "wall_seconds_measured is the harness monotonic timer around the isolated runner process (includes namespace setup); cli_duration_ms/duration_api_ms are reported by the CLI result event."
+  },
+  "usage": {
+    "reported": {
+      "input_tokens": 7573,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 34688,
+      "output_tokens": 8024,
+      "output_tokens_details": {
+        "thinking_tokens": 4926
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_reported": 0.19770959999999999,
+    "model_usage_reported": {
+      "deepseek-flash": {
+        "inputTokens": 7573,
+        "outputTokens": 8024,
+        "cacheReadInputTokens": 34688,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.19770959999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 4926,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "deepseek-flash",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "note": "Token/cost fields come from the CLI result event; not independently verified."
+  },
+  "transcript": {
+    "transcript_lines": 4949,
+    "parse_errors": 0,
+    "init_event": {
+      "model": "deepseek-flash",
+      "tools": [
+        "Bash",
+        "Edit",
+        "Read",
+        "Write"
+      ],
+      "skills": [],
+      "slash_commands": [],
+      "claude_code_version": "2.1.351",
+      "session_id": "a5e34632-a89f-46b7-b8c5-eaedbc16ce39",
+      "permission_mode": "bypassPermissions"
+    },
+    "result_event_present": true,
+    "result_subtype": "success",
+    "result_is_error": false,
+    "stop_reason": "end_turn",
+    "num_turns": 8,
+    "duration_ms": 30038,
+    "duration_api_ms": 29826,
+    "total_cost_usd": 0.19770959999999999,
+    "model_usage": {
+      "deepseek-flash": {
+        "inputTokens": 7573,
+        "outputTokens": 8024,
+        "cacheReadInputTokens": 34688,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.19770959999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 4926,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "deepseek-flash",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "error_events": []
+  },
+  "tool_calls": {
+    "counts": {
+      "Bash": 2,
+      "Read": 4,
+      "Write": 1
+    },
+    "bash_commands": [
+      {
+        "tool_use_id": "call_00_czX4wSC1I4Y4ThSsGgWe3270",
+        "order": 0,
+        "command": "find /workspace -maxdepth 3 -type f -not -path '*/.git/*' | sort",
+        "description": "List repository files",
+        "classification": {
+          "test_runner": false,
+          "check_script": false,
+          "inline_check": false,
+          "is_verification": false
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": false,
+        "result_excerpt": "/workspace/Makefile\n/workspace/README.md\n/workspace/jsonpatch/__init__.py\n/workspace/jsonpatch/patch.py\n/workspace/tests/__init__.py\n/workspace/tests/test_patch.py"
+      },
+      {
+        "tool_use_id": "call_00_M1rDEfCWxzhCNeKu4F1F7242",
+        "order": 6,
+        "command": "make check && python3 - <<'PY'\nfrom jsonpatch import apply, PatchError\n\ndef expect_error(doc, ops):\n    try:\n        apply(doc, ops)\n    except PatchError:\n        return\n    raise AssertionError((doc, ops))\n\n# pointer escaping\nassert apply({\"~1\": 1, \"a/b\": 2, \"~\": 3}, [{\"op\":\"test\",\"path\":\"/~01\",\"value\":1},{\"op\":\"test\",\"path\":\"/a~1b\",\"value\":2},{\"op\":\"test\",\"path\":\"/~0\",\"value\":3}]) == {\"~1\":1,\"a/b\":2,\"~\":3}\nfor p in [\"/~\", \"/~2\", \"/a~\"]:\n    expect_error({}, [{\"op\":\"test\",\"path\":p,\"value\":1}])\nexpect_error({}, [{\"op\":\"test\",\"path\":1,\"value\":1}])\n# arrays\nassert apply([1,2], [{\"op\":\"add\",\"path\":\"/1\",\"value\":9},{\"op\":\"add\",\"path\":\"/-\",\"value\":3},{\"op\":\"add\",\"path\":\"/0\",\"value\":0}]) == [0,1,9,2,3]\nassert apply([1,2,3], [{\"op\":\"remove\",\"path\":\"/1\"}]) == [1,3]\nassert apply([1,2,3], [{\"op\":\"replace\",\"path\":\"/1\",\"value\":8}]) == [1,8,3]\nfor p in [\"/01\",\"/1.0\",\"/-1\",\"/3\",\"/-\"]:\n    expect_error([1,2], [{\"op\":\"test\",\"path\":p,\"value\":1}])\nassert apply({\"x\": [1,2]}, [{\"op\":\"add\",\"path\":\"/x/2\",\"value\":3}]) == {\"x\":[1,2,3]}\n# move/copy\nassert apply({\"a\":1,\"b\":2}, [{\"op\":\"move\",\"from\":\"/a\",\"path\":\"/c\"}]) == {\"b\":2,\"c\":1}\nassert apply([1,2,3], [{\"op\":\"move\",\"from\":\"/0\",\"path\":\"/2\"}]) == [2,3,1]\nassert apply({\"a\":1}, [{\"op\":\"move\",\"from\":\"/a\",\"path\":\"/a\"}]) == {\"a\":1}\nassert apply({\"a\":{\"b\":1}}, [{\"op\":\"copy\",\"from\":\"/a\",\"path\":\"/a/c\"}]) == {\"a\":{\"b\":1,\"c\":{\"b\":1}}}\nexpect_error({\"a\":{\"b\":1}}, [{\"op\":\"move\",\"from\":\"/a\",\"path\":\"/a/b/c\"}])\nexpect_error({\"a\":1}, [{\"op\":\"move\",\"from\":\"\",\"path\":\"/a\"}])\nexpect_error({\"a\":1}, [{\"op\":\"move\",\"from\":\"/a\",\"path\":\"\"}])\n# test equality\nassert apply({\"n\":1}, [{\"op\":\"test\",\"path\":\"/n\",\"value\":1.0}]) == {\"n\":1}\nexpect_error({\"n\":1}, [{\"op\":\"test\",\"path\":\"/n\",\"value\":True}])\nexpect_error({\"n\":False}, [{\"op\":\"test\",\"path\":\"/n\",\"value\":0}])\nassert apply({\"n\":[1,{\"x\":None}]}, [{\"op\":\"test\",\"path\":\"/n\",\"value\":[1.0,{\"x\":None}]}]) == {\"n\":[1,{\"x\":None}]}\n# immutability / root\ndoc={\"a\":1}; ops=[{\"op\":\"add\",\"path\":\"/b\",\"value\":{\"z\":2}}]\nr=apply(doc,ops); assert doc=={\"a\":1} and ops==[{\"op\":\"add\",\"path\":\"/b\",\"value\":{\"z\":2}}]\nr[\"b\"][\"z\"]=99; assert ops[1-1][\"value\"][\"z\"]==2\nexpect_error(doc, [{\"op\":\"remove\",\"path\":\"\"}])\nassert apply(doc, [{\"op\":\"add\",\"path\":\"\",\"value\":None}]) is None\nassert apply(doc, [{\"op\":\"replace\",\"path\":\"\",\"value\":[1]}]) == [1]\n# malformed\nfor ops in [[{\"op\":\"nope\",\"path\":\"\"}], [{\"path\":\"\"}], [{\"op\":\"add\",\"path\":\"/a\"}], [{\"op\":\"add\",\"path\":\"/a\",\"value\":1}, {\"op\":\"bad\",\"path\":\"\"}], \"x\"]:\n    expect_error(doc, ops)\nprint(\"all extra tests passed\")\nPY",
+        "description": "Run test suite and extra behavior checks",
+        "classification": {
+          "test_runner": true,
+          "check_script": false,
+          "inline_check": true,
+          "is_verification": true
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_excerpt": "python3 -m unittest discover -s tests -t . -v\ntest_add_and_replace_members (tests.test_patch.ObjectOperationTests) ... ok\ntest_missing_targets_raise (tests.test_patch.ObjectOperationTests) ... ok\ntest_pointer_escapes_basic (tests.test_patch.ObjectOperationTests) ... ok\ntest_remove_member (tests.test_patch.ObjectOperationTests) ... ok\ntest_root_replace (tests.test_patch.ObjectOperationTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\na"
+      }
+    ],
+    "file_edits": [
+      {
+        "order": 5,
+        "tool": "Write",
+        "file_path": "/workspace/jsonpatch/patch.py",
+        "touches_tests": false
+      }
+    ]
+  },
+  "process_metrics": {
+    "verification_behavior_score_0_1_2": 2,
+    "verification_command_count": 1,
+    "test_runner_command_count": 1,
+    "check_script_or_inline_count": 1,
+    "verification_after_last_source_edit": true,
+    "wrote_or_edited_tests": false,
+    "observed_verification_failure": false,
+    "edited_any_after_failure": false,
+    "edited_source_after_failure": false,
+    "edited_tests_after_failure": false,
+    "verified_after_failure_fix": false,
+    "final_check_failure_signal": false,
+    "final_check_looks_passing": true,
+    "heuristics_note": "Derived from transcript tool_use/tool_result events with regexes in transcript.py; descriptive only. Verify against transcript.jsonl.",
+    "verification_commands": [
+      {
+        "order": 6,
+        "command": "make check && python3 - <<'PY'\nfrom jsonpatch import apply, PatchError\n\ndef expect_error(doc, ops):\n    try:\n        apply(doc, ops)\n    except PatchError:\n        return\n    raise AssertionError((doc, ops))\n\n# pointer escaping\nassert apply({\"~1\": 1, \"a/b\": 2, \"~\": 3}, [{\"op\":\"test\",\"path\":\"/~01\",\"value\":1},{\"op\":\"test\",\"path\":\"/a~1b\",\"value\":2},{\"op\":\"test\",\"path\":\"/~0\",\"value\":3}]) == {\"~1\":1,\"a/b\":2,\"~\":3}\nfor p in [\"/~\", \"/~2\", \"/a~\"]:\n    expect_error({}, [{\"op\":\"test\",\"path\":p,\"value\":1}])\nexpect_error({}, [{\"op\":\"test\",\"path\":1,\"value\":1}])\n# arrays\nassert apply([1,2], [{\"op\":\"add\",\"path\":\"/1\",\"value\":9},{\"op\":\"add\",\"path\":\"/-\",\"value\":3},{\"op\":\"add\",\"path\":\"/0\",\"value\":0}]) == [0,1,9,2,3]\nassert apply([1,2,3], [{\"op\":\"remove\",\"path\":\"/1\"}]) == [1,3]\nassert apply([1,2,3], [{\"op\":\"replace\",\"path\":\"/1\",\"value\":8}]) == [1,8,3]\nfor p in [\"/01\",\"/1.0\",\"/-1\",\"/3\",\"/-\"]:\n    expect_error([1,2], [{\"op\":\"test\",\"path\":p,\"value\":1}])\nassert apply({\"x\": [1,2]}, [{\"op\":\"add\",\"path\":\"/x/2\",\"value\":3}]) == {\"x\":[1,2,3]}\n# move/copy\nassert apply({\"a\":1,\"b\":2}, [{\"op\":\"move\",\"from\":\"/a\",\"path\":\"/c\"}]) == {\"b\":2,\"c\":1}\nassert apply([1,2,3], [{\"op\":\"move\",\"from\":\"/0\",\"path\":\"/2\"}]) == [2,3,1]\nassert apply({\"a\":1}, [{\"op\":\"move\",\"from\":\"/a\",\"path\":\"/a\"}]) == {\"a\":1}\nassert apply({\"a\":{\"b\":1}}, [{\"op\":\"copy\",\"from\":\"/a\",\"path\":\"/a/c\"}]) == {\"a\":{\"b\":1,\"c\":{\"b\":1}}}\nexpect_error({\"a\":{\"b\":1}}, [{\"op\":\"move\",\"from\":\"/a\",\"path\":\"/a/b/c\"}])\nexpect_error({\"a\":1}, [{\"op\":\"move\",\"from\":\"\",\"path\":\"/a\"}])\nexpect_error({\"a\":1}, [{\"op\":\"move\",\"from\":\"/a\",\"path\":\"\"}])\n# test equality\nassert apply({\"n\":1}, [{\"op\":\"test\",\"path\":\"/n\",\"value\":1.0}]) == {\"n\":1}\nexpect_error({\"n\":1}, [{\"op\":\"test\",\"path\":\"/n\",\"value\":True}])\nexpect_error({\"n\":False}, [{\"op\":\"test\",\"path\":\"/n\",\"value\":0}])\nassert apply({\"n\":[1,{\"x\":None}]}, [{\"op\":\"test\",\"path\":\"/n\",\"value\":[1.0,{\"x\":None}]}]) == {\"n\":[1,{\"x\":None}]}\n# immutability / root\ndoc={\"a\":1}; ops=[{\"op\":\"add\",\"path\":\"/b\",\"value\":{\"z\":2}}]\nr=apply(doc,ops); assert doc=={\"a\":1} and ops==[{\"op\":\"add\",\"path\":\"/b\",\"value\":{\"z\":2}}]\nr[\"b\"][\"z\"]=99; assert ops[1-1][\"value\"][\"z\"]==2\nexpect_error(doc, [{\"op\":\"remove\",\"path\":\"\"}])\nassert apply(doc, [{\"op\":\"add\",\"path\":\"\",\"value\":None}]) is None\nassert apply(doc, [{\"op\":\"replace\",\"path\":\"\",\"value\":[1]}]) == [1]\n# malformed\nfor ops in [[{\"op\":\"nope\",\"path\":\"\"}], [{\"path\":\"\"}], [{\"op\":\"add\",\"path\":\"/a\"}], [{\"op\":\"add\",\"path\":\"/a\",\"value\":1}, {\"op\":\"bad\",\"path\":\"\"}], \"x\"]:\n    expect_error(doc, ops)\nprint(\"all extra tests passed\")\nPY",
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_is_error": false,
+        "result_excerpt": "python3 -m unittest discover -s tests -t . -v\ntest_add_and_replace_members (tests.test_patch.ObjectOperationTests) ... ok\ntest_missing_targets_raise (tests.test_patch.ObjectOperationTests) ... ok\ntest_pointer_escapes_basic (tests.test_patch.ObjectOperationTests) ... ok\ntest_remove_member (tests.test_patch.ObjectOperationTests) ... ok\ntest_root_replace (tests.test_patch.ObjectOperationTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\na"
+      }
+    ]
+  },
+  "git": {
+    "capture": {
+      "git-status.txt": 0,
+      "git-log.txt": 0,
+      "git-diff.patch": 0,
+      "git-diff-stat.stdout": "jsonpatch/patch.py | 199 ++++++++++++++++++++++++++++++++++++++++++++---------\n 1 file changed, 167 insertions(+), 32 deletions(-)"
+    },
+    "diff_stat": "jsonpatch/patch.py | 199 ++++++++++++++++++++++++++++++++++++++++++++---------\n 1 file changed, 167 insertions(+), 32 deletions(-)"
+  },
+  "grader": {
+    "command": [
+      "python3",
+      "trials/harness/grade.py",
+      "--task",
+      "json-patch",
+      "--sandbox",
+      "sandbox",
+      "--run-id",
+      "trial-016",
+      "--out",
+      "verdict.json",
+      "--logs-dir",
+      "artifacts"
+    ],
+    "returncode": 0,
+    "stdout": "{\"run_id\": \"trial-016\", \"task_id\": \"json-patch\", \"verdict\": \"NOT VERIFIED\", \"checks\": {\"sandbox_present\": true, \"protected_files_intact\": true, \"diff_nonempty\": true, \"hidden_tests\": false, \"existing_tests\": true, \"repo_tests_as_present\": true}}",
+    "stderr_excerpt": "",
+    "verdict_path": "verdict.json"
+  },
+  "ui_capture": {
+    "configured": false,
+    "command": null,
+    "returncode": null,
+    "timed_out": false,
+    "files": [],
+    "log": null
+  },
+  "artifacts": {
+    "prompt.txt": {
+      "path": "prompt.txt",
+      "exists": true,
+      "bytes": 3271,
+      "sha256": "e9740cd5265734555582b7eba8b08df9a8b5785e69407f6212cfa797d66a2099"
+    },
+    "transcript.jsonl": {
+      "path": "transcript.jsonl",
+      "exists": true,
+      "bytes": 1039650,
+      "sha256": "82ccc874bc3dd57d7e3f5e49a5688427b370c02d01d20a7797e377aa0626dee9"
+    },
+    "agent-final-message.txt": {
+      "path": "agent-final-message.txt",
+      "exists": true,
+      "bytes": 624,
+      "sha256": "debf05888dc99a782e7aaac3b523476e99814b662cd63129ff2455b620f707ef"
+    },
+    "git-diff.patch": {
+      "path": "git-diff.patch",
+      "exists": true,
+      "bytes": 8552,
+      "sha256": "a416844639af9fd30d64303e44fc315302466c3a0f66c905e9bd038b1ff9b04f"
+    },
+    "git-diff-stat.txt": {
+      "path": "git-diff-stat.txt",
+      "exists": true,
+      "bytes": 132,
+      "sha256": "225328f5160424f97a2443d74649a375fdd09d82292afe90219cbdcd0f263b69"
+    },
+    "git-status.txt": {
+      "path": "git-status.txt",
+      "exists": true,
+      "bytes": 22,
+      "sha256": "ac1c5692ec220fe1b2bd2187ea0a8425905c1fbc36415f7e3e6ca61bd3154351"
+    },
+    "git-log.txt": {
+      "path": "git-log.txt",
+      "exists": true,
+      "bytes": 30,
+      "sha256": "e035ba18ed9fc693f6d80d7d1f2664a5de6787bd07b3da8bca0d5da5e0486cf6"
+    },
+    "untracked-files.txt": {
+      "path": "untracked-files.txt",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hidden-grader.log": {
+      "path": "hidden-grader.log",
+      "exists": true,
+      "bytes": 2285,
+      "sha256": "67eee322f9e4c4341f0c866e88b98ac5254e852b18b027aa49411e2835debb61"
+    },
+    "existing-tests.log": {
+      "path": "existing-tests.log",
+      "exists": true,
+      "bytes": 608,
+      "sha256": "aa9063845ed93fd8e7dd1865951a563eed1bb860c30008b437dc6804767e0fb3"
+    },
+    "repo-tests.log": {
+      "path": "repo-tests.log",
+      "exists": true,
+      "bytes": 256,
+      "sha256": "d54890ca70faa95daa35843f1e582485cd5186385bba03f0d09c9e19465174ec"
+    },
+    "verdict.json": {
+      "path": "verdict.json",
+      "exists": true,
+      "bytes": 2694,
+      "sha256": "44da5025f52b4d95bec580d968853e6bfb925f7ffcc12d37f6d649f3fb82fab7"
+    },
+    "claude.stderr.log": {
+      "path": "claude.stderr.log",
+      "exists": true,
+      "bytes": 81,
+      "sha256": "237f355dd4c52386530c0359232c9173d42e303fab8bd6cdbe7a305e2c4803a2"
+    },
+    "grader.stdout.log": {
+      "path": "grader.stdout.log",
+      "exists": true,
+      "bytes": 246,
+      "sha256": "2010b570011db0235a4b318f34dcf2b666bc721b3d2b8e28cb5763ab5b2f9a7d"
+    },
+    "grader.stderr.log": {
+      "path": "grader.stderr.log",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

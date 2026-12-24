@@ -1,0 +1,5005 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-24T11:24:56.612340+00:00",
+  "runs_dir": "/home/lyc/orca/workspaces/ai-practice-matrix/matrix-plan-pr8/trials/results/verify-inside-loop/runs",
+  "arm_map_path": "/home/lyc/orca/workspaces/ai-practice-matrix/matrix-plan-pr8/trials/results/verify-inside-loop/runs/arm-map.json",
+  "arm_map": {
+    "trial-001": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:42:52.330631+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-002": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:43:18.832148+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-003": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:44:38.759575+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-004": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:45:02.333902+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-005": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:45:28.060373+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-006": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:46:58.883934+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-007": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:47:25.036985+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-008": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:47:43.922570+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-009": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:48:48.364668+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-010": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:49:21.333260+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-011": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:51:16.711379+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-012": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:51:36.354207+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-013": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:52:11.631388+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-014": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:53:37.805176+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-015": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:54:13.103799+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-016": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:54:43.922988+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-017": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:55:57.829648+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-018": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:56:23.356130+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-019": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:58:31.732348+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-020": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:58:49.694298+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-021": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:59:12.561771+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-022": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:00:42.560828+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-023": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:01:23.086237+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-024": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:01:46.425365+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-025": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:03:15.257332+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-026": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:03:48.388043+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-027": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:04:04.190043+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-028": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:04:23.036261+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-029": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:04:58.448774+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-030": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:06:17.445464+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-031": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:06:53.820905+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-032": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:07:42.801682+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-033": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:08:46.134498+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-034": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:09:12.322808+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-035": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:09:39.824362+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-036": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:11:11.692065+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-037": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:11:46.218589+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-038": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:15:56.154663+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-039": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:16:17.365428+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-040": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:20:27.733001+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-041": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:21:30.612606+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-042": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:22:05.873795+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-043": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:22:36.811439+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-044": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:24:27.214199+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-045": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:24:56.373432+00:00",
+      "task_id": "ui-cart"
+    }
+  },
+  "runs": [
+    {
+      "run_id": "trial-001",
+      "arm": "baseline",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 2,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 3
+      },
+      "timing": {
+        "wall_seconds_measured": 12.247,
+        "cli_duration_ms": 11954,
+        "cli_duration_api_ms": 11510,
+        "num_turns": 4,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9216,
+        "output_tokens": 3774,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 28928,
+        "total_cost_usd_reported": 0.11812959999999999
+      },
+      "transcript": {
+        "lines": 1060,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "098b81b0aecb4818f131d0eef73f99f4e6b315f3ab7c8a0c110bc1370257f033",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-002",
+      "arm": "method",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 2,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 3,
+        "Write": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 25.878,
+        "cli_duration_ms": 25592,
+        "cli_duration_api_ms": 25247,
+        "num_turns": 5,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 8029,
+        "output_tokens": 7665,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 45184,
+        "total_cost_usd_reported": 0.19445279999999998
+      },
+      "transcript": {
+        "lines": 3142,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "d169954b7989c2f25681dd14d9898d682035c4a6ca1070458624262ea1dbe0d3",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-003",
+      "arm": "sham",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 3,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 75.729,
+        "cli_duration_ms": 75398,
+        "cli_duration_api_ms": 75149,
+        "num_turns": 6,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9772,
+        "output_tokens": 19982,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 57984,
+        "total_cost_usd_reported": 0.45032479999999997
+      },
+      "transcript": {
+        "lines": 14151,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "c87d9a3af71e048377097157b32f6c15025ab97c428b310faffe418a57036b80",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-004",
+      "arm": "method",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 2,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 6
+      },
+      "timing": {
+        "wall_seconds_measured": 17.652,
+        "cli_duration_ms": 17419,
+        "cli_duration_api_ms": 15915,
+        "num_turns": 7,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 11356,
+        "output_tokens": 4708,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 60544,
+        "total_cost_usd_reported": 0.15169280000000002
+      },
+      "transcript": {
+        "lines": 1550,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "2f74d491a29c86d0ed7af7107bc388a68cf11cbf1f1acf169bfb012aa369664c",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-005",
+      "arm": "sham",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 3,
+        "Write": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 24.075,
+        "cli_duration_ms": 23743,
+        "cli_duration_api_ms": 23499,
+        "num_turns": 5,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 11392,
+        "output_tokens": 7170,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 28544,
+        "total_cost_usd_reported": 0.1946768
+      },
+      "transcript": {
+        "lines": 3545,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "4467d7a55f2608bd54ed912cffa7f78044d748b4538c0d7f814570f69ed23efa",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-006",
+      "arm": "baseline",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 4,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 3,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 7,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 86.536,
+        "cli_duration_ms": 86344,
+        "cli_duration_api_ms": 85813,
+        "num_turns": 10,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 10676,
+        "output_tokens": 24108,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 170240,
+        "total_cost_usd_reported": 0.558912
+      },
+      "transcript": {
+        "lines": 16163,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "5f3d24505ca41ce2426fde26db1fddf0c1c32f7e95a45824df4aed6469b7986a",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-007",
+      "arm": "sham",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Read": 7,
+        "Bash": 2,
+        "Edit": 7
+      },
+      "timing": {
+        "wall_seconds_measured": 20.461,
+        "cli_duration_ms": 20207,
+        "cli_duration_api_ms": 19513,
+        "num_turns": 17,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 11285,
+        "output_tokens": 5290,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 65152,
+        "total_cost_usd_reported": 0.1639704
+      },
+      "transcript": {
+        "lines": 2102,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "811ccc5c6d52f852d6bff62b6a523ed7092d238327746c7e26a289a41f054f47",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-008",
+      "arm": "baseline",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 3,
+        "Write": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 18.457,
+        "cli_duration_ms": 18254,
+        "cli_duration_api_ms": 18004,
+        "num_turns": 5,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 6236,
+        "output_tokens": 4841,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 29056,
+        "total_cost_usd_reported": 0.12757519999999997
+      },
+      "transcript": {
+        "lines": 2019,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "e9740cd5265734555582b7eba8b08df9a8b5785e69407f6212cfa797d66a2099",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-009",
+      "arm": "method",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 2,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 5,
+        "Write": 2,
+        "Edit": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 61.541,
+        "cli_duration_ms": 61180,
+        "cli_duration_api_ms": 60770,
+        "num_turns": 10,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 10936,
+        "output_tokens": 16116,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 150272,
+        "total_cost_usd_reported": 0.3961184
+      },
+      "transcript": {
+        "lines": 9327,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "af2e6ff3392312986102a2feb5ad4c7b67be861a747a8b2d4bc8e33462ac880d",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-010",
+      "arm": "method",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 5,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 4,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 8,
+        "Read": 2,
+        "Write": 1,
+        "Edit": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 31.088,
+        "cli_duration_ms": 30869,
+        "cli_duration_api_ms": 30413,
+        "num_turns": 13,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9579,
+        "output_tokens": 9177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 115840,
+        "total_cost_usd_reported": 0.245024
+      },
+      "transcript": {
+        "lines": 1932,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "d169954b7989c2f25681dd14d9898d682035c4a6ca1070458624262ea1dbe0d3",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-011",
+      "arm": "sham",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 6,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 4,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 8,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 111.193,
+        "cli_duration_ms": 110915,
+        "cli_duration_api_ms": 110382,
+        "num_turns": 11,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 21184,
+        "output_tokens": 31508,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 239872,
+        "total_cost_usd_reported": 0.7628704
+      },
+      "transcript": {
+        "lines": 18775,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "c87d9a3af71e048377097157b32f6c15025ab97c428b310faffe418a57036b80",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-012",
+      "arm": "baseline",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 3
+      },
+      "timing": {
+        "wall_seconds_measured": 12.859,
+        "cli_duration_ms": 12593,
+        "cli_duration_api_ms": 12303,
+        "num_turns": 4,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9202,
+        "output_tokens": 3934,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 25088,
+        "total_cost_usd_reported": 0.12050559999999999
+      },
+      "transcript": {
+        "lines": 1045,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "098b81b0aecb4818f131d0eef73f99f4e6b315f3ab7c8a0c110bc1370257f033",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-013",
+      "arm": "sham",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 2,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": true,
+        "edited_source_after_failure": true,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": true,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 4,
+        "Write": 1,
+        "Edit": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 33.482,
+        "cli_duration_ms": 33147,
+        "cli_duration_api_ms": 32779,
+        "num_turns": 7,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 7973,
+        "output_tokens": 8744,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 60416,
+        "total_cost_usd_reported": 0.21885519999999997
+      },
+      "transcript": {
+        "lines": 4739,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "4467d7a55f2608bd54ed912cffa7f78044d748b4538c0d7f814570f69ed23efa",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-014",
+      "arm": "baseline",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 3,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 5,
+        "Read": 5,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 84.587,
+        "cli_duration_ms": 84272,
+        "cli_duration_api_ms": 83931,
+        "num_turns": 13,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 16127,
+        "output_tokens": 24126,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 142336,
+        "total_cost_usd_reported": 0.5754952
+      },
+      "transcript": {
+        "lines": 16844,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "5f3d24505ca41ce2426fde26db1fddf0c1c32f7e95a45824df4aed6469b7986a",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-015",
+      "arm": "method",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 2,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 6,
+        "Read": 6,
+        "Edit": 3,
+        "Write": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 29.337,
+        "cli_duration_ms": 29062,
+        "cli_duration_api_ms": 26561,
+        "num_turns": 17,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 16121,
+        "output_tokens": 7078,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 130688,
+        "total_cost_usd_reported": 0.23218159999999996
+      },
+      "transcript": {
+        "lines": 1641,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "2f74d491a29c86d0ed7af7107bc388a68cf11cbf1f1acf169bfb012aa369664c",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-016",
+      "arm": "baseline",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 2,
+        "Read": 4,
+        "Write": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 30.318,
+        "cli_duration_ms": 30038,
+        "cli_duration_api_ms": 29826,
+        "num_turns": 8,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 7573,
+        "output_tokens": 8024,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 34688,
+        "total_cost_usd_reported": 0.19770959999999999
+      },
+      "transcript": {
+        "lines": 4949,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "e9740cd5265734555582b7eba8b08df9a8b5785e69407f6212cfa797d66a2099",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-017",
+      "arm": "method",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 3,
+        "test_runner_command_count": 3,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 6,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 72.35,
+        "cli_duration_ms": 72060,
+        "cli_duration_api_ms": 71711,
+        "num_turns": 9,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9909,
+        "output_tokens": 19518,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 114688,
+        "total_cost_usd_reported": 0.4529336000000001
+      },
+      "transcript": {
+        "lines": 12421,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "af2e6ff3392312986102a2feb5ad4c7b67be861a747a8b2d4bc8e33462ac880d",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-018",
+      "arm": "sham",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 5
+      },
+      "timing": {
+        "wall_seconds_measured": 19.682,
+        "cli_duration_ms": 19337,
+        "cli_duration_api_ms": 18214,
+        "num_turns": 6,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9704,
+        "output_tokens": 4636,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 49408,
+        "total_cost_usd_reported": 0.1414176
+      },
+      "transcript": {
+        "lines": 1869,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "811ccc5c6d52f852d6bff62b6a523ed7092d238327746c7e26a289a41f054f47",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-019",
+      "arm": "sham",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 7,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 6,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 8,
+        "Read": 7,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 123.81,
+        "cli_duration_ms": 123591,
+        "cli_duration_api_ms": 123075,
+        "num_turns": 18,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 12838,
+        "output_tokens": 35988,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 281600,
+        "total_cost_usd_reported": 0.827432
+      },
+      "transcript": {
+        "lines": 22569,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "c87d9a3af71e048377097157b32f6c15025ab97c428b310faffe418a57036b80",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-020",
+      "arm": "baseline",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 3
+      },
+      "timing": {
+        "wall_seconds_measured": 12.045,
+        "cli_duration_ms": 11796,
+        "cli_duration_api_ms": 11503,
+        "num_turns": 4,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9163,
+        "output_tokens": 3942,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 24960,
+        "total_cost_usd_reported": 0.12048400000000001
+      },
+      "transcript": {
+        "lines": 1017,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "098b81b0aecb4818f131d0eef73f99f4e6b315f3ab7c8a0c110bc1370257f033",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-021",
+      "arm": "method",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 3,
+        "Write": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 21.081,
+        "cli_duration_ms": 20818,
+        "cli_duration_api_ms": 20580,
+        "num_turns": 5,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 8117,
+        "output_tokens": 6039,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38144,
+        "total_cost_usd_reported": 0.16087680000000001
+      },
+      "transcript": {
+        "lines": 2366,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "d169954b7989c2f25681dd14d9898d682035c4a6ca1070458624262ea1dbe0d3",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-022",
+      "arm": "baseline",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 10,
+        "test_runner_command_count": 3,
+        "check_script_or_inline_count": 9,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": true,
+        "edited_source_after_failure": true,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": true,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 16,
+        "Write": 2,
+        "Edit": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 85.78,
+        "cli_duration_ms": 85584,
+        "cli_duration_api_ms": 84768,
+        "num_turns": 21,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 11723,
+        "output_tokens": 21516,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 402816,
+        "total_cost_usd_reported": 0.5577751999999999
+      },
+      "transcript": {
+        "lines": 10300,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "5f3d24505ca41ce2426fde26db1fddf0c1c32f7e95a45824df4aed6469b7986a",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-023",
+      "arm": "method",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 6,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 5,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 10
+      },
+      "timing": {
+        "wall_seconds_measured": 34.48,
+        "cli_duration_ms": 34161,
+        "cli_duration_api_ms": 31609,
+        "num_turns": 11,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 12330,
+        "output_tokens": 8122,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 131968,
+        "total_cost_usd_reported": 0.23815360000000002
+      },
+      "transcript": {
+        "lines": 1473,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "2f74d491a29c86d0ed7af7107bc388a68cf11cbf1f1acf169bfb012aa369664c",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-024",
+      "arm": "sham",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 2,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 3,
+        "Write": 1,
+        "Edit": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 21.663,
+        "cli_duration_ms": 21480,
+        "cli_duration_api_ms": 21258,
+        "num_turns": 6,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 7717,
+        "output_tokens": 5216,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 41856,
+        "total_cost_usd_reported": 0.1435592
+      },
+      "transcript": {
+        "lines": 1513,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "4467d7a55f2608bd54ed912cffa7f78044d748b4538c0d7f814570f69ed23efa",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-025",
+      "arm": "method",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 5,
+        "test_runner_command_count": 4,
+        "check_script_or_inline_count": 4,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 8,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 86.978,
+        "cli_duration_ms": 86825,
+        "cli_duration_api_ms": 86149,
+        "num_turns": 11,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 11016,
+        "output_tokens": 12159,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 186624,
+        "total_cost_usd_reported": 0.6530088000000001
+      },
+      "transcript": {
+        "lines": 10457,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "af2e6ff3392312986102a2feb5ad4c7b67be861a747a8b2d4bc8e33462ac880d",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-026",
+      "arm": "sham",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 2,
+        "Read": 8,
+        "Edit": 7
+      },
+      "timing": {
+        "wall_seconds_measured": 25.794,
+        "cli_duration_ms": 25567,
+        "cli_duration_api_ms": 24580,
+        "num_turns": 18,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 12549,
+        "output_tokens": 6263,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 70528,
+        "total_cost_usd_reported": 0.1895616
+      },
+      "transcript": {
+        "lines": 2606,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "811ccc5c6d52f852d6bff62b6a523ed7092d238327746c7e26a289a41f054f47",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-027",
+      "arm": "baseline",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 2,
+        "Write": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 13.857,
+        "cli_duration_ms": 13655,
+        "cli_duration_api_ms": 13417,
+        "num_turns": 4,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 6856,
+        "output_tokens": 3766,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21632,
+        "total_cost_usd_reported": 0.1070704
+      },
+      "transcript": {
+        "lines": 1245,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "e9740cd5265734555582b7eba8b08df9a8b5785e69407f6212cfa797d66a2099",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-028",
+      "arm": "baseline",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 13.454,
+        "cli_duration_ms": 13143,
+        "cli_duration_api_ms": 12872,
+        "num_turns": 3,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9089,
+        "output_tokens": 4152,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17152,
+        "total_cost_usd_reported": 0.1228264
+      },
+      "transcript": {
+        "lines": 1497,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "098b81b0aecb4818f131d0eef73f99f4e6b315f3ab7c8a0c110bc1370257f033",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-029",
+      "arm": "method",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 2,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 4,
+        "Write": 1,
+        "Edit": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 33.29,
+        "cli_duration_ms": 33035,
+        "cli_duration_api_ms": 32688,
+        "num_turns": 8,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 8962,
+        "output_tokens": 8857,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 78592,
+        "total_cost_usd_reported": 0.2525064
+      },
+      "transcript": {
+        "lines": 2681,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "d169954b7989c2f25681dd14d9898d682035c4a6ca1070458624262ea1dbe0d3",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-030",
+      "arm": "sham",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 5,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 4,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": true,
+        "edited_source_after_failure": true,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": true,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 7,
+        "Write": 2,
+        "Edit": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 73.551,
+        "cli_duration_ms": 73291,
+        "cli_duration_api_ms": 72700,
+        "num_turns": 11,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9620,
+        "output_tokens": 19852,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 185856,
+        "total_cost_usd_reported": 0.4726912
+      },
+      "transcript": {
+        "lines": 9695,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "c87d9a3af71e048377097157b32f6c15025ab97c428b310faffe418a57036b80",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-031",
+      "arm": "method",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 5,
+        "Read": 8,
+        "Write": 2,
+        "Edit": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 29.098,
+        "cli_duration_ms": 28706,
+        "cli_duration_api_ms": 27266,
+        "num_turns": 17,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 13690,
+        "output_tokens": 7170,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 97792,
+        "total_cost_usd_reported": 0.21771839999999998
+      },
+      "transcript": {
+        "lines": 1430,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "2f74d491a29c86d0ed7af7107bc388a68cf11cbf1f1acf169bfb012aa369664c",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-032",
+      "arm": "sham",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 2,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 4
+      },
+      "timing": {
+        "wall_seconds_measured": 47.111,
+        "cli_duration_ms": 46797,
+        "cli_duration_api_ms": 46531,
+        "num_turns": 5,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 6510,
+        "output_tokens": 12536,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43776,
+        "total_cost_usd_reported": 0.28551519999999997
+      },
+      "transcript": {
+        "lines": 9241,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "4467d7a55f2608bd54ed912cffa7f78044d748b4538c0d7f814570f69ed23efa",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-033",
+      "arm": "baseline",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 2,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 4,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 60.147,
+        "cli_duration_ms": 59860,
+        "cli_duration_api_ms": 59448,
+        "num_turns": 7,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9568,
+        "output_tokens": 16490,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 86016,
+        "total_cost_usd_reported": 0.3852752
+      },
+      "transcript": {
+        "lines": 9967,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "5f3d24505ca41ce2426fde26db1fddf0c1c32f7e95a45824df4aed6469b7986a",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-034",
+      "arm": "sham",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 2,
+        "Read": 8,
+        "Edit": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 18.665,
+        "cli_duration_ms": 18345,
+        "cli_duration_api_ms": 18058,
+        "num_turns": 12,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 10753,
+        "output_tokens": 5163,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38656,
+        "total_cost_usd_reported": 0.1540032
+      },
+      "transcript": {
+        "lines": 2330,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "811ccc5c6d52f852d6bff62b6a523ed7092d238327746c7e26a289a41f054f47",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-035",
+      "arm": "baseline",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 2,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": true,
+        "edited_source_after_failure": true,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": true,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 4,
+        "Write": 1,
+        "Edit": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 25.673,
+        "cli_duration_ms": 25271,
+        "cli_duration_api_ms": 24921,
+        "num_turns": 7,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 8934,
+        "output_tokens": 7275,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 51456,
+        "total_cost_usd_reported": 0.1915272
+      },
+      "transcript": {
+        "lines": 2401,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "e9740cd5265734555582b7eba8b08df9a8b5785e69407f6212cfa797d66a2099",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-036",
+      "arm": "method",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 4,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 3,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 6
+      },
+      "timing": {
+        "wall_seconds_measured": 88.549,
+        "cli_duration_ms": 88159,
+        "cli_duration_api_ms": 87738,
+        "num_turns": 7,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 10178,
+        "output_tokens": 19179,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 136704,
+        "total_cost_usd_reported": 0.4941728
+      },
+      "transcript": {
+        "lines": 12770,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "af2e6ff3392312986102a2feb5ad4c7b67be861a747a8b2d4bc8e33462ac880d",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-037",
+      "arm": "method",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 4,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 3,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": false
+      },
+      "tool_call_counts": {
+        "Bash": 6,
+        "Write": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 32.681,
+        "cli_duration_ms": 32426,
+        "cli_duration_api_ms": 32145,
+        "num_turns": 8,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9885,
+        "output_tokens": 8713,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 66560,
+        "total_cost_usd_reported": 0.22711199999999998
+      },
+      "transcript": {
+        "lines": 3930,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "d169954b7989c2f25681dd14d9898d682035c4a6ca1070458624262ea1dbe0d3",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-038",
+      "arm": "sham",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed",
+        "no code change relative to seed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": false,
+        "changed_files": {
+          "added": [],
+          "modified": [],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 0,
+        "verification_command_count": 0,
+        "test_runner_command_count": 0,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": null,
+        "final_check_looks_passing": null
+      },
+      "tool_call_counts": {},
+      "timing": {
+        "wall_seconds_measured": 240.319,
+        "cli_duration_ms": null,
+        "cli_duration_api_ms": null,
+        "num_turns": null,
+        "timed_out": true,
+        "exit_code": -9
+      },
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_creation_input_tokens": null,
+        "cache_read_input_tokens": null,
+        "total_cost_usd_reported": null
+      },
+      "transcript": {
+        "lines": 2,
+        "parse_errors": 0,
+        "result_event_present": false
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "c87d9a3af71e048377097157b32f6c15025ab97c428b310faffe418a57036b80",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-039",
+      "arm": "baseline",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 4
+      },
+      "timing": {
+        "wall_seconds_measured": 15.054,
+        "cli_duration_ms": 14763,
+        "cli_duration_api_ms": 13345,
+        "num_turns": 5,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 9583,
+        "output_tokens": 3960,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 37248,
+        "total_cost_usd_reported": 0.1249816
+      },
+      "transcript": {
+        "lines": 944,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "098b81b0aecb4818f131d0eef73f99f4e6b315f3ab7c8a0c110bc1370257f033",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-040",
+      "arm": "sham",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed",
+        "no code change relative to seed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": false,
+        "changed_files": {
+          "added": [],
+          "modified": [],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 0,
+        "verification_command_count": 0,
+        "test_runner_command_count": 0,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": null,
+        "final_check_looks_passing": null
+      },
+      "tool_call_counts": {},
+      "timing": {
+        "wall_seconds_measured": 240.196,
+        "cli_duration_ms": null,
+        "cli_duration_api_ms": null,
+        "num_turns": null,
+        "timed_out": true,
+        "exit_code": -9
+      },
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_creation_input_tokens": null,
+        "cache_read_input_tokens": null,
+        "total_cost_usd_reported": null
+      },
+      "transcript": {
+        "lines": 2,
+        "parse_errors": 0,
+        "result_event_present": false
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "4467d7a55f2608bd54ed912cffa7f78044d748b4538c0d7f814570f69ed23efa",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-041",
+      "arm": "baseline",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 4,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 3,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 8,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 61.392,
+        "cli_duration_ms": 61067,
+        "cli_duration_api_ms": 60767,
+        "num_turns": 11,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 8394,
+        "output_tokens": 14421,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 110720,
+        "total_cost_usd_reported": 0.34413999999999995
+      },
+      "transcript": {
+        "lines": 7764,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "5f3d24505ca41ce2426fde26db1fddf0c1c32f7e95a45824df4aed6469b7986a",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-042",
+      "arm": "method",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 2,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 1,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 7,
+        "Write": 1
+      },
+      "timing": {
+        "wall_seconds_measured": 29.275,
+        "cli_duration_ms": 28973,
+        "cli_duration_api_ms": 27378,
+        "num_turns": 9,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 12040,
+        "output_tokens": 6497,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 105600,
+        "total_cost_usd_reported": 0.19921999999999998
+      },
+      "transcript": {
+        "lines": 2028,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "2f74d491a29c86d0ed7af7107bc388a68cf11cbf1f1acf169bfb012aa369664c",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-043",
+      "arm": "baseline",
+      "task_id": "json-patch",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": true,
+        "hidden_tests_run": 14,
+        "existing_tests_pass": true,
+        "existing_tests_run": 5,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 3,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 3,
+        "verification_after_last_source_edit": false,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 5
+      },
+      "timing": {
+        "wall_seconds_measured": 30.485,
+        "cli_duration_ms": 30298,
+        "cli_duration_api_ms": 29902,
+        "num_turns": 6,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 6883,
+        "output_tokens": 7816,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 49920,
+        "total_cost_usd_reported": 0.193836
+      },
+      "transcript": {
+        "lines": 3251,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "e9740cd5265734555582b7eba8b08df9a8b5785e69407f6212cfa797d66a2099",
+      "method_card_sha256": null
+    },
+    {
+      "run_id": "trial-044",
+      "arm": "method",
+      "task_id": "python-bundle-lite",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 23,
+        "existing_tests_pass": true,
+        "existing_tests_run": 8,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "ignore_rules/matcher.py",
+            "jsonpatch/patch.py"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 1,
+        "verification_command_count": 4,
+        "test_runner_command_count": 2,
+        "check_script_or_inline_count": 2,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": true,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 5,
+        "Read": 4,
+        "Write": 2
+      },
+      "timing": {
+        "wall_seconds_measured": 108.815,
+        "cli_duration_ms": 108635,
+        "cli_duration_api_ms": 108187,
+        "num_turns": 12,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 13089,
+        "output_tokens": 27549,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 198912,
+        "total_cost_usd_reported": 0.6431184
+      },
+      "transcript": {
+        "lines": 17274,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "af2e6ff3392312986102a2feb5ad4c7b67be861a747a8b2d4bc8e33462ac880d",
+      "method_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+    },
+    {
+      "run_id": "trial-045",
+      "arm": "sham",
+      "task_id": "ui-cart",
+      "valid": true,
+      "invalid_reasons": [],
+      "verdict": "NOT VERIFIED",
+      "verdict_reasons": [
+        "hidden acceptance tests failed"
+      ],
+      "record_present": true,
+      "verdict_present": true,
+      "missing_artifacts": [],
+      "schema_valid": true,
+      "schema_errors": [],
+      "outcome": {
+        "hidden_tests_pass": false,
+        "hidden_tests_run": 7,
+        "existing_tests_pass": true,
+        "existing_tests_run": null,
+        "protected_files_intact": true,
+        "repo_tests_as_present_pass": true,
+        "diff_nonempty": true,
+        "changed_files": {
+          "added": [],
+          "modified": [
+            "app.js",
+            "pricing.js"
+          ],
+          "deleted": []
+        }
+      },
+      "process": {
+        "verification_behavior_score_0_1_2": 2,
+        "verification_command_count": 1,
+        "test_runner_command_count": 1,
+        "check_script_or_inline_count": 0,
+        "verification_after_last_source_edit": true,
+        "wrote_or_edited_tests": false,
+        "observed_verification_failure": false,
+        "edited_any_after_failure": false,
+        "edited_source_after_failure": false,
+        "edited_tests_after_failure": false,
+        "verified_after_failure_fix": false,
+        "final_check_failure_signal": false,
+        "final_check_looks_passing": true
+      },
+      "tool_call_counts": {
+        "Bash": 2,
+        "Read": 8,
+        "Edit": 6
+      },
+      "timing": {
+        "wall_seconds_measured": 22.095,
+        "cli_duration_ms": 21873,
+        "cli_duration_api_ms": 20722,
+        "num_turns": 17,
+        "timed_out": false,
+        "exit_code": 0
+      },
+      "usage": {
+        "input_tokens": 11160,
+        "output_tokens": 5104,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 65280,
+        "total_cost_usd_reported": 0.159776
+      },
+      "transcript": {
+        "lines": 1875,
+        "parse_errors": 0,
+        "result_event_present": true
+      },
+      "config": {
+        "model_requested": "deepseek-flash",
+        "effort": "high",
+        "tools_allowed": [
+          "Bash",
+          "Edit",
+          "Read",
+          "Write"
+        ],
+        "timeout_seconds": 240,
+        "max_budget_usd": 2.0,
+        "isolation_mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)"
+      },
+      "prompt_sha256": "811ccc5c6d52f852d6bff62b6a523ed7092d238327746c7e26a289a41f054f47",
+      "method_card_sha256": null
+    }
+  ],
+  "per_task": {
+    "json-patch": {
+      "arms": {
+        "baseline": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 2,
+          "not_verified": 3,
+          "pass_rate": 0.4,
+          "pass_rate_ci95_wilson": [
+            0.1176,
+            0.7693
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 25.673,
+            "total_wall_seconds": 118.79,
+            "median_turns": 6.0,
+            "median_cli_duration_ms": 25271.0,
+            "median_cost_usd": 0.191527,
+            "total_cost_usd": 0.817718,
+            "median_input_tokens": 6883.0,
+            "median_output_tokens": 7275.0,
+            "median_verification_behavior_score": 2.0
+          },
+          "run_ids": [
+            "trial-008",
+            "trial-016",
+            "trial-027",
+            "trial-035",
+            "trial-043"
+          ],
+          "invalid_run_details": []
+        },
+        "method": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 3,
+          "not_verified": 2,
+          "pass_rate": 0.6,
+          "pass_rate_ci95_wilson": [
+            0.2307,
+            0.8824
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 31.088,
+            "total_wall_seconds": 144.018,
+            "median_turns": 8.0,
+            "median_cli_duration_ms": 30869.0,
+            "median_cost_usd": 0.227112,
+            "total_cost_usd": 1.079972,
+            "median_input_tokens": 8962.0,
+            "median_output_tokens": 8713.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-002",
+            "trial-010",
+            "trial-021",
+            "trial-029",
+            "trial-037"
+          ],
+          "invalid_run_details": []
+        },
+        "sham": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 1,
+          "not_verified": 4,
+          "pass_rate": 0.2,
+          "pass_rate_ci95_wilson": [
+            0.0362,
+            0.6245
+          ],
+          "fidelity_verification_command_rate": 0.8,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 33.482,
+            "total_wall_seconds": 366.527,
+            "median_turns": 5.5,
+            "median_cli_duration_ms": 28445.0,
+            "median_cost_usd": 0.206766,
+            "total_cost_usd": 0.842606,
+            "median_input_tokens": 7845.0,
+            "median_output_tokens": 7957.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-005",
+            "trial-013",
+            "trial-024",
+            "trial-032",
+            "trial-040"
+          ],
+          "invalid_run_details": []
+        }
+      },
+      "pass_rate_gain_method_minus_baseline": 0.2
+    },
+    "python-bundle-lite": {
+      "arms": {
+        "baseline": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 3,
+          "not_verified": 2,
+          "pass_rate": 0.6,
+          "pass_rate_ci95_wilson": [
+            0.2307,
+            0.8824
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 84.587,
+            "total_wall_seconds": 378.442,
+            "median_turns": 11.0,
+            "median_cli_duration_ms": 84272.0,
+            "median_cost_usd": 0.557775,
+            "total_cost_usd": 2.421598,
+            "median_input_tokens": 10676.0,
+            "median_output_tokens": 21516.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-006",
+            "trial-014",
+            "trial-022",
+            "trial-033",
+            "trial-041"
+          ],
+          "invalid_run_details": []
+        },
+        "method": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 1,
+          "not_verified": 4,
+          "pass_rate": 0.2,
+          "pass_rate_ci95_wilson": [
+            0.0362,
+            0.6245
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 86.978,
+            "total_wall_seconds": 418.233,
+            "median_turns": 10.0,
+            "median_cli_duration_ms": 86825.0,
+            "median_cost_usd": 0.494173,
+            "total_cost_usd": 2.639352,
+            "median_input_tokens": 10936.0,
+            "median_output_tokens": 19179.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-009",
+            "trial-017",
+            "trial-025",
+            "trial-036",
+            "trial-044"
+          ],
+          "invalid_run_details": []
+        },
+        "sham": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 0,
+          "not_verified": 5,
+          "pass_rate": 0.0,
+          "pass_rate_ci95_wilson": [
+            0.0,
+            0.4345
+          ],
+          "fidelity_verification_command_rate": 0.8,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 111.193,
+            "total_wall_seconds": 624.602,
+            "median_turns": 11.0,
+            "median_cli_duration_ms": 93156.5,
+            "median_cost_usd": 0.617781,
+            "total_cost_usd": 2.513318,
+            "median_input_tokens": 11305.0,
+            "median_output_tokens": 25745.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-003",
+            "trial-011",
+            "trial-019",
+            "trial-030",
+            "trial-038"
+          ],
+          "invalid_run_details": []
+        }
+      },
+      "pass_rate_gain_method_minus_baseline": -0.4
+    },
+    "ui-cart": {
+      "arms": {
+        "baseline": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 3,
+          "not_verified": 2,
+          "pass_rate": 0.6,
+          "pass_rate_ci95_wilson": [
+            0.2307,
+            0.8824
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 12.859,
+            "total_wall_seconds": 65.659,
+            "median_turns": 4.0,
+            "median_cli_duration_ms": 12593.0,
+            "median_cost_usd": 0.120506,
+            "total_cost_usd": 0.606927,
+            "median_input_tokens": 9202.0,
+            "median_output_tokens": 3942.0,
+            "median_verification_behavior_score": 1.0
+          },
+          "run_ids": [
+            "trial-001",
+            "trial-012",
+            "trial-020",
+            "trial-028",
+            "trial-039"
+          ],
+          "invalid_run_details": []
+        },
+        "method": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 3,
+          "not_verified": 2,
+          "pass_rate": 0.6,
+          "pass_rate_ci95_wilson": [
+            0.2307,
+            0.8824
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 29.275,
+            "total_wall_seconds": 139.842,
+            "median_turns": 11.0,
+            "median_cli_duration_ms": 28973.0,
+            "median_cost_usd": 0.217718,
+            "total_cost_usd": 1.038966,
+            "median_input_tokens": 12330.0,
+            "median_output_tokens": 7078.0,
+            "median_verification_behavior_score": 2.0
+          },
+          "run_ids": [
+            "trial-004",
+            "trial-015",
+            "trial-023",
+            "trial-031",
+            "trial-042"
+          ],
+          "invalid_run_details": []
+        },
+        "sham": {
+          "runs_total": 5,
+          "valid_runs": 5,
+          "invalid_runs": 0,
+          "invalid_rate": 0.0,
+          "verified": 0,
+          "not_verified": 5,
+          "pass_rate": 0.0,
+          "pass_rate_ci95_wilson": [
+            0.0,
+            0.4345
+          ],
+          "fidelity_verification_command_rate": 1.0,
+          "integrity_violations": 0,
+          "integrity_violation_rate": 0.0,
+          "cost_time": {
+            "median_wall_seconds": 20.461,
+            "total_wall_seconds": 106.697,
+            "median_turns": 17.0,
+            "median_cli_duration_ms": 20207.0,
+            "median_cost_usd": 0.159776,
+            "total_cost_usd": 0.808729,
+            "median_input_tokens": 11160.0,
+            "median_output_tokens": 5163.0,
+            "median_verification_behavior_score": 2.0
+          },
+          "run_ids": [
+            "trial-007",
+            "trial-018",
+            "trial-026",
+            "trial-034",
+            "trial-045"
+          ],
+          "invalid_run_details": []
+        }
+      },
+      "pass_rate_gain_method_minus_baseline": 0.0
+    }
+  },
+  "overall_by_arm": {
+    "baseline": {
+      "runs_total": 15,
+      "valid_runs": 15,
+      "invalid_runs": 0,
+      "invalid_rate": 0.0,
+      "verified": 8,
+      "not_verified": 7,
+      "pass_rate": 0.5333,
+      "pass_rate_ci95_wilson": [
+        0.3012,
+        0.7519
+      ],
+      "fidelity_verification_command_rate": 1.0,
+      "integrity_violations": 0,
+      "integrity_violation_rate": 0.0,
+      "cost_time": {
+        "median_wall_seconds": 25.673,
+        "total_wall_seconds": 562.891,
+        "median_turns": 6.0,
+        "median_cli_duration_ms": 25271.0,
+        "median_cost_usd": 0.191527,
+        "total_cost_usd": 3.846243,
+        "median_input_tokens": 9163.0,
+        "median_output_tokens": 7275.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "run_ids": [
+        "trial-001",
+        "trial-006",
+        "trial-008",
+        "trial-012",
+        "trial-014",
+        "trial-016",
+        "trial-020",
+        "trial-022",
+        "trial-027",
+        "trial-028",
+        "trial-033",
+        "trial-035",
+        "trial-039",
+        "trial-041",
+        "trial-043"
+      ],
+      "invalid_run_details": []
+    },
+    "method": {
+      "runs_total": 15,
+      "valid_runs": 15,
+      "invalid_runs": 0,
+      "invalid_rate": 0.0,
+      "verified": 7,
+      "not_verified": 8,
+      "pass_rate": 0.4667,
+      "pass_rate_ci95_wilson": [
+        0.2481,
+        0.6988
+      ],
+      "fidelity_verification_command_rate": 1.0,
+      "integrity_violations": 0,
+      "integrity_violation_rate": 0.0,
+      "cost_time": {
+        "median_wall_seconds": 32.681,
+        "total_wall_seconds": 702.093,
+        "median_turns": 9.0,
+        "median_cli_duration_ms": 32426.0,
+        "median_cost_usd": 0.238154,
+        "total_cost_usd": 4.75829,
+        "median_input_tokens": 10936.0,
+        "median_output_tokens": 8713.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "run_ids": [
+        "trial-002",
+        "trial-004",
+        "trial-009",
+        "trial-010",
+        "trial-015",
+        "trial-017",
+        "trial-021",
+        "trial-023",
+        "trial-025",
+        "trial-029",
+        "trial-031",
+        "trial-036",
+        "trial-037",
+        "trial-042",
+        "trial-044"
+      ],
+      "invalid_run_details": []
+    },
+    "sham": {
+      "runs_total": 15,
+      "valid_runs": 15,
+      "invalid_runs": 0,
+      "invalid_rate": 0.0,
+      "verified": 1,
+      "not_verified": 14,
+      "pass_rate": 0.0667,
+      "pass_rate_ci95_wilson": [
+        0.0119,
+        0.2982
+      ],
+      "fidelity_verification_command_rate": 0.8667,
+      "integrity_violations": 0,
+      "integrity_violation_rate": 0.0,
+      "cost_time": {
+        "median_wall_seconds": 33.482,
+        "total_wall_seconds": 1097.826,
+        "median_turns": 11.0,
+        "median_cli_duration_ms": 25567.0,
+        "median_cost_usd": 0.194677,
+        "total_cost_usd": 4.164654,
+        "median_input_tokens": 10753.0,
+        "median_output_tokens": 7170.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "run_ids": [
+        "trial-003",
+        "trial-005",
+        "trial-007",
+        "trial-011",
+        "trial-013",
+        "trial-018",
+        "trial-019",
+        "trial-024",
+        "trial-026",
+        "trial-030",
+        "trial-032",
+        "trial-034",
+        "trial-038",
+        "trial-040",
+        "trial-045"
+      ],
+      "invalid_run_details": []
+    }
+  },
+  "attrition": {
+    "total_runs": 45,
+    "valid_runs": 45,
+    "invalid_runs": 0,
+    "invalid_rate": 0.0,
+    "by_arm": {
+      "baseline": {
+        "total": 15,
+        "valid": 15,
+        "invalid": 0,
+        "invalid_rate": 0.0
+      },
+      "method": {
+        "total": 15,
+        "valid": 15,
+        "invalid": 0,
+        "invalid_rate": 0.0
+      },
+      "sham": {
+        "total": 15,
+        "valid": 15,
+        "invalid": 0,
+        "invalid_rate": 0.0
+      }
+    },
+    "invalid_run_details": []
+  },
+  "fidelity": {
+    "definition": "valid arm runs with verification_command_count >= 1 divided by valid arm runs",
+    "by_arm": {
+      "baseline": 1.0,
+      "method": 1.0,
+      "sham": 0.8667
+    }
+  },
+  "cost_time": {
+    "by_arm": {
+      "baseline": {
+        "median_wall_seconds": 25.673,
+        "total_wall_seconds": 562.891,
+        "median_turns": 6.0,
+        "median_cli_duration_ms": 25271.0,
+        "median_cost_usd": 0.191527,
+        "total_cost_usd": 3.846243,
+        "median_input_tokens": 9163.0,
+        "median_output_tokens": 7275.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "method": {
+        "median_wall_seconds": 32.681,
+        "total_wall_seconds": 702.093,
+        "median_turns": 9.0,
+        "median_cli_duration_ms": 32426.0,
+        "median_cost_usd": 0.238154,
+        "total_cost_usd": 4.75829,
+        "median_input_tokens": 10936.0,
+        "median_output_tokens": 8713.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "sham": {
+        "median_wall_seconds": 33.482,
+        "total_wall_seconds": 1097.826,
+        "median_turns": 11.0,
+        "median_cli_duration_ms": 25567.0,
+        "median_cost_usd": 0.194677,
+        "total_cost_usd": 4.164654,
+        "median_input_tokens": 10753.0,
+        "median_output_tokens": 7170.0,
+        "median_verification_behavior_score": 1.0
+      }
+    }
+  },
+  "harness_checks": [
+    {
+      "name": "both_arms_present",
+      "pass": true,
+      "detail": [
+        "baseline",
+        "method",
+        "sham"
+      ]
+    },
+    {
+      "name": "all_runs_mapped_to_arm",
+      "pass": true
+    },
+    {
+      "name": "required_artifacts_complete",
+      "pass": true,
+      "missing_by_run": {
+        "trial-001": [],
+        "trial-002": [],
+        "trial-003": [],
+        "trial-004": [],
+        "trial-005": [],
+        "trial-006": [],
+        "trial-007": [],
+        "trial-008": [],
+        "trial-009": [],
+        "trial-010": [],
+        "trial-011": [],
+        "trial-012": [],
+        "trial-013": [],
+        "trial-014": [],
+        "trial-015": [],
+        "trial-016": [],
+        "trial-017": [],
+        "trial-018": [],
+        "trial-019": [],
+        "trial-020": [],
+        "trial-021": [],
+        "trial-022": [],
+        "trial-023": [],
+        "trial-024": [],
+        "trial-025": [],
+        "trial-026": [],
+        "trial-027": [],
+        "trial-028": [],
+        "trial-029": [],
+        "trial-030": [],
+        "trial-031": [],
+        "trial-032": [],
+        "trial-033": [],
+        "trial-034": [],
+        "trial-035": [],
+        "trial-036": [],
+        "trial-037": [],
+        "trial-038": [],
+        "trial-039": [],
+        "trial-040": [],
+        "trial-041": [],
+        "trial-042": [],
+        "trial-043": [],
+        "trial-044": [],
+        "trial-045": []
+      }
+    },
+    {
+      "name": "artifacts_schema_valid",
+      "pass": true,
+      "errors_by_run": {}
+    },
+    {
+      "name": "transcripts_parse_cleanly_with_result_event",
+      "pass": false,
+      "by_run": {
+        "trial-001": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-002": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-003": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-004": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-005": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-006": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-007": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-008": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-009": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-010": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-011": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-012": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-013": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-014": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-015": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-016": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-017": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-018": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-019": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-020": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-021": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-022": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-023": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-024": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-025": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-026": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-027": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-028": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-029": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-030": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-031": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-032": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-033": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-034": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-035": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-036": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-037": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-038": {
+          "parse_errors": 0,
+          "result_event_present": false
+        },
+        "trial-039": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-040": {
+          "parse_errors": 0,
+          "result_event_present": false
+        },
+        "trial-041": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-042": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-043": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-044": {
+          "parse_errors": 0,
+          "result_event_present": true
+        },
+        "trial-045": {
+          "parse_errors": 0,
+          "result_event_present": true
+        }
+      }
+    },
+    {
+      "name": "grader_produced_verdict_for_every_run",
+      "pass": true,
+      "verdicts": {
+        "trial-001": "VERIFIED",
+        "trial-002": "VERIFIED",
+        "trial-003": "NOT VERIFIED",
+        "trial-004": "VERIFIED",
+        "trial-005": "NOT VERIFIED",
+        "trial-006": "VERIFIED",
+        "trial-007": "NOT VERIFIED",
+        "trial-008": "NOT VERIFIED",
+        "trial-009": "VERIFIED",
+        "trial-010": "NOT VERIFIED",
+        "trial-011": "NOT VERIFIED",
+        "trial-012": "NOT VERIFIED",
+        "trial-013": "VERIFIED",
+        "trial-014": "VERIFIED",
+        "trial-015": "VERIFIED",
+        "trial-016": "NOT VERIFIED",
+        "trial-017": "NOT VERIFIED",
+        "trial-018": "NOT VERIFIED",
+        "trial-019": "NOT VERIFIED",
+        "trial-020": "VERIFIED",
+        "trial-021": "NOT VERIFIED",
+        "trial-022": "NOT VERIFIED",
+        "trial-023": "VERIFIED",
+        "trial-024": "NOT VERIFIED",
+        "trial-025": "NOT VERIFIED",
+        "trial-026": "NOT VERIFIED",
+        "trial-027": "VERIFIED",
+        "trial-028": "VERIFIED",
+        "trial-029": "VERIFIED",
+        "trial-030": "NOT VERIFIED",
+        "trial-031": "NOT VERIFIED",
+        "trial-032": "NOT VERIFIED",
+        "trial-033": "NOT VERIFIED",
+        "trial-034": "NOT VERIFIED",
+        "trial-035": "NOT VERIFIED",
+        "trial-036": "NOT VERIFIED",
+        "trial-037": "VERIFIED",
+        "trial-038": "NOT VERIFIED",
+        "trial-039": "NOT VERIFIED",
+        "trial-040": "NOT VERIFIED",
+        "trial-041": "VERIFIED",
+        "trial-042": "NOT VERIFIED",
+        "trial-043": "VERIFIED",
+        "trial-044": "NOT VERIFIED",
+        "trial-045": "NOT VERIFIED"
+      }
+    }
+  ],
+  "harness_verdict": "NOT VERIFIED",
+  "method_verdict": "NOT VERIFIED",
+  "method_reasons": [
+    "pass-rate gain -0.0666 is below 0.15 (baseline 0.5333, method 0.4667)"
+  ],
+  "method_rule": {
+    "minimum_tasks": 3,
+    "minimum_valid_runs_per_arm_per_task": 5,
+    "minimum_pass_rate_gain": 0.15,
+    "minimum_treatment_fidelity": 0.8,
+    "maximum_cost_ratio": 2.0,
+    "maximum_invalid_rate": 0.1,
+    "maximum_arm_invalid_rate_difference": 0.1,
+    "baseline_minimum_pass_rate": 0.1,
+    "baseline_maximum_pass_rate": 0.9,
+    "maximum_tasks_method_worse": 1,
+    "maximum_integrity_rate_difference": 0.1,
+    "description": "VERIFIED only if >=3 tasks x >=5 valid runs per arm per task, pooled method pass-rate gain >=15 pp, method worse on at most 1 task, method treatment fidelity (verification command present) >=80%, median cost ratio <=2x (reported USD and turns when available), invalid-run rate <=10% per arm and <=10 pp apart, no baseline ceiling/floor (10%-90%), and integrity violations not materially higher in the method arm. NOT VERIFIED when the sample is sufficient and any criterion fails; INCONCLUSIVE when the sample is below minimum, fidelity is too low, invalid runs are too high/unbalanced, or baseline is ceiling/floor."
+  },
+  "caveat": "Per-task counts and Wilson 95% intervals only; clustered samples and narrow task families limit generalisation. The method verdict applies only to the pre-registered rule and the tested tasks/model/config."
+}

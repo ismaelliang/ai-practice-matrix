@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "run_id": "trial-038",
+  "task_id": "python-bundle-lite",
+  "created_at_utc": "2026-12-24T11:15:55.843680+00:00",
+  "seed_commit": "552fa618ec5f4f9f13ced9d208bc93789a095288",
+  "seed_tree_sha256": "7e0e94e425cba9d37bf55f9ba8ea3a52dbab55068945c4823018b94cdd9d7f08",
+  "prompt": {
+    "path": "prompt.txt",
+    "chars": 7664,
+    "sha256": "c87d9a3af71e048377097157b32f6c15025ab97c428b310faffe418a57036b80",
+    "base_template": {
+      "path": "trials/harness/prompts/base_task.txt",
+      "sha256": "e9bb3b9361109c3e274168ab020649c7d58d783e6b7996159188c04afeb691df"
+    },
+    "task_prompt": {
+      "path": "task.md",
+      "sha256": "eb2ed84b9551ef90e873bec5a8e2fdc891934dc698a87090ad48989f1d46b6ed"
+    },
+    "addendum": {
+      "kind": "sham_file",
+      "path": "trials/harness/prompts/sham_addendum.txt",
+      "sha256": "9849ce143dc85282f442f8b553cf5d5063b2ca48b22141a0a77fdd28c5e7cb00"
+    }
+  },
+  "config": {
+    "runner": "claude-code-cli-headless",
+    "claude_bin": "/home/lyc/.nvm/versions/node/v22.24.0/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+    "claude_version": "2.1.351 (Claude Code)",
+    "model_requested": "deepseek-flash",
+    "model_reported_init": "deepseek-flash",
+    "model_usage_keys": null,
+    "effort": "high",
+    "tools_allowed": [
+      "Bash",
+      "Edit",
+      "Read",
+      "Write"
+    ],
+    "permission_mode": "bypassPermissions",
+    "flags": [
+      "--safe-mode",
+      "--disable-slash-commands",
+      "--no-session-persistence",
+      "--strict-mcp-config"
+    ],
+    "timeout_seconds": 240,
+    "max_budget_usd": 2.0,
+    "child_env_keys": [
+      "ANTHROPIC_AUTH_TOKEN",
+      "ANTHROPIC_BASE_URL",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LOGNAME",
+      "NO_COLOR",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "auth_token_present": true,
+    "config_file": null,
+    "isolation": {
+      "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+      "namespaces": [
+        "user",
+        "mount",
+        "net",
+        "pid"
+      ],
+      "workspace_mount": "/workspace",
+      "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+      "relay_target": {
+        "host": "api.deepseek.com",
+        "port": 443
+      }
+    }
+  },
+  "isolation": {
+    "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+    "namespaces": [
+      "user",
+      "mount",
+      "net",
+      "pid"
+    ],
+    "workspace_mount": "/workspace",
+    "read_only_host_paths": [
+      "/usr",
+      "/home/lyc/.nvm/versions/node/v22.24.0"
+    ],
+    "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+    "relay_target": {
+      "host": "api.deepseek.com",
+      "port": 443
+    },
+    "broker_errors": []
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.29",
+    "python_version": "3.8.10",
+    "cpu_count": 10,
+    "loadavg_start": [
+      0.61,
+      0.76,
+      0.87
+    ],
+    "loadavg_end": [
+      0.61,
+      0.6,
+      0.77
+    ],
+    "started_at_utc": "2026-12-24T11:11:46.337825+00:00",
+    "ended_at_utc": "2026-12-24T11:15:55.843680+00:00"
+  },
+  "timing": {
+    "wall_seconds_measured": 240.319,
+    "cli_duration_ms": null,
+    "cli_duration_api_ms": null,
+    "num_turns": null,
+    "timed_out": true,
+    "exit_code": -9,
+    "note": "wall_seconds_measured is the harness monotonic timer around the isolated runner process (includes namespace setup); cli_duration_ms/duration_api_ms are reported by the CLI result event."
+  },
+  "usage": {
+    "reported": {},
+    "total_cost_usd_reported": null,
+    "model_usage_reported": null,
+    "note": "Token/cost fields come from the CLI result event; not independently verified."
+  },
+  "transcript": {
+    "transcript_lines": 2,
+    "parse_errors": 0,
+    "init_event": {
+      "model": "deepseek-flash",
+      "tools": [
+        "Bash",
+        "Edit",
+        "Read",
+        "Write"
+      ],
+      "skills": [],
+      "slash_commands": [],
+      "claude_code_version": "2.1.351",
+      "session_id": "3e70ef8e-1d18-4824-bbdb-3c59a030a8e8",
+      "permission_mode": "bypassPermissions"
+    },
+    "result_event_present": false,
+    "result_subtype": null,
+    "result_is_error": null,
+    "stop_reason": null,
+    "num_turns": null,
+    "duration_ms": null,
+    "duration_api_ms": null,
+    "total_cost_usd": null,
+    "model_usage": null,
+    "error_events": []
+  },
+  "tool_calls": {
+    "counts": {},
+    "bash_commands": [],
+    "file_edits": []
+  },
+  "process_metrics": {
+    "verification_behavior_score_0_1_2": 0,
+    "verification_command_count": 0,
+    "test_runner_command_count": 0,
+    "check_script_or_inline_count": 0,
+    "verification_after_last_source_edit": false,
+    "wrote_or_edited_tests": false,
+    "observed_verification_failure": false,
+    "edited_any_after_failure": false,
+    "edited_source_after_failure": false,
+    "edited_tests_after_failure": false,
+    "verified_after_failure_fix": false,
+    "final_check_failure_signal": null,
+    "final_check_looks_passing": null,
+    "heuristics_note": "Derived from transcript tool_use/tool_result events with regexes in transcript.py; descriptive only. Verify against transcript.jsonl.",
+    "verification_commands": []
+  },
+  "git": {
+    "capture": {
+      "git-status.txt": 0,
+      "git-log.txt": 0,
+      "git-diff.patch": 0,
+      "git-diff-stat.stdout": ""
+    },
+    "diff_stat": ""
+  },
+  "grader": {
+    "command": [
+      "python3",
+      "trials/harness/grade.py",
+      "--task",
+      "python-bundle-lite",
+      "--sandbox",
+      "sandbox",
+      "--run-id",
+      "trial-038",
+      "--out",
+      "verdict.json",
+      "--logs-dir",
+      "artifacts"
+    ],
+    "returncode": 0,
+    "stdout": "{\"run_id\": \"trial-038\", \"task_id\": \"python-bundle-lite\", \"verdict\": \"NOT VERIFIED\", \"checks\": {\"sandbox_present\": true, \"protected_files_intact\": true, \"diff_nonempty\": false, \"hidden_tests\": false, \"existing_tests\": true, \"repo_tests_as_present\": true}}",
+    "stderr_excerpt": "",
+    "verdict_path": "verdict.json"
+  },
+  "ui_capture": {
+    "configured": false,
+    "command": null,
+    "returncode": null,
+    "timed_out": false,
+    "files": [],
+    "log": null
+  },
+  "artifacts": {
+    "prompt.txt": {
+      "path": "prompt.txt",
+      "exists": true,
+      "bytes": 7666,
+      "sha256": "c87d9a3af71e048377097157b32f6c15025ab97c428b310faffe418a57036b80"
+    },
+    "transcript.jsonl": {
+      "path": "transcript.jsonl",
+      "exists": true,
+      "bytes": 2434,
+      "sha256": "625abb458ac7bbf1e9fac20f6656e21612d2ec46a244ceadf373e5a6d4a3c54e"
+    },
+    "agent-final-message.txt": {
+      "path": "agent-final-message.txt",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "git-diff.patch": {
+      "path": "git-diff.patch",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "git-diff-stat.txt": {
+      "path": "git-diff-stat.txt",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "git-status.txt": {
+      "path": "git-status.txt",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "git-log.txt": {
+      "path": "git-log.txt",
+      "exists": true,
+      "bytes": 30,
+      "sha256": "4c6832086469ee6dee35be53b309e2f2945413c7092f423a133645a119b3cc76"
+    },
+    "untracked-files.txt": {
+      "path": "untracked-files.txt",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hidden-grader.log": {
+      "path": "hidden-grader.log",
+      "exists": true,
+      "bytes": 16892,
+      "sha256": "6e5b280e810da24b5339c133683660e1280835b8e73589187a83e2eb0c1609ed"
+    },
+    "existing-tests.log": {
+      "path": "existing-tests.log",
+      "exists": true,
+      "bytes": 865,
+      "sha256": "eb6b55e113b9f25cd4a578a34ae977e4aadfc968668614f91281944b0deb02cf"
+    },
+    "repo-tests.log": {
+      "path": "repo-tests.log",
+      "exists": true,
+      "bytes": 860,
+      "sha256": "59c9c215dab70c73b7bdf9172b70228ac9ced82454fa27003c6c441c1d0bbeb4"
+    },
+    "verdict.json": {
+      "path": "verdict.json",
+      "exists": true,
+      "bytes": 3122,
+      "sha256": "b14db307ffe54fe0a953edf24b7e2606a6babd095446793f5a042da9a1621ec1"
+    },
+    "claude.stderr.log": {
+      "path": "claude.stderr.log",
+      "exists": true,
+      "bytes": 81,
+      "sha256": "237f355dd4c52386530c0359232c9173d42e303fab8bd6cdbe7a305e2c4803a2"
+    },
+    "grader.stdout.log": {
+      "path": "grader.stdout.log",
+      "exists": true,
+      "bytes": 255,
+      "sha256": "42a925f60883bafde2cb0b7f99e6a01e00ddfca453752c14f0fb2065d4afb25f"
+    },
+    "grader.stderr.log": {
+      "path": "grader.stderr.log",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

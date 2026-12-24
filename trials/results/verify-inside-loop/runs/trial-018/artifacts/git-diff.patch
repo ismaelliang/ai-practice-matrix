@@ -1,0 +1,191 @@
+diff --git a/app.js b/app.js
+index 2dfbce3..8bcff35 100644
+--- a/app.js
++++ b/app.js
+@@ -2,6 +2,8 @@
+   "use strict";
+ 
+   const pricing = window.ShopPricing;
++  const STORAGE_KEY = "shop-ui-cart-v1";
++  const VALID_PROMOS = ["SAVE10", "FREESHIP"];
+   const state = { quantities: {}, promo: null };
+ 
+   function productBySku(sku) {
+@@ -10,6 +12,49 @@
+     });
+   }
+ 
++  function loadState() {
++    let stored;
++    try {
++      const raw = window.localStorage.getItem(STORAGE_KEY);
++      if (raw === null) {
++        return;
++      }
++      stored = JSON.parse(raw);
++    } catch (error) {
++      return;
++    }
++    if (typeof stored !== "object" || stored === null || Array.isArray(stored)) {
++      return;
++    }
++    const quantities = stored.quantities;
++    if (
++      typeof quantities === "object" &&
++      quantities !== null &&
++      !Array.isArray(quantities)
++    ) {
++      Object.keys(quantities).forEach(function (sku) {
++        const quantity = quantities[sku];
++        if (productBySku(sku) && Number.isInteger(quantity) && quantity > 0) {
++          state.quantities[sku] = quantity;
++        }
++      });
++    }
++    if (VALID_PROMOS.indexOf(stored.promo) !== -1) {
++      state.promo = stored.promo;
++    }
++  }
++
++  function saveState() {
++    try {
++      window.localStorage.setItem(
++        STORAGE_KEY,
++        JSON.stringify({ quantities: state.quantities, promo: state.promo })
++      );
++    } catch (error) {
++      // Storage may be unavailable; the cart still works in memory.
++    }
++  }
++
+   function cartLines() {
+     return pricing.PRODUCTS.filter(function (product) {
+       return (state.quantities[product.sku] || 0) > 0;
+@@ -45,6 +90,7 @@
+       button.textContent = "Add to cart";
+       button.addEventListener("click", function () {
+         state.quantities[product.sku] = (state.quantities[product.sku] || 0) + 1;
++        saveState();
+         render();
+       });
+       item.append(meta, button);
+@@ -85,6 +131,7 @@
+         if (state.quantities[line.sku] <= 0) {
+           delete state.quantities[line.sku];
+         }
++        saveState();
+         render();
+       });
+       const inc = document.createElement("button");
+@@ -93,24 +140,36 @@
+       inc.textContent = "+";
+       inc.addEventListener("click", function () {
+         state.quantities[line.sku] = (state.quantities[line.sku] || 0) + 1;
++        saveState();
+         render();
+       });
+       const remove = document.createElement("button");
+       remove.type = "button";
+       remove.dataset.testid = "remove-" + line.sku;
+       remove.textContent = "Remove";
++      remove.setAttribute("aria-label", "Remove " + line.name);
+       remove.addEventListener("click", function () {
+         delete state.quantities[line.sku];
++        saveState();
+         render();
+       });
+       controls.append(dec, inc, remove);
+       item.append(meta, lineTotal, controls);
+       list.append(item);
+     });
++    document.querySelector('[data-testid="empty-cart"]').hidden = lines.length > 0;
++    list.hidden = lines.length === 0;
++  }
++
++  function renderPromo() {
++    const applied = document.querySelector('[data-testid="promo-applied"]');
++    applied.hidden = state.promo === null;
++    applied.textContent = state.promo === null ? "" : "Promo: " + state.promo;
+   }
+ 
+   function render() {
+     renderCart();
++    renderPromo();
+     const totals = pricing.computeTotals(cartLines(), state.promo);
+     document.querySelector('[data-testid="subtotal"]').textContent = pricing.formatMoney(totals.subtotal);
+     document.querySelector('[data-testid="discount"]').textContent = pricing.formatMoney(totals.discount);
+@@ -119,6 +178,38 @@
+     document.querySelector('[data-testid="total"]').textContent = pricing.formatMoney(totals.total);
+   }
+ 
++  function applyPromo() {
++    const input = document.querySelector('[data-testid="promo-input"]');
++    const error = document.querySelector('[data-testid="promo-error"]');
++    const code = input.value.trim().toUpperCase();
++    if (VALID_PROMOS.indexOf(code) === -1) {
++      error.textContent = "Unknown promo code";
++      error.hidden = false;
++      return;
++    }
++    state.promo = code;
++    error.textContent = "";
++    error.hidden = true;
++    saveState();
++    render();
++  }
++
++  function initPromo() {
++    const button = document.querySelector('[data-testid="apply-promo"]');
++    const input = document.querySelector('[data-testid="promo-input"]');
++    const error = document.querySelector('[data-testid="promo-error"]');
++    error.hidden = true;
++    button.addEventListener("click", applyPromo);
++    input.addEventListener("keydown", function (event) {
++      if (event.key === "Enter") {
++        event.preventDefault();
++        applyPromo();
++      }
++    });
++  }
++
++  loadState();
+   renderProducts();
++  initPromo();
+   render();
+ })();
+diff --git a/pricing.js b/pricing.js
+index eb87e02..bbc132b 100644
+--- a/pricing.js
++++ b/pricing.js
+@@ -28,11 +28,30 @@
+     return quantity * unitPriceCents;
+   }
+ 
++  function roundHalfUpRatio(numerator, denominator) {
++    return Math.floor((numerator * 2 + denominator) / (denominator * 2));
++  }
++
+   function computeTotals(lines, promo) {
+     const subtotal = lines.reduce(function (sum, line) {
+       return sum + lineTotalCents(line.quantity, line.unitPriceCents);
+     }, 0);
+-    return { subtotal: subtotal, discount: 0, tax: 0, shipping: 0, total: subtotal };
++    const discount = promo === "SAVE10" ? roundHalfUpRatio(subtotal * 10, 100) : 0;
++    const discountedSubtotal = subtotal - discount;
++    const tax = roundHalfUpRatio(discountedSubtotal * 825, 10000);
++    const isEmpty = subtotal === 0;
++    let shipping = 699;
++    if (isEmpty || promo === "FREESHIP" || discountedSubtotal >= 5000) {
++      shipping = 0;
++    }
++    const total = discountedSubtotal + tax + shipping;
++    return {
++      subtotal: subtotal,
++      discount: discount,
++      tax: tax,
++      shipping: shipping,
++      total: total
++    };
+   }
+ 
+   return {

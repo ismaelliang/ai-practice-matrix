@@ -3,8 +3,10 @@
 Reusable, isolated trial tooling for testing an actionable method card against
 a plain task prompt. PR-6 added the harness; PR-7 adds the calibrated candidate
 task suite (`trials/tasks/`), frozen manifest (`trials/manifest.yaml`) and
-baseline calibration pilot (`trials/calibration/`). The real 3-arm trial is
-PR-8 and its results live under `trials/results/`.
+baseline calibration pilot (`trials/calibration/`). PR-8 adds the exploratory
+3-arm `verify-inside-loop` trial and its archived results under
+`trials/results/verify-inside-loop/`; the report is
+`docs/trials/verify-inside-loop-trial.md`.
 
 ## Layout
 
@@ -32,6 +34,17 @@ trials/
     summary.json          machine-readable calibration report
     calibration.md        human-readable calibration report
     frozen.json           pinned SHA-256 map of the calibrated suite
+  results/
+    verify-inside-loop/
+      run_suite.py        PR-8 trial orchestrator (schedule, protocol, runs, replacements, compare)
+      build_report.py     summary.json + docs/trials/verify-inside-loop-trial.md builder
+      schedule.json       pre-registered 45-run interleaved schedule
+      protocol.json       frozen protocol, config, prompt/card hashes, rubric, budget guard
+      run_log.jsonl       per-run log incl. scheduled/replacement flags and order
+      isolation_probe.json
+      runs/               archived run artifacts + sealed arm-map.json
+      comparison.json/.md produced by trials/harness/compare.py
+      summary.json        machine-readable trial results summary
   harness/
     run_trial.py          run one arm on one task sandbox, collect artifacts, grade
     grade.py              blind deterministic grader (never reads transcript/arm)
@@ -420,12 +433,48 @@ but cannot execute the hidden browser assertions inside its loop. This is a
 real method-arm limitation for UI tasks and is reported with trial results;
 the host grader remains blind and deterministic.
 
+## Verify-inside-loop exploratory trial (PR-8)
+
+The PR-8 trial ran the pre-registered 3-task × 5-run/arm × 3-arm design on the
+frozen suite (45 scheduled runs, interleaved in five balanced blocks, isolation
+on, harness defaults: deepseek-flash, effort high, Bash/Edit/Read/Write,
+240 s timeout, $2/run budget). All 45 runs are archived with complete schema-valid
+artifacts, no attrition and no replacements; the arm map is sealed after each
+agent exit.
+
+- Full report: [`docs/trials/verify-inside-loop-trial.md`](../docs/trials/verify-inside-loop-trial.md)
+- Results and artifacts: [`results/verify-inside-loop/`](results/verify-inside-loop/)
+  (`runs/<run-id>/artifacts/`, sealed `runs/arm-map.json`, `schedule.json`,
+  `protocol.json`, `run_log.jsonl`, `isolation_probe.json`, `comparison.json`,
+  `comparison.md`, `summary.json`, `run_suite.py`, `build_report.py`)
+
+**Pre-registered method verdict: NOT VERIFIED** (harness verdict: NOT VERIFIED).
+Pooled valid-run pass rates: baseline 8/15 (0.5333), method 7/15 (0.4667), sham
+1/15 (0.0667); the method-minus-baseline gain is -0.0666, below the +0.15 rule,
+so the sufficient-sample rule returns NOT VERIFIED. Per task × arm verified/valid:
+json-patch baseline 2/5, method 3/5, sham 1/5; python-bundle-lite baseline 3/5,
+method 1/5, sham 0/5; ui-cart baseline 3/5, method 3/5, sham 0/5. All 15 valid
+ui-cart runs have `ui/cart.png`. The harness verdict is NOT VERIFIED only because
+two sham-arm runs (`trial-038`, `trial-040`) hit the 240 s timeout with no CLI
+result event (only system init events; no reported cost); they are valid
+NOT VERIFIED runs under the timeout policy, not attrition. Provider-reported
+cost sums to $12.769187 (the two timeout runs reported no cost) and agent wall
+to 2362.810 s (39.38 min), within the $15 / 60 min reported limits. Limitations
+(n=5/arm, 3 clustered tasks, one model/config, UI method arm cannot run a browser
+in the sandbox, sham perturbation from the two stalls) are in the report.
+
+```sh
+python3 trials/results/verify-inside-loop/run_suite.py        # reproducible orchestrator
+python3 trials/results/verify-inside-loop/build_report.py     # summary.json + report
+python3 trials/harness/compare.py --runs-dir trials/results/verify-inside-loop/runs \
+    --out-dir trials/results/verify-inside-loop
+```
+
 ## What is not covered here
 
-No method trial, sham arm or trial results are in PR-7; PR-8 runs the
-pre-registered 3-task × 5-run × 3-arm trial on the frozen tasks. The harness
-does not validate task fairness or hidden-test coverage; calibration only
-measures coarse baseline pass rates (3 runs per candidate) on one model and
-machine. UI hidden checks depend on the host's Node/Playwright/Chromium setup
-listed above; graders without that setup cannot run the UI task's hidden
-suite.
+PR-9 backfills the trial results into the method card and PR-10 handles nstack
+adoption after owner review; they are out of scope here. The harness does not
+validate task fairness or hidden-test coverage; calibration only measures coarse
+baseline pass rates (3 runs per candidate) on one model and machine. UI hidden
+checks depend on the host's Node/Playwright/Chromium setup listed above; graders
+without that setup cannot run the UI task's hidden suite.

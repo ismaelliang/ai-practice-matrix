@@ -1,0 +1,6 @@
+Implemented both modules:
+
+- **`ignore_rules/matcher.py`**: full rule parsing (line endings, escaped trailing spaces, comments, negation, escaping, directory-only trailing `/`, anchoring, ignored empty segments), segment-based glob matching with `**`, `*`, `?`, character classes/ranges/negation, path validation raising `ValueError`, ancestor-directory matching, and last-match-wins evaluation.
+- **`jsonpatch/patch.py`**: RFC-style pointer parsing with single-pass `~0`/`~1` decoding and strict validation, array index handling, all six operations (`add`, `remove`, `replace`, `move`, `copy`, `test`), JSON-aware equality for `test`, deep-copy isolation, and `PatchError` handling without mutating inputs.
+
+`make check` passes all 8 existing tests, plus additional edge-case checks.

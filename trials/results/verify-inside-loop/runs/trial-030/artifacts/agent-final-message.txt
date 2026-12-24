@@ -1,0 +1,17 @@
+Both implementations are complete and `make check` passes (8/8), along with ad-hoc checks covering the extended spec.
+
+Summary of changes:
+
+- **`ignore_rules/matcher.py`**: Rewrote parsing and matching.
+  - Line parsing strips only trailing `\r`/`\n` and unescaped trailing spaces, skips blanks/comments, handles `!` negation and backslash escapes (including `\#`, `\!`, escaped trailing spaces, lone trailing `\`).
+  - Handles directory-only notes (`/` suffix), anchoring (leading `/`), ignored empty segments, and full-path vs basename matching.
+  - Segment matching supports `**` (zero or more segments), `*`, `?`, character classes (`[abc]`, `[a-z]`, `[!a-z]`, unclosed `[` as literal), and escaped literals.
+  - Evaluates rules last-match-wins against the path plus all ancestor directory prefixes; validates paths strictly with `ValueError`.
+
+- **`jsonpatch/patch.py`**: Extended to full JSON Patch behavior.
+  - Single-pass JSON Pointer unescaping (`~01` → `~1`) with errors on malformed escapes/non-string paths.
+  - Array index validation (digits, no leading zeros, in-range; `-` only for `add`), object/array traversal, and scalar traversal errors.
+  - Implemented `add`, `remove`, `replace`, `move`, `copy`, and `test` with deep-copying, root-path rules, descendant-move rejection, self-move no-op, and JSON-equality semantics (booleans distinct from numbers, `1 == 1.0`).
+  - All operations apply to a deep-copied working document, so inputs are never mutated even on failure.
+
+Assumptions: escaped `/` in ignore patterns is treated as a literal character rather than a separator; `move` rejects either an empty `from` or empty destination `path` as "moving the root".

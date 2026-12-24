@@ -1,0 +1,46 @@
+$ /usr/bin/python3 -m unittest discover -s . -t . -v
+cwd: /tmp/trial-grader-n3u_0w3e/hidden
+returncode: 1
+timed_out: False
+duration_ms: 89
+--- output ---
+test_basename_anchored_and_segment_wildcards (test_hidden_ignore.PatternMatchingTests) ... ok
+test_character_classes_question_mark_and_unclosed_bracket (test_hidden_ignore.PatternMatchingTests) ... ok
+test_directory_only_inheritance_and_negation (test_hidden_ignore.PatternMatchingTests) ... ok
+test_double_star_segments (test_hidden_ignore.PatternMatchingTests) ... ok
+test_empty_slashes_and_multiple_rules (test_hidden_ignore.PatternMatchingTests) ... ok
+test_escaped_wildcards_are_literal (test_hidden_ignore.PatternMatchingTests) ... ok
+test_last_matching_rule_wins (test_hidden_ignore.PatternMatchingTests) ... ok
+test_comments_escapes_and_trailing_spaces (test_hidden_ignore.RuleParsingTests) ... ok
+test_path_validation (test_hidden_ignore.RuleParsingTests) ... ok
+test_add_insert_append_replace_and_remove (test_hidden_jsonpatch.ArrayTests) ... ok
+test_add_into_scalar_parent_fails (test_hidden_jsonpatch.ArrayTests) ... ok
+test_array_bounds_and_index_syntax (test_hidden_jsonpatch.ArrayTests) ... ok
+test_copy_is_deep_and_requires_source (test_hidden_jsonpatch.MoveCopyTestTests) ... ok
+test_move_object_and_array (test_hidden_jsonpatch.MoveCopyTestTests) ... ok
+test_move_rejects_missing_source_and_descendant (test_hidden_jsonpatch.MoveCopyTestTests) ... ok
+test_test_operation_uses_json_equality (test_hidden_jsonpatch.MoveCopyTestTests) ... ok
+test_escape_decoding_order (test_hidden_jsonpatch.PointerTests) ... ok
+test_invalid_escapes_and_root_prefix (test_hidden_jsonpatch.PointerTests) ... ok
+test_failure_is_atomic_for_the_whole_patch (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+test_malformed_operations_raise_patch_error (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+test_move_to_root_replaces_document (test_hidden_jsonpatch.RootAndAtomicityTests) ... ERROR
+test_root_add_replace_and_remove (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+test_sequential_operations_and_no_input_mutation (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+
+======================================================================
+ERROR: test_move_to_root_replaces_document (test_hidden_jsonpatch.RootAndAtomicityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-n3u_0w3e/hidden/test_hidden_jsonpatch.py", line 137, in test_move_to_root_replaces_document
+    result = apply(document, [{"op": "move", "from": "/a", "path": ""}])
+  File "/tmp/trial-grader-n3u_0w3e/stage/jsonpatch/patch.py", line 241, in apply
+    result = _apply_one(result, operation)
+  File "/tmp/trial-grader-n3u_0w3e/stage/jsonpatch/patch.py", line 215, in _apply_one
+    raise PatchError("moving the root is not supported")
+jsonpatch.patch.PatchError: moving the root is not supported
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.007s
+
+FAILED (errors=1)

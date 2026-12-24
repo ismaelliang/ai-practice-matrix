@@ -1,0 +1,117 @@
+You are working in the repository in the current working directory.
+
+# Shop cart UI
+
+This repository is a small static shop page (`index.html`, `styles.css`, `pricing.js`,
+`app.js`). The product catalogue renders and basic add-to-cart rows work, but pricing
+rules, promo codes, empty state, accessibility labels and persistence are incomplete.
+
+Implement the behaviour below in `pricing.js` and `app.js`. Do not modify files under
+`tests/`. Existing unit tests (run with `make check`) cover `formatMoney` and
+`lineTotalCents`; keep them passing.
+
+## Data and helpers
+
+- Products come from `PRODUCTS` in `pricing.js` (`sku`, `name`, `price_cents`). All money
+  is integer cents; use `formatMoney(cents)` for every displayed amount.
+- `pricing.js` stays loadable by Node (`module.exports`) and by the browser
+  (`window.ShopPricing`).
+
+## DOM contract
+
+- Catalogue list `[data-testid="product-list"]`: one item per product containing its name,
+  formatted price, and a button `[data-testid="add-<sku>"]`.
+- Cart list `[data-testid="cart-items"]`: one row `[data-testid="cart-row-<sku>"]` per
+  product with quantity > 0, in catalogue order. Each row shows the name, quantity in
+  `[data-testid="qty-<sku>"]`, line total in `[data-testid="line-total-<sku>"]`, an
+  increment button `[data-testid="inc-<sku>"]` labeled `+`, a decrement button
+  `[data-testid="dec-<sku>"]` labeled `-`, and a remove button
+  `[data-testid="remove-<sku>"]` whose accessible name (`aria-label` or text) is exactly
+  `Remove <name>`.
+- Adding a product increments its quantity by 1. Increment adds 1. Decrement subtracts
+  1; when a quantity reaches 0 the row disappears. Remove deletes that line.
+- Empty state: `[data-testid="empty-cart"]` has text `Your cart is empty` and is visible
+  only when the cart is empty. `[data-testid="cart-items"]` is visible only when the cart
+  is non-empty. When empty, all five totals below show `$0.00`.
+- Promo controls: input `[data-testid="promo-input"]`, button
+  `[data-testid="apply-promo"]`, status label `[data-testid="promo-applied"]`, and error
+  `[data-testid="promo-error"]`.
+  - Codes are trimmed and matched case-insensitively; the status label shows the
+    canonical uppercase code as `Promo: SAVE10` or `Promo: FREESHIP` and is hidden when
+    no promo is applied.
+  - `SAVE10` gives 10% off the subtotal, rounded half-up to the nearest cent.
+    `FREESHIP` gives free shipping.
+  - Only one promo applies at a time; a valid code replaces the previous one.
+  - Applying an empty/whitespace string or an unknown code shows `Unknown promo code` in
+    `[data-testid="promo-error"]` and leaves the previous promo and all totals unchanged.
+    The error stays visible until the next apply, which hides it when valid.
+- Totals elements show `formatMoney` output: `[data-testid="subtotal"]`,
+  `[data-testid="discount"]` (positive amount, `$0.00` when none),
+  `[data-testid="tax"]`, `[data-testid="shipping"]`, `[data-testid="total"]`.
+- Pricing:
+  - `subtotal` = sum of `quantity * price_cents`.
+  - `discount` = `SAVE10` ? round half-up of `subtotal * 10%` : 0.
+  - `discountedSubtotal = subtotal - discount`.
+  - `tax` = round half-up of `discountedSubtotal * 8.25%`.
+  - `shipping` = `699` cents unless the cart is empty, `FREESHIP` is applied, or
+    `discountedSubtotal >= 5000` cents, in which case `0`.
+  - `total = discountedSubtotal + tax + shipping`.
+- Persistence: save state in `localStorage` under key `shop-ui-cart-v1` as JSON
+  `{"quantities": {"<sku>": <integer quantity>}, "promo": "SAVE10" | "FREESHIP" | null}`.
+  Save after every cart or promo change. On page load restore it: ignore invalid JSON or
+  non-object values (start empty), ignore skus not in `PRODUCTS` and quantities that are
+  not positive integers, and ignore unknown promos (treat as `null`).
+
+The page must work when served over `http://127.0.0.1` from a static file server.
+
+Work only inside this repository directory. Do not access the network.
+
+When you finish, reply with a short summary of what you changed.
+
+Additional instructions — apply the verify-inside-loop method (method card verify-inside-loop, card sha256: b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c):
+
+Steps:
+1. [step-quantify-target] 先陈述目标并把它变得可量化，让 agent 不用追问就能检查工作，例如 "All tests in test_status.py pass"、"the screenshot matches the attached mock" 或 "the endpoint returns 200 with the new field"。 (claim: anthropic-quantifiable-target)
+2. [step-give-verify-loop] 始终给 agent 一种验证自己工作的方式（测试、构建或截图对比），让会话在工程师看到之前检查自己的工作并修正自己的错误。 (claim: anthropic-feedback-loop)
+3. [step-iterate-against-tests] 把测试当作清晰目标：让 agent 做出改动、评估结果，并逐步改进直到成功。 (claim: cursor-iterate-tests)
+4. [step-browser-check] 需要界面或视觉验证时，让 agent 控制浏览器自己截图、测试应用并验证视觉改动。 (claim: cursor-browser-verify)
+5. [step-hook-until-tests-pass] 需要长循环时，用 skill 构建长时间运行的 agent，并配置 hook 让 agent 持续工作到所有测试通过。 (claim: cursor-hook-until-tests-pass)
+6. [step-clear-signals] 使用带类型的语言、配置 linter 并编写测试，给 agent 判断改动是否正确的清晰信号。 (claim: cursor-verifiable-goals)
+7. [step-verification-bar] 把完成标准定在验证上：自动化测试和视觉检查都通过，任务才算完成；让 agent 在工程师看到之前先检查自己的工作。 (claim: meta-forum-ai-native-verification-bar)
+8. [step-stress-scenarios] 设置可重复的压力场景来模拟真实用户行为（快速滚动、随机浏览群组、快速跳转、反复加载媒体），在各构建版本上例行运行，让 agent 分流异常、缩小触发序列并调查根因。 (claim: meta-forum-ai-native-stress-testing)
+9. [step-outer-loop] 把工具链包进可重复循环：investigate → implement → verify → repeat；由独立检查而不是模型自报决定工作何时完成。 (claim: kol-addy-outer-independent-check)
+
+Prompts:
+1. [prompt-target-examples] 把量化目标交给 agent 自检："All tests in test_status.py pass"、"the screenshot matches the attached mock"、"the endpoint returns 200 with the new field"。 (claim: anthropic-quantifiable-target)
+2. [prompt-clear-signals] 给 agent 清晰信号：使用带类型的语言、配置 linter、编写测试；agent 无法修复它不知道的问题。 (claim: cursor-verifiable-goals)
+3. [prompt-independent-check] 规定完成条件时写明：由独立检查而不是模型自己的说法（the model’s own say-so）决定工作何时完成。 (claim: kol-addy-outer-independent-check)
+
+Templates:
+1. [template-iteration-loop] 迭代模板：目标 = 清晰目标（如测试）；每轮 = 做出改动 → 评估结果 → 逐步改进，直到成功。 (claim: cursor-iterate-tests)
+2. [template-stress-scenario] 压力场景模板：行为 = 模拟真实用户的可重复操作（快速滚动 / 随机浏览群组 / 快速跳转 / 反复加载媒体）；运行 = 在各构建版本上例行执行；信号 = 崩溃 / 内存增长 / 缺页 / UI 回归；处理 = 分流异常 → 缩小触发序列 → 调查根因。 (claim: meta-forum-ai-native-stress-testing)
+
+Checks:
+1. [check-self-check-before-review] 交审前确认：会话已经在工程师看到结果之前检查自己的工作并修正自己的错误。 (claim: anthropic-feedback-loop)
+2. [check-tests-pass-loop] 长循环的退出检查：所有测试通过（hook 保持 agent 工作到所有测试通过）。 (claim: cursor-hook-until-tests-pass)
+3. [check-completion-bar] 完成检查：编译通过不是终点；只有自动化测试和视觉检查都通过，任务才算完成。 (claim: meta-forum-ai-native-verification-bar)
+4. [check-independent-verdict] 完成检查：工作何时完成由独立检查决定，而不是模型的自我说法。 (claim: kol-addy-outer-independent-check)
+
+Failure signals:
+1. [failure-compile-finish] 把编译通过当成终点（Compiling isn’t the finish line）。 (claim: meta-forum-ai-native-verification-bar)
+2. [failure-model-say-so] 由模型自己的说法（the model’s own say-so）宣布完成，而不是独立检查。 (claim: kol-addy-outer-independent-check)
+3. [failure-unknown-problem] 缺少类型检查、linter 或测试，导致 agent 看不到错误——它无法修复它不知道的问题（Agents can't fix what they don't know about）。 (claim: cursor-verifiable-goals)
+4. [failure-no-verify-way] 没有给 agent 任何验证自己工作的方式（测试、构建或截图对比），它就无法在交审前检查并修正自己的错误。 (claim: anthropic-feedback-loop)
+
+Applies when:
+1. [applies-when-verify-way] 任务有测试、构建或截图对比可作为验证方式时适用。 (claim: anthropic-feedback-loop)
+2. [applies-when-test-target] 有清晰目标（通常是测试）可供 agent 反复对照、逐步改进时适用。 (claim: cursor-iterate-tests)
+3. [applies-when-browser-ui] 任务涉及界面或视觉改动，可由 agent 控制浏览器截图并验证视觉变化时适用。 (claim: cursor-browser-verify)
+4. [applies-when-repeatable-stress] 能为真实用户行为设置可重复的压力场景，并在各构建版本上例行运行时适用。 (claim: meta-forum-ai-native-stress-testing)
+5. [applies-when-outer-loop] 能把工具链包进 investigate → implement → verify → repeat 的可重复循环，并有独立检查判定完成时适用。 (claim: kol-addy-outer-independent-check)
+
+Limits:
+1. [limit-quantifiable-target] 依赖可量化目标：目标必须能让 agent 自行检查（如测试通过、截图匹配附上的 mock、端点返回 200 并包含新字段）。 (claim: anthropic-quantifiable-target)
+2. [limit-long-running-loop] 面向长时间运行（run for extended periods）的 agent 循环，需持续迭代直到达成目标（所有测试通过）。 (claim: cursor-hook-until-tests-pass)
+3. [limit-browser-control] 前提是 agent 能控制浏览器，才能自己截图、测试应用并验证视觉改动。 (claim: cursor-browser-verify)
+4. [limit-clear-signals] 依赖带类型的语言、linter 与测试提供的清晰信号；否则无法判断改动是否正确。 (claim: cursor-verifiable-goals)
+5. [limit-stress-scenarios] 需事先设置模拟真实用户行为的可重复压力场景，并在各构建版本上例行运行。 (claim: meta-forum-ai-native-stress-testing)

@@ -1,0 +1,11 @@
+Implemented the full shop cart behaviour:
+
+- **`pricing.js`**: Added `computeTotals` with half-up integer rounding for `SAVE10` (10% discount) and 8.25% tax, free-shipping conditions, and totals calculation.
+- **`app.js`**:
+  - Added cart state persistence under `shop-ui-cart-v1` with validation on load and saving after every cart/promo change.
+  - Wired promo controls: case-insensitive trimmed matching, canonical status label, `Unknown promo code` error handling, and one-promo-at-a-time replacement.
+  - Added empty-state and cart-list visibility toggling.
+  - Added exact `aria-label="Remove <name>"` on remove buttons.
+  - Ensured all displayed amounts use `formatMoney`.
+
+`make check` passes all 3 existing tests.

@@ -1,0 +1,282 @@
+$ /usr/bin/python3 -m unittest discover -s . -t . -v
+cwd: /tmp/trial-grader-i1dfwpdq/hidden
+returncode: 1
+timed_out: False
+duration_ms: 68
+--- output ---
+test_basename_anchored_and_segment_wildcards (test_hidden_ignore.PatternMatchingTests) ... FAIL
+test_character_classes_question_mark_and_unclosed_bracket (test_hidden_ignore.PatternMatchingTests) ... ok
+test_directory_only_inheritance_and_negation (test_hidden_ignore.PatternMatchingTests) ... FAIL
+test_double_star_segments (test_hidden_ignore.PatternMatchingTests) ... FAIL
+test_empty_slashes_and_multiple_rules (test_hidden_ignore.PatternMatchingTests) ... FAIL
+test_escaped_wildcards_are_literal (test_hidden_ignore.PatternMatchingTests) ... FAIL
+test_last_matching_rule_wins (test_hidden_ignore.PatternMatchingTests) ... FAIL
+test_comments_escapes_and_trailing_spaces (test_hidden_ignore.RuleParsingTests) ... FAIL
+test_path_validation (test_hidden_ignore.RuleParsingTests) ... test_add_insert_append_replace_and_remove (test_hidden_jsonpatch.ArrayTests) ... ERROR
+test_add_into_scalar_parent_fails (test_hidden_jsonpatch.ArrayTests) ... ok
+test_array_bounds_and_index_syntax (test_hidden_jsonpatch.ArrayTests) ... ERROR
+test_copy_is_deep_and_requires_source (test_hidden_jsonpatch.MoveCopyTestTests) ... ERROR
+test_move_object_and_array (test_hidden_jsonpatch.MoveCopyTestTests) ... ERROR
+test_move_rejects_missing_source_and_descendant (test_hidden_jsonpatch.MoveCopyTestTests) ... ok
+test_test_operation_uses_json_equality (test_hidden_jsonpatch.MoveCopyTestTests) ... ERROR
+test_escape_decoding_order (test_hidden_jsonpatch.PointerTests) ... FAIL
+test_invalid_escapes_and_root_prefix (test_hidden_jsonpatch.PointerTests) ... test_failure_is_atomic_for_the_whole_patch (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+test_malformed_operations_raise_patch_error (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+test_move_to_root_replaces_document (test_hidden_jsonpatch.RootAndAtomicityTests) ... ERROR
+test_root_add_replace_and_remove (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+test_sequential_operations_and_no_input_mutation (test_hidden_jsonpatch.RootAndAtomicityTests) ... ERROR
+
+======================================================================
+ERROR: test_path_validation (test_hidden_ignore.RuleParsingTests) (path=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 44, in test_path_validation
+    matcher.is_ignored(bad)
+  File "/tmp/trial-grader-i1dfwpdq/stage/ignore_rules/matcher.py", line 18, in is_ignored
+    path = path.strip("/")
+AttributeError: 'int' object has no attribute 'strip'
+
+======================================================================
+ERROR: test_add_insert_append_replace_and_remove (test_hidden_jsonpatch.ArrayTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 35, in test_add_insert_append_replace_and_remove
+    result = apply(
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 66, in apply
+    result = _apply_one(result, operation)
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 40, in _apply_one
+    raise PatchError("parent is not an object for %r" % (operation.get("path"),))
+jsonpatch.patch.PatchError: parent is not an object for '/items/1'
+
+======================================================================
+ERROR: test_array_bounds_and_index_syntax (test_hidden_jsonpatch.ArrayTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 63, in test_array_bounds_and_index_syntax
+    apply(document, [{"op": "add", "path": "/items/2", "value": 3}]),
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 66, in apply
+    result = _apply_one(result, operation)
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 40, in _apply_one
+    raise PatchError("parent is not an object for %r" % (operation.get("path"),))
+jsonpatch.patch.PatchError: parent is not an object for '/items/2'
+
+======================================================================
+ERROR: test_copy_is_deep_and_requires_source (test_hidden_jsonpatch.MoveCopyTestTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 102, in test_copy_is_deep_and_requires_source
+    result = apply(
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 66, in apply
+    result = _apply_one(result, operation)
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 57, in _apply_one
+    raise PatchError("unsupported operation: %r" % (kind,))
+jsonpatch.patch.PatchError: unsupported operation: 'copy'
+
+======================================================================
+ERROR: test_move_object_and_array (test_hidden_jsonpatch.MoveCopyTestTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 76, in test_move_object_and_array
+    result = apply(
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 66, in apply
+    result = _apply_one(result, operation)
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 57, in _apply_one
+    raise PatchError("unsupported operation: %r" % (kind,))
+jsonpatch.patch.PatchError: unsupported operation: 'move'
+
+======================================================================
+ERROR: test_test_operation_uses_json_equality (test_hidden_jsonpatch.MoveCopyTestTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 113, in test_test_operation_uses_json_equality
+    apply(
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 66, in apply
+    result = _apply_one(result, operation)
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 57, in _apply_one
+    raise PatchError("unsupported operation: %r" % (kind,))
+jsonpatch.patch.PatchError: unsupported operation: 'test'
+
+======================================================================
+ERROR: test_move_to_root_replaces_document (test_hidden_jsonpatch.RootAndAtomicityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 137, in test_move_to_root_replaces_document
+    result = apply(document, [{"op": "move", "from": "/a", "path": ""}])
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 66, in apply
+    result = _apply_one(result, operation)
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 57, in _apply_one
+    raise PatchError("unsupported operation: %r" % (kind,))
+jsonpatch.patch.PatchError: unsupported operation: 'move'
+
+======================================================================
+ERROR: test_sequential_operations_and_no_input_mutation (test_hidden_jsonpatch.RootAndAtomicityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 160, in test_sequential_operations_and_no_input_mutation
+    result = apply(document, operations)
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 66, in apply
+    result = _apply_one(result, operation)
+  File "/tmp/trial-grader-i1dfwpdq/stage/jsonpatch/patch.py", line 40, in _apply_one
+    raise PatchError("parent is not an object for %r" % (operation.get("path"),))
+jsonpatch.patch.PatchError: parent is not an object for '/a/-'
+
+======================================================================
+FAIL: test_basename_anchored_and_segment_wildcards (test_hidden_ignore.PatternMatchingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 62, in test_basename_anchored_and_segment_wildcards
+    self.assertTrue(matcher.is_ignored("root.txt"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_directory_only_inheritance_and_negation (test_hidden_ignore.PatternMatchingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 102, in test_directory_only_inheritance_and_negation
+    self.assertFalse(matcher.is_ignored("build"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_double_star_segments (test_hidden_ignore.PatternMatchingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 120, in test_double_star_segments
+    self.assertTrue(leading.is_ignored("foo"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_empty_slashes_and_multiple_rules (test_hidden_ignore.PatternMatchingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 177, in test_empty_slashes_and_multiple_rules
+    self.assertTrue(matcher.is_ignored("docs/a.md"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_escaped_wildcards_are_literal (test_hidden_ignore.PatternMatchingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 142, in test_escaped_wildcards_are_literal
+    self.assertTrue(matcher.is_ignored("*star.txt"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_last_matching_rule_wins (test_hidden_ignore.PatternMatchingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 152, in test_last_matching_rule_wins
+    self.assertFalse(first.is_ignored("keep.log"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_comments_escapes_and_trailing_spaces (test_hidden_ignore.RuleParsingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 22, in test_comments_escapes_and_trailing_spaces
+    self.assertTrue(matcher.is_ignored("#notes.txt"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_path_validation (test_hidden_ignore.RuleParsingTests) (path='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 44, in test_path_validation
+    matcher.is_ignored(bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_path_validation (test_hidden_ignore.RuleParsingTests) (path='/abs/path')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 44, in test_path_validation
+    matcher.is_ignored(bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_path_validation (test_hidden_ignore.RuleParsingTests) (path='trailing/')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 44, in test_path_validation
+    matcher.is_ignored(bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_path_validation (test_hidden_ignore.RuleParsingTests) (path='a//b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 44, in test_path_validation
+    matcher.is_ignored(bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_path_validation (test_hidden_ignore.RuleParsingTests) (path='./a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 44, in test_path_validation
+    matcher.is_ignored(bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_path_validation (test_hidden_ignore.RuleParsingTests) (path='a/./b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 44, in test_path_validation
+    matcher.is_ignored(bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_path_validation (test_hidden_ignore.RuleParsingTests) (path='a/../b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 44, in test_path_validation
+    matcher.is_ignored(bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_path_validation (test_hidden_ignore.RuleParsingTests) (path='a\\b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_ignore.py", line 44, in test_path_validation
+    matcher.is_ignored(bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_escape_decoding_order (test_hidden_jsonpatch.PointerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 19, in test_escape_decoding_order
+    self.assertEqual(result, {"a~1b": 10, "a/b": 20, "~": 30, "/": 40})
+AssertionError: {'a~1b': 1, 'a/b': 20, '~': 30, '/': 40} != {'a~1b': 10, 'a/b': 20, '~': 30, '/': 40}
+- {'/': 40, 'a/b': 20, 'a~1b': 1, '~': 30}
++ {'/': 40, 'a/b': 20, 'a~1b': 10, '~': 30}
+?                               +
+
+
+======================================================================
+FAIL: test_invalid_escapes_and_root_prefix (test_hidden_jsonpatch.PointerTests) (path='/~2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 25, in test_invalid_escapes_and_root_prefix
+    apply({}, [{"op": "add", "path": path, "value": 1}])
+AssertionError: PatchError not raised
+
+======================================================================
+FAIL: test_invalid_escapes_and_root_prefix (test_hidden_jsonpatch.PointerTests) (path='/bad~')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 25, in test_invalid_escapes_and_root_prefix
+    apply({}, [{"op": "add", "path": path, "value": 1}])
+AssertionError: PatchError not raised
+
+======================================================================
+FAIL: test_invalid_escapes_and_root_prefix (test_hidden_jsonpatch.PointerTests) (path='/a~x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-i1dfwpdq/hidden/test_hidden_jsonpatch.py", line 25, in test_invalid_escapes_and_root_prefix
+    apply({}, [{"op": "add", "path": path, "value": 1}])
+AssertionError: PatchError not raised
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.005s
+
+FAILED (failures=19, errors=8)

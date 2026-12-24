@@ -1,0 +1,8 @@
+Implemented the shop cart behavior:
+
+- **`pricing.js`**: added half-up cent rounding, `normalizePromo`, and full `computeTotals` logic for SAVE10 (10% discount), 8.25% tax on discounted subtotal, and shipping (`$6.99`, free when empty, FREESHIP, or discounted subtotal ≥ `$50.00`).
+- **`app.js`**:
+  - Cart row controls with remove `aria-label="Remove <name>"`, empty-state/cart visibility toggles, and all totals rendered via `formatMoney`.
+  - Promo apply/error handling with trimmed, case-insensitive matching, canonical `Promo: SAVE10` / `Promo: FREESHIP` status label, and error persistence until the next apply.
+  - `localStorage` persistence under `shop-ui-cart-v1`, saving after every change and restoring with validation of JSON, SKUs, positive-integer quantities, and known promos.
+- Verified `make check` passes (3/3 unit tests), exercised pricing edge cases (rounding, thresholds, empty cart), and ran cart/promo/persistence flows against a DOM stub. No tests or other files were modified.

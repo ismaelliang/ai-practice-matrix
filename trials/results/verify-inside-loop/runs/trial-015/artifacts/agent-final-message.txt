@@ -1,0 +1,8 @@
+Implemented the full cart behavior in `pricing.js` and `app.js`:
+
+- **Pricing (`pricing.js`)**: promo normalization, 10% half-up `SAVE10` discount, 8.25% half-up tax, shipping rules (`$6.99`, free when empty/FREESHIP/discounted subtotal ≥ $50), and total calculation.
+- **Cart UI (`app.js`)**: quantity add/inc/dec/remove, rows in catalogue order, empty-state visibility toggling, `$0.00` totals when empty, and `aria-label="Remove <name>"` on remove buttons.
+- **Promo controls**: trimmed case-insensitive matching, canonical status label, validation error handling that preserves prior promo/totals, and error clearing on valid apply.
+- **Persistence**: `localStorage` save/restore under `shop-ui-cart-v1` with validation of JSON, skus, positive integer quantities, and known promos.
+
+Verified `make check` passes (3/3 tests) and exercised the DOM interactions/persistence with a Node harness. No browser binary was available for a visual check.

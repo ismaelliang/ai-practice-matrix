@@ -1,0 +1,11 @@
+Implemented the cart behaviour in `pricing.js` and `app.js`:
+
+- **`pricing.js`**: `computeTotals` now applies `SAVE10` (10% discount, round half-up), 8.25% tax on the discounted subtotal, and shipping rules (699¢, free when empty / `FREESHIP` / discounted subtotal ≥ 5000¢), returning correct subtotal/discount/tax/shipping/total.
+- **`app.js`**:
+  - Added localStorage persistence under `shop-ui-cart-v1` with validation/restoration on load and saves on every cart/promo change.
+  - Implemented promo input, apply button, canonical status label, and error handling.
+  - Added empty-state/cart visibility toggling.
+  - Added exact `Remove <name>` accessible names and kept `+`/`-` button labels.
+  - Cart rows and totals render in catalogue order with formatted amounts.
+
+Verified `make check` passes (3/3 tests) and checked totals scenarios with Node. No browser binary was available for screenshot verification.

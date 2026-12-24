@@ -1,0 +1,6 @@
+Implemented both packages:
+
+- **`ignore_rules/matcher.py`**: full rule parsing (trailing whitespace/line-ending handling, comments, negation, escapes, directory-only and anchoring), path validation raising `ValueError`, ancestor-aware matching, `**` segments, and segment globs with `*`, `?`, and character classes.
+- **`jsonpatch/patch.py`**: RFC-style JSON Pointer parsing/decoding, JSON deep equality for `test`, and complete support for `add`, `remove`, `replace`, `move`, `copy`, and `test` on objects and arrays, including deep-copying values and keeping caller inputs untouched on success or error.
+
+`make check` passes all existing tests, along with additional manual edge-case checks.

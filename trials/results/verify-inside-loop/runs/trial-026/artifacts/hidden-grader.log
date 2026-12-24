@@ -1,0 +1,31 @@
+$ /usr/bin/python3 -m unittest -v test_hidden_ui
+cwd: /tmp/trial-grader-pmft6m5z/hidden
+returncode: 1
+timed_out: False
+duration_ms: 3294
+--- output ---
+test_add_and_totals (test_hidden_ui.HiddenCartUiTests) ... ok
+test_initial_empty_state (test_hidden_ui.HiddenCartUiTests) ... ok
+test_persistence (test_hidden_ui.HiddenCartUiTests) ... FAIL
+test_promo_save10_edge (test_hidden_ui.HiddenCartUiTests) ... ok
+test_promo_validation (test_hidden_ui.HiddenCartUiTests) ... ok
+test_quantity_controls (test_hidden_ui.HiddenCartUiTests) ... ok
+test_screenshot_artifact (test_hidden_ui.HiddenCartUiTests) ... ok
+
+======================================================================
+FAIL: test_persistence (test_hidden_ui.HiddenCartUiTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trial-grader-pmft6m5z/hidden/test_hidden_ui.py", line 73, in test_persistence
+    self.check("persistence")
+  File "/tmp/trial-grader-pmft6m5z/hidden/test_hidden_ui.py", line 54, in check
+    self.assertTrue(check.get("ok") is True, "%s: %s" % (name, check.get("detail")))
+AssertionError: False is not true : persistence: Error: [data-testid="promo-applied"] expected "Promo: FREESHIP" got ""
+    at expectText (file:///tmp/trial-grader-pmft6m5z/hidden/ui_checks.mjs:55:11)
+    at async scenarioPersistence (file:///tmp/trial-grader-pmft6m5z/hidden/ui_checks.mjs:272:5)
+    at async file:///tmp/trial-grader-pmft6m5z/hidden/ui_checks.mjs:371:9
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.216s
+
+FAILED (failures=1)

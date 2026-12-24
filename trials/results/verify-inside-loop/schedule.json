@@ -1,0 +1,326 @@
+{
+  "entries": [
+    {
+      "arm": "baseline",
+      "block": 1,
+      "position": 1,
+      "run_id": "trial-001",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "method",
+      "block": 1,
+      "position": 2,
+      "run_id": "trial-002",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "sham",
+      "block": 1,
+      "position": 3,
+      "run_id": "trial-003",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "method",
+      "block": 1,
+      "position": 4,
+      "run_id": "trial-004",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "sham",
+      "block": 1,
+      "position": 5,
+      "run_id": "trial-005",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "baseline",
+      "block": 1,
+      "position": 6,
+      "run_id": "trial-006",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "sham",
+      "block": 1,
+      "position": 7,
+      "run_id": "trial-007",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "baseline",
+      "block": 1,
+      "position": 8,
+      "run_id": "trial-008",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "method",
+      "block": 1,
+      "position": 9,
+      "run_id": "trial-009",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "method",
+      "block": 2,
+      "position": 10,
+      "run_id": "trial-010",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "sham",
+      "block": 2,
+      "position": 11,
+      "run_id": "trial-011",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "baseline",
+      "block": 2,
+      "position": 12,
+      "run_id": "trial-012",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "sham",
+      "block": 2,
+      "position": 13,
+      "run_id": "trial-013",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "baseline",
+      "block": 2,
+      "position": 14,
+      "run_id": "trial-014",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "method",
+      "block": 2,
+      "position": 15,
+      "run_id": "trial-015",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "baseline",
+      "block": 2,
+      "position": 16,
+      "run_id": "trial-016",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "method",
+      "block": 2,
+      "position": 17,
+      "run_id": "trial-017",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "sham",
+      "block": 2,
+      "position": 18,
+      "run_id": "trial-018",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "sham",
+      "block": 3,
+      "position": 19,
+      "run_id": "trial-019",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "baseline",
+      "block": 3,
+      "position": 20,
+      "run_id": "trial-020",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "method",
+      "block": 3,
+      "position": 21,
+      "run_id": "trial-021",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "baseline",
+      "block": 3,
+      "position": 22,
+      "run_id": "trial-022",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "method",
+      "block": 3,
+      "position": 23,
+      "run_id": "trial-023",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "sham",
+      "block": 3,
+      "position": 24,
+      "run_id": "trial-024",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "method",
+      "block": 3,
+      "position": 25,
+      "run_id": "trial-025",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "sham",
+      "block": 3,
+      "position": 26,
+      "run_id": "trial-026",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "baseline",
+      "block": 3,
+      "position": 27,
+      "run_id": "trial-027",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "baseline",
+      "block": 4,
+      "position": 28,
+      "run_id": "trial-028",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "method",
+      "block": 4,
+      "position": 29,
+      "run_id": "trial-029",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "sham",
+      "block": 4,
+      "position": 30,
+      "run_id": "trial-030",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "method",
+      "block": 4,
+      "position": 31,
+      "run_id": "trial-031",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "sham",
+      "block": 4,
+      "position": 32,
+      "run_id": "trial-032",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "baseline",
+      "block": 4,
+      "position": 33,
+      "run_id": "trial-033",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "sham",
+      "block": 4,
+      "position": 34,
+      "run_id": "trial-034",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "baseline",
+      "block": 4,
+      "position": 35,
+      "run_id": "trial-035",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "method",
+      "block": 4,
+      "position": 36,
+      "run_id": "trial-036",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "method",
+      "block": 5,
+      "position": 37,
+      "run_id": "trial-037",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "sham",
+      "block": 5,
+      "position": 38,
+      "run_id": "trial-038",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "baseline",
+      "block": 5,
+      "position": 39,
+      "run_id": "trial-039",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "sham",
+      "block": 5,
+      "position": 40,
+      "run_id": "trial-040",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "baseline",
+      "block": 5,
+      "position": 41,
+      "run_id": "trial-041",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "method",
+      "block": 5,
+      "position": 42,
+      "run_id": "trial-042",
+      "task_id": "ui-cart"
+    },
+    {
+      "arm": "baseline",
+      "block": 5,
+      "position": 43,
+      "run_id": "trial-043",
+      "task_id": "json-patch"
+    },
+    {
+      "arm": "method",
+      "block": 5,
+      "position": 44,
+      "run_id": "trial-044",
+      "task_id": "python-bundle-lite"
+    },
+    {
+      "arm": "sham",
+      "block": 5,
+      "position": 45,
+      "run_id": "trial-045",
+      "task_id": "ui-cart"
+    }
+  ],
+  "generated_at_utc": "2026-12-24T10:42:31.753885+00:00",
+  "interleaving": "Five blocks of nine runs; each block is a rotated Latin square covering every task x arm combination exactly once.",
+  "registered_before_runs": true,
+  "runs_per_task_per_arm": 5,
+  "scheduled_runs": 45,
+  "schema_version": 1,
+  "trial_id": "verify-inside-loop"
+}

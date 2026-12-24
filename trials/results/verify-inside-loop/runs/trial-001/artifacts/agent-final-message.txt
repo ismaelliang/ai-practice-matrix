@@ -1,0 +1,5 @@
+Implemented the cart and pricing behavior:
+
+- **`pricing.js`**: Added `computeTotals` with half-up rounded `SAVE10` discount and tax, free-shipping rules, empty-cart handling, and promo normalization.
+- **`app.js`**: Added promo apply/error/status UI, empty-cart visibility toggling, exact remove button accessible names, and `localStorage` persistence/restoration with validation.
+- `make check` passes all existing tests.

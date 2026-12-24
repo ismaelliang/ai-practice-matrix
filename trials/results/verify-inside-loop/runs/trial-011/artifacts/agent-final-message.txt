@@ -1,0 +1,20 @@
+Implemented both packages per spec, modifying only `ignore_rules/matcher.py` and `jsonpatch/patch.py`.
+
+**`ignore_rules/matcher.py`**
+- Full rule parsing: line-ending/trailing-space handling with escape awareness, comments, negation, escapes, directory-only rules, anchors, and ignored empty segments.
+- Segment-based glob matching: `**` across segments, `*`, `?`, character classes/ranges/negation, unclosed `[` as literal.
+- Ancestor-directory matching with last-match-wins evaluation.
+- Strict path validation raising `ValueError`.
+
+**`jsonpatch/patch.py`**
+- Single-pass JSON Pointer unescaping with validation of malformed escapes and paths.
+- Array indexing rules, object/list traversal, root operations, and deep copying of inserted values.
+- Implemented `add`, `remove`, `replace`, `move`, `copy`, and `test`, including move descendant checks, array shifting, and JSON-specific equality (`bool` distinct from numbers, numeric int/float comparison).
+- Atomic behavior via working-copy application; caller documents and operations remain unmodified.
+
+**Assumptions**
+- Move operations involving the document root as either source or destination raise `PatchError`.
+- `is_dir` is interpreted truthily.
+- Unknown extra operation keys are ignored.
+
+Both `make check` and additional edge-case checks pass.

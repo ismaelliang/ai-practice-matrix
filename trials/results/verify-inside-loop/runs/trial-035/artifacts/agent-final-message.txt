@@ -1,0 +1,8 @@
+Implemented the JSON Patch subset in `jsonpatch/patch.py`:
+
+- **Pointer parsing**: single-pass `~1`/`~0` unescaping (`~01` → `~1`), rejecting malformed `~` escapes, non-strings, and paths without a leading `/`.
+- **Array support**: strict index syntax (`0` or non-leading-zero digits), `-` only for `add` append, range checks and scalar-traversal errors.
+- **Operations**: `add`, `remove`, `replace` (root-aware where applicable, deep-copied values), `move` (existence, root/descendant rejection, self no-op, remove-then-add semantics), `copy`, and `test` with JSON-aware equality (bool distinct from numbers, numeric int/float equality, structural lists/dicts).
+- **Safety**: caller document and operations are never mutated; failures raise `PatchError` with the working copy discarded.
+
+All existing tests pass via `make check`, along with additional edge-case checks.

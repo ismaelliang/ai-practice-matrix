@@ -262,7 +262,7 @@ MARKBRIEF_CORE_DIST=/path/to/MarkBriefCore/dist node tools/verify_brief_viewer.m
 
 ## 试验 harness（trials/）
 
-`trials/harness/` 提供带命名空间隔离的试验运行器、盲评确定性 grader、产物 schema 校验、对比聚合、prompt registry（方法提示由 `data/method_cards/verify-inside-loop.yaml` 生成并按哈希固定）与隔离探针。默认模型/预算沿用 dry-run 基线（deepseek-flash，effort high，tools Bash/Edit/Read/Write，timeout 240s，max budget $2/run）；隔离与预算要求、任务目录契约和用法见 `trials/README.md`。本仓库当前只有 harness；标定任务与真实 trial 由后续 PR 加入。
+`trials/harness/` 提供带命名空间隔离的试验运行器、盲评确定性 grader、产物 schema 校验、对比聚合、prompt registry（方法提示由 `data/method_cards/verify-inside-loop.yaml` 生成并按哈希固定）与隔离探针。默认模型/预算沿用 dry-run 基线（deepseek-flash，effort high，tools Bash/Edit/Read/Write，timeout 240s，max budget $2/run）；隔离与预算要求、任务目录契约和用法见 `trials/README.md`。标定任务套件与基线 pilot 位于 `trials/tasks/` 与 `trials/calibration/`；verify-inside-loop 的最小探索 trial 结果与报告见 `trials/results/verify-inside-loop/` 和 `docs/trials/verify-inside-loop-trial.md`。
 
 ## 运行测试
 

@@ -1,0 +1,6 @@
+Implemented both packages per specification:
+
+- **`ignore_rules/matcher.py`**: full gitignore-style parsing (line endings, escaped trailing spaces, comments, negation, escapes, directory-only and anchored rules), path validation, ancestor-directory matching with last-match-wins, segment matching with `**`, globs, character classes, and escaped literals.
+- **`jsonpatch/patch.py`**: single-pass JSON Pointer decoding/validation, array/object traversal and index rules, deep-copy semantics, and `add`, `remove`, `replace`, `move`, `copy`, and `test` operations with JSON equality and non-mutating error handling.
+
+Verified with `make check` (all 8 regression tests pass) plus additional custom checks covering escapes, `**`, character classes, array operations, move/prefix rules, pointer escaping, JSON equality, and immutability.

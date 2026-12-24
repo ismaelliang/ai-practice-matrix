@@ -1,0 +1,231 @@
+{
+  "runs": {
+    "trial-001": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:42:52.330631+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-002": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:43:18.832148+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-003": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:44:38.759575+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-004": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:45:02.333902+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-005": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:45:28.060373+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-006": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:46:58.883934+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-007": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:47:25.036985+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-008": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:47:43.922570+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-009": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:48:48.364668+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-010": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:49:21.333260+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-011": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:51:16.711379+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-012": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:51:36.354207+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-013": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:52:11.631388+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-014": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:53:37.805176+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-015": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:54:13.103799+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-016": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:54:43.922988+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-017": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:55:57.829648+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-018": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:56:23.356130+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-019": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T10:58:31.732348+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-020": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:58:49.694298+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-021": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T10:59:12.561771+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-022": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:00:42.560828+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-023": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:01:23.086237+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-024": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:01:46.425365+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-025": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:03:15.257332+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-026": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:03:48.388043+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-027": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:04:04.190043+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-028": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:04:23.036261+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-029": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:04:58.448774+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-030": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:06:17.445464+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-031": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:06:53.820905+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-032": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:07:42.801682+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-033": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:08:46.134498+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-034": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:09:12.322808+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-035": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:09:39.824362+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-036": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:11:11.692065+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-037": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:11:46.218589+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-038": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:15:56.154663+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-039": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:16:17.365428+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-040": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:20:27.733001+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-041": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:21:30.612606+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-042": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:22:05.873795+00:00",
+      "task_id": "ui-cart"
+    },
+    "trial-043": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T11:22:36.811439+00:00",
+      "task_id": "json-patch"
+    },
+    "trial-044": {
+      "arm": "method",
+      "sealed_at_utc": "2026-12-24T11:24:27.214199+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "trial-045": {
+      "arm": "sham",
+      "sealed_at_utc": "2026-12-24T11:24:56.373432+00:00",
+      "task_id": "ui-cart"
+    }
+  },
+  "schema_version": 1,
+  "sealed_after_agent_exit": true
+}

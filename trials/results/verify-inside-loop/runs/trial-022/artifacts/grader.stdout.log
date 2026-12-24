@@ -1,0 +1,1 @@
+{"run_id": "trial-022", "task_id": "python-bundle-lite", "verdict": "NOT VERIFIED", "checks": {"sandbox_present": true, "protected_files_intact": true, "diff_nonempty": true, "hidden_tests": false, "existing_tests": true, "repo_tests_as_present": true}}

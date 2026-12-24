@@ -1,0 +1,14 @@
+Implemented both modules and verified with `make check` (all 8 existing tests pass) plus ad-hoc edge-case checks.
+
+**`ignore_rules/matcher.py`**
+- Full rule parsing: line-ending and trailing-space trimming (respecting escaping), comments, negation, backslash escapes, directory-only trailing `/`, anchored leading `/`, and ignored empty segments.
+- Path validation raising `ValueError` for invalid paths.
+- Segment-based matching with `*`, `?`, character classes/ranges/negation, escaped literals, and zero-or-more segment `**`.
+- Matching against the path and all ancestor directories, with last-match-wins negation.
+
+**`jsonpatch/patch.py`**
+- Single-pass JSON Pointer unescaping with validation for malformed `~` escapes.
+- Full `add`, `remove`, `replace`, `move`, `copy`, and `test` operations, including arrays with strict index token validation, `"-"` append, root handling, deep copies, descendant move checks, and atomic non-mutating `apply`.
+- Custom JSON equality for `test` distinguishing booleans from numbers while comparing numeric values like `1 == 1.0`.
+
+Assumption: `move` rejects both moving the root (`from == ""`) and moving to the root (`path == ""`), interpreting “Moving the root is not supported” broadly; `copy` permits root paths.

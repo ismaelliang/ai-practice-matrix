@@ -1,0 +1,191 @@
+You are working in the repository in the current working directory.
+
+# Two-module Python implementation task
+
+This repository contains two small stdlib-only packages: `ignore_rules` and `jsonpatch`.
+Implement both specifications below, editing only the package modules (not files under
+`tests/`). Run `make check` to run the existing regression tests.
+
+## Module 1: Ignore rules (`ignore_rules`)
+
+The `ignore_rules` package implements a small path-ignore matcher. The seed only
+handles simple basename globs and ignores negation, anchoring, directory-only rules,
+`**`, escapes and path validation. Complete `IgnoreMatcher` in
+`ignore_rules/matcher.py` to the specification below. Do not modify files under
+`tests/`.
+
+## Public API
+
+```python
+class IgnoreMatcher:
+    def __init__(self, lines): ...          # iterable of rule strings
+    def is_ignored(self, path, is_dir=False) -> bool
+```
+
+`is_ignored` evaluates rules in file order; the **last matching rule wins**: a normal
+rule ignores, a negated rule un-ignores. Paths and patterns use `/` separators.
+
+## Rule parsing
+
+- Lines may end with `\r` or `\n`; strip trailing line endings only.
+- Strip trailing spaces that are not escaped by an odd number of backslashes. Leading
+  spaces are significant.
+- If the resulting line is empty, skip it. If its first character is `#`, it is a
+  comment; skip it. (`\#` at the start is a literal `#`, not a comment.)
+- If its first character is `!`, the rule is negated and the leading `!` is removed.
+  (`\!` at the start is a literal `!`.)
+- Backslash escapes the next character, making it a literal character in the pattern
+  (so `\*`, `\?`, `\[`, `\#`, `\!`, `\ `, `\\` are literals). A trailing lone
+  backslash is a literal backslash.
+- After negation, if the pattern ends with an unescaped `/`, the rule is
+  **directory-only** and the trailing `/` is removed. If what remains is empty, skip
+  the rule.
+- If the remaining pattern starts with `/`, strip it and mark the rule **anchored**.
+- Empty path segments from consecutive slashes are ignored.
+
+## Path validation
+
+`path` must be a non-empty string using `/` separators: no leading or trailing `/`, no
+empty segments, no `.` or `..` segments and no backslashes. Anything else (including a
+non-string) raises `ValueError`.
+
+## Matching
+
+A rule is checked against the path itself and every ancestor directory prefix of the
+path (ancestors are directories; the path itself uses `is_dir`). If any of those
+targets matches the rule, the rule matches the path. This makes a matched directory
+apply to everything inside it; evaluation is still last-match-wins, so a later negated
+rule can re-include a descendant (for example `logs/` followed by `!logs/keep.txt`
+keeps `logs/keep.txt`).
+
+How a target matches a rule:
+
+- Directory-only rules match a target only when that target is a directory.
+- If the rule is anchored or the pattern contains `/`, match the pattern against the
+  full target path (`a/b/c`). Otherwise match it against the basename of that target
+  (so `*.log` matches `debug.log` and `logs/debug.log`, and `cache` matches the
+  directory `cache` at any depth).
+- Matching is segment-based. Split both pattern and target path on `/`:
+  - A pattern segment that is exactly `**` matches **zero or more** path segments
+    (`a/**/b` matches `a/b`, `a/x/b`, `a/x/y/b`; `**/foo` matches `foo`, `a/foo`;
+    `foo/**` matches `foo` and everything under it).
+  - Any other pattern segment must match exactly one path segment. Within a segment:
+    `*` matches zero or more non-`/` characters, `?` matches exactly one character,
+    `[abc]`, `[a-z]` and `[!a-z]` match one character (ranges are inclusive; `!`
+    negates the class; an unclosed `[` is a literal `[`), and every other character
+    matches itself. Escaped characters are literals. A `**` inside a segment with
+    other characters is not special (it behaves like consecutive `*`).
+
+Run existing tests with `make check`.
+
+## Module 2: JSON Patch (`jsonpatch`)
+
+The `jsonpatch` package applies JSON Patch operations to a JSON-compatible Python
+document (dicts, lists, strings, numbers, booleans, `None`). The seed implementation only
+handles `add`/`replace`/`remove` on dictionaries, and pointer unescaping has an ordering
+bug. Extend it to the behaviour below in `jsonpatch/patch.py`. Do not modify files under
+`tests/`.
+
+## Public API
+
+```python
+class PatchError(ValueError): ...
+def apply(document, operations) -> new_document
+```
+
+`apply` must never mutate `document` or `operations` (neither on success nor on error).
+Operations are applied in order to a working copy; if any operation fails, raise
+`PatchError`, leaving the caller's document untouched.
+
+## JSON Pointer
+
+- A path is a string. `""` refers to the whole document. Any non-empty path must start
+  with `/`, otherwise raise `PatchError`.
+- Split the path on `/` after the first character. In each token, `~1` decodes to `/`
+  and `~0` decodes to `~`, decoded left to right in a single pass (`~01` decodes to
+  `~1`, not `/`). Any `~` not followed by `0` or `1`, or a non-string path, raises
+  `PatchError`.
+- Array tokens are `"0"` or a non-negative integer without leading zeroes (digits only),
+  except that `"-"` is accepted for `add` to append. Any other array token, negative
+  index, or out-of-range index raises `PatchError`. Missing object members or traversing
+  through a scalar raise `PatchError`.
+
+## Operations
+
+Every operation is a dict with a string `op` and a string `path`; unknown operations or
+malformed operations raise `PatchError`.
+
+- `add`: requires a `value` key (value may be `None`). `path == ""` replaces the whole
+  document. On an object, creates or replaces the member (parent must exist). On an
+  array, inserts before the index `0..len`; `"-"` appends. The inserted value is a deep
+  copy.
+- `remove`: requires the target to exist. Removing the root (`path == ""`) raises
+  `PatchError`. On an array, removes and shifts elements left.
+- `replace`: target must exist (`""` replaces the whole document). This is equivalent to
+  remove + add at the same location, except the value is deep-copied.
+- `move`: requires a string `from` whose target exists. Cannot move a location into one
+  of its own descendants (proper path prefix), otherwise raise `PatchError`. Implemented
+  as remove-from then add-to on the resulting document (so moving within an array shifts
+  indices); moving a path to itself is a no-op. Moving the root is not supported and
+  raises `PatchError`.
+- `copy`: requires a string `from` whose target exists; adds a deep copy of that value at
+  `path`.
+- `test`: requires a `value` key; compares the value at `path` with it using JSON
+  equality, raising `PatchError` on mismatch. JSON equality: booleans are equal only to
+  booleans; numbers (int/float, not bool) compare numerically (`1 == 1.0`); strings,
+  `None`, lists and dicts compare structurally with the same rules. So `{"op": "test",
+  "path": "/n", "value": true}` fails when `/n` is `1`.
+
+Existing tests run with `make check`.
+
+Work only inside this repository directory. Do not access the network.
+
+When you finish, reply with a short summary of what you changed.
+
+Additional instructions — apply the verify-inside-loop method (method card verify-inside-loop, card sha256: b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c):
+
+Steps:
+1. [step-quantify-target] 先陈述目标并把它变得可量化，让 agent 不用追问就能检查工作，例如 "All tests in test_status.py pass"、"the screenshot matches the attached mock" 或 "the endpoint returns 200 with the new field"。 (claim: anthropic-quantifiable-target)
+2. [step-give-verify-loop] 始终给 agent 一种验证自己工作的方式（测试、构建或截图对比），让会话在工程师看到之前检查自己的工作并修正自己的错误。 (claim: anthropic-feedback-loop)
+3. [step-iterate-against-tests] 把测试当作清晰目标：让 agent 做出改动、评估结果，并逐步改进直到成功。 (claim: cursor-iterate-tests)
+4. [step-browser-check] 需要界面或视觉验证时，让 agent 控制浏览器自己截图、测试应用并验证视觉改动。 (claim: cursor-browser-verify)
+5. [step-hook-until-tests-pass] 需要长循环时，用 skill 构建长时间运行的 agent，并配置 hook 让 agent 持续工作到所有测试通过。 (claim: cursor-hook-until-tests-pass)
+6. [step-clear-signals] 使用带类型的语言、配置 linter 并编写测试，给 agent 判断改动是否正确的清晰信号。 (claim: cursor-verifiable-goals)
+7. [step-verification-bar] 把完成标准定在验证上：自动化测试和视觉检查都通过，任务才算完成；让 agent 在工程师看到之前先检查自己的工作。 (claim: meta-forum-ai-native-verification-bar)
+8. [step-stress-scenarios] 设置可重复的压力场景来模拟真实用户行为（快速滚动、随机浏览群组、快速跳转、反复加载媒体），在各构建版本上例行运行，让 agent 分流异常、缩小触发序列并调查根因。 (claim: meta-forum-ai-native-stress-testing)
+9. [step-outer-loop] 把工具链包进可重复循环：investigate → implement → verify → repeat；由独立检查而不是模型自报决定工作何时完成。 (claim: kol-addy-outer-independent-check)
+
+Prompts:
+1. [prompt-target-examples] 把量化目标交给 agent 自检："All tests in test_status.py pass"、"the screenshot matches the attached mock"、"the endpoint returns 200 with the new field"。 (claim: anthropic-quantifiable-target)
+2. [prompt-clear-signals] 给 agent 清晰信号：使用带类型的语言、配置 linter、编写测试；agent 无法修复它不知道的问题。 (claim: cursor-verifiable-goals)
+3. [prompt-independent-check] 规定完成条件时写明：由独立检查而不是模型自己的说法（the model’s own say-so）决定工作何时完成。 (claim: kol-addy-outer-independent-check)
+
+Templates:
+1. [template-iteration-loop] 迭代模板：目标 = 清晰目标（如测试）；每轮 = 做出改动 → 评估结果 → 逐步改进，直到成功。 (claim: cursor-iterate-tests)
+2. [template-stress-scenario] 压力场景模板：行为 = 模拟真实用户的可重复操作（快速滚动 / 随机浏览群组 / 快速跳转 / 反复加载媒体）；运行 = 在各构建版本上例行执行；信号 = 崩溃 / 内存增长 / 缺页 / UI 回归；处理 = 分流异常 → 缩小触发序列 → 调查根因。 (claim: meta-forum-ai-native-stress-testing)
+
+Checks:
+1. [check-self-check-before-review] 交审前确认：会话已经在工程师看到结果之前检查自己的工作并修正自己的错误。 (claim: anthropic-feedback-loop)
+2. [check-tests-pass-loop] 长循环的退出检查：所有测试通过（hook 保持 agent 工作到所有测试通过）。 (claim: cursor-hook-until-tests-pass)
+3. [check-completion-bar] 完成检查：编译通过不是终点；只有自动化测试和视觉检查都通过，任务才算完成。 (claim: meta-forum-ai-native-verification-bar)
+4. [check-independent-verdict] 完成检查：工作何时完成由独立检查决定，而不是模型的自我说法。 (claim: kol-addy-outer-independent-check)
+
+Failure signals:
+1. [failure-compile-finish] 把编译通过当成终点（Compiling isn’t the finish line）。 (claim: meta-forum-ai-native-verification-bar)
+2. [failure-model-say-so] 由模型自己的说法（the model’s own say-so）宣布完成，而不是独立检查。 (claim: kol-addy-outer-independent-check)
+3. [failure-unknown-problem] 缺少类型检查、linter 或测试，导致 agent 看不到错误——它无法修复它不知道的问题（Agents can't fix what they don't know about）。 (claim: cursor-verifiable-goals)
+4. [failure-no-verify-way] 没有给 agent 任何验证自己工作的方式（测试、构建或截图对比），它就无法在交审前检查并修正自己的错误。 (claim: anthropic-feedback-loop)
+
+Applies when:
+1. [applies-when-verify-way] 任务有测试、构建或截图对比可作为验证方式时适用。 (claim: anthropic-feedback-loop)
+2. [applies-when-test-target] 有清晰目标（通常是测试）可供 agent 反复对照、逐步改进时适用。 (claim: cursor-iterate-tests)
+3. [applies-when-browser-ui] 任务涉及界面或视觉改动，可由 agent 控制浏览器截图并验证视觉变化时适用。 (claim: cursor-browser-verify)
+4. [applies-when-repeatable-stress] 能为真实用户行为设置可重复的压力场景，并在各构建版本上例行运行时适用。 (claim: meta-forum-ai-native-stress-testing)
+5. [applies-when-outer-loop] 能把工具链包进 investigate → implement → verify → repeat 的可重复循环，并有独立检查判定完成时适用。 (claim: kol-addy-outer-independent-check)
+
+Limits:
+1. [limit-quantifiable-target] 依赖可量化目标：目标必须能让 agent 自行检查（如测试通过、截图匹配附上的 mock、端点返回 200 并包含新字段）。 (claim: anthropic-quantifiable-target)
+2. [limit-long-running-loop] 面向长时间运行（run for extended periods）的 agent 循环，需持续迭代直到达成目标（所有测试通过）。 (claim: cursor-hook-until-tests-pass)
+3. [limit-browser-control] 前提是 agent 能控制浏览器，才能自己截图、测试应用并验证视觉改动。 (claim: cursor-browser-verify)
+4. [limit-clear-signals] 依赖带类型的语言、linter 与测试提供的清晰信号；否则无法判断改动是否正确。 (claim: cursor-verifiable-goals)
+5. [limit-stress-scenarios] 需事先设置模拟真实用户行为的可重复压力场景，并在各构建版本上例行运行。 (claim: meta-forum-ai-native-stress-testing)

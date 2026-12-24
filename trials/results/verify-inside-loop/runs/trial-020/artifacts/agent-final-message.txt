@@ -1,0 +1,6 @@
+Implemented the cart behaviour in `pricing.js` and `app.js`:
+
+- **Pricing (`pricing.js`)**: `computeTotals` now computes 10% half-up discount for `SAVE10`, 8.25% half-up tax on the discounted subtotal, shipping rules (`$6.99`, free when empty/FREESHIP/discounted subtotal ≥ $50), and total. Added `normalizePromo` for trimmed, case-insensitive code handling.
+- **UI (`app.js`)**: added empty-state visibility, promo input/apply/status/error handling, accessible remove labels (`Remove <name>`), and `localStorage` persistence under `shop-ui-cart-v1` with validation on restore and saves on every cart/promo change.
+
+`make check` passes (3/3 tests).

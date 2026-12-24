@@ -1,0 +1,12 @@
+Implemented the shop cart behaviour:
+
+- `pricing.js`: added half-up rounding for integer-cent math and updated `computeTotals` for `SAVE10` discounts, 8.25% tax on the discounted subtotal, shipping rules (`699` cents, free when empty / `FREESHIP` / discounted subtotal ≥ `5000`), and total calculation.
+- `app.js`:
+  - Added `localStorage` persistence under `shop-ui-cart-v1`, saving after every cart/promo change and safely restoring only valid SKUs, positive integer quantities, and known promo codes.
+  - Rendered empty-cart/cart-list visibility and promo status/error states.
+  - Wired promo application with trimming, case-insensitive matching, canonical uppercase display, error handling that preserves prior state, and Enter-key support.
+  - Added `aria-label="Remove <name>"` to remove buttons and saved state across add/increment/decrement/remove actions.
+
+All existing tests pass with `make check`.
+
+Assumptions: promo codes are matched after trimming and uppercasing user input, while restored persisted promos must exactly equal `SAVE10` or `FREESHIP`; storage access errors are handled gracefully without breaking in-memory cart functionality.

@@ -1,0 +1,11 @@
+Implemented the shop cart behavior in `pricing.js` and `app.js`.
+
+- `pricing.js`: added integer half-up rounding and full `computeTotals` logic for `SAVE10`, `FREESHIP`, 10% discount, 8.25% tax, shipping threshold/empty-cart rules, and total.
+- `app.js`:
+  - Added localStorage load/save under `shop-ui-cart-v1` with validation of malformed data, unknown SKUs, non-positive/non-integer quantities, and unknown promos.
+  - Wired promo apply handling with trimming, case-insensitive matching, canonical status text, persistent error messaging, and single-active-promo replacement.
+  - Added empty-cart visibility toggling for both `empty-cart` and `cart-items`.
+  - Set each remove button’s `aria-label` to `Remove <name>`.
+  - Saved state after every cart or promo change and restored/rendered it on load.
+
+`make check` passes all existing tests.

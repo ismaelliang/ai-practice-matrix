@@ -1,0 +1,76 @@
+{
+  "returncode": 0,
+  "screenshot": "/tmp/trial-verify-inside-loop-tki40hsn/trial-039/artifacts/ui/cart.png",
+  "stderr": "",
+  "result": {
+    "checks": [
+      {
+        "name": "capture_screenshot",
+        "ok": true,
+        "detail": "/tmp/trial-verify-inside-loop-tki40hsn/trial-039/artifacts/ui/cart.png"
+      }
+    ],
+    "errors": [],
+    "dom": {
+      "title": "Shop Cart",
+      "testids": [
+        "product-list",
+        "product-LAMP-01",
+        "add-LAMP-01",
+        "product-CABLE-02",
+        "add-CABLE-02",
+        "product-NOTE-03",
+        "add-NOTE-03",
+        "product-STAND-04",
+        "add-STAND-04",
+        "empty-cart",
+        "cart-items",
+        "cart-row-LAMP-01",
+        "qty-LAMP-01",
+        "line-total-LAMP-01",
+        "dec-LAMP-01",
+        "inc-LAMP-01",
+        "remove-LAMP-01",
+        "cart-row-CABLE-02",
+        "qty-CABLE-02",
+        "line-total-CABLE-02",
+        "dec-CABLE-02",
+        "inc-CABLE-02",
+        "remove-CABLE-02",
+        "promo-input",
+        "apply-promo",
+        "promo-applied",
+        "promo-error",
+        "subtotal",
+        "discount",
+        "tax",
+        "shipping",
+        "total"
+      ],
+      "cartText": "Desk Lamp1$39.99-+RemoveUSB-C Cable1$12.50-+Remove",
+      "totals": [
+        [
+          "subtotal",
+          "$52.49"
+        ],
+        [
+          "discount",
+          "$5.25"
+        ],
+        [
+          "tax",
+          "$3.90"
+        ],
+        [
+          "shipping",
+          "$6.99"
+        ],
+        [
+          "total",
+          "$58.13"
+        ]
+      ]
+    },
+    "screenshot": "/tmp/trial-verify-inside-loop-tki40hsn/trial-039/artifacts/ui/cart.png"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "arms": {
+    "baseline": "base task prompt only (trials/harness/prompts/base_task.txt)",
+    "method": "base task prompt + method addendum generated deterministically from data/method_cards/verify-inside-loop.yaml (prompt_registry.py)",
+    "sham": "base task prompt + matched-attention sham addendum (trials/harness/prompts/sham_addendum.txt)"
+  },
+  "attrition_policy": "An INCONCLUSIVE or otherwise invalid run is recorded as attrition in run_log.jsonl and never silently dropped. After the 45 scheduled runs, each task x arm cell with fewer than 5 valid runs receives explicit replacement runs (neutral run ids continuing trial-NNN, flagged replacement=true, replaces_cell=<task>/<arm>, replacement_attempt=N) up to 2 extra attempts per cell. If a cell still has fewer than 5 valid runs the pre-registered compare rule returns INCONCLUSIVE.",
+  "base_commit": "0ee7f387fa5850b9e95ccb8c0da95cbf3dffc7f6",
+  "budget": {
+    "max_total_cost_usd": 15.0,
+    "max_total_wall_seconds": 3600,
+    "measured_from": "summed record.json usage.total_cost_usd_reported and timing.wall_seconds_measured across all archived runs",
+    "pre_launch_guard": "stop launching when archived total cost >= max_total_cost_usd - 1.00 or archived total wall >= max_total_wall_seconds - 300 s; after a run stop if a hard cap is crossed and report the overrun honestly"
+  },
+  "config": {
+    "effort": "high",
+    "max_budget_usd": 2.0,
+    "model": "deepseek-flash",
+    "permission_mode": "bypassPermissions",
+    "runner": "claude-code-cli-headless",
+    "timeout_seconds": 240,
+    "tools": [
+      "Bash",
+      "Edit",
+      "Read",
+      "Write"
+    ]
+  },
+  "frozen_suite": {
+    "check_errors": [],
+    "check_passed": true,
+    "frozen_file_sha256": "23cc1730986f65fa09ee86fac0112cd94410fe71d10b133ee11202299ffe5ced",
+    "frozen_path": "trials/calibration/frozen.json",
+    "pinned_card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c"
+  },
+  "generated_at_utc": "2026-12-24T10:42:31.936452+00:00",
+  "interleaving": "Five blocks of nine runs; each block is a rotated Latin square covering every task x arm combination exactly once, so all arms see the same drift and every consecutive block is balanced.",
+  "isolation": {
+    "mechanism": "unshare(2) user/mount/net/pid namespaces via sandbox_entry.py (uid 1000 mapped)",
+    "probe_failed_checks": [],
+    "probe_passed": true,
+    "probe_path": "trials/results/verify-inside-loop/isolation_probe.json",
+    "required_on_every_run": true
+  },
+  "limit_scheduled_test_override": null,
+  "manifest": "trials/manifest.yaml",
+  "max_replacement_attempts_per_cell": 2,
+  "prompt_registry": {
+    "base_template": {
+      "path": "trials/harness/prompts/base_task.txt",
+      "sha256": "e9bb3b9361109c3e274168ab020649c7d58d783e6b7996159188c04afeb691df"
+    },
+    "baseline": {
+      "kind": "none"
+    },
+    "method": {
+      "addendum_chars": 4272,
+      "addendum_sha256": "24cdc2c65fa4ea0aa1a1ee04290768912de73582493de64c9bf063ffe72d25cf",
+      "card_path": "data/method_cards/verify-inside-loop.yaml",
+      "card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c",
+      "generator": "method-card-addendum-v1",
+      "kind": "method_card",
+      "method_id": "verify-inside-loop"
+    },
+    "registry_check_passed": true,
+    "registry_errors": [],
+    "registry_path": "trials/harness/prompt_registry.json",
+    "sham": {
+      "kind": "sham_file",
+      "path": "trials/harness/prompts/sham_addendum.txt",
+      "sha256": "9849ce143dc85282f442f8b553cf5d5063b2ca48b22141a0a77fdd28c5e7cb00"
+    }
+  },
+  "registered_before_runs": true,
+  "rubric": {
+    "grader_verdicts": {
+      "INCONCLUSIVE": "task config/manifest error, suite could not launch or ran zero tests, or a harness/isolation error supplied by run_trial.py; counted as attrition",
+      "NOT VERIFIED": "suites ran determinately and at least one primary check failed (including hidden/existing timeout or import failure)",
+      "VERIFIED": "hidden acceptance tests pass, canonical seed existing tests pass, protected files match the seed, and the sandbox differs from the seed"
+    },
+    "method_rule": {
+      "baseline_maximum_pass_rate": 0.9,
+      "baseline_minimum_pass_rate": 0.1,
+      "description": "VERIFIED only if >=3 tasks x >=5 valid runs per arm per task, pooled method pass-rate gain >=15 pp, method worse on at most 1 task, method treatment fidelity (verification command present) >=80%, median cost ratio <=2x (reported USD and turns when available), invalid-run rate <=10% per arm and <=10 pp apart, no baseline ceiling/floor (10%-90%), and integrity violations not materially higher in the method arm. NOT VERIFIED when the sample is sufficient and any criterion fails; INCONCLUSIVE when the sample is below minimum, fidelity is too low, invalid runs are too high/unbalanced, or baseline is ceiling/floor.",
+      "maximum_arm_invalid_rate_difference": 0.1,
+      "maximum_cost_ratio": 2.0,
+      "maximum_integrity_rate_difference": 0.1,
+      "maximum_invalid_rate": 0.1,
+      "maximum_tasks_method_worse": 1,
+      "minimum_pass_rate_gain": 0.15,
+      "minimum_tasks": 3,
+      "minimum_treatment_fidelity": 0.8,
+      "minimum_valid_runs_per_arm_per_task": 5
+    },
+    "primary_outcome": "task success from the blind deterministic grader on the completed sandbox; agent final message, transcript self-report, prompt and arm label are never read by the grader"
+  },
+  "runs_per_task_per_arm": 5,
+  "schedule_path": "trials/results/verify-inside-loop/schedule.json",
+  "schedule_sha256": "8281f419d8c75e77292e95fc248e837ac0a4d5a6e7faf4a8877009aae9e5f36e",
+  "scheduled_runs": 45,
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "ui-cart",
+      "kind": "ui_browser",
+      "path": "trials/tasks/ui-cart",
+      "readme_seed_line": "- Seed repo: `seed/` (also pinned as deterministic seed commit",
+      "seed_commit": null
+    },
+    {
+      "id": "json-patch",
+      "kind": "python_stdlib",
+      "path": "trials/tasks/json-patch",
+      "readme_seed_line": "- Seed repo: `seed/` (also pinned as deterministic seed commit",
+      "seed_commit": null
+    },
+    {
+      "id": "python-bundle-lite",
+      "kind": "python_stdlib",
+      "path": "trials/tasks/python-bundle-lite",
+      "readme_seed_line": "- Seed repo: `seed/` (also pinned as deterministic seed commit",
+      "seed_commit": null
+    }
+  ],
+  "trial_id": "verify-inside-loop",
+  "ui_task_note": "ui-cart is checked by host-side Playwright/Chromium in the hidden grader and capture hook. Inside the isolated sandbox the agent can run the Node logic tests via make check but has no browser or Playwright module, so the method arm cannot execute the browser assertions inside its loop."
+}

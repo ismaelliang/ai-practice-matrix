@@ -1,0 +1,10 @@
+Implemented the cart behaviour:
+
+- **`pricing.js`**: Added half-up rounding and full `computeTotals` logic for `SAVE10` (10% discount), `8.25%` tax, `$6.99` shipping rules (free when empty, `FREESHIP`, or discounted subtotal ≥ `$50`), and final total.
+- **`app.js`**:
+  - Empty-state visibility toggling for `empty-cart` and `cart-items`.
+  - Cart controls with correct labels and `aria-label="Remove <name>"` on remove buttons.
+  - Promo input/apply handling with trimmed case-insensitive codes, canonical `Promo: SAVE10`/`Promo: FREESHIP` status, `Unknown promo code` error persistence, and replacement semantics.
+  - `localStorage` persistence under `shop-ui-cart-v1` with validation/sanitization on load and saves on every state change.
+
+Verified with `make check` (3/3 passing), direct `computeTotals` checks, and a DOM-shim smoke test covering add, promo error/apply, totals, accessible remove label, and persistence. No browser binary was available for visual screenshot verification.

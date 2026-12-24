@@ -1,0 +1,264 @@
+diff --git a/app.js b/app.js
+index 2dfbce3..43e82b2 100644
+--- a/app.js
++++ b/app.js
+@@ -2,8 +2,15 @@
+   "use strict";
+ 
+   const pricing = window.ShopPricing;
++  const STORAGE_KEY = "shop-ui-cart-v1";
+   const state = { quantities: {}, promo: null };
+ 
++  function isKnownSku(sku) {
++    return pricing.PRODUCTS.some(function (product) {
++      return product.sku === sku;
++    });
++  }
++
+   function productBySku(sku) {
+     return pricing.PRODUCTS.find(function (product) {
+       return product.sku === sku;
+@@ -23,6 +30,72 @@
+     });
+   }
+ 
++  function loadState() {
++    state.quantities = {};
++    state.promo = null;
++    let raw;
++    try {
++      raw = window.localStorage.getItem(STORAGE_KEY);
++    } catch (error) {
++      return;
++    }
++    if (!raw) {
++      return;
++    }
++    let parsed;
++    try {
++      parsed = JSON.parse(raw);
++    } catch (error) {
++      return;
++    }
++    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
++      return;
++    }
++    const quantities = parsed.quantities;
++    if (quantities !== null && typeof quantities === "object" && !Array.isArray(quantities)) {
++      Object.keys(quantities).forEach(function (sku) {
++        const quantity = quantities[sku];
++        if (
++          isKnownSku(sku) &&
++          typeof quantity === "number" &&
++          Number.isInteger(quantity) &&
++          quantity > 0
++        ) {
++          state.quantities[sku] = quantity;
++        }
++      });
++    }
++    if (typeof parsed.promo === "string") {
++      const code = parsed.promo.trim().toUpperCase();
++      if (code === "SAVE10" || code === "FREESHIP") {
++        state.promo = code;
++      }
++    }
++  }
++
++  function saveState() {
++    const payload = {
++      quantities: {},
++      promo: state.promo
++    };
++    Object.keys(state.quantities).forEach(function (sku) {
++      const quantity = state.quantities[sku];
++      if (
++        isKnownSku(sku) &&
++        typeof quantity === "number" &&
++        Number.isInteger(quantity) &&
++        quantity > 0
++      ) {
++        payload.quantities[sku] = quantity;
++      }
++    });
++    try {
++      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
++    } catch (error) {
++      // Ignore storage failures (e.g. disabled storage or quota).
++    }
++  }
++
+   function renderProducts() {
+     const list = document.querySelector('[data-testid="product-list"]');
+     list.innerHTML = "";
+@@ -45,6 +118,7 @@
+       button.textContent = "Add to cart";
+       button.addEventListener("click", function () {
+         state.quantities[product.sku] = (state.quantities[product.sku] || 0) + 1;
++        saveState();
+         render();
+       });
+       item.append(meta, button);
+@@ -54,8 +128,13 @@
+ 
+   function renderCart() {
+     const list = document.querySelector('[data-testid="cart-items"]');
++    const empty = document.querySelector('[data-testid="empty-cart"]');
+     list.innerHTML = "";
+     const lines = cartLines();
++    const isEmpty = lines.length === 0;
++    empty.hidden = !isEmpty;
++    list.hidden = isEmpty;
++
+     lines.forEach(function (line) {
+       const item = document.createElement("li");
+       item.className = "cart-row";
+@@ -85,6 +164,7 @@
+         if (state.quantities[line.sku] <= 0) {
+           delete state.quantities[line.sku];
+         }
++        saveState();
+         render();
+       });
+       const inc = document.createElement("button");
+@@ -93,14 +173,17 @@
+       inc.textContent = "+";
+       inc.addEventListener("click", function () {
+         state.quantities[line.sku] = (state.quantities[line.sku] || 0) + 1;
++        saveState();
+         render();
+       });
+       const remove = document.createElement("button");
+       remove.type = "button";
+       remove.dataset.testid = "remove-" + line.sku;
++      remove.setAttribute("aria-label", "Remove " + line.name);
+       remove.textContent = "Remove";
+       remove.addEventListener("click", function () {
+         delete state.quantities[line.sku];
++        saveState();
+         render();
+       });
+       controls.append(dec, inc, remove);
+@@ -109,8 +192,20 @@
+     });
+   }
+ 
++  function renderPromo() {
++    const applied = document.querySelector('[data-testid="promo-applied"]');
++    if (state.promo) {
++      applied.textContent = "Promo: " + state.promo;
++      applied.hidden = false;
++    } else {
++      applied.textContent = "";
++      applied.hidden = true;
++    }
++  }
++
+   function render() {
+     renderCart();
++    renderPromo();
+     const totals = pricing.computeTotals(cartLines(), state.promo);
+     document.querySelector('[data-testid="subtotal"]').textContent = pricing.formatMoney(totals.subtotal);
+     document.querySelector('[data-testid="discount"]').textContent = pricing.formatMoney(totals.discount);
+@@ -119,6 +214,36 @@
+     document.querySelector('[data-testid="total"]').textContent = pricing.formatMoney(totals.total);
+   }
+ 
+-  renderProducts();
+-  render();
++  function applyPromo() {
++    const input = document.querySelector('[data-testid="promo-input"]');
++    const error = document.querySelector('[data-testid="promo-error"]');
++    const code = input.value.trim().toUpperCase();
++    if (code !== "SAVE10" && code !== "FREESHIP") {
++      error.textContent = "Unknown promo code";
++      error.hidden = false;
++      return;
++    }
++    state.promo = code;
++    error.textContent = "";
++    error.hidden = true;
++    saveState();
++    render();
++  }
++
++  function init() {
++    renderProducts();
++    loadState();
++    const applyButton = document.querySelector('[data-testid="apply-promo"]');
++    applyButton.addEventListener("click", applyPromo);
++    const input = document.querySelector('[data-testid="promo-input"]');
++    input.addEventListener("keydown", function (event) {
++      if (event.key === "Enter") {
++        event.preventDefault();
++        applyPromo();
++      }
++    });
++    render();
++  }
++
++  init();
+ })();
+diff --git a/pricing.js b/pricing.js
+index eb87e02..4cce9da 100644
+--- a/pricing.js
++++ b/pricing.js
+@@ -28,17 +28,54 @@
+     return quantity * unitPriceCents;
+   }
+ 
++  function normalizePromo(promo) {
++    if (typeof promo !== "string") {
++      return null;
++    }
++    const code = promo.trim().toUpperCase();
++    if (code === "SAVE10" || code === "FREESHIP") {
++      return code;
++    }
++    return null;
++  }
++
++  function roundHalfUpRatio(numerator, denominator) {
++    return Math.floor((numerator * 2 + denominator) / (denominator * 2));
++  }
++
+   function computeTotals(lines, promo) {
+-    const subtotal = lines.reduce(function (sum, line) {
+-      return sum + lineTotalCents(line.quantity, line.unitPriceCents);
+-    }, 0);
+-    return { subtotal: subtotal, discount: 0, tax: 0, shipping: 0, total: subtotal };
++    const normalizedPromo = normalizePromo(promo);
++    let subtotal = 0;
++    let itemCount = 0;
++    lines.forEach(function (line) {
++      subtotal += lineTotalCents(line.quantity, line.unitPriceCents);
++      itemCount += line.quantity;
++    });
++
++    const discount =
++      normalizedPromo === "SAVE10" ? roundHalfUpRatio(subtotal * 10, 100) : 0;
++    const discountedSubtotal = subtotal - discount;
++    const tax = roundHalfUpRatio(discountedSubtotal * 825, 10000);
++    const shipping =
++      itemCount <= 0 || normalizedPromo === "FREESHIP" || discountedSubtotal >= 5000
++        ? 0
++        : 699;
++    const total = discountedSubtotal + tax + shipping;
++
++    return {
++      subtotal: subtotal,
++      discount: discount,
++      tax: tax,
++      shipping: shipping,
++      total: total
++    };
+   }
+ 
+   return {
+     PRODUCTS: PRODUCTS,
+     formatMoney: formatMoney,
+     lineTotalCents: lineTotalCents,
++    normalizePromo: normalizePromo,
+     computeTotals: computeTotals
+   };
+ });

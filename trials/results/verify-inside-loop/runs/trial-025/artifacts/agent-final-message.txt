@@ -1,0 +1,14 @@
+Implemented both modules and verified with `make check` plus extensive edge-case checks.
+
+**`ignore_rules/matcher.py`**
+- Full rule parsing: line ending handling, escaped trailing-space stripping, comments, negation, backslash escapes, directory-only rules, anchoring, and ignored empty pattern segments.
+- Path validation raising `ValueError` for invalid paths.
+- Segment-based matcher supporting `**`, `*`, `?`, character classes (`[abc]`, `[a-z]`, `[!a-z]`, unclosed `[` literal), escaped literals, anchored/path patterns vs basename patterns, ancestor directory matching, and last-match-wins evaluation.
+
+**`jsonpatch/patch.py`**
+- Correct single-pass JSON Pointer decoding (`~1`/`~0`) with strict escape validation.
+- Array index validation (no leading zeroes, `-` only for `add`, range checks).
+- Full support for `add`, `remove`, `replace`, `move`, `copy`, and `test`, including root operations, array operations, deep-copy semantics, descendant-move rejection, and JSON-aware equality (`bool` distinct from numbers, `1 == 1.0`).
+- Working copies guarantee caller documents and operations are never mutated.
+
+All 8 regression tests pass, and additional ad-hoc edge-case checks passed.

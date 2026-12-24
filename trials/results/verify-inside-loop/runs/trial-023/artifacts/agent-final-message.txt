@@ -1,0 +1,6 @@
+Implemented the cart UI behavior:
+
+- **`pricing.js`**: Added promo definitions/normalization (case-insensitive, trimmed `SAVE10` / `FREESHIP`), half-up rounding for the 10% discount and 8.25% tax, free-shipping rules (empty cart, `FREESHIP`, or discounted subtotal ≥ $50), and full total computation. Kept Node/browser exports and existing helpers intact.
+- **`app.js`**: Added empty-state visibility toggling, accessible labels (`Remove <name>` and increment/decrement labels), promo apply/error/status handling, promo replacement and error persistence rules, and `localStorage` persistence under `shop-ui-cart-v1` with sanitized restore (invalid JSON, unknown SKUs, non-positive/non-integer quantities, and unknown promos ignored).
+
+Verified with `make check` (all 3 unit tests pass), pricing scenario assertions, and a simulated DOM test covering add/increment/decrement/remove, promo validation, empty-state totals, persistence, and restore sanitization. No browser binary was available in the environment for screenshot verification.

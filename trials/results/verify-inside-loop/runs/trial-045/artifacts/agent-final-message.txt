@@ -1,0 +1,12 @@
+Implemented the cart behaviour:
+
+- **`pricing.js`**: Completed `computeTotals` with `SAVE10` (10% discount, rounded half-up), 8.25% tax on the discounted subtotal (half-up, using integer arithmetic), shipping ($6.99, waived when empty / `FREESHIP` / discounted subtotal ≥ $50), and total calculation.
+- **`app.js`**:
+  - Added `localStorage` persistence under `shop-ui-cart-v1`, with validation on load (invalid JSON/non-objects, unknown SKUs, non-positive/non-integer quantities, unknown promos).
+  - Saves after every add/increment/decrement/remove and valid promo application.
+  - Added promo input handling: trims and case-insensitively matches codes, displays canonical `Promo: <CODE>`, replaces existing promos, and shows `Unknown promo code` without altering prior state on invalid/empty input.
+  - Added empty-state visibility toggling for `empty-cart` and `cart-items`.
+  - Set each remove button's `aria-label` to `Remove <name>`.
+- Existing `make check` tests pass, and `app.js` passes syntax checking.
+
+Assumptions: promo input is left unchanged after applying; applying an invalid code does not clear the previously applied promo; invalid persisted entries are skipped individually rather than invalidating the whole stored state.

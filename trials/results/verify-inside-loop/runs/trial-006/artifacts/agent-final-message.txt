@@ -1,0 +1,6 @@
+Implemented both packages.
+
+- **`ignore_rules/matcher.py`**: Added full rule parsing (line-ending/trailing-space handling, comments, negation, escapes, directory-only markers, anchoring, empty segments), path validation, ancestor-directory matching, last-match-wins evaluation, and segment-based glob matching with `**`, `*`, `?`, and character classes.
+- **`jsonpatch/patch.py`**: Added correct single-pass JSON Pointer decoding, strict array index handling, all six operations (`add`, `remove`, `replace`, `move`, `copy`, `test`), deep-copy isolation, non-mutation guarantees, and JSON-aware equality (distinguishing booleans from numbers).
+
+`make check` passes all 8 existing tests, and additional edge-case checks pass.

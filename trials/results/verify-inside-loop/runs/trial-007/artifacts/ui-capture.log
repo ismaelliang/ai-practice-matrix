@@ -1,0 +1,6 @@
+$ /usr/bin/python3 /home/lyc/orca/workspaces/ai-practice-matrix/matrix-plan-pr8/trials/tasks/ui-cart/hidden_tests/ui_capture.py
+returncode: 0
+timed_out: False
+duration_ms: 1540
+--- output ---
+{"returncode": 0, "screenshot": "/tmp/trial-verify-inside-loop-tki40hsn/trial-007/artifacts/ui/cart.png"}

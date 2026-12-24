@@ -1,0 +1,8 @@
+Implemented the full JSON Patch subset in `jsonpatch/patch.py`:
+
+- Fixed single-pass JSON Pointer unescaping (`~1` → `/`, `~0` → `~`) with validation for malformed escapes and non-string pointers.
+- Added strict object and array traversal, canonical array index validation, `-` append support for `add`, and range checks.
+- Implemented `add`, `remove`, `replace`, `move`, `copy`, and `test`, including root handling, deep copies, descendant-move rejection, and JSON-specific equality.
+- Ensured inputs are never mutated and errors raise `PatchError`.
+
+Verified with `make check` and additional edge-case tests; all pass.
