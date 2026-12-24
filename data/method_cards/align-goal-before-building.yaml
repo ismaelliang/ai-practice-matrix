@@ -1,0 +1,209 @@
+schema_version: 1
+method_id: align-goal-before-building
+status: draft
+nstack_candidate:
+  target_path: skills/poteto-mode/playbooks/feature.md
+  change: "在 feature 流程开头、architect 与派工之前加入“先对齐目标再动手”步骤，并顺延后续编号：非平凡改动先写 intent/spec（想要什么、为什么、约束），大改动先经 Ask/Plan 模式产出可编辑计划并等人批准，指令写具体、任务控制在约一人一小时或几百行以内；一两个文件且做法显然的小改动按 multi-phase-plan.md step 1 跳过计划，强模型加自动验证链的场景按限制说明放宽。"
+  snippet: |
+    2. Align the goal before building. For non-trivial work:
+       - Write down what is wanted, why, and under which constraints (intent.md); for new or non-trivial work let the model interview you until requirements and edge cases are settled, then compile a spec.md.
+       - For large changes, get an implementation plan first (Ask/Plan mode), edit the reviewable Markdown plan directly, and iterate until you approve it before code is written.
+       - Name the file, edge case, and existing patterns in each prompt; keep each task near an hour of human work or a few hundred lines, or split it.
+       - Keep plan.md as the shared contract: on "go", implement the next unmarked test, then only enough code to make it pass.
+  verification: "在 nstack 干净 worktree（从 origin/main 新建分支）应用后检查：feature.md 步骤编号连续且内部引用有效；运行 UPSTREAM.md 列出的检查（node task-window/tools/verify-design.mjs、./bin/nat status、./bin/nat lifecycle 冒烟）；对一个非平凡任务干跑，确认 agent 在 architect/派工前先产出 intent/spec 或可编辑计划并等待批准，再进入实现；记录改动前后 feature.md 行数与字节数。"
+entries:
+- id: step-intent-md
+  claim_id: anthropic-intent-artifact
+  kind: step
+  text: "提出者与 Claude 头脑风暴，把结果写成 intent.md，一份用提出者自己的话写的准规格。"
+- id: step-plan-mode-interview
+  claim_id: anthropic-plan-mode-default
+  kind: step
+  text: "工程师在 plan mode 下启动 Claude Code 会话，把已批准的 spec.md 交给 Claude，让它向自己提问，并迭代计划直到工程师满意。"
+- id: step-plan-before-coding
+  claim_id: cursor-plan-before-coding
+  kind: step
+  text: "把“编码前先做计划”当作你能做出的影响最大的改变。"
+- id: step-ask-mode-plan
+  claim_id: openai-ask-mode-plan
+  kind: step
+  text: "大改动先在 Ask 模式让 Codex 给出实施计划，再切到 Code 模式，以该计划作为后续提示的输入。"
+- id: step-plan-approval
+  claim_id: google-gemini-code-assist-plan-approval
+  kind: step
+  text: "让 Agent 分析请求、提出多步计划供人批准，然后再执行。"
+- id: step-plan-md-go
+  claim_id: kol-kent-plan-md-go
+  kind: step
+  text: "始终遵循 plan.md 的指令；当人说“go”时，找到下一个未标记测试，实现该测试，然后只写让该测试通过的最小代码。"
+- id: step-spec-conversation
+  claim_id: kol-huntley-spec-conversation
+  kind: step
+  text: "项目开始时先就需求与 Agent 长谈，而不是让它实现项目；等它足够理解任务后，再提示把规格按文件写进 specifications 目录，一个文件一份。"
+- id: step-technical-spec
+  claim_id: meta-forum-ai-native-planning-spec
+  kind: step
+  text: "把计划当作技术规格：Agent 执行需要极高精确度，因此投入严格的上游分解和机器可读的上下文。"
+- id: prompt-specific-instructions
+  claim_id: cursor-specific-prompts
+  kind: prompt
+  text: "指令越具体，Agent 成功率提升越显著：例如写“参照 __tests__/ 的写法、避免 mock，为 auth.ts 写覆盖登出边界场景的测试用例”，而不是“给 auth.ts 加测试”。"
+- id: prompt-iterative-questions
+  claim_id: kol-addy-workflow-spec-first
+  kind: prompt
+  text: "先描述想法，请 LLM 反复向你提问，直到需求和边界情况都被厘清。"
+- id: template-intent-md
+  claim_id: anthropic-intent-artifact
+  kind: template
+  text: "intent.md 包含：想要什么、为什么，以及在哪些约束下完成。"
+- id: template-markdown-plan
+  claim_id: cursor-plan-mode-review
+  kind: template
+  text: "计划以可直接编辑的 Markdown 文件打开：删掉不必要的步骤、调整方案，或补充 Agent 漏掉的上下文。"
+- id: template-spec-md
+  claim_id: kol-addy-workflow-spec-first
+  kind: template
+  text: "spec.md 包含：需求、架构决策、数据模型，甚至测试策略。"
+- id: template-plan-md
+  claim_id: kol-kent-plan-md-go
+  kind: template
+  text: "plan.md 是执行依据：指令写在 plan.md 里，未标记测试也在其中，执行时找下一个未标记测试。"
+- id: check-plan-approval
+  claim_id: google-gemini-code-assist-plan-approval
+  kind: check
+  text: "执行前确认：多步计划已提交审批。"
+- id: check-test-pass-boundary
+  claim_id: kol-kent-plan-md-go
+  kind: check
+  text: "单步完成检查：下一个未标记测试已实现，并且只写了让它通过所需的最小代码。"
+- id: failure-ambiguity
+  claim_id: meta-forum-ai-native-planning-spec
+  kind: failure_signal
+  text: "规格里留有工程师靠直觉才能消解的二义性，会导致 Agent 失败。"
+- id: failure-mega-session
+  claim_id: kol-mitchell-small-tasks
+  kind: failure_signal
+  text: "试图在一个巨型会话里“一步画出猫头鹰”，而不是把会话拆成清晰、可执行的任务。"
+- id: applies-well-scoped-task
+  claim_id: openai-well-scoped-tasks
+  kind: applies_when
+  text: "任务范围清晰、约一人一小时可完成，或代码量约几百行时，Codex 表现最好。"
+- id: limit-no-planning-poteto
+  claim_id: kol-poteto-pstack-align-goal
+  kind: limit
+  text: "反例：pstack 作者个人不信规划，认为最好的规格就是代码。"
+- id: limit-no-planning-boris
+  claim_id: kol-boris-no-planning-limit
+  kind: limit
+  text: "反例：Boris Cherny 说过去花大量时间做前置规划和详细规格，现在这些都没了；他不和 Claude 做规划，只是宽泛地告诉它要做什么。"
+shared_points:
+- text: "动手前先把目标写成可审阅的工件（intent.md、spec.md 或规格文件），而不是直接让 Agent 开写。"
+  claim_ids:
+  - anthropic-intent-artifact
+  - kol-addy-workflow-spec-first
+  - kol-huntley-spec-conversation
+  - meta-forum-ai-native-planning-spec
+- text: "编码前的计划或规格由人审阅、编辑、批准，或通过问答迭代到人满意。"
+  claim_ids:
+  - anthropic-plan-mode-default
+  - cursor-plan-mode-review
+  - google-gemini-code-assist-plan-approval
+- text: "任务较大时先出实施计划或先缩小范围、拆分会话。"
+  claim_ids:
+  - cursor-plan-before-coding
+  - openai-ask-mode-plan
+  - openai-well-scoped-tasks
+  - kol-mitchell-small-tasks
+- text: "开工前澄清歧义与边界情况：通过提问对话补齐需求，或把计划拆到无歧义、机器可读。"
+  claim_ids:
+  - anthropic-plan-mode-default
+  - kol-addy-workflow-spec-first
+  - kol-huntley-spec-conversation
+  - meta-forum-ai-native-planning-spec
+comparisons:
+- dimension: completion_judge
+  text: "计划阶段的完成判据是人工认可或批准：Anthropic 迭代到工程师满意，Google Gemini 的计划须经批准才执行。"
+  claim_ids:
+  - anthropic-plan-mode-default
+  - google-gemini-code-assist-plan-approval
+- dimension: completion_judge
+  text: "Kent Beck 以人说“go”后下一个未标记测试通过为每一步的完成边界。"
+  claim_ids:
+  - kol-kent-plan-md-go
+- dimension: completion_judge
+  text: "OpenAI 把 Ask 模式产出的实施计划直接作为后续 Code 模式提示的输入，未写人工批准环节。"
+  claim_ids:
+  - openai-ask-mode-plan
+- dimension: loop_mechanism
+  text: "Anthropic 在 plan mode 里让 Claude 向工程师提问并迭代计划；Addy Osmani 让 LLM 迭代反问直到需求与边界清楚；Geoffrey Huntley 先长谈需求再让 Agent 把规格按文件写出。"
+  claim_ids:
+  - anthropic-plan-mode-default
+  - kol-addy-workflow-spec-first
+  - kol-huntley-spec-conversation
+- dimension: loop_mechanism
+  text: "Cursor 的计划是可直接编辑的 Markdown 文件；Kent Beck 由人说“go”驱动下一个未标记测试的循环；Google Gemini 先给出多步计划待批准再执行。"
+  claim_ids:
+  - cursor-plan-mode-review
+  - kol-kent-plan-md-go
+  - google-gemini-code-assist-plan-approval
+- dimension: verification_surface
+  text: "可见的验证面不同：Kent Beck 用 plan.md 里的测试通过作为实现边界（只写让测试通过的最小代码）；Anthropic、Cursor、Google Gemini 用人对计划或规格的审阅、编辑和批准。"
+  claim_ids:
+  - kol-kent-plan-md-go
+  - anthropic-plan-mode-default
+  - cursor-plan-mode-review
+  - google-gemini-code-assist-plan-approval
+- dimension: verification_surface
+  text: "Meta 要求计划达到技术规格精度，强调严格上游分解与机器可读上下文；OpenAI 用计划作为后续提示输入来让 Codex 有据可依，未给出量化验收检查。"
+  claim_ids:
+  - meta-forum-ai-native-planning-spec
+  - openai-ask-mode-plan
+- dimension: target_form
+  text: "文档工件不同：Anthropic 是 intent.md（想要什么、为什么、约束）与批准的 spec.md；Addy Osmani 是 spec.md（需求、架构决策、数据模型、测试策略）；Geoffrey Huntley 是 specifications 目录下每文件一份规格。"
+  claim_ids:
+  - anthropic-intent-artifact
+  - anthropic-plan-mode-default
+  - kol-addy-workflow-spec-first
+  - kol-huntley-spec-conversation
+- dimension: target_form
+  text: "执行契约不同：Kent Beck 是带未标记测试的 plan.md；Cursor 是可编辑的 Markdown 计划；Google Gemini 是 Agent 提出的多步计划；OpenAI 是 Ask 模式产出的实施计划。"
+  claim_ids:
+  - kol-kent-plan-md-go
+  - cursor-plan-mode-review
+  - google-gemini-code-assist-plan-approval
+  - openai-ask-mode-plan
+- dimension: failure_signals_costs
+  text: "Meta 指出工程师靠直觉能消解的二义性会导致 Agent 失败，因此要投入严格上游分解和机器可读上下文。"
+  claim_ids:
+  - meta-forum-ai-native-planning-spec
+- dimension: failure_signals_costs
+  text: "反例：Poteto 个人不信规划，认为最好的规格是代码；Boris Cherny 说不再做前置详细规划，只宽泛告诉 Claude 要做什么。"
+  claim_ids:
+  - kol-poteto-pstack-align-goal
+  - kol-boris-no-planning-limit
+- dimension: failure_signals_costs
+  text: "Mitchell Hashimoto 警告不要在一个巨型会话里“一步画出猫头鹰”，要把会话拆成清晰、可执行的任务。"
+  claim_ids:
+  - kol-mitchell-small-tasks
+- dimension: failure_signals_costs
+  text: "OpenAI 的经验是 Codex 最适合约一小时或几百行的清晰任务，更大的改动先出计划或控制范围。"
+  claim_ids:
+  - openai-well-scoped-tasks
+  - openai-ask-mode-plan
+- dimension: evidence_grade
+  text: "一手实践记录（first-party）：Anthropic SDLC 手册、Meta 论坛工程博客，以及 Addy Osmani、Kent Beck、Geoffrey Huntley、Mitchell Hashimoto、Poteto、Boris Cherny 的本人文章、仓库或访谈。"
+  claim_ids:
+  - anthropic-intent-artifact
+  - meta-forum-ai-native-planning-spec
+  - kol-addy-workflow-spec-first
+  - kol-kent-plan-md-go
+  - kol-huntley-spec-conversation
+  - kol-mitchell-small-tasks
+  - kol-poteto-pstack-align-goal
+  - kol-boris-no-planning-limit
+- dimension: evidence_grade
+  text: "产品与官方材料：OpenAI 的 Codex 使用说明属公司官方，Cursor 博客与 Google Gemini 功能说明属产品材料，只说明能力与建议，不证明团队实际效果。"
+  claim_ids:
+  - openai-ask-mode-plan
+  - cursor-plan-before-coding
+  - google-gemini-code-assist-plan-approval
