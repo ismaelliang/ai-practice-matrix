@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 实践矩阵 · 知识图谱</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/theme.css">
@@ -21,7 +21,11 @@
       <a href="/graph" class="active" aria-current="page">知识图谱</a>
     </nav>
   </header>
-  <section class="controls" aria-label="图谱控制">
+  <section class="controls" id="filterPanel" data-overlay-panel="filter" aria-label="图谱控制">
+    <div class="panel-head compact-only">
+      <span class="panel-title">筛选</span>
+      <button type="button" class="panel-close" data-close-overlay aria-label="关闭筛选">×</button>
+    </div>
     <div class="controls-line">
       <div class="control-group">
         <span class="control-label">着色维度</span>
@@ -42,10 +46,20 @@
     </div>
     <div class="filter-line" id="groupFilterBar" role="group" aria-label="来源分组筛选"></div>
     <div class="scenario-line" id="scenarioFilterBar" role="group" aria-label="临时场景筛选"></div>
+    <div class="filter-note compact-only" id="filterNote"></div>
   </section>
-  <div class="legend-bar" id="legendBar"></div>
+  <div class="legend-bar" id="legendBar" data-overlay-panel="legend"></div>
   <main class="layout">
     <section class="graph-panel" aria-label="知识图谱画布">
+      <div class="search-panel" id="searchPanel" data-overlay-panel="search" role="dialog" aria-label="搜索节点">
+        <div class="panel-head">
+          <span class="panel-title">搜索</span>
+          <button type="button" class="panel-close" id="searchClose" data-close-overlay aria-label="关闭搜索">×</button>
+        </div>
+        <div class="search-panel-body" id="searchPanelBody"></div>
+        <div class="search-hint" id="searchHint"></div>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></div>
+      </div>
       <div class="filter-banner" id="filterBanner" hidden></div>
       <div class="graph-wrap" id="graphWrap">
         <svg id="graph" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="方法枢纽与来源节点的知识图谱"></svg>
@@ -58,6 +72,25 @@
     </section>
     <aside class="detail-panel" id="detail" aria-label="节点详情"></aside>
   </main>
+  <nav class="mobile-toolbar" id="mobileToolbar" aria-label="图谱工具栏">
+    <button type="button" data-toolbar="search" aria-label="搜索" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span>搜索</span>
+    </button>
+    <button type="button" data-toolbar="filter" aria-label="筛选" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+      <span>筛选</span>
+      <span class="tb-badge" id="filterBadge" hidden></span>
+    </button>
+    <button type="button" data-toolbar="legend" aria-label="图例" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>
+      <span>图例</span>
+    </button>
+    <button type="button" data-toolbar="fit" aria-label="全览">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <span>全览</span>
+    </button>
+  </nav>
 </div>
 <div id="tooltip" role="tooltip"></div>
 <script src="/assets/common.js"></script>
