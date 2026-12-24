@@ -1538,22 +1538,22 @@
     {
       "name": "timeline: screenshot saved",
       "ok": true,
-      "detail": 1398515
+      "detail": 1369427
     },
     {
       "name": "timeline: median render under fail line 3000ms",
       "ok": true,
       "detail": {
         "runs_ms": [
-          279.7,
-          234,
-          295.2,
-          285.8,
-          416.2
+          247.2,
+          250.9,
+          413.1,
+          240.2,
+          231.6
         ],
-        "median_ms": 285.8,
-        "min_ms": 234,
-        "max_ms": 416.2,
+        "median_ms": 247.2,
+        "min_ms": 231.6,
+        "max_ms": 413.1,
         "count": 5
       }
     },
@@ -1733,7 +1733,7 @@
     {
       "name": "entity timeline: overview screenshot saved",
       "ok": true,
-      "detail": 515255
+      "detail": 508341
     },
     {
       "name": "entity timeline: search filters list",
@@ -1903,7 +1903,7 @@
     {
       "name": "entity timeline[lauren]: screenshot saved",
       "ok": true,
-      "detail": 1045785
+      "detail": 1015370
     },
     {
       "name": "entity timeline[ng]: selected and URL updated",
@@ -2012,7 +2012,7 @@
     {
       "name": "entity timeline[ng]: screenshot saved",
       "ok": true,
-      "detail": 498589
+      "detail": 486050
     },
     {
       "name": "entity timeline[meta]: selects Meta and shows two sources",
@@ -2092,16 +2092,16 @@
       "name": "graph: source nodes",
       "ok": true,
       "detail": [
-        37,
-        37
+        26,
+        26
       ]
     },
     {
       "name": "graph: edges and weights match contract",
       "ok": true,
       "detail": [
-        198,
-        198
+        155,
+        155
       ]
     },
     {
@@ -2117,7 +2117,7 @@
     {
       "name": "graph: count subtitle from data",
       "ok": true,
-      "detail": "11 个方法 · 37 个来源 · 255 条主张 · 9 个临时场景"
+      "detail": "11 个方法 · 26 个作者/机构 · 37 个来源 · 255 条主张 · 9 个临时场景"
     },
     {
       "name": "graph: source main labels use clean base_label",
@@ -2133,11 +2133,11 @@
       "name": "graph: source labels and aria labels unique",
       "ok": true,
       "detail": [
-        "Addy Osmani · My LLM coding workflow go…，9 条主张",
-        "Addy Osmani · Own the Outer Loop，4 条主张",
+        "Addy Osmani，13 条主张",
         "Amazon Web Services，5 条主张",
         "Amazon，4 条主张",
-        "Andrej Karpathy，3 条主张"
+        "Andrej Karpathy，3 条主张",
+        "Anthropic，14 条主张"
       ]
     },
     {
@@ -2145,11 +2145,7 @@
       "ok": true,
       "detail": [
         [
-          "andrew-ng-snowflake-talk",
-          "吴恩达"
-        ],
-        [
-          "andrew-ng-three-key-loops",
+          "entity-89d1282e",
           "吴恩达"
         ]
       ]
@@ -2159,11 +2155,7 @@
       "ok": true,
       "detail": [
         [
-          "addy-osmani-ai-coding-workflow",
-          "Addy Osmani"
-        ],
-        [
-          "addy-osmani-outer-loop",
+          "addy-osmani-61f864ba",
           "Addy Osmani"
         ]
       ]
@@ -2173,19 +2165,7 @@
       "ok": true,
       "detail": [
         [
-          "claude-dev-code-review",
-          "Claude"
-        ],
-        [
-          "claude-dev-prs-doubled",
-          "Claude"
-        ],
-        [
-          "claude-dev-rethinking",
-          "Claude"
-        ],
-        [
-          "claude-dev-safely-scaling-agents",
+          "claude-f60dab43",
           "Claude"
         ]
       ]
@@ -2244,7 +2224,7 @@
       "name": "graph: node size follows claim count",
       "ok": true,
       "detail": [
-        13.9,
+        19.4,
         8.5
       ]
     },
@@ -2375,7 +2355,7 @@
     {
       "name": "graph: legend shows group dimension from data",
       "ok": true,
-      "detail": "着色：来源分组AI 厂商10个人 KOL15海外大厂6国内大厂6连线1 条2 条≥3 条（越粗越多）节点大小 = 来源主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个"
+      "detail": "着色：来源分组AI 厂商10个人 KOL15海外大厂6国内大厂6连线1 条2 条≥3 条（越粗越多）节点大小 = 该作者/机构的主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最"
     },
     {
       "name": "graph: provisional caveat shown",
@@ -2385,7 +2365,7 @@
     {
       "name": "graph: screenshot saved",
       "ok": true,
-      "detail": 613694
+      "detail": 564007
     },
     {
       "name": "graph: hover method highlights neighborhood",
@@ -2396,8 +2376,8 @@
           "id": "verify-inside-loop"
         },
         1,
-        29,
-        29
+        21,
+        21
       ]
     },
     {
@@ -2419,10 +2399,10 @@
       "detail": [
         {
           "type": "source",
-          "id": "addy-osmani-ai-coding-workflow"
+          "id": "addy-osmani-61f864ba"
         },
-        9,
-        9,
+        10,
+        10,
         1
       ]
     },
@@ -2500,7 +2480,7 @@
       "ok": true,
       "detail": {
         "type": "source",
-        "id": "addy-osmani-ai-coding-workflow"
+        "id": "addy-osmani-61f864ba"
       }
     },
     {
@@ -2511,14 +2491,14 @@
     {
       "name": "graph: source detail shows title, org, url",
       "ok": true,
-      "detail": "来源 · SOURCEAddy Osmani清除选择My LLM coding workflow going into 2026个人实践者（KOL）一手材料文章GoogleAddy Osmani202"
+      "detail": "来源 · SOURCEAddy Osmani清除选择2 篇来源个人实践者（KOL）一手材料文章Google2026-01-04 – 2026-07-15来源文章 2 篇My LLM coding wo"
     },
     {
       "name": "graph: source detail claims count",
       "ok": true,
       "detail": [
-        9,
-        9
+        13,
+        13
       ]
     },
     {
@@ -2549,14 +2529,16 @@
     {
       "name": "graph: andrew-ng clean source available",
       "ok": true,
-      "detail": 2
+      "detail": [
+        "entity-89d1282e"
+      ]
     },
     {
       "name": "graph: andrew-ng tooltip shows clean author once",
       "ok": true,
       "detail": [
         "吴恩达",
-        "Snowflake"
+        "DeepLearning.AI · Snowflake"
       ]
     },
     {
@@ -2569,22 +2551,24 @@
       "ok": true,
       "detail": [
         "直接引语测试与构建验证execute the test code and if the test c",
-        "直接引语复杂改动与新功能规划a coder agent first runs a planner t"
+        "直接引语测试与构建验证For example, over the weekend, I was bu"
       ]
     },
     {
       "name": "graph: search matches clean base label",
       "ok": true,
       "detail": [
-        "andrew-ng-snowflake-talk",
-        "andrew-ng-three-key-loops"
+        "entity-89d1282e"
       ]
     },
     {
-      "name": "graph: search matches short title",
+      "name": "graph: search matches merged article title",
       "ok": true,
       "detail": [
-        "andrew-ng-snowflake-talk"
+        "Andrew Ng On",
+        [
+          "entity-89d1282e"
+        ]
       ]
     },
     {
@@ -2595,7 +2579,7 @@
     {
       "name": "graph[evidence]: legend regenerated from data",
       "ok": true,
-      "detail": "着色：证据等级一手材料28公司官方3产品材料4二手转述2连线1 条2 条≥3 条（越粗越多）节点大小 = 来源主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标签生成"
+      "detail": "着色：证据等级一手材料28公司官方3产品材料4二手转述2连线1 条2 条≥3 条（越粗越多）节点大小 = 该作者/机构的主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 "
     },
     {
       "name": "graph[evidence]: node colors follow data palette",
@@ -2630,7 +2614,7 @@
     {
       "name": "graph[group]: legend regenerated from data",
       "ok": true,
-      "detail": "着色：来源分组AI 厂商10个人 KOL15海外大厂6国内大厂6连线1 条2 条≥3 条（越粗越多）节点大小 = 来源主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个"
+      "detail": "着色：来源分组AI 厂商10个人 KOL15海外大厂6国内大厂6连线1 条2 条≥3 条（越粗越多）节点大小 = 该作者/机构的主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最"
     },
     {
       "name": "graph[group]: node colors follow data palette",
@@ -2648,7 +2632,7 @@
     {
       "name": "graph: search no-match fades nodes",
       "ok": true,
-      "detail": 48
+      "detail": 37
     },
     {
       "name": "graph: clear empty state restores",
@@ -2664,7 +2648,7 @@
       "ok": true,
       "detail": [
         [
-          "addy-osmani-ai-coding-workflow"
+          "addy-osmani-61f864ba"
         ],
         "匹配 1 个节点"
       ]
@@ -2693,7 +2677,7 @@
     {
       "name": "graph: scenario filter banner",
       "ok": true,
-      "detail": "筛选：临时场景 新项目 0 到 1 · 仅显示 5 个来源、5 条主张与 5 条连线清除筛选"
+      "detail": "筛选：临时场景 新项目 0 到 1 · 仅显示 5 个来源主体、5 条主张与 5 条连线清除筛选"
     },
     {
       "name": "graph: scenario filter opens scenario detail",
@@ -2731,7 +2715,7 @@
       "ok": true,
       "detail": [
         null,
-        198
+        155
       ]
     },
     {
@@ -2751,8 +2735,8 @@
       "name": "graph: single group keeps matching edges and weights",
       "ok": true,
       "detail": [
-        27,
-        27
+        24,
+        24
       ]
     },
     {
@@ -2795,8 +2779,8 @@
       "name": "graph: single group fades non-group sources",
       "ok": true,
       "detail": [
-        31,
-        31
+        21,
+        21
       ]
     },
     {
@@ -2810,20 +2794,20 @@
     {
       "name": "graph: single group filter banner",
       "ok": true,
-      "detail": "筛选：来源分组 海外大厂 · 仅显示 6 个来源、38 条主张与 27 条连线清除筛选"
+      "detail": "筛选：来源分组 海外大厂 · 仅显示 5 个来源主体、38 条主张与 24 条连线清除筛选"
     },
     {
       "name": "graph: single group method meta shows filtered counts",
       "ok": true,
       "detail": [
-        "筛选命中 8 条",
+        "筛选命中 2 条",
         "筛选下无命中"
       ]
     },
     {
       "name": "graph: filtered tooltip reports combined hits",
       "ok": true,
-      "detail": "人把握方向，Agent 承担执行human-owns-direction27 个来源 · 40 条主张筛选中：命中 8 条代理能执行，但不掌握用户需求和产品取舍。悬停高亮邻居，点击查看详情与全部主张"
+      "detail": "主动管理上下文预算context-economy13 个来源 · 13 条主张筛选中：命中 2 条上下文越长越杂，Agent 反而更容易跑偏。悬停高亮邻居，点击查看详情与全部主张"
     },
     {
       "name": "graph: source outside group shows filtered empty message",
@@ -2838,15 +2822,15 @@
       "ok": true,
       "detail": [
         [],
-        198
+        155
       ]
     },
     {
       "name": "graph: multi-select group edges equal union",
       "ok": true,
       "detail": [
-        52,
-        52
+        47,
+        47
       ]
     },
     {
@@ -2866,7 +2850,7 @@
     {
       "name": "graph: multi-select banner lists both group labels",
       "ok": true,
-      "detail": "筛选：来源分组 海外大厂、国内大厂 · 仅显示 12 个来源、64 条主张与 52 条连线清除筛选"
+      "detail": "筛选：来源分组 海外大厂、国内大厂 · 仅显示 10 个来源主体、64 条主张与 47 条连线清除筛选"
     },
     {
       "name": "graph: combined filter has non-trivial scenario and group",
@@ -2884,7 +2868,7 @@
     {
       "name": "graph: combined filter banner mentions both facets",
       "ok": true,
-      "detail": "筛选：来源分组 个人 KOL · 临时场景 新项目 0 到 1 · 仅显示 4 个来源、4 条主张与 4 条连线清除筛选"
+      "detail": "筛选：来源分组 个人 KOL · 临时场景 新项目 0 到 1 · 仅显示 4 个来源主体、4 条主张与 4 条连线清除筛选"
     },
     {
       "name": "graph: scenario detail respects group filter",
@@ -2917,7 +2901,7 @@
         [
           "kol"
         ],
-        85
+        77
       ]
     },
     {
@@ -2935,7 +2919,7 @@
       "detail": [
         null,
         [],
-        198
+        155
       ]
     },
     {
@@ -2955,7 +2939,7 @@
     {
       "name": "graph: zero matching banner describes both facets",
       "ok": true,
-      "detail": "筛选：来源分组 AI 厂商 · 临时场景 新项目 0 到 1 · 仅显示 0 个来源、0 条主张与 0 条连线清除筛选"
+      "detail": "筛选：来源分组 AI 厂商 · 临时场景 新项目 0 到 1 · 仅显示 0 个来源主体、0 条主张与 0 条连线清除筛选"
     },
     {
       "name": "graph: empty state clear restores full graph and resets both filters",
@@ -2964,7 +2948,7 @@
         false,
         null,
         [],
-        198
+        155
       ]
     },
     {
@@ -2973,7 +2957,7 @@
       "detail": [
         [],
         null,
-        198
+        155
       ]
     },
     {
@@ -2981,15 +2965,15 @@
       "ok": true,
       "detail": {
         "runs_ms": [
-          420.4,
-          435.8,
-          394,
-          433,
-          411.4
+          328.6,
+          264.8,
+          379.7,
+          253.3,
+          280.5
         ],
-        "median_ms": 420.4,
-        "min_ms": 394,
-        "max_ms": 435.8,
+        "median_ms": 280.5,
+        "min_ms": 253.3,
+        "max_ms": 379.7,
         "count": 5
       }
     },
@@ -3032,7 +3016,7 @@
     {
       "name": "extra timeline: screenshot saved",
       "ok": true,
-      "detail": 1433592
+      "detail": 1403805
     },
     {
       "name": "extra entities: new entity derived without code change",
@@ -3075,7 +3059,8 @@
       "ok": true,
       "detail": [
         12,
-        38
+        27,
+        27
       ]
     },
     {
@@ -3158,11 +3143,11 @@
           "extra-verification-source"
         ],
         [
-          "addy-osmani-ai-coding-workflow",
-          "addy-osmani-outer-loop",
-          "alibaba-lingma-ai-programmer",
-          "alibaba-qoder-docs",
-          "amazon-genai-dev-workflows"
+          "addy-osmani-61f864ba",
+          "entity-20ef379b",
+          "amazon-genai-dev-workflows",
+          "amazon-sde-role-guideline",
+          "entity-89d1282e"
         ]
       ]
     },
@@ -3184,7 +3169,7 @@
     {
       "name": "extra graph: screenshot saved",
       "ok": true,
-      "detail": 620429
+      "detail": 562032
     },
     {
       "name": "edge timeline: renders all methods",
@@ -3328,15 +3313,15 @@
     {
       "name": "edge timeline: screenshot saved",
       "ok": true,
-      "detail": 345299
+      "detail": 339998
     },
     {
       "name": "edge graph: node and edge counts",
       "ok": true,
       "detail": [
         2,
-        4,
-        3
+        3,
+        2
       ]
     },
     {
@@ -3352,13 +3337,12 @@
         [
           7,
           5,
-          7,
-          7
+          7.8
         ]
       ]
     },
     {
-      "name": "edge graph: duplicate names disambiguated with short title",
+      "name": "edge graph: duplicate names merge into one clean label",
       "ok": true,
       "detail": [
         [
@@ -3371,11 +3355,7 @@
         ],
         [
           "同名作者",
-          "同名作者的 2024 年来源"
-        ],
-        [
-          "同名作者",
-          "同名作者的 2026 年来源"
+          ""
         ]
       ]
     },
@@ -3400,7 +3380,7 @@
     {
       "name": "edge graph: header counts present scenarios from data",
       "ok": true,
-      "detail": "2 个方法 · 4 个来源 · 3 条主张 · 2 个临时场景"
+      "detail": "2 个方法 · 3 个作者/机构 · 4 个来源 · 3 条主张 · 2 个临时场景"
     },
     {
       "name": "edge graph[scenario]: legend lists only present scenarios",
@@ -3465,7 +3445,7 @@
     {
       "name": "edge graph[scenario]: untagged legend item present",
       "ok": true,
-      "detail": "着色：临时场景迁移重构与批量改造1测试与构建验证1未标记场景2来源按主导临时场景着色，未标记用中性色连线1 条2 条≥3 条（越粗越多）节点大小 = 来源主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_"
+      "detail": "着色：临时场景迁移重构与批量改造1测试与构建验证1未标记场景2来源按主导临时场景着色，未标记用中性色连线1 条2 条≥3 条（越粗越多）节点大小 = 该作者/机构的主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 app"
     },
     {
       "name": "edge graph[scenario]: untagged and zero-claim sources use neutral color",
@@ -3473,8 +3453,7 @@
       "detail": {
         "edge-undated": "#6E7F2F",
         "edge-undated-zero": "#8FA9BE",
-        "edge-year": "#C26A00",
-        "edge-year-duplicate": "#8FA9BE"
+        "entity-91d27ef9": "#C26A00"
       }
     },
     {
@@ -3496,12 +3475,12 @@
     {
       "name": "edge graph: untagged claim shows 未标记场景 chip",
       "ok": true,
-      "detail": "来源 · SOURCE同名作者清除选择同名作者的 2026 年来源AI 厂商与实验室产品材料文章Edge Org同名作者2026https://example.com/edge-year-2026 ↗"
+      "detail": "来源 · SOURCE同名作者清除选择2 篇来源AI 厂商与实验室海外科技大厂产品材料二手转述文章Edge Org2024 – 2026来源文章 2 篇同名作者的 2024 年来源 ↗2024 · 文"
     },
     {
       "name": "edge graph: screenshot saved",
       "ok": true,
-      "detail": 203103
+      "detail": 197461
     },
     {
       "name": "edge entities: expected entities derived",
@@ -3668,6 +3647,1334 @@
       ]
     },
     {
+      "name": "graph mobile: compact mode active",
+      "ok": true,
+      "detail": [
+        "compact",
+        {
+          "w": 412,
+          "h": 783
+        },
+        2.625
+      ]
+    },
+    {
+      "name": "graph mobile: canvas height >= 620 and inside viewport",
+      "ok": true,
+      "detail": [
+        {
+          "x": 0,
+          "y": 50,
+          "left": 0,
+          "top": 50,
+          "w": 412,
+          "h": 677,
+          "right": 412,
+          "bottom": 727
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "w": 412,
+          "h": 50,
+          "right": 412,
+          "bottom": 50
+        },
+        {
+          "x": 0,
+          "y": 727,
+          "left": 0,
+          "top": 727,
+          "w": 412,
+          "h": 56,
+          "right": 412,
+          "bottom": 783
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: no page scroll or horizontal overflow",
+      "ok": true,
+      "detail": [
+        783,
+        783,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "graph mobile: compact topbar <= 56px",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "left": 0,
+        "top": 0,
+        "w": 412,
+        "h": 50,
+        "right": 412,
+        "bottom": 50
+      }
+    },
+    {
+      "name": "graph mobile: bottom toolbar has four 44px+ targets",
+      "ok": true,
+      "detail": [
+        [
+          "search",
+          99.5,
+          47
+        ],
+        [
+          "filter",
+          99.5,
+          47
+        ],
+        [
+          "legend",
+          99.5,
+          47
+        ],
+        [
+          "fit",
+          99.5,
+          47
+        ]
+      ]
+    },
+    {
+      "name": "graph mobile: toolbar labels are Chinese UI",
+      "ok": true,
+      "detail": [
+        "搜索",
+        "筛选",
+        "图例",
+        "全览"
+      ]
+    },
+    {
+      "name": "graph mobile: nothing open over canvas by default",
+      "ok": true,
+      "detail": [
+        "none",
+        "none",
+        "none",
+        "false",
+        "hidden",
+        null
+      ]
+    },
+    {
+      "name": "graph mobile: compact layout box about 420x660",
+      "ok": true,
+      "detail": [
+        420,
+        660,
+        1462,
+        1150
+      ]
+    },
+    {
+      "name": "graph mobile: compact layout has 11 methods and 26 sources inside the box",
+      "ok": true,
+      "detail": [
+        11,
+        26,
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "name": "graph mobile: method labels wrap to 1-3 lines with meta",
+      "ok": true,
+      "detail": [
+        [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          [
+            "verify-inside-loop",
+            89,
+            48
+          ],
+          [
+            "human-owns-direction",
+            99,
+            48
+          ],
+          [
+            "align-goal-before-building",
+            108,
+            34
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "graph mobile: rendered nodes match compact layout coordinates",
+      "ok": true,
+      "detail": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "graph mobile: fit camera scale >= 0.85 and centered",
+      "ok": true,
+      "detail": [
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        0.9809523809523809
+      ]
+    },
+    {
+      "name": "graph mobile: viewBox aspect matches canvas and 1 unit = k css px",
+      "ok": true,
+      "detail": [
+        [
+          0,
+          -15.072815533980588,
+          420,
+          690.1456310679612
+        ],
+        0.6085672082717873,
+        0.6085672082717873,
+        0.981
+      ]
+    },
+    {
+      "name": "graph mobile: 11 method and 26 source nodes inside first screen",
+      "ok": true,
+      "detail": [
+        {
+          "methods": 11,
+          "sources": 26,
+          "edges": 155,
+          "faded": 0,
+          "hot": 0
+        },
+        [],
+        []
+      ]
+    },
+    {
+      "name": "graph mobile: rendered method title >= 10 css px",
+      "ok": true,
+      "detail": [
+        [
+          "verify-inside-loop",
+          11.77
+        ],
+        [
+          "human-owns-direction",
+          11.77
+        ],
+        [
+          "align-goal-before-building",
+          11.77
+        ],
+        [
+          "provide-project-context",
+          11.77
+        ],
+        [
+          "parallelize-after-boundaries",
+          11.77
+        ],
+        [
+          "measure-outcomes-not-usage",
+          11.77
+        ],
+        [
+          "cross-model-review",
+          11.77
+        ],
+        [
+          "encode-lessons-in-guardrails",
+          11.77
+        ],
+        [
+          "context-economy",
+          11.77
+        ],
+        [
+          "small-verifiable-increments",
+          11.77
+        ],
+        [
+          "sample-multiple-and-select",
+          11.77
+        ]
+      ]
+    },
+    {
+      "name": "graph mobile: rendered nodes do not overlap",
+      "ok": true,
+      "detail": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "name": "graph mobile: source hit circle >= 18px at fit",
+      "ok": true,
+      "detail": [
+        [
+          "addy-osmani-61f864ba",
+          23.7
+        ],
+        [
+          "entity-20ef379b",
+          21.9
+        ],
+        [
+          "amazon-genai-dev-workflows",
+          21.1
+        ],
+        [
+          "amazon-sde-role-guideline",
+          20.6
+        ],
+        [
+          "entity-89d1282e",
+          21.5
+        ]
+      ]
+    },
+    {
+      "name": "graph mobile: source labels hidden at overview",
+      "ok": true,
+      "detail": [
+        0,
+        []
+      ]
+    },
+    {
+      "name": "graph mobile: tooltip stays hidden",
+      "ok": true,
+      "detail": [
+        "none",
+        null
+      ]
+    },
+    {
+      "name": "graph mobile: all requests stay local",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "graph mobile: overview screenshot saved",
+      "ok": true,
+      "detail": 585707
+    },
+    {
+      "name": "graph mobile: tap method selects node",
+      "ok": true,
+      "detail": [
+        {
+          "type": "method",
+          "id": "verify-inside-loop"
+        },
+        [
+          "verify-inside-loop"
+        ]
+      ]
+    },
+    {
+      "name": "graph mobile: tap method opens detail sheet inside viewport",
+      "ok": true,
+      "detail": [
+        "true",
+        "visible",
+        {
+          "x": 0,
+          "y": 366.83,
+          "left": 0,
+          "top": 366.83,
+          "w": 412,
+          "h": 360.17,
+          "right": 412,
+          "bottom": 727
+        },
+        "让代理在循环里自测并修正"
+      ]
+    },
+    {
+      "name": "graph mobile: detail close button >= 44px and visible",
+      "ok": true,
+      "detail": {
+        "x": 354,
+        "y": 368.83,
+        "left": 354,
+        "top": 368.83,
+        "w": 44,
+        "h": 44,
+        "right": 398,
+        "bottom": 412.83
+      }
+    },
+    {
+      "name": "graph mobile: selected method stays visible above sheet",
+      "ok": true,
+      "detail": [
+        {
+          "x1": 154.5,
+          "y1": 303.74224853515625,
+          "x2": 241.8047637939453,
+          "y2": 350.8279724121094,
+          "cx": 198.15238189697266,
+          "cy": 327.2851104736328,
+          "w": 87.30476379394531,
+          "h": 47.085723876953125
+        },
+        366.83
+      ]
+    },
+    {
+      "name": "graph mobile: selection highlights ego network without tooltip",
+      "ok": true,
+      "detail": [
+        22,
+        "none"
+      ]
+    },
+    {
+      "name": "graph mobile: close button clears selection and sheet",
+      "ok": true,
+      "detail": [
+        null,
+        "false",
+        "hidden"
+      ]
+    },
+    {
+      "name": "graph mobile: closing selection clears focus",
+      "ok": true,
+      "detail": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "graph mobile: tap source selects clean base label",
+      "ok": true,
+      "detail": [
+        {
+          "type": "source",
+          "id": "claude-f60dab43"
+        },
+        "Claude"
+      ]
+    },
+    {
+      "name": "graph mobile: selected source label always shown",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        "Claude",
+        {
+          "x1": 209.6299285888672,
+          "y1": 110.91809844970703,
+          "x2": 251.61428833007812,
+          "y2": 128.91810607910156
+        },
+        366.83
+      ]
+    },
+    {
+      "name": "graph mobile: selected source visible above sheet",
+      "ok": true,
+      "detail": [
+        {
+          "x1": 257.5,
+          "y1": 101.96381378173828,
+          "x2": 295.5609436035156,
+          "y2": 140.02474975585938,
+          "cx": 276.5304718017578,
+          "cy": 120.99428176879883,
+          "w": 38.060943603515625,
+          "h": 38.060935974121094
+        },
+        366.83
+      ]
+    },
+    {
+      "name": "graph mobile: source detail lists merged articles and claims",
+      "ok": true,
+      "detail": [
+        7,
+        29779
+      ]
+    },
+    {
+      "name": "graph mobile: detail screenshot saved",
+      "ok": true,
+      "detail": 329664
+    },
+    {
+      "name": "graph mobile: tapping empty canvas closes sheet",
+      "ok": true,
+      "detail": [
+        null,
+        "false",
+        "hidden",
+        0
+      ]
+    },
+    {
+      "name": "graph mobile: source hit radius >= 18px measured",
+      "ok": true,
+      "detail": 20.1
+    },
+    {
+      "name": "graph mobile: enlarged hit radius taps source reliably",
+      "ok": true,
+      "detail": [
+        {
+          "x": 20.000951766967773,
+          "y": 596.1676330566406,
+          "cx": 36.00095176696777,
+          "cy": 596.1676330566406
+        },
+        {
+          "type": "source",
+          "id": "karpathy-how-i-use-llms"
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: one-finger drag pans camera",
+      "ok": true,
+      "detail": [
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        {
+          "k": 0.9809523809523809,
+          "x": 266.06796116504853,
+          "y": 365.6796116504854
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: drag never selects and leaves no tooltip",
+      "ok": true,
+      "detail": [
+        null,
+        "false",
+        "none"
+      ]
+    },
+    {
+      "name": "graph mobile: drag starting on a node pans instead of selecting",
+      "ok": true,
+      "detail": [
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        {
+          "k": 0.9809523809523809,
+          "x": 271.1650485436893,
+          "y": 304.5145631067961
+        },
+        null
+      ]
+    },
+    {
+      "name": "graph mobile: two-finger pinch zooms around midpoint",
+      "ok": true,
+      "detail": [
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        {
+          "k": 1.4714287585303896,
+          "x": 240.8000179954945,
+          "y": 297.7931961076865
+        },
+        [
+          302.4,
+          233.37961165048546
+        ],
+        [
+          302.40001016265046,
+          233.37961206528757
+        ],
+        1.0171112310544975e-05
+      ]
+    },
+    {
+      "name": "graph mobile: pinch zoom clamps at 2.2",
+      "ok": true,
+      "detail": {
+        "k": 2.2,
+        "x": 240.8000179954945,
+        "y": 297.7931961076865
+      }
+    },
+    {
+      "name": "graph mobile: pinch out clamps at fit and recentres",
+      "ok": true,
+      "detail": [
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        0.9809523809523809
+      ]
+    },
+    {
+      "name": "graph mobile: pinch never selects or shows tooltip",
+      "ok": true,
+      "detail": [
+        null,
+        "none"
+      ]
+    },
+    {
+      "name": "graph mobile: camera moved before reset",
+      "ok": true,
+      "detail": {
+        "k": 1.7166668537684848,
+        "x": 272.90098493303583,
+        "y": 306.0669829022844
+      }
+    },
+    {
+      "name": "graph mobile: 全览 resets camera to fit",
+      "ok": true,
+      "detail": [
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        0.9809523809523809,
+        0
+      ]
+    },
+    {
+      "name": "graph mobile: 搜索 opens top overlay with focused input",
+      "ok": true,
+      "detail": [
+        "search",
+        "flex",
+        true,
+        {
+          "x": 8,
+          "y": 58,
+          "left": 8,
+          "top": 58,
+          "w": 396,
+          "h": 121.05,
+          "right": 404,
+          "bottom": 179.05
+        },
+        677
+      ]
+    },
+    {
+      "name": "graph mobile: 搜索 toolbar button reports expanded",
+      "ok": true,
+      "detail": [
+        {
+          "key": "search",
+          "text": "搜索",
+          "box": {
+            "x": 4,
+            "y": 732,
+            "left": 4,
+            "top": 732,
+            "w": 99.5,
+            "h": 47,
+            "right": 103.5,
+            "bottom": 779
+          },
+          "active": true,
+          "expanded": "true",
+          "label": "搜索"
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: live search lists matching source",
+      "ok": true,
+      "detail": [
+        "吴恩达",
+        [
+          {
+            "type": "source",
+            "id": "entity-89d1282e",
+            "text": "来源吴恩达6 条主张"
+          }
+        ],
+        1,
+        "匹配 1 个节点"
+      ]
+    },
+    {
+      "name": "graph mobile: search highlights and fades non-matches",
+      "ok": true,
+      "detail": [
+        36,
+        1
+      ]
+    },
+    {
+      "name": "graph mobile: search screenshot saved",
+      "ok": true,
+      "detail": 506810
+    },
+    {
+      "name": "graph mobile: search result selects, opens detail and closes panel",
+      "ok": true,
+      "detail": [
+        {
+          "type": "source",
+          "id": "entity-89d1282e"
+        },
+        null,
+        "none",
+        "吴恩达"
+      ]
+    },
+    {
+      "name": "graph mobile: search result centres node above detail sheet",
+      "ok": true,
+      "detail": [
+        {
+          "x1": 196.3309783935547,
+          "y1": 198.7017364501953,
+          "x2": 215.7538299560547,
+          "y2": 218.12460327148438,
+          "cx": 206.0424041748047,
+          "cy": 208.41316986083984,
+          "w": 19.4228515625,
+          "h": 19.422866821289062
+        },
+        208.415,
+        366.83
+      ]
+    },
+    {
+      "name": "graph mobile: search query and fade persist after result tap",
+      "ok": true,
+      "detail": [
+        "吴恩达",
+        1,
+        36
+      ]
+    },
+    {
+      "name": "graph mobile: Escape clears search query before selection",
+      "ok": true,
+      "detail": [
+        "",
+        {
+          "type": "source",
+          "id": "entity-89d1282e"
+        },
+        32,
+        32
+      ]
+    },
+    {
+      "name": "graph mobile: second Escape closes selection and sheet",
+      "ok": true,
+      "detail": [
+        null,
+        "false"
+      ]
+    },
+    {
+      "name": "graph mobile: 筛选 opens overlay with existing controls",
+      "ok": true,
+      "detail": [
+        "filter",
+        {
+          "x": 8,
+          "y": 58,
+          "left": 8,
+          "top": 58,
+          "w": 396,
+          "h": 572.86,
+          "right": 404,
+          "bottom": 630.86
+        },
+        [
+          {
+            "dim": "group",
+            "active": true,
+            "text": "来源分组"
+          },
+          {
+            "dim": "evidence",
+            "active": false,
+            "text": "证据等级"
+          },
+          {
+            "dim": "scenario",
+            "active": false,
+            "text": "临时场景"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "graph mobile: filter overlay lists chips and provisional caveat",
+      "ok": true,
+      "detail": [
+        [
+          "",
+          "ai-vendor",
+          "kol",
+          "global-company",
+          "china-company"
+        ],
+        [
+          "",
+          "new-project-0to1",
+          "migration-batch",
+          "parallel-autonomy",
+          "agent-workflow-setup",
+          "outcome-metrics",
+          "review-production",
+          "verify-testing",
+          "context-codebase",
+          "complex-change-planning"
+        ],
+        "临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_"
+      ]
+    },
+    {
+      "name": "graph mobile: filter overlay keeps canvas height and hidden badge",
+      "ok": true,
+      "detail": [
+        677,
+        {
+          "text": "",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: group chip filters edges and updates badge",
+      "ok": true,
+      "detail": [
+        [
+          "ai-vendor"
+        ],
+        {
+          "text": "1",
+          "hidden": false
+        },
+        31,
+        31,
+        "筛选：来源分组 AI 厂商 · 仅显示 4 个来源主体、92 条主张与 31 条连线清除筛选"
+      ]
+    },
+    {
+      "name": "graph mobile: multi-select groups keep dimension order",
+      "ok": true,
+      "detail": [
+        [
+          "ai-vendor",
+          "kol"
+        ],
+        {
+          "text": "2",
+          "hidden": false
+        },
+        108,
+        108
+      ]
+    },
+    {
+      "name": "graph mobile: scenario chip intersects with groups",
+      "ok": true,
+      "detail": [
+        "new-project-0to1",
+        [
+          "ai-vendor",
+          "kol"
+        ],
+        {
+          "text": "3",
+          "hidden": false
+        },
+        4,
+        4,
+        "筛选：来源分组 AI 厂商、个人 KOL · 临时场景 新项目 0 到 1 · 仅显示 4 个来源主体、4 条主张与 4 条连线清除筛选"
+      ]
+    },
+    {
+      "name": "graph mobile: filter screenshot saved",
+      "ok": true,
+      "detail": 312698
+    },
+    {
+      "name": "graph mobile: closing filter overlay keeps state and badge",
+      "ok": true,
+      "detail": [
+        null,
+        {
+          "dim": "group",
+          "query": "",
+          "selected": {
+            "type": "scenario",
+            "id": "new-project-0to1"
+          },
+          "filter": "new-project-0to1",
+          "groups": [
+            "ai-vendor",
+            "kol"
+          ],
+          "hovered": null,
+          "matchCount": null
+        },
+        {
+          "text": "3",
+          "hidden": false
+        },
+        {
+          "x": 8,
+          "y": 58,
+          "left": 8,
+          "top": 58,
+          "w": 396,
+          "h": 88.09,
+          "right": 404,
+          "bottom": 146.09
+        },
+        677
+      ]
+    },
+    {
+      "name": "graph mobile: filter banner stays over canvas without shrinking it",
+      "ok": true,
+      "detail": [
+        {
+          "x": 8,
+          "y": 58,
+          "left": 8,
+          "top": 58,
+          "w": 396,
+          "h": 88.09,
+          "right": 404,
+          "bottom": 146.09
+        },
+        677
+      ]
+    },
+    {
+      "name": "graph mobile: group 全部 clears only the group row",
+      "ok": true,
+      "detail": [
+        [],
+        "new-project-0to1",
+        {
+          "text": "1",
+          "hidden": false
+        },
+        5,
+        5
+      ]
+    },
+    {
+      "name": "graph mobile: scenario 全部 clears only the scenario row",
+      "ok": true,
+      "detail": [
+        null,
+        [],
+        {
+          "text": "",
+          "hidden": true
+        },
+        155
+      ]
+    },
+    {
+      "name": "graph mobile: banner clear resets filters and badge",
+      "ok": true,
+      "detail": [
+        {
+          "dim": "group",
+          "query": "",
+          "selected": null,
+          "filter": null,
+          "groups": [],
+          "hovered": null,
+          "matchCount": null
+        },
+        {
+          "text": "",
+          "hidden": true
+        },
+        true
+      ]
+    },
+    {
+      "name": "graph mobile: zero-overlap pair available",
+      "ok": true,
+      "detail": "no zero-overlap pair"
+    },
+    {
+      "name": "graph mobile: zero matches show empty state over sheet",
+      "ok": true,
+      "detail": [
+        true,
+        "当前筛选下没有命中的节点",
+        0,
+        {
+          "text": "2",
+          "hidden": false
+        },
+        "筛选：来源分组 AI 厂商 · 临时场景 新项目 0 到 1 · 仅显示 0 个来源主体、0 条主张与 0 条连线清除筛选"
+      ]
+    },
+    {
+      "name": "graph mobile: empty state clear restores full graph",
+      "ok": true,
+      "detail": [
+        false,
+        {
+          "dim": "group",
+          "query": "",
+          "selected": null,
+          "filter": null,
+          "groups": [],
+          "hovered": null,
+          "matchCount": null
+        },
+        {
+          "text": "",
+          "hidden": true
+        },
+        "false"
+      ]
+    },
+    {
+      "name": "graph mobile: Escape closes filter overlay and keeps filter",
+      "ok": true,
+      "detail": [
+        null,
+        [
+          "ai-vendor"
+        ],
+        {
+          "text": "1",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: Escape then clears filters",
+      "ok": true,
+      "detail": [
+        {
+          "dim": "group",
+          "query": "",
+          "selected": null,
+          "filter": null,
+          "groups": [],
+          "hovered": null,
+          "matchCount": null
+        },
+        {
+          "text": "",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: 图例 opens legend overlay card",
+      "ok": true,
+      "detail": [
+        "legend",
+        "flex",
+        {
+          "x": 8,
+          "y": 58,
+          "left": 8,
+          "top": 58,
+          "w": 396,
+          "h": 419.58,
+          "right": 404,
+          "bottom": 477.58
+        },
+        677
+      ]
+    },
+    {
+      "name": "graph mobile: legend carries colors, edge widths, node size, caveat and help",
+      "ok": true,
+      "detail": "图例与说明×着色：来源分组AI 厂商10个人 KOL15海外大厂6国内大厂6连线1 条2 条≥3 条（越粗越多）节点大小 = 该作者/机构的主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标签生成，待负责人确认。 每条主张按规则优先级匹配 app"
+    },
+    {
+      "name": "graph mobile: legend screenshot saved",
+      "ok": true,
+      "detail": 500677
+    },
+    {
+      "name": "graph mobile: legend close button closes overlay",
+      "ok": true,
+      "detail": [
+        null,
+        "none"
+      ]
+    },
+    {
+      "name": "graph mobile: tapping outside closes legend without selecting",
+      "ok": true,
+      "detail": [
+        null,
+        "none",
+        null
+      ]
+    },
+    {
+      "name": "graph mobile: zoom past threshold reveals source labels",
+      "ok": true,
+      "detail": [
+        1.9619048086802178,
+        4,
+        [
+          "cursor-agent-best-practices",
+          "openai-codex-usage",
+          "tencent-codebuddy",
+          "tencent-testmate"
+        ]
+      ]
+    },
+    {
+      "name": "graph mobile: revealed source labels do not overlap and stay in canvas",
+      "ok": true,
+      "detail": [
+        [],
+        [
+          "cursor-agent-best-practices",
+          "openai-codex-usage",
+          "tencent-codebuddy",
+          "tencent-testmate"
+        ]
+      ]
+    },
+    {
+      "name": "graph mobile: greedy collision hiding matches projected layout boxes",
+      "ok": true,
+      "detail": [
+        [
+          "cursor-agent-best-practices",
+          "openai-codex-usage",
+          "tencent-codebuddy",
+          "tencent-testmate"
+        ],
+        [
+          "cursor-agent-best-practices",
+          "openai-codex-usage",
+          "tencent-codebuddy",
+          "tencent-testmate"
+        ],
+        17
+      ]
+    },
+    {
+      "name": "graph mobile: zoom screenshot saved",
+      "ok": true,
+      "detail": 725278
+    },
+    {
+      "name": "graph mobile: selected source label wins collisions when zoomed",
+      "ok": true,
+      "detail": [
+        {
+          "type": "source",
+          "id": "addy-osmani-61f864ba"
+        },
+        true,
+        []
+      ]
+    },
+    {
+      "name": "graph mobile: source labels hide again after 全览",
+      "ok": true,
+      "detail": [
+        0,
+        []
+      ]
+    },
+    {
+      "name": "graph mobile: dimension switch keeps camera",
+      "ok": true,
+      "detail": [
+        "evidence",
+        {
+          "k": 1.798412732194972,
+          "x": 136.45366119301355,
+          "y": 411.9565309176027
+        },
+        {
+          "k": 1.798412732194972,
+          "x": 136.45366119301355,
+          "y": 411.9565309176027
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: filter change keeps camera",
+      "ok": true,
+      "detail": [
+        [
+          "ai-vendor"
+        ],
+        {
+          "k": 1.798412732194972,
+          "x": 136.45366119301355,
+          "y": 411.9565309176027
+        },
+        {
+          "k": 1.798412732194972,
+          "x": 136.45366119301355,
+          "y": 411.9565309176027
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: landscape orientation keeps shell fitted",
+      "ok": true,
+      "detail": [
+        "compact",
+        412,
+        0,
+        [
+          -634.4117647058823,
+          0,
+          1688.8235294117646,
+          660
+        ],
+        {
+          "x": 0,
+          "y": 50,
+          "left": 0,
+          "top": 50,
+          "w": 783,
+          "h": 306,
+          "right": 783,
+          "bottom": 356
+        },
+        {
+          "x": 0,
+          "y": 356,
+          "left": 0,
+          "top": 356,
+          "w": 783,
+          "h": 56,
+          "right": 783,
+          "bottom": 412
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: returning to portrait refits",
+      "ok": true,
+      "detail": [
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        0.9809523809523809,
+        677,
+        783
+      ]
+    },
+    {
+      "name": "graph mobile: crossing above 980px restores desktop layout",
+      "ok": true,
+      "detail": [
+        "desktop",
+        [
+          0,
+          0,
+          1462,
+          1150
+        ],
+        {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "flex",
+        "visible",
+        ""
+      ]
+    },
+    {
+      "name": "graph mobile: crossing back below 980px restores compact shell and fit",
+      "ok": true,
+      "detail": [
+        "compact",
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        0.9809523809523809,
+        677,
+        {
+          "x": 0,
+          "y": 727,
+          "left": 0,
+          "top": 727,
+          "w": 412,
+          "h": 56,
+          "right": 412,
+          "bottom": 783
+        },
+        "hidden"
+      ]
+    },
+    {
+      "name": "graph mobile: touch still selects after breakpoint crossing",
+      "ok": true,
+      "detail": {
+        "type": "method",
+        "id": "verify-inside-loop"
+      }
+    },
+    {
       "name": "no console errors, log errors, or JS exceptions",
       "ok": true,
       "detail": []
@@ -3730,37 +5037,48 @@
     "untagged_claims": 0,
     "sources_without_claims": 0
   },
+  "mobile": {
+    "canvas_height": 677,
+    "fit_k": 0.981,
+    "title_font_css_min": 11.77,
+    "methods_in_viewport": 11,
+    "sources_in_viewport": 26,
+    "zoom_k": 1.962,
+    "zoom_labels_shown": 4,
+    "zoom_label_overlaps": 0,
+    "checks_prefix": "graph mobile:"
+  },
   "render": {
     "timeline": {
       "runs_ms": [
-        279.7,
-        234,
-        295.2,
-        285.8,
-        416.2
+        247.2,
+        250.9,
+        413.1,
+        240.2,
+        231.6
       ],
-      "median_ms": 285.8,
-      "min_ms": 234,
-      "max_ms": 416.2,
+      "median_ms": 247.2,
+      "min_ms": 231.6,
+      "max_ms": 413.1,
       "count": 5
     },
     "graph": {
       "runs_ms": [
-        420.4,
-        435.8,
-        394,
-        433,
-        411.4
+        328.6,
+        264.8,
+        379.7,
+        253.3,
+        280.5
       ],
-      "median_ms": 420.4,
-      "min_ms": 394,
-      "max_ms": 435.8,
+      "median_ms": 280.5,
+      "min_ms": 253.3,
+      "max_ms": 379.7,
       "count": 5
     },
     "fail_line_ms": 3000
   },
-  "total_checks": 437,
-  "passed": 437,
+  "total_checks": 527,
+  "passed": 527,
   "console_errors": [],
   "exceptions": [],
   "log_errors": []
