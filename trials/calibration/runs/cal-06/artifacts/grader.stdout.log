@@ -1,1 +1,0 @@
-{"run_id": "cal-06", "task_id": "rate-limit", "verdict": "VERIFIED", "checks": {"sandbox_present": true, "protected_files_intact": true, "diff_nonempty": true, "hidden_tests": true, "existing_tests": true, "repo_tests_as_present": true}}

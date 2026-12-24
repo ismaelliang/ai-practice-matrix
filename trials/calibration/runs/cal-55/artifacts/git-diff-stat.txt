@@ -1,3 +1,0 @@
- ignore_rules/matcher.py | 244 +++++++++++++++++++++++++++++++++++++++++++++---
- jsonpatch/patch.py      | 191 +++++++++++++++++++++++++++++++------
- 2 files changed, 395 insertions(+), 40 deletions(-)

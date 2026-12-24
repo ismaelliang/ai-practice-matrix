@@ -1,9 +1,0 @@
-Implemented the accessible action menu in `app.js` and added initial disabled ARIA attributes for `Archive` in `index.html`:
-
-- Button/menu ARIA state (`aria-expanded`, `hidden`) and focus management.
-- Click toggle, outside-click dismissal, and click-inside-menu persistence.
-- Disabled item handling for both clicks and keyboard focus.
-- Keyboard navigation: ArrowUp/Down with wrapping, Home/End, Escape, Enter/Space activation.
-- Case-insensitive alphanumeric typeahead across enabled items in cyclic order.
-- Status updates via `actionStatus`, with disabled items never activating.
-- `make check` passes all existing unit tests.

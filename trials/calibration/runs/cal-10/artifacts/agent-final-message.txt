@@ -1,6 +1,0 @@
-Implemented the pricing rules and cart UI behaviour:
-
-- **`pricing.js`**: added full `computeTotals` logic (subtotal, half-up rounded 10% `SAVE10` discount, 8.25% tax, shipping threshold/free shipping/empty-cart rules, total) plus promo normalization helpers while keeping Node/browser export support.
-- **`app.js`**: added promo apply/error/status handling, empty-cart visibility toggling, accessible `Remove <name>` labels, and `localStorage` persistence/restore with validation of stored JSON, SKUs, quantities, and promo codes.
-
-`make check` passes all existing tests.

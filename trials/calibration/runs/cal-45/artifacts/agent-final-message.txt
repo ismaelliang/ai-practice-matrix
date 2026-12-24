@@ -1,5 +1,0 @@
-Implemented validation, dirty tracking, reset, save status, and `localStorage` persistence.
-
-- `settings.js`: added field parsers/validators and `loadSettings`/`saveSettings` helpers for `settings-v1`, with per-field fallback to `DEFAULTS`. Existing exports and behavior preserved.
-- `app.js`: prefill from saved settings, live dirty tracking on `input`/`change`, reset-to-saved, full-form validation with error messages and focus on first invalid field, normalized save to storage, and saved/dirty indicator handling.
-- `make check` passes.

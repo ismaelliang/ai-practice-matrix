@@ -1,6 +1,0 @@
-Implemented the settings form behavior:
-
-- `settings.js`: added settings loading with per-field validation/fallbacks (`loadSettings`) and font-size parsing (`parseFontSize`), preserving existing exports/tests.
-- `app.js`: added localStorage load/prefill, dirty tracking on `input`/`change`, reset-to-saved behavior, full-form validation with inline errors and focus ordering, save persistence/normalization, saved indicator handling, and Enter-to-save support.
-
-`make check` passes all existing tests.

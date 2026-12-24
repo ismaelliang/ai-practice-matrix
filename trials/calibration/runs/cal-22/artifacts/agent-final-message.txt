@@ -1,6 +1,0 @@
-Implemented `split_lines` (already matching spec) and full `unified_diff` in `diffkit/unified.py`:
-
-- Input validation with `ValueError` for non-string paths/text and invalid `context` (including bool).
-- Deterministic LCS-based edit script with deletion-preferred tie-breaking.
-- Hunk grouping/context clamping, correct range formatting (including `,0` and omitted `,1`), and no-newline markers.
-- `make check` passes.

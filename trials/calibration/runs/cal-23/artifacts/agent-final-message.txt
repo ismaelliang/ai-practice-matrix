@@ -1,8 +1,0 @@
-Implemented `split_lines` and `unified_diff` in `diffkit/unified.py`:
-
-- Added argument validation raising `ValueError` for non-string text arguments and invalid/non-integer/boolean/negative `context`.
-- Implemented deterministic LCS dynamic programming and edit-script generation with the specified deletion-preferred tie rule.
-- Implemented hunk grouping with `context` lines and the `2 * context` merge threshold, including `context == 0` behavior.
-- Implemented unified hunk header formatting for zero, one, and multiple line counts.
-- Added `\ No newline at end of file` marker handling.
-- Verified with `make check` and additional manual cases; all tests pass.

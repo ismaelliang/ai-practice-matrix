@@ -1,7 +1,0 @@
-Completed `IgnoreMatcher` in `ignore_rules/matcher.py`:
-
-- Added rule parsing with line-ending/trailing-space handling, comments, negation, escapes, directory-only and anchored rules, and ignored empty segments.
-- Added strict path validation raising `ValueError` for invalid paths.
-- Implemented segment-based matching with `**`, `*`, `?`, character classes/ranges/negation, and escaped literals.
-- Implemented ancestor-directory matching and last-match-wins evaluation.
-- Verified with `make check` (all existing tests pass) and additional manual edge-case checks.

@@ -1,7 +1,0 @@
-Implemented the accessible menu behavior in `app.js`:
-
-- Initializes menu item `disabled` and `aria-disabled` attributes, button `aria-haspopup`/`aria-expanded`, and initial status.
-- Menu button toggles open/closed with proper `aria-expanded` and focus movement.
-- Keyboard support: ArrowDown/ArrowUp open from button and cycle enabled items; Home/End; Escape closes and refocuses button; Enter/Space activates; letter/digit typeahead skips disabled items.
-- Item clicks activate enabled items and update status; disabled Archive is ignored; clicks inside the menu keep it open; outside clicks close it without changing status.
-- `make check` passes all 3 existing tests.

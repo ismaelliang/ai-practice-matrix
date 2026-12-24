@@ -1,6 +1,0 @@
-Implemented the shop cart behaviour:
-
-- `pricing.js`: added exact integer half-up rounding and `computeTotals` logic for `SAVE10` discount, 8.25% tax, shipping threshold/free shipping, and total calculation.
-- `app.js`: added localStorage load/save with validation, promo code normalization/application with error and status messages, empty-state visibility toggling, exact `Remove <name>` accessible labels, and persistence on every cart or promo change.
-
-`make check` passes all 3 existing tests, and JS syntax checks pass.

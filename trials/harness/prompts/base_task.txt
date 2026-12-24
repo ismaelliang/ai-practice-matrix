@@ -1,7 +1,0 @@
-You are working in the repository in the current working directory.
-
-{{TASK}}
-
-Work only inside this repository directory. Do not access the network.
-
-When you finish, reply with a short summary of what you changed.

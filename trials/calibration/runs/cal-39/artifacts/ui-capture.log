@@ -1,6 +1,0 @@
-$ /usr/bin/python3 /home/lyc/orca/workspaces/ai-practice-matrix/matrix-plan-pr7/trials/tasks/ui-menu/hidden_tests/ui_capture.py
-returncode: 0
-timed_out: False
-duration_ms: 1864
---- output ---
-{"returncode": 0, "screenshot": "/tmp/trial-pilot-e6y_oz3s/cal-39/artifacts/ui/menu.png"}

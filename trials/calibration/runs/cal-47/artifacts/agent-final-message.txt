@@ -1,7 +1,0 @@
-Implemented the expense log behaviour in `expense.js` and `app.js`:
-
-- Added strict date validation, amount parsing to integer cents (including `$` handling), category/expense validation, and filtered/sorted `visibleExpenses`.
-- Added form validation with exact error messages and validation order, duplicate detection, and success field handling.
-- Added row rendering with delete buttons/accessible labels, summary count/total, empty states, category filter, sort controls, and clear-all.
-- Added `localStorage` persistence under `expense-log-v1` with load validation and duplicate-id handling.
-- Verified existing tests pass with `make check` and spot-checked edge cases.

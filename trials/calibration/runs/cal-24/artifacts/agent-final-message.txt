@@ -1,6 +1,0 @@
-Implemented `split_lines` and `unified_diff` in `diffkit/unified.py`:
-
-- Added full input validation (`ValueError` for invalid types/context).
-- Implemented deterministic suffix-LCS table and edit-script walk with deletion-preferred tie-breaking.
-- Added hunk grouping, 1-based range formatting (including `,0` and omitted `,1`), and `\ No newline at end of file` markers.
-- Verified `make check` passes all existing tests.

@@ -1,8 +1,0 @@
-Implemented the expense tracker behaviour in `expense.js` and `app.js`:
-
-- Added date validation (real Gregorian dates, leap years), strict amount parsing to integer cents, duplicate detection, and next-ID calculation.
-- Implemented category filtering and all sort modes with ID tie-breaking.
-- Added persistence to `localStorage` under `expense-log-v1`, including full validation/sanitization of loaded entries and duplicate-ID handling.
-- Wired up form submission with ordered validation/error messages, delete buttons with accessible labels, clear-all, summary count/total, and empty-state rendering.
-
-`make check` passes all 3 existing tests.

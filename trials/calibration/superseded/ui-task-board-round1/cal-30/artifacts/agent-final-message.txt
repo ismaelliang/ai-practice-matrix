@@ -1,5 +1,0 @@
-Implemented the task board behavior:
-
-- **`board.js`**: `visibleTasks` now filters by active/completed and sorts by priority (desc, then id), case-insensitive title, or created/id.
-- **`app.js`**: Added full rendering with row markup, priority labels, toggle/delete buttons, done styling, counters, disabled clear-completed, filter-aware empty state, form validation in the specified order, error display/hiding, input/priority resets, clear-completed, and `localStorage` persistence (`task-board-v1`) with strict validation and duplicate-id handling on load.
-- Verified `make check` passes all existing tests.

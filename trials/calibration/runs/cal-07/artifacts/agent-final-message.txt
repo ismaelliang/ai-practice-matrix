@@ -1,8 +1,0 @@
-Implemented in `slots/schedule.py`:
-
-- Added strict interval validation (pair of non-bool ints, `start < end`).
-- Updated `merge_intervals` to merge touching and overlapping intervals (`start <= current_end`), without mutating input.
-- Implemented `free_slots` with day-window/`min_minutes` validation, clipping, merging, and gap filtering.
-- Implemented `book` with range validation, half-open overlap checks, and merged result.
-
-`make check` passes all 5 tests.

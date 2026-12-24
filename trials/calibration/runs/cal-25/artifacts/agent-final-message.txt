@@ -1,8 +1,0 @@
-Implemented the full Markdown subset renderer in `mdlite/render.py`, including:
-
-- Preprocessing: newline normalization, trailing-space stripping, reference definition extraction with label normalization and first-definition-wins behavior.
-- Block parsing: fenced code blocks, ATX headings with closing `#` removal, horizontal rules, blockquotes (recursive), flat ordered/unordered lists, and paragraphs with proper block-boundary detection.
-- Inline parsing: HTML escaping, backslash escapes, code spans, inline/reference links, images, and emphasis with delimiter/underscore rules.
-- Validation that `render` rejects non-string input with `ValueError`.
-
-`make check` passes all existing tests, and additional edge cases were verified manually.
