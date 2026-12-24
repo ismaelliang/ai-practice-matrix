@@ -121,7 +121,7 @@
     var headBits = '';
     if (opts.showMethod) headBits += methodBadge;
     if (opts.showSource && source) {
-      headBits += '<span class="badge">' + esc(source.label) + '</span>' + sourceBadge;
+      headBits += '<span class="badge">' + esc(source.base_label || source.label) + '</span>' + sourceBadge;
     }
     headBits += '<span class="qkind">' + esc(qkind) + '</span>' + scenarioChipsHtml(claim, data, index);
     var translation = claim.translation
@@ -141,7 +141,7 @@
         '<div class="row"><dt>代价 / 限制</dt><dd>' + esc(claim.limits) + '</dd></div>' +
         '<div class="row"><dt>定位</dt><dd>' + locator + '</dd></div>' +
         '<div class="row"><dt>出处</dt><dd>' + sourceLink +
-          (source ? ' <span class="muted">· ' + esc(source.label) + '</span>' : '') + '</dd></div>' +
+          (source ? ' <span class="muted">· ' + esc(source.base_label || source.label) + '</span>' : '') + '</dd></div>' +
       '</dl>' +
       '<div class="claim-foot"><span class="mono">' + esc(claim.id) + '</span>' + extraFoot + '</div>' +
     '</article>';

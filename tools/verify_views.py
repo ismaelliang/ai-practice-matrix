@@ -907,10 +907,13 @@ GRAPH_SNAPSHOT_JS = r"""(function(){
   var svg = document.getElementById('graph');
   var vb = (svg.getAttribute('viewBox') || '0 0 0 0').split(/\s+/).map(Number);
   var labelBoxes = srcNodes.map(function(n){
-    var t = n.querySelector('.b-label');
-    if (!t) return null;
-    var b = t.getBBox();
-    return {id: n.dataset.id, x1: b.x, y1: b.y, x2: b.x + b.width, y2: b.y + b.height};
+    var texts = Array.from(n.querySelectorAll('.b-label,.b-sub')).map(function(t){ return t.getBBox(); });
+    if (!texts.length) return null;
+    var x1 = Math.min.apply(null, texts.map(function(b){ return b.x; }));
+    var y1 = Math.min.apply(null, texts.map(function(b){ return b.y; }));
+    var x2 = Math.max.apply(null, texts.map(function(b){ return b.x + b.width; }));
+    var y2 = Math.max.apply(null, texts.map(function(b){ return b.y + b.height; }));
+    return {id: n.dataset.id, x1: x1, y1: y1, x2: x2, y2: y2};
   }).filter(Boolean);
   var overlaps = 0;
   var overlapPairs = [];
@@ -924,7 +927,7 @@ GRAPH_SNAPSHOT_JS = r"""(function(){
   }
   var dots = srcNodes.map(function(n){
     var c = n.querySelector('.dot');
-    return {id: n.dataset.id, cx: parseFloat(c.getAttribute('cx')), cy: parseFloat(c.getAttribute('cy')), r: parseFloat(c.getAttribute('r')), fill: c.getAttribute('fill'), label: (n.querySelector('.b-label')||{}).textContent || ''};
+    return {id: n.dataset.id, cx: parseFloat(c.getAttribute('cx')), cy: parseFloat(c.getAttribute('cy')), r: parseFloat(c.getAttribute('r')), fill: c.getAttribute('fill'), label: (n.querySelector('.b-label')||{}).textContent || '', sub: (n.querySelector('.b-sub')||{}).textContent || '', ariaLabel: n.getAttribute('aria-label') || ''};
   });
   var dotOverlaps = 0;
   var dotPairs = [];
@@ -957,12 +960,19 @@ GRAPH_SNAPSHOT_JS = r"""(function(){
     legendText: document.getElementById('legendBar').textContent,
     countSub: document.getElementById('countSub').textContent,
     dimButtons: rows('#dimSeg button[data-dim]').map(function(b){ return {dim: b.dataset.dim, active: b.classList.contains('active'), text: b.textContent}; }),
+    groupLabel: (document.querySelector('#groupFilterBar .filter-label')||{}).textContent || '',
+    groupChips: rows('#groupFilterBar [data-group-filter]').map(function(b){ return {id: b.dataset.groupFilter, active: b.classList.contains('active'), pressed: b.getAttribute('aria-pressed'), text: b.textContent, title: b.getAttribute('title') || ''}; }),
     scenarioChips: rows('#scenarioFilterBar [data-scenario-filter]').map(function(b){ return {id: b.dataset.scenarioFilter, active: b.classList.contains('active'), text: b.textContent}; }),
     filterBannerVisible: !document.getElementById('filterBanner').hidden,
     filterBannerText: document.getElementById('filterBanner').textContent,
     emptyVisible: !emptyBox.hidden,
     emptyTitle: document.getElementById('emptyTitle').textContent,
     emptySub: document.getElementById('emptySub').textContent,
+    emptyButton: document.getElementById('emptyClear').textContent,
+    emptyAction: emptyBox.dataset.action || '',
+    methodMetas: methNodes.map(function(n){ return {id: n.dataset.id, meta: (n.querySelector('.b-m-meta')||{}).textContent || ''}; }),
+    fadedSourceIds: rows('.node-source.faded').map(function(n){ return n.dataset.id; }),
+    fadedMethodIds: rows('.node-method.faded').map(function(n){ return n.dataset.id; }),
     searchCount: document.getElementById('searchCount').textContent,
     searchValue: document.getElementById('search').value,
     fadedNodes: rows('.node.faded').length,
@@ -974,6 +984,8 @@ GRAPH_SNAPSHOT_JS = r"""(function(){
     selectedNodes: rows('.node.selected').map(function(n){ return {type: n.dataset.type, id: n.dataset.id}; }),
     tooltipVisible: document.getElementById('tooltip').style.display === 'block',
     tooltipText: document.getElementById('tooltip').textContent,
+    tooltipBold: (document.querySelector('#tooltip b')||{}).textContent || '',
+    tooltipSub: (document.querySelector('#tooltip .tip-sub')||{}).textContent || '',
     detail: {
       title: (detail.querySelector('.d-title')||{}).textContent || '',
       text: detail.textContent,
@@ -986,6 +998,7 @@ GRAPH_SNAPSHOT_JS = r"""(function(){
       query: window.__graphState.query,
       selected: window.__graphState.selected,
       filter: window.__graphState.filter,
+      groups: window.__graphState.groups,
       hovered: window.__graphState.hovered,
       matchCount: window.__graphState.matchCount
     } : null,
@@ -1000,6 +1013,30 @@ def expected_edges_for_scenario(api, scenario_id):
     out = []
     for edge in api["edges"]["source_method"]:
         ids = [cid for cid in edge["claim_ids"] if scenario_id in tags_by_claim[cid]]
+        if ids:
+            out.append({"source": edge["source"], "method": edge["method"], "weight": len(ids)})
+    return out
+
+
+def filtered_claims(api, scenario_id=None, groups=None):
+    sources = {s["id"]: s for s in api["sources"]}
+    out = []
+    for claim in api["claims"]:
+        if scenario_id is not None and not any(t["id"] == scenario_id for t in claim["scenarios"]):
+            continue
+        if groups is not None:
+            source = sources.get(claim["source_id"])
+            if not source or source.get("group") not in groups:
+                continue
+        out.append(claim)
+    return out
+
+
+def expected_edges_for_claims(api, claim_ids):
+    wanted = set(claim_ids)
+    out = []
+    for edge in api["edges"]["source_method"]:
+        ids = [cid for cid in edge["claim_ids"] if cid in wanted]
         if ids:
             out.append({"source": edge["source"], "method": edge["method"], "weight": len(ids)})
     return out
@@ -1025,11 +1062,12 @@ def verify_graph(cdp, chk, base, api, out_dir):
     chk.check("graph: count subtitle from data", all(x in s["countSub"] for x in ["%d 个方法" % counts["methods"], "%d 个来源" % counts["sources"], "%d 条主张" % counts["claims"], "%d 个临时场景" % len(present_scenarios)]), s["countSub"])
 
     dot_by_id = {d["id"]: d for d in s["dots"]}
-    chk.check("graph: source labels come from contract", all(dot_by_id[sid]["label"] == src["label"] for sid, src in sources.items()), [sid for sid, src in sources.items() if dot_by_id[sid]["label"] != src["label"]][:5])
-    chk.check("graph: duplicate display labels disambiguated", len({d["label"] for d in s["dots"]}) == len(s["dots"]), sorted([d["label"] for d in s["dots"]])[:5])
-    dup_sources = [src for src in sources.values() if src["label_disambiguated"]]
-    if dup_sources:
-        chk.check("graph: disambiguated labels include year suffix", all(dot_by_id[src["id"]]["label"] == src["label"] and any(ch.isdigit() for ch in src["label"]) for src in dup_sources), [dot_by_id[src["id"]]["label"] for src in dup_sources])
+    chk.check("graph: source main labels use clean base_label", all(dot_by_id[sid]["label"] == src["base_label"] for sid, src in sources.items()), [sid for sid, src in sources.items() if dot_by_id[sid]["label"] != src["base_label"]][:5])
+    chk.check("graph: disambiguated sources show short title subtitle", all(dot_by_id[sid]["sub"] == (src["short_title"] if src["label_disambiguated"] else "") for sid, src in sources.items()) and all(dot_by_id[src["id"]]["sub"] for src in sources.values() if src["label_disambiguated"]), [sid for sid, src in sources.items() if dot_by_id[sid]["sub"] != (src["short_title"] if src["label_disambiguated"] else "")][:5])
+    chk.check("graph: source labels and aria labels unique", len({(d["label"], d["sub"]) for d in s["dots"]}) == len(s["dots"]) and len({d["ariaLabel"] for d in s["dots"]}) == len(s["dots"]) and all(src["label"] in dot_by_id[src["id"]]["ariaLabel"] for src in sources.values()), sorted([d["ariaLabel"] for d in s["dots"]])[:5])
+    for id_prefix, clean_label in (("andrew-ng-", "吴恩达"), ("addy-osmani-", "Addy Osmani"), ("claude-dev-", "Claude")):
+        same_author = [src for src in sources.values() if src["id"].startswith(id_prefix)]
+        chk.check("graph: %s sources share clean main label" % id_prefix.rstrip("-"), bool(same_author) and all(dot_by_id[src["id"]]["label"] == clean_label and src["base_label"] == clean_label and "·" not in dot_by_id[src["id"]]["label"] and "2024" not in dot_by_id[src["id"]]["label"] and "2026" not in dot_by_id[src["id"]]["label"] for src in same_author), [(src["id"], dot_by_id[src["id"]]["label"]) for src in same_author][:4])
     labels_norm = {"".join(m["text"].split()): m["id"] for m in s["methodLabels"]}
     chk.check("graph: method hub labels match contract", all("".join(method_by_id[mid]["label"].split()) in labels_norm for mid in method_by_id), s["methodLabels"])
     radii = {d["id"]: d["r"] for d in s["dots"]}
@@ -1041,6 +1079,13 @@ def verify_graph(cdp, chk, base, api, out_dir):
     chk.check("graph: all source nodes inside viewBox", not s["outside"], s["outside"])
     chk.check("graph: dimension buttons labelled from data", [b["text"] for b in s["dimButtons"]] == [api["dimensions"][d]["label"] for d in ("group", "evidence", "scenario")] and [b["dim"] for b in s["dimButtons"]] == ["group", "evidence", "scenario"] and s["dimButtons"][0]["active"], s["dimButtons"])
     chk.check("graph: scenario chips only present scenarios plus all", [c["id"] for c in s["scenarioChips"]] == [""] + [sc["id"] for sc in present_scenarios], [c["id"] for c in s["scenarioChips"]])
+    group_items = api["dimensions"]["group"]["items"]
+    chk.check("graph: group chips only present groups plus all", [c["id"] for c in s["groupChips"]] == [""] + [it["value"] for it in group_items], [c["id"] for c in s["groupChips"]])
+    chk.check("graph: group filter label from dimension", s["groupLabel"] == api["dimensions"]["group"]["label"] + "筛选", s["groupLabel"])
+    expected_group_texts = ["全部" + str(counts["sources"])] + [it["label"] + str(it["source_count"]) for it in group_items]
+    chk.check("graph: group chip labels and counts from contract", [c["text"] for c in s["groupChips"]] == expected_group_texts, [c["text"] for c in s["groupChips"]])
+    chk.check("graph: group chip titles include long label and counts", all((it["long_label"] or it["label"]) in s["groupChips"][i + 1]["title"] and str(it["source_count"]) in s["groupChips"][i + 1]["title"] and str(it["claim_count"]) in s["groupChips"][i + 1]["title"] for i, it in enumerate(group_items)), [c["title"] for c in s["groupChips"][1:]][:2])
+    chk.check("graph: group chips initial state", s["state"]["groups"] == [] and [(c["id"], c["pressed"]) for c in s["groupChips"]] == [("", "true")] + [(it["value"], "false") for it in group_items] and [c["id"] for c in s["groupChips"] if c["active"]] == [""], [(c["id"], c["active"], c["pressed"]) for c in s["groupChips"]])
     chk.check("graph: legend shows group dimension from data", api["dimensions"]["group"]["label"] in s["legendText"] and all(it["label"] in s["legendText"] for it in api["dimensions"]["group"]["items"]), s["legendText"][:120])
     chk.check("graph: provisional caveat shown", "待负责人确认" in s["legendText"] and api["meta"]["provisional_note"][:12] in s["legendText"], s["legendText"][-120:])
 
@@ -1078,7 +1123,7 @@ def verify_graph(cdp, chk, base, api, out_dir):
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     n_methods = len(source_with_claims["method_counts"])
     chk.check("graph: hover source highlights neighborhood", s["state"]["hovered"] == {"type": "source", "id": source_with_claims["id"]} and s["hotMethods"] == n_methods and s["hotEdges"] == n_methods and s["hotSources"] == 1, (s["state"]["hovered"], s["hotMethods"], s["hotEdges"], s["hotSources"]))
-    chk.check("graph: hover source tooltip", s["tooltipVisible"] and source_with_claims["label"] in s["tooltipText"], s["tooltipText"][:80])
+    chk.check("graph: hover source tooltip", s["tooltipVisible"] and s["tooltipBold"] == source_with_claims["base_label"] and source_with_claims["base_label"] not in s["tooltipSub"] and source_with_claims["label"] not in s["tooltipText"], (s["tooltipBold"], s["tooltipSub"]))
     mouse_move(cdp, 5, 5)
     time.sleep(0.15)
 
@@ -1104,7 +1149,7 @@ def verify_graph(cdp, chk, base, api, out_dir):
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     chk.check("graph: click source selects", s["state"]["selected"] == {"type": "source", "id": dup_pick["id"]}, s["state"]["selected"])
-    chk.check("graph: source detail title uses disambiguated label", s["detail"]["title"] == dup_pick["label"], s["detail"]["title"])
+    chk.check("graph: source detail title uses clean base label", s["detail"]["title"] == dup_pick["base_label"], s["detail"]["title"])
     chk.check("graph: source detail shows title, org, url", dup_pick["title"] in s["detail"]["text"] and dup_pick["org"] in s["detail"]["text"] and dup_pick["url"] in s["detail"]["text"], s["detail"]["text"][:100])
     chk.check("graph: source detail claims count", len(s["detail"]["claims"]) == dup_pick["claim_count"], (len(s["detail"]["claims"]), dup_pick["claim_count"]))
     s_claims = [c for c in api["claims"] if c["source_id"] == dup_pick["id"]]
@@ -1115,6 +1160,40 @@ def verify_graph(cdp, chk, base, api, out_dir):
     time.sleep(0.2)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     chk.check("graph: clear selection restores overview", s["state"]["selected"] is None and s["detail"]["title"] == "从一个节点开始探索", s["detail"]["title"])
+
+    # Author labels stay clean; article short titles distinguish duplicate authors.
+    ng_sources = [src for src in api["sources"] if src["id"].startswith("andrew-ng-") and src["claim_count"] > 0]
+    chk.check("graph: andrew-ng clean source available", bool(ng_sources), len(ng_sources))
+    ng_source = ng_sources[0]
+    hover_el(cdp, js_find(".node-source", "id", ng_source["id"]) + ".querySelector('.dot')")
+    time.sleep(0.2)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: andrew-ng tooltip shows clean author once", s["tooltipVisible"] and s["tooltipBold"] == "吴恩达" and s["tooltipSub"] == ng_source["org"] and s["tooltipText"].count("吴恩达") == 1 and s["tooltipText"].count("Snowflake") == 1, (s["tooltipBold"], s["tooltipSub"]))
+    mouse_move(cdp, 5, 5)
+    time.sleep(0.15)
+    click_el(cdp, js_find(".node-source", "id", ng_source["id"]) + ".querySelector('.dot')")
+    time.sleep(0.25)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: andrew-ng source detail title is clean author", s["detail"]["title"] == "吴恩达" and "2024" not in s["detail"]["title"] and "2026" not in s["detail"]["title"], s["detail"]["title"])
+    chk.check("graph: andrew-ng claim cards use clean source name", len(s["detail"]["claims"]) == ng_source["claim_count"] and all("吴恩达" in c and "2024-06" not in c and "2026-06" not in c for c in s["detail"]["claims"]), [c[:50] for c in s["detail"]["claims"][:2]])
+    click_el(cdp, js_find("[data-clear-selection]"))
+    time.sleep(0.2)
+    box = element_box(cdp, "document.getElementById('search')", scroll=False)
+    click(cdp, box["x"], box["y"])
+    type_text(cdp, ng_source["base_label"])
+    time.sleep(0.25)
+    hot_sources = cdp.evaluate("Array.from(document.querySelectorAll('.node-source:not(.faded)')).map(function(n){return n.dataset.id;})")
+    chk.check("graph: search matches clean base label", all(src["id"] in hot_sources for src in ng_sources) and ng_source["id"] in hot_sources, hot_sources[:5])
+    press_escape(cdp)
+    time.sleep(0.2)
+    box = element_box(cdp, "document.getElementById('search')", scroll=False)
+    click(cdp, box["x"], box["y"])
+    type_text(cdp, ng_source["short_title"])
+    time.sleep(0.25)
+    hot_sources = cdp.evaluate("Array.from(document.querySelectorAll('.node-source:not(.faded)')).map(function(n){return n.dataset.id;})")
+    chk.check("graph: search matches short title", ng_source["id"] in hot_sources, hot_sources[:5])
+    press_escape(cdp)
+    time.sleep(0.2)
 
     # Dimension toggles
     for dim in ("evidence", "scenario", "group"):
@@ -1185,6 +1264,153 @@ def verify_graph(cdp, chk, base, api, out_dir):
     chk.check("graph: all chip restores full method claims", len(s["detail"]["claims"]) == method_by_id[hit_method]["claim_count"], (len(s["detail"]["claims"]), method_by_id[hit_method]["claim_count"]))
     press_escape(cdp)
     time.sleep(0.15)
+
+    # Source-group filter: initial state (from earlier snapshot) and single group.
+    def edge_map(edges):
+        return {(e["source"], e["method"]): e["weight"] for e in edges}
+
+    single_group = next(
+        (it for it in group_items if 0 < it["claim_count"] < counts["claims"] and any(
+            not any(c["method_id"] == m["id"] for c in filtered_claims(api, groups={it["value"]}))
+            for m in methods
+        )),
+        group_items[0],
+    )
+    single_claims = filtered_claims(api, groups={single_group["value"]})
+    single_edges = expected_edges_for_claims(api, [c["id"] for c in single_claims])
+    single_sources = {c["source_id"] for c in single_claims}
+    single_methods = {c["method_id"] for c in single_claims}
+    click_el(cdp, js_find("[data-group-filter]", "groupFilter", single_group["value"]))
+    time.sleep(0.3)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    actual = edge_map(s["edgeSummary"])
+    matched = edge_map(single_edges)
+    chk.check("graph: single group keeps matching edges and weights", actual == matched and s["edgeCount"] == len(single_edges), (s["edgeCount"], len(single_edges)))
+    chk.check("graph: single group state and chip", s["state"]["groups"] == [single_group["value"]] and [c["id"] for c in s["groupChips"] if c["active"]] == [single_group["value"]] and all(c["pressed"] == "true" for c in s["groupChips"] if c["id"] == single_group["value"]), (s["state"]["groups"], [(c["id"], c["active"], c["pressed"]) for c in s["groupChips"]]))
+    expected_faded_sources = {sid for sid in sources if sid not in single_sources}
+    chk.check("graph: single group fades non-group sources", set(s["fadedSourceIds"]) == expected_faded_sources and all(sid not in s["fadedSourceIds"] for sid in single_sources) and not any(sid in s["fadedSourceIds"] for sid, src in sources.items() if src["group"] == single_group["value"] and src["claim_count"] > 0), (len(s["fadedSourceIds"]), len(expected_faded_sources)))
+    expected_faded_methods = {m["id"] for m in methods if m["id"] not in single_methods}
+    chk.check("graph: single group fades methods without matching claims", set(s["fadedMethodIds"]) == expected_faded_methods, (len(s["fadedMethodIds"]), len(expected_faded_methods)))
+    chk.check("graph: single group filter banner", s["filterBannerVisible"] and "来源分组" in s["filterBannerText"] and single_group["label"] in s["filterBannerText"] and str(len(single_edges)) in s["filterBannerText"] and ("%d 个来源" % len(single_sources)) in s["filterBannerText"] and ("%d 条主张" % len(single_claims)) in s["filterBannerText"], s["filterBannerText"][:140])
+    hit_mid = next(mid for mid in single_methods)
+    miss_mid = next((m["id"] for m in methods if m["id"] not in single_methods), None)
+    hit_count = sum(1 for c in single_claims if c["method_id"] == hit_mid)
+    meta_by_id = {m["id"]: m["meta"] for m in s["methodMetas"]}
+    chk.check("graph: single group method meta shows filtered counts", meta_by_id[hit_mid] == "筛选命中 %d 条" % hit_count and (miss_mid is None or meta_by_id[miss_mid] == "筛选下无命中"), (meta_by_id[hit_mid], miss_mid and meta_by_id[miss_mid]))
+    hover_el(cdp, js_find(".node-method", "id", hit_mid))
+    time.sleep(0.2)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: filtered tooltip reports combined hits", s["tooltipVisible"] and ("筛选中：命中 %d 条" % hit_count) in s["tooltipText"], s["tooltipText"][:100])
+    mouse_move(cdp, 5, 5)
+    time.sleep(0.15)
+    outside_source = next(src for src in api["sources"] if src["group"] != single_group["value"] and src["claim_count"] > 0)
+    click_el(cdp, js_find(".node-source", "id", outside_source["id"]) + ".querySelector('.dot')")
+    time.sleep(0.25)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: source outside group shows filtered empty message", s["detail"]["title"] == outside_source["base_label"] and len(s["detail"]["claims"]) == 0 and "当前筛选下暂无命中的主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
+    click_el(cdp, js_find("[data-clear-selection]"))
+    time.sleep(0.2)
+    click_el(cdp, js_find("[data-group-filter]", "groupFilter", ""))
+    time.sleep(0.3)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: group all chip resets group filter", s["state"]["groups"] == [] and edge_map(s["edgeSummary"]) == expected_edges and s["edgeCount"] == len(expected_edges) and [c["id"] for c in s["groupChips"] if c["active"]] == [""], (s["state"]["groups"], s["edgeCount"]))
+
+    # Multi-select groups, clicked in reverse to prove dimension order is kept.
+    multi_groups = group_items[-2:] if len(group_items) >= 2 else group_items
+    multi_values = [it["value"] for it in multi_groups]
+    multi_claims = filtered_claims(api, groups=set(multi_values))
+    multi_edges = expected_edges_for_claims(api, [c["id"] for c in multi_claims])
+    for it in reversed(multi_groups):
+        click_el(cdp, js_find("[data-group-filter]", "groupFilter", it["value"]))
+        time.sleep(0.25)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: multi-select group edges equal union", edge_map(s["edgeSummary"]) == edge_map(multi_edges) and s["edgeCount"] == len(multi_edges), (s["edgeCount"], len(multi_edges)))
+    chk.check("graph: multi-select keeps dimension order and chips active", s["state"]["groups"] == multi_values and sorted(c["id"] for c in s["groupChips"] if c["active"]) == sorted(multi_values) and all(c["pressed"] == "true" for c in s["groupChips"] if c["id"] in multi_values), (s["state"]["groups"], [c["id"] for c in s["groupChips"] if c["active"]]))
+    chk.check("graph: multi-select banner lists both group labels", s["filterBannerVisible"] and all(it["label"] in s["filterBannerText"] for it in multi_groups) and str(len(multi_edges)) in s["filterBannerText"], s["filterBannerText"][:140])
+    click_el(cdp, js_find("[data-group-filter]", "groupFilter", ""))
+    time.sleep(0.25)
+
+    # Combined scenario + group filter.
+    combo = None
+    for sc in present_scenarios:
+        for it in group_items:
+            n = len(filtered_claims(api, scenario_id=sc["id"], groups={it["value"]}))
+            if 0 < n < sc["claim_count"] and 0 < n < it["claim_count"]:
+                combo = (sc, it)
+                break
+        if combo:
+            break
+    chk.check("graph: combined filter has non-trivial scenario and group", combo is not None, "no non-zero partial overlap")
+    combo_sc, combo_group = combo
+    combo_claims = filtered_claims(api, scenario_id=combo_sc["id"], groups={combo_group["value"]})
+    combo_edges = expected_edges_for_claims(api, [c["id"] for c in combo_claims])
+    click_el(cdp, js_find("[data-scenario-filter]", "scenarioFilter", combo_sc["id"]))
+    time.sleep(0.25)
+    click_el(cdp, js_find("[data-group-filter]", "groupFilter", combo_group["value"]))
+    time.sleep(0.3)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: combined scenario and group edges intersect", edge_map(s["edgeSummary"]) == edge_map(combo_edges) and s["edgeCount"] == len(combo_edges), (s["edgeCount"], len(combo_edges)))
+    chk.check("graph: combined filter banner mentions both facets", s["filterBannerVisible"] and combo_sc["label"] in s["filterBannerText"] and combo_group["label"] in s["filterBannerText"] and "来源分组" in s["filterBannerText"] and "临时场景" in s["filterBannerText"] and str(len(combo_edges)) in s["filterBannerText"], s["filterBannerText"][:160])
+    chk.check("graph: scenario detail respects group filter", s["detail"]["title"] == combo_sc["label"] and len(s["detail"]["claims"]) == len(combo_claims) and s["state"]["filter"] == combo_sc["id"] and s["state"]["groups"] == [combo_group["value"]], (s["detail"]["title"], len(s["detail"]["claims"]), len(combo_claims)))
+    chk.check("graph: scenario detail banner mentions both facets", "来源分组" in s["detail"]["banner"] and combo_group["label"] in s["detail"]["banner"] and combo_sc["label"] in s["detail"]["banner"], s["detail"]["banner"][:120])
+    combo_mid = next(m["id"] for m in methods if any(c["method_id"] == m["id"] for c in combo_claims))
+    click_el(cdp, js_find(".node-method", "id", combo_mid))
+    time.sleep(0.25)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    combo_method_claims = [c for c in combo_claims if c["method_id"] == combo_mid]
+    chk.check("graph: combined filter method detail shows intersected claims", s["detail"]["title"] == method_by_id[combo_mid]["label"] and len(s["detail"]["claims"]) == len(combo_method_claims) and combo_group["label"] in s["detail"]["banner"] and combo_sc["label"] in s["detail"]["banner"], (s["detail"]["title"], len(s["detail"]["claims"]), len(combo_method_claims)))
+    click_el(cdp, js_find("[data-scenario-filter]", "scenarioFilter", ""))
+    time.sleep(0.3)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    group_only_claims = filtered_claims(api, groups={combo_group["value"]})
+    group_only_edges = expected_edges_for_claims(api, [c["id"] for c in group_only_claims])
+    chk.check("graph: scenario all chip keeps group filter", s["state"]["filter"] is None and s["state"]["groups"] == [combo_group["value"]] and edge_map(s["edgeSummary"]) == edge_map(group_only_edges) and s["edgeCount"] == len(group_only_edges) and [c["id"] for c in s["groupChips"] if c["active"]] == [combo_group["value"]], (s["state"]["filter"], s["state"]["groups"], s["edgeCount"]))
+    click_el(cdp, js_find("[data-scenario-filter]", "scenarioFilter", combo_sc["id"]))
+    time.sleep(0.25)
+    click_el(cdp, js_find("[data-group-filter]", "groupFilter", ""))
+    time.sleep(0.3)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    scenario_only_claims = filtered_claims(api, scenario_id=combo_sc["id"])
+    scenario_only_edges = expected_edges_for_claims(api, [c["id"] for c in scenario_only_claims])
+    chk.check("graph: group all chip keeps scenario filter", s["state"]["filter"] == combo_sc["id"] and s["state"]["groups"] == [] and edge_map(s["edgeSummary"]) == edge_map(scenario_only_edges) and s["edgeCount"] == len(scenario_only_edges) and [c["id"] for c in s["scenarioChips"] if c["active"]] == [combo_sc["id"]] and [c["id"] for c in s["groupChips"] if c["active"]] == [""], (s["state"]["filter"], s["state"]["groups"], s["edgeCount"]))
+    click_el(cdp, "document.querySelector('#filterBanner [data-clear-filter]')", scroll=False)
+    time.sleep(0.3)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: banner clear restores full graph and both chip rows", s["state"]["filter"] is None and s["state"]["groups"] == [] and edge_map(s["edgeSummary"]) == expected_edges and s["edgeCount"] == len(expected_edges) and not s["filterBannerVisible"] and [c["id"] for c in s["groupChips"] if c["active"]] == [""] and [c["id"] for c in s["scenarioChips"] if c["active"]] == [""], (s["state"]["filter"], s["state"]["groups"], s["edgeCount"]))
+
+    # Zero-overlap combination shows the empty state and its clear button restores everything.
+    zero_pair = None
+    for sc in present_scenarios:
+        for it in group_items:
+            if not filtered_claims(api, scenario_id=sc["id"], groups={it["value"]}):
+                zero_pair = (sc, it)
+                break
+        if zero_pair:
+            break
+    chk.check("graph: zero-overlap scenario and group available", zero_pair is not None, "no zero-overlap pair in data")
+    zero_sc, zero_group = zero_pair
+    click_el(cdp, js_find("[data-scenario-filter]", "scenarioFilter", zero_sc["id"]))
+    time.sleep(0.25)
+    click_el(cdp, js_find("[data-group-filter]", "groupFilter", zero_group["value"]))
+    time.sleep(0.3)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: zero matching shows empty state", s["emptyVisible"] and s["emptyAction"] == "filter" and s["emptyButton"] == "清除筛选" and "当前筛选下没有命中的节点" in s["emptyTitle"] and s["edgeCount"] == 0 and s["state"]["filter"] == zero_sc["id"] and s["state"]["groups"] == [zero_group["value"]], (s["emptyVisible"], s["emptyTitle"], s["edgeCount"]))
+    chk.check("graph: zero matching banner describes both facets", s["filterBannerVisible"] and zero_sc["label"] in s["filterBannerText"] and zero_group["label"] in s["filterBannerText"] and "0 条主张" in s["filterBannerText"], s["filterBannerText"][:140])
+    click_el(cdp, "document.getElementById('emptyClear')", scroll=False)
+    time.sleep(0.3)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: empty state clear restores full graph and resets both filters", not s["emptyVisible"] and s["state"]["filter"] is None and s["state"]["groups"] == [] and edge_map(s["edgeSummary"]) == expected_edges and s["edgeCount"] == len(expected_edges) and [c["id"] for c in s["groupChips"] if c["active"]] == [""] and [c["id"] for c in s["scenarioChips"] if c["active"]] == [""], (s["emptyVisible"], s["state"]["filter"], s["state"]["groups"], s["edgeCount"]))
+
+    # Escape clears selection before filters, then filters.
+    if s["state"]["selected"]:
+        click_el(cdp, js_find("[data-clear-selection]"))
+        time.sleep(0.2)
+    click_el(cdp, js_find("[data-group-filter]", "groupFilter", single_group["value"]))
+    time.sleep(0.25)
+    press_escape(cdp)
+    time.sleep(0.25)
+    s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
+    chk.check("graph: Escape clears active filters", s["state"]["groups"] == [] and s["state"]["filter"] is None and s["edgeCount"] == len(expected_edges), (s["state"]["groups"], s["state"]["filter"], s["edgeCount"]))
 
     # Render timing: 5 runs
     render_samples = []
@@ -1321,7 +1547,8 @@ def verify_edge(cdp, chk, edge_base, api, out_dir):
         % (json.dumps(zero_method["id"]), json.dumps(zero_source["id"]))
     ), zero_method["id"])
     chk.check("edge graph: zero-claim node smaller than claimed", dot_by_id[zero_source["id"]]["r"] < min(d["r"] for sid, d in dot_by_id.items() if sid != zero_source["id"]), (dot_by_id[zero_source["id"]]["r"], [d["r"] for d in s["dots"]]))
-    chk.check("edge graph: duplicate names disambiguated with year", all(dot_by_id[src["id"]]["label"] == src["label"] for src in api["sources"]) and len({d["label"] for d in s["dots"]}) == len(s["dots"]), [d["label"] for d in s["dots"]])
+    edge_dupes = [src for src in api["sources"] if src["label_disambiguated"]]
+    chk.check("edge graph: duplicate names disambiguated with short title", bool(edge_dupes) and len({dot_by_id[src["id"]]["label"] for src in edge_dupes}) == 1 and len({dot_by_id[src["id"]]["sub"] for src in edge_dupes}) == len(edge_dupes) and all(dot_by_id[src["id"]]["label"] == src["base_label"] and dot_by_id[src["id"]]["sub"] == src["short_title"] and src["label"] == f"{src['base_label']} · {src['short_title']}" for src in edge_dupes) and len({(d["label"], d["sub"]) for d in s["dots"]}) == len(s["dots"]) and len({d["ariaLabel"] for d in s["dots"]}) == len(s["dots"]), [(d["label"], d["sub"]) for d in s["dots"]])
     chk.check("edge graph: no label or dot overlap", s["labelOverlaps"] == 0 and s["dotOverlaps"] == 0, (s["labelOverlaps"], s["labelOverlapPairs"], s["dotOverlaps"]))
     chk.check("edge graph: scenario chips omit absent scenarios", [c["id"] for c in s["scenarioChips"]] == [""] + [sc["id"] for sc in present_scenarios] and all(sc["id"] not in [c["id"] for c in s["scenarioChips"]] for sc in absent_scenarios), [c["id"] for c in s["scenarioChips"]])
     chk.check("edge graph: header counts present scenarios from data", "%d 个临时场景" % len(present_scenarios) in s["countSub"], s["countSub"])
@@ -1350,12 +1577,12 @@ def verify_edge(cdp, chk, edge_base, api, out_dir):
     click_el(cdp, js_find(".node-source", "id", zero_source["id"]) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("edge graph: zero-claim source detail", s["detail"]["title"] == zero_source["label"] and len(s["detail"]["claims"]) == 0 and "暂无主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
+    chk.check("edge graph: zero-claim source detail", s["detail"]["title"] == zero_source["base_label"] and len(s["detail"]["claims"]) == 0 and "暂无主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
     untagged_source = next(src for src in api["sources"] if src["dominant_scenario"] is None and src["claim_count"] > 0)
     click_el(cdp, js_find(".node-source", "id", untagged_source["id"]) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("edge graph: untagged claim shows 未标记场景 chip", s["detail"]["title"] == untagged_source["label"] and len(s["detail"]["claims"]) == 1 and "未标记场景" in s["detail"]["text"], s["detail"]["text"][:100])
+    chk.check("edge graph: untagged claim shows 未标记场景 chip", s["detail"]["title"] == untagged_source["base_label"] and len(s["detail"]["claims"]) == 1 and "未标记场景" in s["detail"]["text"], s["detail"]["text"][:100])
     press_escape(cdp)
     time.sleep(0.15)
     cdp.evaluate("window.scrollTo(0, 0)")

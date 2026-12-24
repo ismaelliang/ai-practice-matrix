@@ -331,6 +331,74 @@ def test_entity_rules_fallbacks_merges_and_edge_cases():
     assert all(re.fullmatch(r"[a-z0-9-]+", entity["id"]) for entity in view["entities"])
 
 
+def test_short_titles_disambiguate_duplicates_without_dates():
+    dataset = Dataset(
+        methods=(make_method("m-one"),),
+        sources=(
+            make_source(
+                "s-title-a", author="Long Author", org="Example Org",
+                title="A very long shared article prefix alpha and more words here",
+                published="2024-01-01",
+            ),
+            make_source(
+                "s-title-b", author="Long Author", org="Example Org",
+                title="A very long shared article prefix beta and more words here",
+                published="2026-01-01",
+            ),
+            make_source(
+                "s-prefix-a", author="Prefix Author", org="gstack",
+                title="gstack | First workflow article", published="2024-02-02",
+            ),
+            make_source(
+                "s-prefix-b", author="Prefix Author", org="Other Org",
+                title="Second workflow article", published="2026-02-02",
+            ),
+            make_source(
+                "s-same-a", author="Same Author", org="Org A",
+                title="Identical title", published="2024-03-03",
+            ),
+            make_source(
+                "s-same-b", author="Same Author", org="Org B",
+                title="Identical title", published="2026-03-03",
+            ),
+            make_source(
+                "s-unique", author="Solo Author", org="Solo Org",
+                title="Solo article title", published="2024-04-04",
+            ),
+        ),
+        claims=(),
+    )
+    view = build_view_data(dataset)
+    sources = {source["id"]: source for source in view["sources"]}
+
+    long_dupes = [sources["s-title-a"], sources["s-title-b"]]
+    assert len({src["short_title"] for src in long_dupes}) == 2
+    assert all(src["base_label"] == "Long Author" for src in long_dupes)
+    assert all(src["label"] == f"Long Author · {src['short_title']}" for src in long_dupes)
+    assert all("2024" not in src["label"] and "2026" not in src["label"] for src in long_dupes)
+    assert all(src["short_title"].startswith("A very long shared article prefix ") for src in long_dupes)
+    assert any(src["short_title"].endswith("…") for src in long_dupes)
+
+    prefix_dupes = [sources["s-prefix-a"], sources["s-prefix-b"]]
+    assert len({src["short_title"] for src in prefix_dupes}) == 2
+    assert sources["s-prefix-a"]["short_title"] == "First workflow article"
+    assert sources["s-prefix-b"]["short_title"] == "Second workflow article"
+
+    same_dupes = [sources["s-same-a"], sources["s-same-b"]]
+    assert len({src["short_title"] for src in same_dupes}) == 2
+    assert sources["s-same-a"]["short_title"] == "Identical title (1)"
+    assert sources["s-same-b"]["short_title"] == "Identical title (2)"
+    assert len({src["label"] for src in same_dupes}) == 2
+    assert sources["s-same-a"]["label_disambiguated"]
+    assert all(src["base_label"] == "Same Author" for src in same_dupes)
+
+    unique_source = sources["s-unique"]
+    assert unique_source["base_label"] == "Solo Author"
+    assert unique_source["label"] == "Solo Author"
+    assert unique_source["short_title"] == "Solo article title"
+    assert unique_source["label_disambiguated"] is False
+
+
 def test_scenario_tagging_is_deterministic():
     dataset = load_dataset(str(DATA_DIR))
     first = build_view_data(dataset)
@@ -391,9 +459,17 @@ def test_missing_year_only_and_duplicate_dates():
 
     duplicates = [s for s in view["sources"] if s["base_label"] == "同名作者"]
     assert len(duplicates) == 2
+    assert all(s["base_label"] == "同名作者" for s in duplicates)
+    assert len({s["short_title"] for s in duplicates}) == 2
+    assert all(s["short_title"] in s["title"] for s in duplicates)
     assert len({s["label"] for s in duplicates}) == 2
+    assert all(s["label"] == f'{s["base_label"]} · {s["short_title"]}' for s in duplicates)
     assert all(s["label_disambiguated"] for s in duplicates)
-    assert all(re.search(r"\d{4}", s["label"]) for s in duplicates)
+    assert all(not re.search(r"\d{4}", s["label"]) for s in duplicates)
+    assert sources["s-zero"]["base_label"] == "Example Org"
+    assert sources["s-zero"]["short_title"] == "来源 s-zero"
+    assert sources["s-zero"]["label"] == "Example Org · 来源 s-zero"
+    assert sources["s-zero"]["label_disambiguated"] is True
     assert sources["s-zero"]["claim_count"] == 0
     assert sources["s-zero"]["method_counts"] == {}
     assert sources["s-zero"]["dominant_scenario"] is None
