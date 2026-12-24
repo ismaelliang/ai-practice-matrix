@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Live verification for MATRIX_BRIEF.md + viewer: starts `matrix preview`, drives headless
 // Chromium through Playwright, checks the map, elbow links, vivid branch colors, images, depth
-// controls, source toggle, lightbox, captures docs/verification/matrix-brief.png, and measures
-// navigation + build timings.
+// controls, source toggle, lightbox, expands the linked method-card Markdown in place, captures
+// docs/verification/matrix-brief.png + matrix-brief-expanded.png, and measures navigation + build
+// timings.
 //
 // Run with Node 18+ and Playwright available (default /tmp/task-window-pw/node_modules/playwright).
 // Set MARKBRIEF_CORE_DIST to the MarkBriefCore/dist checkout, BRIEF_PREVIEW_PORT to change the
@@ -16,6 +17,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_DIR = path.join(ROOT, 'docs', 'verification')
 const SHOT_PATH = path.join(OUT_DIR, 'matrix-brief.png')
+const EXPANDED_SHOT_PATH = path.join(OUT_DIR, 'matrix-brief-expanded.png')
 const RESULT_PATH = path.join(OUT_DIR, 'matrix-brief-result.json')
 const BRIEF_PATH = path.join(ROOT, 'MATRIX_BRIEF.md')
 const PORT = Number(process.env.BRIEF_PREVIEW_PORT || 8783)
@@ -45,6 +47,15 @@ const CARD_HREFS = {
   'verify-inside-loop': 'docs/method-cards/verify-inside-loop.md',
   'align-goal-before-building': 'docs/method-cards/align-goal-before-building.md',
 }
+const CARD_SECTIONS = ['概要', '来源与原文', '可执行条目', '共同点', '对比', 'nstack 候选']
+const VERIFY_SOURCE_IDS = [
+  'addy-osmani-outer-loop',
+  'anthropic-sdlc-playbook',
+  'cursor-agent-best-practices',
+  'meta-forum-ai-native',
+]
+const CLAIM_SECTIONS = ['原文', '译文', '引用方式', '定位']
+const SOURCE_META_LABELS = ['标题', '组织', '作者', '类别', '证据分级', '链接', '主张']
 const H2_COUNT = (fs.readFileSync(BRIEF_PATH, 'utf8').match(/^## /gm) || []).length
 const EXPECTED_LEVEL2_NODES = 1 + H2_COUNT
 const ELBOW_PATTERN = /^M[-0-9.,\s]+H[-0-9.,\s]+(?:V[-0-9.,\s]+H[-0-9.,\s]+)?$/
@@ -264,10 +275,118 @@ function clickNodeCircleInBranch(page, needle, branchNeedle) {
   )
 }
 
+function inspectNodeChildren(page, spec) {
+  return page.evaluate(
+    ({ match, ancestorIncludes, labels }) => {
+      const nodes = [...document.querySelectorAll('svg.markmap g.markmap-node')]
+      const byId = new Map()
+      for (const node of nodes) {
+        const data = node.__data__
+        if (data?.state?.id != null) byId.set(String(data.state.id), node)
+      }
+      const textOf = (node) => (node ? (node.textContent || '').trim() : '')
+      const chainTexts = (node) =>
+        String(node.__data__?.state?.path || '')
+          .split('.')
+          .filter(Boolean)
+          .map((id) => textOf(byId.get(id)))
+      const target = nodes.find((node) => {
+        if (!textOf(node).includes(match)) return false
+        const chain = chainTexts(node)
+        return ancestorIncludes.every((needle) => chain.some((entry) => entry.includes(needle)))
+      })
+      if (!target) {
+        return {
+          found: false,
+          children: Object.fromEntries(labels.map((label) => [label, false])),
+          childTexts: [],
+          chain: [],
+          hasCircle: false,
+          expandHref: '',
+          fold: null,
+          realChildCount: 0,
+          placeholderCount: 0,
+        }
+      }
+      const targetData = target.__data__
+      const parentId = String(targetData?.state?.id)
+      const depth = String(targetData?.state?.path || '').split('.').filter(Boolean).length
+      const childNodes = nodes.filter((node) => {
+        const ids = String(node.__data__?.state?.path || '').split('.').filter(Boolean)
+        return ids.length === depth + 1 && ids[ids.length - 2] === parentId
+      })
+      const childTexts = childNodes.map(textOf)
+      const children = {}
+      for (const label of labels) {
+        children[label] = childTexts.some((text) => text.includes(label))
+      }
+      const rawChildren = targetData?.children || []
+      const placeholderCount = rawChildren.filter((child) => child.payload?.expandPlaceholder).length
+      return {
+        found: true,
+        text: textOf(target),
+        chain: chainTexts(target),
+        hasCircle: Boolean(target.querySelector('circle')),
+        expandHref: targetData?.payload?.expandHref || '',
+        fold: targetData?.payload?.fold ?? null,
+        realChildCount: rawChildren.length - placeholderCount,
+        placeholderCount,
+        childCount: childNodes.length,
+        childTexts,
+        children,
+      }
+    },
+    spec,
+  )
+}
+
+async function waitForNodeChildren(page, spec, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs
+  let state = null
+  while (Date.now() < deadline) {
+    state = await inspectNodeChildren(page, spec)
+    if (state.found && spec.labels.every((label) => state.children[label])) return state
+    await page.waitForTimeout(100)
+  }
+  throw new Error(
+    'timed out waiting for children ' +
+      JSON.stringify(spec) +
+      '; last=' +
+      JSON.stringify(state),
+  )
+}
+
+async function waitForNodeChildrenAbsent(page, spec, timeoutMs = 10000) {
+  const deadline = Date.now() + timeoutMs
+  let state = null
+  while (Date.now() < deadline) {
+    state = await inspectNodeChildren(page, spec)
+    if (state.found && spec.labels.every((label) => !state.children[label])) return state
+    await page.waitForTimeout(100)
+  }
+  throw new Error(
+    'timed out waiting for children to hide ' +
+      JSON.stringify(spec) +
+      '; last=' +
+      JSON.stringify(state),
+  )
+}
+
+async function waitForDocResponses(getResponses, href, expectedCount, timeoutMs = 10000) {
+  const deadline = Date.now() + timeoutMs
+  let responses = getResponses(href)
+  while (Date.now() < deadline && responses.length < expectedCount) {
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    responses = getResponses(href)
+  }
+  return responses
+}
+
 const server = startServer()
 let browser
 let context
 const errors = []
+const cardResponses = []
 try {
   await waitForServer()
   const { chromium } = await import(PLAYWRIGHT_MODULE)
@@ -291,6 +410,14 @@ try {
   })
   page.on('response', (res) => {
     if (res.status() >= 400) errors.push(`http ${res.status()} ${res.url()}`)
+    if (/\/docs\/method-cards\/[^/]+\.md$/.test(res.url())) {
+      cardResponses.push({
+        url: res.url(),
+        status: res.status(),
+        method: res.request().method(),
+        contentType: res.headers()['content-type'] || '',
+      })
+    }
   })
 
   await page.goto(`${BASE}/viewer/`, { waitUntil: 'domcontentloaded' })
@@ -591,8 +718,178 @@ try {
   await waitForSettledLinks(page)
   await page.screenshot({ path: SHOT_PATH })
 
+  // ── Expandable linked method cards ─────────────────────────────────────
+  const docsUrl = (href) => `${BASE}/${href}`
+  const responsesFor = (href) => cardResponses.filter((entry) => entry.url === docsUrl(href))
+  const nodesNow = () =>
+    page.evaluate(() => document.querySelectorAll('svg.markmap g.markmap-node').length)
+
+  const verifyLeafBefore = await inspectNodeChildren(page, {
+    match: '完整方法卡',
+    ancestorIncludes: ['verify-inside-loop'],
+    labels: CARD_SECTIONS,
+  })
+  const alignLeafBefore = await inspectNodeChildren(page, {
+    match: '完整方法卡',
+    ancestorIncludes: ['align-goal-before-building'],
+    labels: CARD_SECTIONS,
+  })
+  const expandVerifyCard = await clickNodeCircleInBranch(page, '完整方法卡', 'verify-inside-loop')
+  const verifyCardState = await waitForNodeChildren(page, {
+    match: '完整方法卡',
+    ancestorIncludes: ['verify-inside-loop'],
+    labels: CARD_SECTIONS,
+  })
+  await waitForSettledLinks(page)
+  const verifyCardLinks = await inspectLinks(page)
+  const verifyDocResponses = await waitForDocResponses(
+    responsesFor,
+    CARD_HREFS['verify-inside-loop'],
+    1,
+  )
+
+  const expandAlignCard = await clickNodeCircleInBranch(
+    page,
+    '完整方法卡',
+    'align-goal-before-building',
+  )
+  const alignCardState = await waitForNodeChildren(page, {
+    match: '完整方法卡',
+    ancestorIncludes: ['align-goal-before-building'],
+    labels: CARD_SECTIONS,
+  })
+  await waitForSettledLinks(page)
+  const alignCardLinks = await inspectLinks(page)
+  const alignDocResponses = await waitForDocResponses(
+    responsesFor,
+    CARD_HREFS['align-goal-before-building'],
+    1,
+  )
+
+  const clickedSourceParent = await clickNodeCircleInBranch(page, '来源与原文', 'verify-inside-loop')
+  const sourceParentState = await waitForNodeChildren(page, {
+    match: '来源与原文',
+    ancestorIncludes: ['verify-inside-loop', '完整方法卡'],
+    labels: VERIFY_SOURCE_IDS,
+  })
+  await waitForSettledLinks(page)
+  const sourceParentLinks = await inspectLinks(page)
+
+  const clickedSource = await clickNodeCircleInBranch(page, 'addy-osmani-outer-loop', 'verify-inside-loop')
+  const sourceNodeState = await waitForNodeChildren(page, {
+    match: 'addy-osmani-outer-loop',
+    ancestorIncludes: ['verify-inside-loop', '来源与原文'],
+    labels: SOURCE_META_LABELS,
+  })
+  await waitForSettledLinks(page)
+  const sourceNodeLinks = await inspectLinks(page)
+
+  const clickedClaim = await clickNodeCircleInBranch(page, '主张', 'addy-osmani-outer-loop')
+  const claimState = await waitForNodeChildren(page, {
+    match: '主张：',
+    ancestorIncludes: ['addy-osmani-outer-loop', 'verify-inside-loop'],
+    labels: CLAIM_SECTIONS,
+  })
+  await waitForSettledLinks(page)
+  const claimLinks = await inspectLinks(page)
+
+  await page.locator('#fit').click()
+  await page.waitForTimeout(900)
+  await waitForImages(page, 1)
+  await waitForSettledLinks(page)
+  await page.screenshot({ path: EXPANDED_SHOT_PATH })
+  const expandedScreenshotBytes = fs.existsSync(EXPANDED_SHOT_PATH)
+    ? fs.statSync(EXPANDED_SHOT_PATH).size
+    : 0
+
+  const nodesBeforeCollapse = await nodesNow()
+  const collapseVerifyCard = await clickNodeCircleInBranch(page, '完整方法卡', 'verify-inside-loop')
+  const collapsedCardState = await waitForNodeChildrenAbsent(page, {
+    match: '完整方法卡',
+    ancestorIncludes: ['verify-inside-loop'],
+    labels: CARD_SECTIONS,
+  })
+  const collapsedNodeCount = await nodesNow()
+  const reexpandVerifyCard = await clickNodeCircleInBranch(page, '完整方法卡', 'verify-inside-loop')
+  const reexpandedCardState = await waitForNodeChildren(page, {
+    match: '完整方法卡',
+    ancestorIncludes: ['verify-inside-loop'],
+    labels: CARD_SECTIONS,
+  })
+  await waitForSettledLinks(page)
+  const reexpandedNodeCount = await nodesNow()
+  const verifyResponsesAfterReexpand = await waitForDocResponses(
+    responsesFor,
+    CARD_HREFS['verify-inside-loop'],
+    1,
+  )
+
+  await page.locator('#levels [data-level="2"]').click()
+  await waitForLevel(page, '2', EXPECTED_LEVEL2_NODES)
+  await waitForSettledLinks(page)
+  const levelTwoAfterExpandCount = await nodesNow()
+  const levelTwoAfterExpandLinks = await inspectLinks(page)
+
+  await page.locator('#levels [data-level="all"]').click()
+  await waitForLevel(page, '全部', levelCounts.all + 1)
+  await waitForImages(page, 7)
+  await waitForSettledLinks(page)
+  const levelAllAfterExpandCount = await nodesNow()
+  const levelAllAfterExpandLinks = await inspectLinks(page)
+  const levelAllCardState = await inspectNodeChildren(page, {
+    match: '完整方法卡',
+    ancestorIncludes: ['verify-inside-loop'],
+    labels: CARD_SECTIONS,
+  })
+
+  await page.locator('#modes [data-mode="source"]').click()
+  await page.waitForFunction(() => {
+    const source = document.getElementById('source')
+    const map = document.getElementById('map')
+    return source && !source.hidden && map && map.hasAttribute('hidden')
+  })
+  await page.locator('#modes [data-mode="map"]').click()
+  await page.waitForFunction(
+    (minimum) => {
+      const map = document.getElementById('map')
+      return (
+        map &&
+        !map.hasAttribute('hidden') &&
+        document.querySelectorAll('svg.markmap g.markmap-node').length >= minimum
+      )
+    },
+    levelAllAfterExpandCount,
+    { timeout: 30000 },
+  )
+  await waitForImages(page, 7)
+  await waitForSettledLinks(page)
+  const backToMapAfterExpand = await page.evaluate(() => ({
+    mapVisible: !document.getElementById('map').hasAttribute('hidden'),
+    sourceHidden: document.getElementById('source').hidden,
+    nodes: document.querySelectorAll('svg.markmap g.markmap-node').length,
+    status: document.getElementById('status')?.textContent || '',
+  }))
+  const backToMapAfterExpandLinks = await inspectLinks(page)
+  const backToMapCardState = await inspectNodeChildren(page, {
+    match: '完整方法卡',
+    ancestorIncludes: ['verify-inside-loop'],
+    labels: CARD_SECTIONS,
+  })
+  const backToMapSourceState = await inspectNodeChildren(page, {
+    match: '来源与原文',
+    ancestorIncludes: ['verify-inside-loop', '完整方法卡'],
+    labels: VERIFY_SOURCE_IDS,
+  })
+  const backToMapClaimState = await inspectNodeChildren(page, {
+    match: '主张：',
+    ancestorIncludes: ['addy-osmani-outer-loop', 'verify-inside-loop'],
+    labels: CLAIM_SECTIONS,
+  })
+
   const briefBytes = fs.statSync(BRIEF_PATH).size
   const distinctColors = new Set(levelLinks.all.colors).size
+  const hasAll = (state, labels) => state.found && labels.every((label) => state.children[label])
+  const linksValid = (state) => state.cubic === 0 && state.invalid === 0 && state.paths > 0
   const checks = {
     noErrors: errors.length === 0,
     baseHrefRoot: initial.hasBase,
@@ -688,6 +985,76 @@ try {
           doc.bytes > 1000 &&
           doc.hasHeading,
       ),
+    expandableMethodCardLeaves:
+      verifyLeafBefore.found &&
+      verifyLeafBefore.hasCircle &&
+      verifyLeafBefore.expandHref === CARD_HREFS['verify-inside-loop'] &&
+      verifyLeafBefore.fold === 1 &&
+      verifyLeafBefore.realChildCount === 0 &&
+      verifyLeafBefore.placeholderCount === 1 &&
+      alignLeafBefore.found &&
+      alignLeafBefore.hasCircle &&
+      alignLeafBefore.expandHref === CARD_HREFS['align-goal-before-building'] &&
+      alignLeafBefore.fold === 1 &&
+      alignLeafBefore.realChildCount === 0 &&
+      alignLeafBefore.placeholderCount === 1,
+    verifyCardExpandsFromLinkedMarkdown:
+      expandVerifyCard &&
+      hasAll(verifyCardState, CARD_SECTIONS) &&
+      verifyCardState.chain.some((text) => text.includes('完整方法卡')) &&
+      verifyCardState.fold === 0 &&
+      verifyDocResponses.length === 1 &&
+      verifyDocResponses[0].url === docsUrl(CARD_HREFS['verify-inside-loop']) &&
+      verifyDocResponses[0].status === 200 &&
+      verifyDocResponses[0].method === 'GET' &&
+      verifyDocResponses[0].contentType.startsWith('text/markdown'),
+    alignCardExpandsFromLinkedMarkdown:
+      expandAlignCard &&
+      hasAll(alignCardState, CARD_SECTIONS) &&
+      alignDocResponses.length === 1 &&
+      alignDocResponses[0].url === docsUrl(CARD_HREFS['align-goal-before-building']) &&
+      alignDocResponses[0].status === 200 &&
+      alignDocResponses[0].method === 'GET',
+    methodCardMultiLevelDrill:
+      clickedSourceParent &&
+      hasAll(sourceParentState, VERIFY_SOURCE_IDS) &&
+      sourceParentState.chain.some((text) => text.includes('完整方法卡')) &&
+      clickedSource &&
+      hasAll(sourceNodeState, SOURCE_META_LABELS) &&
+      sourceNodeState.chain.some((text) => text.includes('来源与原文')) &&
+      clickedClaim &&
+      hasAll(claimState, CLAIM_SECTIONS) &&
+      claimState.chain.some((text) => text.includes('addy-osmani-outer-loop')),
+    elbowsAfterCardExpansion:
+      linksValid(verifyCardLinks) &&
+      linksValid(alignCardLinks) &&
+      linksValid(sourceParentLinks) &&
+      linksValid(sourceNodeLinks) &&
+      linksValid(claimLinks),
+    cardCollapseAndReexpandUsesCache:
+      collapseVerifyCard &&
+      collapsedCardState.found &&
+      CARD_SECTIONS.every((label) => !collapsedCardState.children[label]) &&
+      collapsedNodeCount < nodesBeforeCollapse &&
+      reexpandVerifyCard &&
+      hasAll(reexpandedCardState, CARD_SECTIONS) &&
+      reexpandedNodeCount === nodesBeforeCollapse &&
+      verifyResponsesAfterReexpand.length === 1,
+    levelButtonsAfterCardExpansion:
+      levelTwoAfterExpandCount === levelCounts['2'] &&
+      linksValid(levelTwoAfterExpandLinks) &&
+      levelAllAfterExpandCount > levelCounts.all &&
+      linksValid(levelAllAfterExpandLinks) &&
+      hasAll(levelAllCardState, CARD_SECTIONS),
+    sourceToggleKeepsExpansions:
+      backToMapAfterExpand.mapVisible &&
+      backToMapAfterExpand.sourceHidden &&
+      backToMapAfterExpand.nodes === levelAllAfterExpandCount &&
+      linksValid(backToMapAfterExpandLinks) &&
+      hasAll(backToMapCardState, CARD_SECTIONS) &&
+      hasAll(backToMapSourceState, VERIFY_SOURCE_IDS) &&
+      hasAll(backToMapClaimState, CLAIM_SECTIONS),
+    expandedScreenshotSaved: expandedScreenshotBytes > 20000,
     screenshotSaved: fs.existsSync(SHOT_PATH) && fs.statSync(SHOT_PATH).size > 20000,
     navigationUnder3s: navigation.median_ms <= 3000,
     buildUnder1s: build.median_ms <= 1000,
@@ -716,6 +1083,55 @@ try {
       state: methodCardState,
       clicks: cardClickState,
       docs: openedDocs,
+    },
+    expandedCards: {
+      sections: CARD_SECTIONS,
+      leaves: { verify: verifyLeafBefore, align: alignLeafBefore },
+      responses: cardResponses,
+      expand: {
+        verify: { clicked: expandVerifyCard, state: verifyCardState, links: verifyCardLinks },
+        align: { clicked: expandAlignCard, state: alignCardState, links: alignCardLinks },
+      },
+      drill: {
+        clickedSourceParent,
+        sourceParent: sourceParentState,
+        sourceParentLinks,
+        clickedSource,
+        source: sourceNodeState,
+        sourceLinks: sourceNodeLinks,
+        clickedClaim,
+        claim: claimState,
+        claimLinks,
+      },
+      collapse: {
+        beforeNodes: nodesBeforeCollapse,
+        clicked: collapseVerifyCard,
+        afterNodes: collapsedNodeCount,
+        state: collapsedCardState,
+      },
+      reexpand: {
+        clicked: reexpandVerifyCard,
+        nodes: reexpandedNodeCount,
+        state: reexpandedCardState,
+        responses: verifyResponsesAfterReexpand,
+      },
+      levels: {
+        two: { nodes: levelTwoAfterExpandCount, links: levelTwoAfterExpandLinks },
+        all: {
+          nodes: levelAllAfterExpandCount,
+          links: levelAllAfterExpandLinks,
+          card: levelAllCardState,
+        },
+      },
+      backToMap: {
+        state: backToMapAfterExpand,
+        links: backToMapAfterExpandLinks,
+        card: backToMapCardState,
+        source: backToMapSourceState,
+        claim: backToMapClaimState,
+      },
+      screenshot: path.relative(ROOT, EXPANDED_SHOT_PATH),
+      screenshot_bytes: expandedScreenshotBytes,
     },
     all: {
       status: allState.status,

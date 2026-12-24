@@ -54,6 +54,7 @@ def test_valid_fixture_renders_header_sources_claims_and_summary():
     expected_parts = [
         "# 方法卡：verify-inside-loop",
         "本页由 `python3 -m matrix cards build` 从 `data/method_cards/` 生成",
+        "## 概要",
         "**方法 id**：`verify-inside-loop`",
         "**状态**：草稿（`draft`）",
         "**共同问题**：生成结果无法确认是否真的可用。",
@@ -86,6 +87,23 @@ def test_valid_fixture_renders_header_sources_claims_and_summary():
     source_a = _between(markdown, "### card-source-a", "### card-source-b")
     assert "card-claim-a" in source_a
     assert "card-claim-b" not in source_a
+
+
+def test_card_meta_list_sits_under_summary_heading():
+    markdown = render_valid()
+    generator_line = (
+        "本页由 `python3 -m matrix cards build` 从 `data/method_cards/` 生成，请勿手工编辑。"
+    )
+    summary_index = markdown.index("## 概要")
+
+    assert markdown.index(generator_line) < summary_index
+    assert "**方法 id**" not in markdown[:summary_index]
+    summary = _between(markdown, "## 概要", "## 来源与原文")
+    labels = ("方法 id", "状态", "共同问题", "归并方法", "覆盖")
+    positions = [summary.index(f"**{label}**") for label in labels]
+    assert positions == sorted(positions)
+    assert summary.count("\n- ") == len(labels)
+    assert markdown.index("## 来源与原文") < markdown.index("## 可执行条目")
 
 
 def test_valid_fixture_groups_entries_by_kind_with_traceability():

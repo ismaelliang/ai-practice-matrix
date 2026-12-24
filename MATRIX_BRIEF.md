@@ -6,6 +6,9 @@ markmap:
   spacingHorizontal: 64
   colorFreezeLevel: 2
   color: ['#0891b2', '#e11d48', '#d97706', '#059669', '#7c3aed', '#db2777', '#2563eb', '#0d9488', '#65a30d', '#ea580c']
+markbrief:
+  expand:
+    - docs/method-cards/
 ---
 
 # AI 实践矩阵
@@ -16,6 +19,7 @@ markmap:
 - 四类来源：ai-vendor、kol、global-company、china-company。
 - 证据分级：first-party、company-official、product、secondary；product 只说明产品能做什么，不证明团队实际怎么做。
 - 点图看大图：点击导图中的图片可打开原始 PNG。
+- 展开方法卡：点击 `完整方法卡` 节点右侧的圆圈，会在原地读取并展开它链接的 Markdown 方法卡；点击链接文字仍在新的标签页打开原始文件。
 - 配图范围：总览图覆盖全部 11 个方法；初始六项各有单方法图，新增五项的方法图待补。
 - 计数口径：只反映已收集样本的覆盖情况，不是全行业统计。
 

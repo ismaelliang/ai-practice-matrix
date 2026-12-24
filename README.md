@@ -232,13 +232,15 @@ python3 -m matrix preview --port 8781 --core-dist /path/to/MarkBriefCore/dist
 
 启动后打开 `http://127.0.0.1:8781/viewer/`。预览服务托管仓库根目录，并把 `/markbrief-core/` 指向 MarkBriefCore 的 `dist/`；`viewer/index.html` 用 `<base href="/">` 让 `diagrams/x.png` 等相对图片从仓库根解析。导图在白底上使用亮色多色分支配色，渲染后的连线会转成直角折线；页面支持层级 `1`/`2`/`3`/全部、适应窗口、导图/原文切换，以及点击导图里的图片打开大图。
 
+`MATRIX_BRIEF.md` 的 front matter 用 `markbrief.expand` 声明可在导图里原地展开的本地 Markdown 链接前缀（当前为 `docs/method-cards/`）：没有真实子节点的叶子节点若包含相对路径、同源、解码后路径以 `.md` 结尾且以其中一个前缀开头的链接，查看器会给它加一个折叠圆点；缺少 `markbrief.expand` 时没有任何链接可展开。点击圆点会在状态栏显示 `正在读取 <路径>…`，按需读取该文件并作为多级子树挂在原节点下（再次展开复用缓存、不重复请求；读取或解析失败时在状态栏报错并保留节点以便重试）；点击链接文字仍会在新的标签页打开原始文件。折叠子节点按当前层级决定展开深度，`全部` 会展开整棵已加载子树，未加载的可展开节点始终显示为叶子。
+
 实时校验脚本（需要 Node 18+ 与 Playwright，默认从 `/tmp/task-window-pw` 加载；若本机 Chromium 缺少系统库，按环境设置 `LD_LIBRARY_PATH`；脚本默认在 8783 端口启动临时预览服务，可用 `BRIEF_PREVIEW_PORT` 覆盖）：
 
 ```
 MARKBRIEF_CORE_DIST=/path/to/MarkBriefCore/dist node tools/verify_brief_viewer.mjs
 ```
 
-脚本会断言导图根节点与 11 个方法分支、7 张图加载、层级按钮节点数与 11 方法简报一致、连线为直角折线（无贝塞尔曲线）且至少有 5 种分支颜色、导图/原文切换、点击图片打开大图，并把截图与结果写到 `docs/verification/matrix-brief.png` 和 `docs/verification/matrix-brief-result.json`。
+脚本会断言导图根节点与 11 个方法分支、7 张图加载、层级按钮节点数与 11 方法简报一致、连线为直角折线（无贝塞尔曲线）且至少有 5 种分支颜色、导图/原文切换、点击图片打开大图，还会点击 `完整方法卡` 的圆点验证按需读取并展开两个方法卡、逐级展开来源和主张、折叠后再次展开不重复请求，以及展开后的层级按钮与导图/原文切换；截图与结果写到 `docs/verification/matrix-brief.png`、`docs/verification/matrix-brief-expanded.png` 和 `docs/verification/matrix-brief-result.json`。
 
 ## 新增来源
 
