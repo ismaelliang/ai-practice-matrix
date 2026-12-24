@@ -41,6 +41,10 @@ const DIAGRAMS = [
   'diagrams/matrix-overview.png',
   ...DIAGRAM_METHOD_IDS.map((id) => `diagrams/${id}.png`),
 ]
+const CARD_HREFS = {
+  'verify-inside-loop': 'docs/method-cards/verify-inside-loop.md',
+  'align-goal-before-building': 'docs/method-cards/align-goal-before-building.md',
+}
 const H2_COUNT = (fs.readFileSync(BRIEF_PATH, 'utf8').match(/^## /gm) || []).length
 const EXPECTED_LEVEL2_NODES = 1 + H2_COUNT
 const ELBOW_PATTERN = /^M[-0-9.,\s]+H[-0-9.,\s]+(?:V[-0-9.,\s]+H[-0-9.,\s]+)?$/
@@ -231,6 +235,33 @@ function clickNodeCircle(page, needle) {
     circle.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))
     return true
   }, needle)
+}
+
+function clickNodeCircleInBranch(page, needle, branchNeedle) {
+  return page.evaluate(
+    ({ needle, branchNeedle }) => {
+      const nodes = [...document.querySelectorAll('svg.markmap g.markmap-node')]
+      const byId = new Map()
+      for (const node of nodes) {
+        const data = node.__data__
+        if (data?.state?.id != null) byId.set(String(data.state.id), node)
+      }
+      const node = nodes.find((candidate) => {
+        const data = candidate.__data__
+        if (!data || !(candidate.textContent || '').includes(needle)) return false
+        const pathIds = String(data.state?.path || '').split('.').filter(Boolean)
+        return pathIds.some((id) => {
+          const ancestor = byId.get(id)
+          return ancestor && (ancestor.textContent || '').includes(branchNeedle)
+        })
+      })
+      if (!node) return false
+      const circle = node.querySelector('circle') || node
+      circle.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))
+      return true
+    },
+    { needle, branchNeedle },
+  )
 }
 
 const server = startServer()
@@ -443,6 +474,121 @@ try {
     timeout: 5000,
   })
   await page.waitForTimeout(300)
+
+  const expandedVerifyCard = await clickNodeCircleInBranch(
+    page,
+    '可执行方法卡',
+    'verify-inside-loop',
+  )
+  await page.waitForFunction(
+    (href) => !!document.querySelector(`svg.markmap a[href="${href}"]`),
+    CARD_HREFS['verify-inside-loop'],
+    { timeout: 10000 },
+  )
+  const expandedAlignBranch = await clickNodeCircle(page, 'align-goal-before-building')
+  await page.waitForFunction(
+    (baseNodes) => document.querySelectorAll('svg.markmap g.markmap-node').length > baseNodes,
+    levelCounts['2'],
+    { timeout: 10000 },
+  )
+  const expandedAlignCard = await clickNodeCircleInBranch(
+    page,
+    '可执行方法卡',
+    'align-goal-before-building',
+  )
+  await page.waitForFunction(
+    (hrefs) =>
+      hrefs.every((href) => !!document.querySelector(`svg.markmap a[href="${href}"]`)),
+    Object.values(CARD_HREFS),
+    { timeout: 10000 },
+  )
+  const finalLinks = await waitForSettledLinks(page)
+  const methodCardState = await page.evaluate((expected) => {
+    const svg = document.querySelector('svg.markmap')
+    const nodes = [...svg.querySelectorAll('g.markmap-node')]
+    const byId = new Map()
+    for (const node of nodes) {
+      const data = node.__data__
+      if (data?.state?.id != null) byId.set(String(data.state.id), node)
+    }
+    const ancestorContents = (node) => {
+      const data = node?.__data__
+      const pathIds = String(data?.state?.path || '').split('.').filter(Boolean)
+      return pathIds
+        .map((id) => byId.get(id))
+        .filter(Boolean)
+        .map((entry) => entry.textContent || '')
+    }
+    const branchOf = (node) => {
+      const match = ancestorContents(node)
+        .join(' ')
+        .match(/(verify-inside-loop|align-goal-before-building)/)
+      return match ? match[1] : ''
+    }
+    const cardNodes = nodes.filter((node) => (node.textContent || '').trim() === '可执行方法卡')
+    const links = [...svg.querySelectorAll('a[href]')]
+      .filter((anchor) => expected.includes(anchor.getAttribute('href') || ''))
+      .map((anchor) => ({
+        href: anchor.getAttribute('href') || '',
+        resolvedHref: anchor.href,
+        text: (anchor.textContent || '').trim(),
+        branch: branchOf(anchor.closest('g.markmap-node')),
+      }))
+    return {
+      cardNodeCount: cardNodes.length,
+      cardNodeBranches: cardNodes.map(branchOf).sort(),
+      links,
+    }
+  }, Object.values(CARD_HREFS))
+  await page.evaluate(() => {
+    window.__briefOpened = []
+    if (!window.__briefOriginalOpen) {
+      window.__briefOriginalOpen = window.open
+      window.open = (url, target, features) => {
+        window.__briefOpened.push({
+          url: String(url),
+          target: target || '',
+          features: features || '',
+        })
+        return null
+      }
+    }
+  })
+  const cardClickState = await page.evaluate((hrefs) => {
+    const results = []
+    for (const href of hrefs) {
+      const anchor = document.querySelector(`svg.markmap a[href="${href}"]`)
+      if (!anchor) {
+        results.push({ href, found: false, dispatched: null, defaultPrevented: false })
+        continue
+      }
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true, view: window })
+      const dispatched = anchor.dispatchEvent(event)
+      results.push({ href, found: true, dispatched, defaultPrevented: event.defaultPrevented })
+    }
+    return { results, opened: window.__briefOpened, pageUrl: window.location.href }
+  }, Object.values(CARD_HREFS))
+  const expectedDocUrls = Object.fromEntries(
+    Object.entries(CARD_HREFS).map(([methodId, href]) => [`${BASE}/${href}`, methodId]),
+  )
+  const openedDocs = []
+  for (const opened of cardClickState.opened) {
+    const response = await fetch(opened.url)
+    const body = await response.text()
+    const methodId = expectedDocUrls[opened.url]
+    openedDocs.push({
+      url: opened.url,
+      methodId: methodId || '',
+      status: response.status,
+      contentType: response.headers.get('content-type') || '',
+      bytes: Buffer.byteLength(body, 'utf8'),
+      hasHeading: methodId ? body.startsWith(`# 方法卡：${methodId}`) : false,
+    })
+  }
+  await page.locator('#fit').click()
+  await page.waitForTimeout(900)
+  await waitForImages(page, 1)
+  await waitForSettledLinks(page)
   await page.screenshot({ path: SHOT_PATH })
 
   const briefBytes = fs.statSync(BRIEF_PATH).size
@@ -498,6 +644,50 @@ try {
       lightboxState.naturalWidth > 0 &&
       lightboxState.renderedWidth > diagramNodeState.renderedWidth,
     lightboxCloses: await page.evaluate(() => document.getElementById('lightbox').hidden),
+    elbowsAfterMethodCardExpansion:
+      finalLinks.cubic === 0 && finalLinks.invalid === 0 && finalLinks.paths > 0,
+    methodCardNodesPresent:
+      expandedVerifyCard &&
+      expandedAlignBranch &&
+      expandedAlignCard &&
+      methodCardState.cardNodeCount === 2 &&
+      methodCardState.cardNodeBranches.join(',') ===
+        'align-goal-before-building,verify-inside-loop',
+    methodCardLinksCorrect:
+      methodCardState.links.length === Object.values(CARD_HREFS).length &&
+      Object.entries(CARD_HREFS).every(([methodId, href]) =>
+        methodCardState.links.some(
+          (link) =>
+            link.href === href &&
+            link.resolvedHref === `${BASE}/${href}` &&
+            link.branch === methodId &&
+            link.text,
+        ),
+      ),
+    methodCardClicksOpenDocs:
+      cardClickState.pageUrl === `${BASE}/viewer/` &&
+      cardClickState.results.length === Object.values(CARD_HREFS).length &&
+      cardClickState.results.every(
+        (result) => result.found && result.dispatched === false && result.defaultPrevented,
+      ) &&
+      cardClickState.opened.length === Object.values(CARD_HREFS).length &&
+      new Set(cardClickState.opened.map((opened) => opened.url)).size ===
+        Object.values(CARD_HREFS).length &&
+      cardClickState.opened.every(
+        (opened) =>
+          opened.url in expectedDocUrls &&
+          opened.target === '_blank' &&
+          opened.features.includes('noopener'),
+      ) &&
+      openedDocs.length === Object.values(CARD_HREFS).length &&
+      openedDocs.every(
+        (doc) =>
+          doc.methodId &&
+          doc.status === 200 &&
+          doc.contentType.startsWith('text/markdown') &&
+          doc.bytes > 1000 &&
+          doc.hasHeading,
+      ),
     screenshotSaved: fs.existsSync(SHOT_PATH) && fs.statSync(SHOT_PATH).size > 20000,
     navigationUnder3s: navigation.median_ms <= 3000,
     buildUnder1s: build.median_ms <= 1000,
@@ -518,7 +708,14 @@ try {
       fit: fitLinks,
       backToMap: backToMapLinks,
       diagram: diagramLinks,
+      final: finalLinks,
       distinct_colors: distinctColors,
+    },
+    methodCards: {
+      expected_hrefs: CARD_HREFS,
+      state: methodCardState,
+      clicks: cardClickState,
+      docs: openedDocs,
     },
     all: {
       status: allState.status,

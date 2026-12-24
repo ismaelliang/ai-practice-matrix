@@ -24,6 +24,17 @@ let resizeTimer = 0
 
 const LINK_CURVE_RE = /[CQSTcqst]/
 
+function resolveLinkTarget(href) {
+  if (!href || href.startsWith('#')) return null
+  if (/^(https?:|mailto:)/i.test(href)) return href
+  if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//')) return null
+  try {
+    return new URL(href, document.baseURI).href
+  } catch {
+    return null
+  }
+}
+
 function roundCoord(value) {
   return Number(value.toFixed(2))
 }
@@ -210,10 +221,11 @@ svg.addEventListener(
     const anchor = target.closest('a[href]')
     if (!anchor) return
     const href = anchor.getAttribute('href') || ''
-    if (!/^(https?:|mailto:)/i.test(href)) return
+    const targetUrl = resolveLinkTarget(href)
+    if (!targetUrl) return
     event.preventDefault()
     event.stopPropagation()
-    window.open(href, '_blank', 'noopener,noreferrer')
+    window.open(targetUrl, '_blank', 'noopener,noreferrer')
   },
   true,
 )
