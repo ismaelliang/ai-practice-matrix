@@ -158,6 +158,179 @@ def test_repo_view_data_matches_dataset_and_derive():
     assert view["meta"]["provisional_note"]
 
 
+def _entity_for_source(view, source_id):
+    return next(
+        entity for entity in view["entities"] if source_id in entity["source_ids"]
+    )
+
+
+def test_repo_entities_follow_group_rules():
+    dataset = load_dataset(str(DATA_DIR))
+    view = build_view_data(dataset)
+    entities = view["entities"]
+    assert view["meta"]["counts"]["entities"] == len(entities)
+    assert build_view_data(dataset) == view
+
+    ids = [entity["id"] for entity in entities]
+    assert len(ids) == len(set(ids))
+    assert all(re.fullmatch(r"[a-z0-9-]+", entity_id) for entity_id in ids)
+    all_source_ids = [sid for entity in entities for sid in entity["source_ids"]]
+    assert sorted(all_source_ids) == sorted(source.id for source in dataset.sources)
+    assert len(all_source_ids) == len(set(all_source_ids))
+
+    ng = _entity_for_source(view, "andrew-ng-snowflake-talk")
+    assert ng["id"] == _entity_for_source(view, "andrew-ng-three-key-loops")["id"]
+    assert ng["name"] == "吴恩达"
+    assert ng["key"] == "吴恩达 (Andrew Ng)"
+    assert ng["groups"] == ["kol"] and ng["primary_group"] == "kol"
+    assert ng["source_count"] == 2
+    assert ng["source_ids"] == ["andrew-ng-snowflake-talk", "andrew-ng-three-key-loops"]
+    assert ng["orgs"] == ["DeepLearning.AI", "Snowflake"]
+    assert ng["dated_source_count"] == 2 and ng["undated_source_count"] == 0
+    assert ng["first_date"] == "2024-06-11" and ng["last_date"] == "2026-06-26"
+    assert ng["first_date_precision"] == "day" and ng["last_date_precision"] == "day"
+    ng_claims = [claim for claim in dataset.claims if claim.source_id in ng["source_ids"]]
+    assert ng["claim_count"] == len(ng_claims)
+    assert sum(ng["method_counts"].values()) == len(ng_claims)
+    method_order = [method["id"] for method in view["methods"]]
+    assert ng["method_ids"] == [mid for mid in method_order if mid in ng["method_counts"]]
+    assert list(ng["method_counts"]) == ng["method_ids"]
+
+    addy = _entity_for_source(view, "addy-osmani-ai-coding-workflow")
+    assert addy["id"] == _entity_for_source(view, "addy-osmani-outer-loop")["id"]
+    assert addy["name"] == "Addy Osmani"
+    assert addy["source_count"] == 2 and addy["groups"] == ["kol"]
+    assert addy["first_date"] == "2026-01-04" and addy["last_date"] == "2026-07-15"
+
+    meta = _entity_for_source(view, "meta-tribal-knowledge")
+    assert meta["id"] == _entity_for_source(view, "meta-forum-ai-native")["id"]
+    assert meta["name"] == "Meta" and meta["groups"] == ["global-company"]
+    assert meta["source_count"] == 2
+    assert meta["first_date"] == "2026-04-06" and meta["last_date"] == "2026-10-15"
+
+    tencent = _entity_for_source(view, "tencent-codebuddy")
+    assert tencent["id"] == _entity_for_source(view, "tencent-testmate")["id"]
+    assert tencent["name"] == "腾讯" and tencent["groups"] == ["china-company"]
+    assert tencent["source_count"] == 2
+
+    lauren = _entity_for_source(view, "poteto-pstack")
+    assert lauren["name"] == "Lauren Tan"
+    assert lauren["key"] == "Lauren Tan (Poteto)"
+    assert lauren["groups"] == ["kol"] and lauren["orgs"] == ["Cursor"]
+    assert lauren["source_ids"] == ["poteto-pstack"]
+    assert lauren["dated_source_count"] == 0 and lauren["undated_source_count"] == 1
+    assert lauren["first_date"] is None and lauren["last_date"] is None
+    source_record = next(s for s in view["sources"] if s["id"] == "poteto-pstack")
+    assert lauren["claim_count"] == source_record["claim_count"]
+
+    anthropic = _entity_for_source(view, "anthropic-sdlc-playbook")
+    assert anthropic["name"] == "Anthropic"
+    assert anthropic["key"] == "Anthropic"
+    assert anthropic["orgs"] == ["Anthropic"]
+
+    aliyun = _entity_for_source(view, "alibaba-lingma-ai-programmer")
+    assert aliyun["id"] == _entity_for_source(view, "alibaba-qoder-docs")["id"]
+    assert aliyun["name"] == "阿里云"
+    assert aliyun["dated_source_count"] == 1 and aliyun["undated_source_count"] == 1
+    assert aliyun["source_ids"] == ["alibaba-lingma-ai-programmer", "alibaba-qoder-docs"]
+
+    assert _entity_for_source(view, "google-gemini-code-assist")["id"] != _entity_for_source(
+        view, "google-cloud-code-samples"
+    )["id"]
+    assert _entity_for_source(view, "amazon-sde-role-guideline")["id"] != _entity_for_source(
+        view, "amazon-genai-dev-workflows"
+    )["id"]
+
+    group_order = view["labels"]["group_order"]
+    group_ranks = [group_order.index(entity["primary_group"]) for entity in entities]
+    assert group_ranks == sorted(group_ranks)
+    for group in group_order:
+        items = [entity for entity in entities if entity["primary_group"] == group]
+        keys = [(-entity["claim_count"], -entity["source_count"]) for entity in items]
+        assert keys == sorted(keys)
+
+
+def test_entity_rules_fallbacks_merges_and_edge_cases():
+    dataset = Dataset(
+        methods=(make_method("m-one", method="方法一：说明"), make_method("m-empty")),
+        sources=(
+            make_source("s-kol-org", group=SourceGroup.KOL, org="Org Fallback", published=None),
+            make_source(
+                "s-kol-person", group=SourceGroup.KOL, org="Org X", author="Person A",
+                published="2024",
+            ),
+            make_source(
+                "s-company", group=SourceGroup.AI_VENDOR, org="Shared", author="Other Name",
+                published="2025-03-01",
+            ),
+            make_source(
+                "s-kol-shared", group=SourceGroup.KOL, org="Org K", author="Shared",
+                published="2023-05-02",
+            ),
+            make_source(
+                "s-org-fallback", group=SourceGroup.CHINA_COMPANY, org="",
+                author="Author Fallback", published="2024-01-01",
+            ),
+            make_source(
+                "s-zero", group=SourceGroup.GLOBAL_COMPANY, org="Zero Org",
+                author="Zero Author", published=None,
+            ),
+            make_source(
+                "s-name-a", group=SourceGroup.KOL, org="Org A", author="A (Alias)",
+                published="2024-02-02",
+            ),
+            make_source(
+                "s-name-b", group=SourceGroup.KOL, org="Org B", author="A",
+                published="2024-03-03",
+            ),
+        ),
+        claims=(
+            make_claim("c-kol-org", "s-kol-org", "m-one"),
+            make_claim("c-person", "s-kol-person", "m-one"),
+            make_claim("c-company", "s-company", "m-one"),
+            make_claim("c-shared", "s-kol-shared", "m-one"),
+            make_claim("c-org-fallback", "s-org-fallback", "m-one"),
+            make_claim("c-name-a", "s-name-a", "m-one"),
+            make_claim("c-name-b", "s-name-b", "m-one"),
+        ),
+    )
+    view = build_view_data(dataset)
+    assert view["meta"]["counts"]["entities"] == len(view["entities"])
+
+    kol_org = _entity_for_source(view, "s-kol-org")
+    assert kol_org["name"] == "Org Fallback" and kol_org["groups"] == ["kol"]
+    assert kol_org["undated_source_count"] == 1 and kol_org["first_date"] is None
+
+    person = _entity_for_source(view, "s-kol-person")
+    assert person["name"] == "Person A" and person["first_date"] == "2024"
+    assert person["first_date_precision"] == "year" and person["year_only_source_count"] == 1
+    assert person["claim_count"] == 1
+
+    org_fallback = _entity_for_source(view, "s-org-fallback")
+    assert org_fallback["name"] == "Author Fallback"
+    assert org_fallback["key"] == "Author Fallback"
+    assert org_fallback["groups"] == ["china-company"]
+
+    merged = _entity_for_source(view, "s-company")
+    assert merged["key"] == "Shared"
+    assert merged["id"] == _entity_for_source(view, "s-kol-shared")["id"]
+    assert merged["groups"] == ["ai-vendor", "kol"]
+    assert merged["primary_group"] == "ai-vendor"
+    assert merged["orgs"] == ["Org K", "Shared"]
+    assert merged["source_ids"] == ["s-kol-shared", "s-company"]
+    assert merged["claim_count"] == 2
+
+    zero = _entity_for_source(view, "s-zero")
+    assert zero["name"] == "Zero Org"
+    assert zero["claim_count"] == 0 and zero["method_ids"] == [] and zero["method_counts"] == {}
+    assert zero["dated_source_count"] == 0 and zero["undated_source_count"] == 1
+
+    names = [entity["name"] for entity in view["entities"]]
+    assert len(names) == len(set(names))
+    assert {"A (Alias)", "A"}.issubset(set(names))
+    assert all(re.fullmatch(r"[a-z0-9-]+", entity["id"]) for entity in view["entities"])
+
+
 def test_scenario_tagging_is_deterministic():
     dataset = load_dataset(str(DATA_DIR))
     first = build_view_data(dataset)
@@ -384,6 +557,11 @@ def test_extra_method_in_temp_data_dir_appears_without_code_change(tmp_path):
     extra_claim = next(c for c in view["claims"] if c["id"] == "extra-seventh-claim")
     assert extra_claim["scenarios"]
     assert extra_claim["scenarios"][0]["id"] in {s["id"] for s in view["scenarios"]}
+    extra_entity = _entity_for_source(view, "extra-seventh-source")
+    assert extra_entity["name"] == "Extra Org"
+    assert extra_entity["claim_count"] == 1
+    assert extra_entity["method_ids"] == ["extra-seventh-method"]
+    assert view["meta"]["counts"]["entities"] == len(view["entities"])
 
 
 def test_frontend_assets_contain_no_matrix_data():
@@ -405,6 +583,8 @@ def test_frontend_assets_contain_no_matrix_data():
         ])
         if source["author"]:
             forbidden.add(source["author"])
+    for entity in view["entities"]:
+        forbidden.update([entity["id"], entity["key"], entity["name"]])
     for scenario in view["scenarios"]:
         forbidden.update([scenario["id"], scenario["label"], scenario["description"]])
     for year in sorted({int(s["published"][:4]) for s in view["sources"] if s["published"]}):

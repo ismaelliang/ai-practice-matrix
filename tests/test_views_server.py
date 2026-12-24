@@ -74,6 +74,8 @@ def test_routes_and_json_endpoint(running_server):
     assert payload["meta"]["counts"] == expected["meta"]["counts"]
     assert [m["id"] for m in payload["methods"]] == [m["id"] for m in expected["methods"]]
     assert len(payload["claims"]) == expected["meta"]["counts"]["claims"]
+    assert payload["entities"] == expected["entities"]
+    assert payload["meta"]["counts"]["entities"] == len(payload["entities"])
 
     status, _, _ = request(port, "/api/matrix.json", method="HEAD")
     assert status == 200
@@ -143,6 +145,7 @@ def test_endpoint_rebuilds_live_from_data_dir(running_server, tmp_path):
     assert status == 200
     first = json.loads(body.decode("utf-8"))
     assert first["meta"]["counts"]["methods"] == len(original.methods)
+    first_entity_count = first["meta"]["counts"]["entities"]
 
     with open(data_dir / "methods.yaml", "a", encoding="utf-8") as handle:
         handle.write(
@@ -183,6 +186,14 @@ def test_endpoint_rebuilds_live_from_data_dir(running_server, tmp_path):
     assert live["label"] == "热加载方法"
     assert live["claim_count"] == 1
     assert live["source_count"] == 1
+    assert second["meta"]["counts"]["entities"] == first_entity_count + 1
+    live_entity = next(
+        entity for entity in second["entities"]
+        if "live-seventh-source" in entity["source_ids"]
+    )
+    assert live_entity["name"] == "Live Org"
+    assert live_entity["claim_count"] == 1
+    assert live_entity["method_ids"] == ["live-seventh-method"]
 
 
 def test_views_export_cli_stdout_and_file(tmp_path, capsys):

@@ -5,7 +5,9 @@ all read the structure returned by :func:`build_view_data`. Views only present
 and lay out this data; they do not derive counts, dates, labels or scenarios.
 """
 
+import hashlib
 import json
+import re
 from collections import Counter, OrderedDict
 from typing import Dict, List, Optional, Tuple
 
@@ -66,6 +68,10 @@ QUOTE_KIND_LABELS = {
 SCENARIO_RULE_NOTE = (
     "每条主张按规则优先级匹配 applies_when 中的关键词，最多取前 2 个命中；"
     "没有命中的主张保持未标记。"
+)
+ENTITY_RULE_NOTE = (
+    "来源主体：KOL 按作者归并（缺少作者时用组织）；其他来源类别按组织归并"
+    "（缺少组织时用作者）。同一归并键的来源合为一个主体，可跨多个来源类别。"
 )
 
 
@@ -188,6 +194,137 @@ def _resolve_source_labels(
                 labels[source.id] = f"{bases[source.id]} · {source.id}"
     disambiguated = {source_id: labels[source_id] != bases[source_id] for source_id in labels}
     return bases, labels, disambiguated
+
+
+def entity_key_for_source(source: Source) -> str:
+    """Entity merge key: KOL by author (fallback org), other groups by org (fallback author)."""
+    if source.group.value == SourceGroup.KOL.value:
+        return (source.author or "").strip() or source.org.strip() or source.id
+    return source.org.strip() or (source.author or "").strip() or source.id
+
+
+def _entity_display_name(key: str) -> str:
+    name = key.strip()
+    while True:
+        trimmed = re.sub(r"\s*[（(][^（）()]*[）)]\s*$", "", name).strip()
+        if not trimmed or trimmed == name:
+            break
+        name = trimmed
+    return name or key
+
+
+def _entity_slug(key: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-")
+
+
+def _entity_id(key: str, used_ids) -> str:
+    digest = hashlib.sha1(key.encode("utf-8")).hexdigest()
+    slug = _entity_slug(key) or "entity"
+    for length in (8, 12, 16, 40):
+        candidate = f"{slug}-{digest[:length]}"
+        if candidate not in used_ids:
+            used_ids.add(candidate)
+            return candidate
+    raise RuntimeError(f"无法为来源主体生成唯一 id: {key}")
+
+
+def _build_entities(
+    sources: List[Source],
+    parsed: Dict[str, dict],
+    claims_by_source: Dict[str, List[Claim]],
+    method_order: List[str],
+) -> List[dict]:
+    grouped: "OrderedDict[str, List[Source]]" = OrderedDict()
+    for source in sorted(sources, key=lambda item: item.id):
+        grouped.setdefault(entity_key_for_source(source), []).append(source)
+
+    names = {key: _entity_display_name(key) for key in grouped}
+    name_counts = Counter(names.values())
+    for key in list(names):
+        if name_counts[names[key]] > 1:
+            names[key] = key
+
+    used_ids = set()
+    entities = []
+    for key, items in grouped.items():
+        entity_id = _entity_id(key, used_ids)
+        ordered_items = sorted(
+            items,
+            key=lambda source: (
+                (0, parsed[source.id]["lower"], source.id)
+                if parsed[source.id] is not None
+                else (1, (0, 0, 0), source.id)
+            ),
+        )
+        dated_items = [source for source in items if parsed[source.id] is not None]
+        groups = sorted(
+            {source.group.value for source in items},
+            key=GROUP_ORDER.index,
+        )
+        orgs = sorted({source.org.strip() for source in items if source.org.strip()})
+        method_counts = {method_id: 0 for method_id in method_order}
+        claim_count = 0
+        for source in items:
+            for claim in claims_by_source.get(source.id, []):
+                method_counts[claim.method_id] = method_counts.get(claim.method_id, 0) + 1
+                claim_count += 1
+        nonzero_methods = OrderedDict(
+            (method_id, method_counts[method_id])
+            for method_id in method_order
+            if method_counts.get(method_id)
+        )
+        if dated_items:
+            earliest = min(
+                dated_items,
+                key=lambda source: (parsed[source.id]["lower"], source.id),
+            )
+            latest = sorted(
+                dated_items,
+                key=lambda source: (parsed[source.id]["upper"], source.id),
+            )[-1]
+            first_date = earliest.published
+            last_date = latest.published
+            first_precision = parsed[earliest.id]["precision"]
+            last_precision = parsed[latest.id]["precision"]
+        else:
+            first_date = None
+            last_date = None
+            first_precision = None
+            last_precision = None
+        entities.append(
+            {
+                "id": entity_id,
+                "key": key,
+                "name": names[key],
+                "groups": groups,
+                "primary_group": groups[0],
+                "orgs": orgs,
+                "source_ids": [source.id for source in ordered_items],
+                "source_count": len(ordered_items),
+                "claim_count": claim_count,
+                "method_counts": dict(nonzero_methods),
+                "method_ids": list(nonzero_methods.keys()),
+                "dated_source_count": len(dated_items),
+                "undated_source_count": len(items) - len(dated_items),
+                "year_only_source_count": sum(
+                    1 for source in dated_items if parsed[source.id]["precision"] == "year"
+                ),
+                "first_date": first_date,
+                "last_date": last_date,
+                "first_date_precision": first_precision,
+                "last_date_precision": last_precision,
+            }
+        )
+    entities.sort(
+        key=lambda entity: (
+            GROUP_ORDER.index(entity["primary_group"]),
+            -entity["claim_count"],
+            -entity["source_count"],
+            entity["key"],
+            entity["id"],
+        )
+    )
+    return entities
 
 
 def _source_ref(source: Source, parsed: Dict[str, dict]) -> dict:
@@ -498,8 +635,11 @@ def build_view_data(dataset: Dataset) -> dict:
         )
         date_range = {"min": earliest.published, "max": latest.published}
 
+    entities = _build_entities(sources, parsed, claims_by_source, method_order)
+
     counts = {
         "methods": len(dataset.methods),
+        "entities": len(entities),
         "sources": len(sources),
         "dated_sources": len(dated_sources),
         "quarter_dated_sources": len(quarter_sources),
@@ -529,6 +669,7 @@ def build_view_data(dataset: Dataset) -> dict:
             "date_range": date_range,
             "provisional_note": PROVISIONAL_NOTE,
             "scenario_rule_note": SCENARIO_RULE_NOTE,
+            "entity_rule_note": ENTITY_RULE_NOTE,
             "max_tags_per_claim": MAX_TAGS_PER_CLAIM,
         },
         "labels": {
@@ -580,6 +721,7 @@ def build_view_data(dataset: Dataset) -> dict:
         "scenarios": scenarios,
         "methods": methods,
         "sources": source_records,
+        "entities": entities,
         "claims": claim_records,
         "edges": {
             "source_method": source_method_edges,
