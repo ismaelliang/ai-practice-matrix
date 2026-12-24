@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "url": "http://127.0.0.1:8784/viewer/",
+  "url": "http://127.0.0.1:8785/viewer/",
   "checks": {
     "noErrors": true,
     "baseHrefRoot": true,
@@ -20,6 +20,10 @@
     "oneDiagramNodeExpanded": true,
     "lightboxOpensFullSize": true,
     "lightboxCloses": true,
+    "elbowsAfterMethodCardExpansion": true,
+    "methodCardNodesPresent": true,
+    "methodCardLinksCorrect": true,
+    "methodCardClicksOpenDocs": true,
     "screenshotSaved": true,
     "navigationUnder3s": true,
     "buildUnder1s": true,
@@ -50,8 +54,8 @@
   "levelCounts": {
     "1": 1,
     "2": 18,
-    "3": 99,
-    "all": 266
+    "3": 101,
+    "all": 299
   },
   "links": {
     "initial": {
@@ -96,7 +100,7 @@
         ]
       },
       "3": {
-        "paths": 98,
+        "paths": 100,
         "cubic": 0,
         "invalid": 0,
         "colors": [
@@ -113,7 +117,7 @@
         ]
       },
       "all": {
-        "paths": 265,
+        "paths": 298,
         "cubic": 0,
         "invalid": 0,
         "colors": [
@@ -131,7 +135,7 @@
       }
     },
     "fit": {
-      "paths": 24,
+      "paths": 25,
       "cubic": 0,
       "invalid": 0,
       "colors": [
@@ -148,7 +152,7 @@
       ]
     },
     "backToMap": {
-      "paths": 265,
+      "paths": 298,
       "cubic": 0,
       "invalid": 0,
       "colors": [
@@ -165,7 +169,24 @@
       ]
     },
     "diagram": {
-      "paths": 24,
+      "paths": 25,
+      "cubic": 0,
+      "invalid": 0,
+      "colors": [
+        "rgb(101, 163, 13)",
+        "rgb(124, 58, 237)",
+        "rgb(13, 148, 136)",
+        "rgb(217, 119, 6)",
+        "rgb(219, 39, 119)",
+        "rgb(225, 29, 72)",
+        "rgb(234, 88, 12)",
+        "rgb(37, 99, 235)",
+        "rgb(5, 150, 105)",
+        "rgb(8, 145, 178)"
+      ]
+    },
+    "final": {
+      "paths": 42,
       "cubic": 0,
       "invalid": 0,
       "colors": [
@@ -183,15 +204,89 @@
     },
     "distinct_colors": 10
   },
+  "methodCards": {
+    "expected_hrefs": {
+      "verify-inside-loop": "docs/method-cards/verify-inside-loop.md",
+      "align-goal-before-building": "docs/method-cards/align-goal-before-building.md"
+    },
+    "state": {
+      "cardNodeCount": 2,
+      "cardNodeBranches": [
+        "align-goal-before-building",
+        "verify-inside-loop"
+      ],
+      "links": [
+        {
+          "href": "docs/method-cards/verify-inside-loop.md",
+          "resolvedHref": "http://127.0.0.1:8785/docs/method-cards/verify-inside-loop.md",
+          "text": "verify-inside-loop 方法卡",
+          "branch": "verify-inside-loop"
+        },
+        {
+          "href": "docs/method-cards/align-goal-before-building.md",
+          "resolvedHref": "http://127.0.0.1:8785/docs/method-cards/align-goal-before-building.md",
+          "text": "align-goal-before-building 方法卡",
+          "branch": "align-goal-before-building"
+        }
+      ]
+    },
+    "clicks": {
+      "results": [
+        {
+          "href": "docs/method-cards/verify-inside-loop.md",
+          "found": true,
+          "dispatched": false,
+          "defaultPrevented": true
+        },
+        {
+          "href": "docs/method-cards/align-goal-before-building.md",
+          "found": true,
+          "dispatched": false,
+          "defaultPrevented": true
+        }
+      ],
+      "opened": [
+        {
+          "url": "http://127.0.0.1:8785/docs/method-cards/verify-inside-loop.md",
+          "target": "_blank",
+          "features": "noopener,noreferrer"
+        },
+        {
+          "url": "http://127.0.0.1:8785/docs/method-cards/align-goal-before-building.md",
+          "target": "_blank",
+          "features": "noopener,noreferrer"
+        }
+      ],
+      "pageUrl": "http://127.0.0.1:8785/viewer/"
+    },
+    "docs": [
+      {
+        "url": "http://127.0.0.1:8785/docs/method-cards/verify-inside-loop.md",
+        "methodId": "verify-inside-loop",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "bytes": 24844,
+        "hasHeading": true
+      },
+      {
+        "url": "http://127.0.0.1:8785/docs/method-cards/align-goal-before-building.md",
+        "methodId": "align-goal-before-building",
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "bytes": 25094,
+        "hasHeading": true
+      }
+    ]
+  },
   "all": {
-    "status": "层级 全部 · 266 个节点 · 深度 4",
-    "nodes": 266,
+    "status": "层级 全部 · 299 个节点 · 深度 4",
+    "nodes": 299,
     "tables": 14,
     "images": [
       {
         "src": "diagrams/matrix-overview.png",
         "naturalWidth": 3200,
-        "naturalHeight": 4658
+        "naturalHeight": 4734
       },
       {
         "src": "diagrams/verify-inside-loop.png",
@@ -199,14 +294,14 @@
         "naturalHeight": 2026
       },
       {
-        "src": "diagrams/align-goal-before-building.png",
-        "naturalWidth": 3200,
-        "naturalHeight": 2202
-      },
-      {
         "src": "diagrams/human-owns-direction.png",
         "naturalWidth": 3200,
         "naturalHeight": 1878
+      },
+      {
+        "src": "diagrams/align-goal-before-building.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 2202
       },
       {
         "src": "diagrams/provide-project-context.png",
@@ -214,36 +309,36 @@
         "naturalHeight": 1428
       },
       {
-        "src": "diagrams/measure-outcomes-not-usage.png",
-        "naturalWidth": 3200,
-        "naturalHeight": 1334
-      },
-      {
         "src": "diagrams/parallelize-after-boundaries.png",
         "naturalWidth": 3200,
         "naturalHeight": 2122
+      },
+      {
+        "src": "diagrams/measure-outcomes-not-usage.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 1334
       }
     ]
   },
   "source": {
     "sourceVisible": true,
     "mapHidden": true,
-    "sourceLength": 19322,
+    "sourceLength": 25018,
     "hasTitle": true,
     "hasOverview": true
   },
   "backToMap": {
     "mapVisible": true,
     "sourceHidden": true,
-    "nodes": 266
+    "nodes": 299
   },
   "diagramNode": {
     "src": "diagrams/verify-inside-loop.png",
     "naturalWidth": 3200,
     "naturalHeight": 2026,
-    "renderedWidth": 643,
-    "renderedHeight": 408,
-    "status": "层级 2 · 25 个节点 · 深度 4"
+    "renderedWidth": 625,
+    "renderedHeight": 396,
+    "status": "层级 2 · 26 个节点 · 深度 4"
   },
   "lightbox": {
     "open": true,
@@ -255,31 +350,31 @@
   },
   "navigation_ms": {
     "runs_ms": [
-      276.4,
-      257,
-      297.9,
-      268.6,
-      275.7
+      471.3,
+      343.9,
+      351.5,
+      422.4,
+      421.1
     ],
-    "median_ms": 275.7,
-    "min_ms": 257,
-    "max_ms": 297.9
+    "median_ms": 421.1,
+    "min_ms": 343.9,
+    "max_ms": 471.3
   },
   "build_ms": {
     "runs_ms": [
-      72.4,
-      101.3,
-      74.6,
-      73.7,
-      75
+      144.4,
+      149.9,
+      171.3,
+      130.3,
+      157.8
     ],
-    "median_ms": 74.6,
-    "min_ms": 72.4,
-    "max_ms": 101.3,
+    "median_ms": 149.9,
+    "min_ms": 130.3,
+    "max_ms": 171.3,
     "baseline_ms": null
   },
-  "brief_bytes": 33476,
+  "brief_bytes": 43924,
   "screenshot": "docs/verification/matrix-brief.png",
-  "screenshot_bytes": 178852,
+  "screenshot_bytes": 254819,
   "errors": []
 }

@@ -82,6 +82,14 @@ markmap:
 - Anthropic Claude Dev 补充：测试抖动会让 Agent 习惯性重跑而不是修代码；给新模型加冗余的逐步验证指令在客服基准上让成本上升约 23% 而没有性能收益；失败检查连续三轮后应交给人处理。
 - gstack 自述 /qa 会复现、修根因并在能做到时补回归测试；/gstack-ship 把测试、多审查者面板与文档检查写进 PR 正文，但第二模型只在另一宿主 CLI 登录且开启外部审查时运行，否则回退单模型；检查清单本身不保证覆盖所有风险。
 
+### 可执行方法卡
+
+- 完整方法卡：[verify-inside-loop 方法卡](docs/method-cards/verify-inside-loop.md)
+- 先陈述目标并把它变得可量化，让 agent 不用追问就能检查工作，例如 "All tests in test_status.py pass"、"the screenshot matches the attached mock" 或 "the endpoint returns 200 with the new field"。（claim `anthropic-quantifiable-target`）
+- 把测试当作清晰目标：让 agent 做出改动、评估结果，并逐步改进直到成功。（claim `cursor-iterate-tests`）
+- 把完成标准定在验证上：自动化测试和视觉检查都通过，任务才算完成；让 agent 在工程师看到之前先检查自己的工作。（claim `meta-forum-ai-native-verification-bar`）
+- 把工具链包进可重复循环：investigate → implement → verify → repeat；由独立检查而不是模型自报决定工作何时完成。（claim `kol-addy-outer-independent-check`）
+
 ## 2. human-owns-direction · 人把握方向，Agent 承担执行
 
 ### 核心
@@ -169,6 +177,14 @@ markmap:
 - 规格写错会让整个构建走偏；有人因一条错误规格浪费了一个月；规格每轮还消耗上下文。
 - Anthropic Claude Dev 提醒：给目标、原因和完成标准即可，只有步骤顺序或完整性确实重要时才规定步骤；验收测试本身仍需人审。
 - gstack 的 /office-hours 与 /plan-* 强调写码前重框问题并压力测试范围、架构、UX 与测试，但 README 明确说规划评审尚未显示可测收益（plan reviews have not shown a measured gain yet）；站点与 README 都是作者自述。
+
+### 可执行方法卡
+
+- 完整方法卡：[align-goal-before-building 方法卡](docs/method-cards/align-goal-before-building.md)
+- 提出者与 Claude 头脑风暴，把结果写成 intent.md，一份用提出者自己的话写的准规格。（claim `anthropic-intent-artifact`）
+- 大改动先在 Ask 模式让 Codex 给出实施计划，再切到 Code 模式，以该计划作为后续提示的输入。（claim `openai-ask-mode-plan`）
+- 始终遵循 plan.md 的指令；当人说“go”时，找到下一个未标记测试，实现该测试，然后只写让该测试通过的最小代码。（claim `kol-kent-plan-md-go`）
+- 执行前确认：多步计划已提交审批。（claim `google-gemini-code-assist-plan-approval`）
 
 ## 4. provide-project-context · 给够用且可维护的上下文
 
