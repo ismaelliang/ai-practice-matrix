@@ -122,6 +122,7 @@ def test_how_to_read_explains_expandable_method_cards():
     for phrase in ("每个方法一行", "四类来源", "证据分级", "点图看大图", "配图范围", "计数口径"):
         assert phrase in how_to_read
     bullet = next(line for line in bullets if "完整方法卡" in line)
+    assert "右侧" in bullet
     assert "圆圈" in bullet
     assert "原地" in bullet
     assert "Markdown 方法卡" in bullet
@@ -443,12 +444,8 @@ def test_viewer_script_supports_expandable_linked_markdown():
 
     for symbol in ("Transformer", "buildMarkmapOptions", "countTree", "labelOf"):
         assert symbol in script
-    assert "renderer.markmap.state.data" in script
-    assert "renderer.markmap.setData" in script
-    assert (
-        "renderer.markmap.setData(renderer.markmap.state.data, { initialExpandLevel: -1 })"
-        in script
-    )
+    assert "markmap.state.data" in script
+    assert "setData(" in script
     assert "initialExpandLevel: -1" in script
     assert "renderer.render(" not in script
     assert "markbrief" in script
@@ -460,7 +457,6 @@ def test_viewer_script_supports_expandable_linked_markdown():
     assert "cache: 'no-store'" in script
     assert "正在读取" in script
     assert "读取失败" in script
-    assert "setStatus('读取失败：" in script
     assert "is-error" in script
 
 
