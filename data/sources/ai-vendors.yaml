@@ -1,0 +1,31 @@
+- id: openai-codex-usage
+  group: ai-vendor
+  org: OpenAI
+  title: How OpenAI uses Codex
+  url: https://openai.com/business/learn/how-openai-uses-codex/
+  format: article
+  evidence: company-official
+  published: '2026-01-14'
+  accessed: '2026-12-24'
+  note: OpenAI 官方指南，基于对 OpenAI 内部工程师的访谈与内部使用数据编写；页面未署名作者。
+- id: anthropic-sdlc-playbook
+  group: ai-vendor
+  org: Anthropic
+  author: Louis Claxton
+  title: The AI-Native SDLC Playbook
+  url: https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf
+  format: pdf
+  evidence: first-party
+  accessed: '2026-12-24'
+  note: Anthropic Applied AI 团队的一手实践手册，PDF 共 54 页；正文未标注发布日期，PDF 元数据创建日期为 2026-09-23。
+- id: cursor-agent-best-practices
+  group: ai-vendor
+  org: Cursor
+  author: Lee Robinson
+  title: Best practices for coding with agents
+  url: https://cursor.com/blog/agent-best-practices
+  format: article
+  evidence: product
+  published: '2026-01-09'
+  accessed: '2026-12-24'
+  note: 页面实际标题为 Best practices for coding with agents，URL slug 为 agent-best-practices；文章在页面上归类为 product。
