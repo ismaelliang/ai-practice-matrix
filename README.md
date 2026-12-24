@@ -155,7 +155,7 @@ python3 -m matrix build --data data --out MATRIX.md
 
 ## 方法图解（diagram_kit）
 
-`diagrams/` 下的 7 张图（`matrix-overview` 与 6 张单方法图）全部由 diagram_kit 从代码生成，不再维护 `.excalidraw` 源文件。`diagram_kit/` 把配色、字体、间距、圆角、描边和图标尺寸收敛成一套设计令牌，按 spec 渲染 HTML 并截图，再用 Playwright 检查版式与样式。
+`diagrams/` 下的 7 张图（`matrix-overview` 与 6 张单方法图）全部由 diagram_kit 从代码生成，不再维护 `.excalidraw` 源文件；总览覆盖全部 11 条方法，单方法图覆盖初始 6 条，新增 5 条暂无配图。`diagram_kit/` 把配色、字体、间距、圆角、描边和图标尺寸收敛成一套设计令牌，按 spec 渲染 HTML 并截图，再用 Playwright 检查版式与样式。
 
 - 设计令牌：`diagram_kit/tokens.py` 是唯一来源，定义雾蓝单色调色板（雾蓝页面底色 + 炭黑线条 + 雾蓝强调色）、DM Sans / Noto Sans SC 字体栈、8px 间距节奏、圆角、描边、图标尺寸、泳道宽度和 1600px 画布；生成的 CSS 变量写入 `:root`，`diagram_kit/style.css` 只引用这些变量（不含原始色值或字面 px）。
 - 新建 spec：在 `diagram_specs/<slug>.py` 中定义 `SPEC`。总览与方法图的新格式用 `sections` 区块列表（`diagram_specs/matrix_overview.py` 为参考），可用区块：`graph`（绝对值流程图/判定/回环，8px 网格）、`pipeline`（线性输入流）、`card_grid`（来源分组、方法卡、原则卡）、`compare`（两栏对照）、`swimlanes`（三方泳道与回流箭头）、`timeline`（注意力时间线）、`panel`（反例或清单）、`callouts`（提示/陷阱）、`quotes`（原话，须带 `claim_id`）、`limits`（适用边界）；旧的 `verify_inside_loop.py` 固定字段格式仍兼容。

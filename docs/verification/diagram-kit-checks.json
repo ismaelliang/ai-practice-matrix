@@ -5,12 +5,12 @@
     "matrix-overview": {
       "module": "diagram_specs.matrix_overview",
       "html": "dist/diagrams/matrix-overview.html",
-      "html_bytes": 43735,
+      "html_bytes": 47364,
       "png": "diagrams/matrix-overview.png",
-      "png_bytes": 619815,
+      "png_bytes": 891913,
       "png_dimensions": {
         "width": 3200,
-        "height": 3462
+        "height": 4658
       },
       "check": {
         "ok": true,
@@ -39,17 +39,17 @@
         "metrics": {
           "canvas": {
             "width": 1600,
-            "height": 1731,
+            "height": 2329,
             "viewport_width": 1600
           },
-          "elements": 233,
-          "svg_shapes": 16,
-          "text_boxes_checked": 108,
+          "elements": 309,
+          "svg_shapes": 21,
+          "text_boxes_checked": 144,
           "content_box": {
             "left": 80,
             "right": 1520,
             "top": 64,
-            "bottom": 1666.55
+            "bottom": 2265.12
           }
         }
       }

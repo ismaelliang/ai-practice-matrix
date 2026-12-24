@@ -12,6 +12,14 @@ from matrix.loader import load_dataset
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 DIAGRAMS_DIR = REPO_ROOT / "diagrams"
+INITIAL_METHOD_IDS = [
+    "align-goal-before-building",
+    "provide-project-context",
+    "verify-inside-loop",
+    "human-owns-direction",
+    "parallelize-after-boundaries",
+    "measure-outcomes-not-usage",
+]
 STYLE_CSS = (REPO_ROOT / "diagram_kit" / "style.css").read_text(encoding="utf-8")
 COMPONENTS_PY = (REPO_ROOT / "diagram_kit" / "components.py").read_text(encoding="utf-8")
 SVG_PY = (REPO_ROOT / "diagram_kit" / "svg.py").read_text(encoding="utf-8")
@@ -48,11 +56,13 @@ def all_specs():
 
 
 def method_specs():
-    return {
+    specs = {
         slug: spec
         for slug, spec in all_specs().items()
         if slug != "matrix-overview"
     }
+    assert set(specs) == set(INITIAL_METHOD_IDS)
+    return specs
 
 
 def section_blocks(spec, kind):
@@ -472,9 +482,9 @@ def test_overview_matches_derived_stats_and_source_groups():
         "主张": str(len(dataset.claims)),
     }
     assert (len(dataset.methods), len(dataset.sources), len(dataset.claims)) == (
-        6,
+        11,
         29,
-        152,
+        186,
     )
 
     source_counts = {}
@@ -487,7 +497,7 @@ def test_overview_matches_derived_stats_and_source_groups():
     assert spec["header"]["mix"]["summary"] == summary
     assert spec["header"]["mix"]["segments"] == segments
     assert "AI 实践矩阵" in body
-    assert "6" in body and "29" in body and "152" in body
+    assert "11" in body and "29" in body and "186" in body
 
     groups = {}
     for source in dataset.sources:
@@ -565,8 +575,14 @@ def test_overview_matches_derived_stats_and_source_groups():
         "provide-project-context",
         "measure-outcomes-not-usage",
         "parallelize-after-boundaries",
+        "encode-lessons-in-guardrails",
+        "cross-model-review",
+        "context-economy",
+        "small-verifiable-increments",
+        "sample-multiple-and-select",
     ]
     method_cards = method_grid["cards"]
+    assert len(method_cards) == 11
     assert [card["title"] for card in method_cards] == expected_order
     by_id = {stat.method.id: stat for stat in derived}
     methods = {method.id: method for method in dataset.methods}
@@ -576,26 +592,45 @@ def test_overview_matches_derived_stats_and_source_groups():
         assert card["value"] == "{} / {}".format(stat.source_count, stat.claim_count)
         assert card["value_label"] == "来源 / 主张"
         assert card["text"] == methods[card["title"]].method
-        assert card["chips"] == ["4 类来源全覆盖"]
-    assert method_cards[0]["value"] == "23 / 31"
-    assert method_cards[1]["value"] == "22 / 27"
-    assert method_cards[2]["value"] == "22 / 30"
-    assert method_cards[3]["value"] == "21 / 28"
-    assert method_cards[4]["value"] == "15 / 19"
-    assert method_cards[5]["value"] == "14 / 17"
+        if stat.group_count == 4:
+            assert card["chips"] == ["4 类来源全覆盖"]
+        else:
+            assert card["chips"] == ["覆盖 {} 类来源".format(stat.group_count)]
+    expected_values = {
+        "verify-inside-loop": "23 / 31",
+        "align-goal-before-building": "22 / 27",
+        "human-owns-direction": "22 / 30",
+        "provide-project-context": "21 / 28",
+        "measure-outcomes-not-usage": "15 / 19",
+        "parallelize-after-boundaries": "14 / 17",
+        "encode-lessons-in-guardrails": "8 / 8",
+        "cross-model-review": "6 / 6",
+        "context-economy": "9 / 9",
+        "small-verifiable-increments": "7 / 7",
+        "sample-multiple-and-select": "4 / 4",
+    }
+    assert {card["title"]: card["value"] for card in method_cards} == expected_values
 
     notes = single_block(spec, "callouts")
     assert notes["columns"] == 2
-    assert len(notes["items"]) == 4
+    assert len(notes["items"]) == 6
     note_text = "\n".join(
         "{} {}".format(item.get("title", ""), item.get("text", ""))
         for item in notes["items"]
     )
+    four_group_methods = [
+        stat for stat in derived if stat.group_count == 4
+    ]
+    assert len(four_group_methods) == 8
     assert "共识最强" in note_text and "verify-inside-loop" in note_text
-    assert "覆盖最低" in note_text and "parallelize-after-boundaries" in note_text
+    assert "覆盖最低" in note_text and "sample-multiple-and-select" in note_text
+    assert "初始六条中覆盖最低" in note_text
+    assert "parallelize-after-boundaries" in note_text
     assert "谨慎使用" in note_text
     assert "6 条方法都覆盖 4 类来源" in note_text
+    assert "全部 11 条中有 8 条覆盖 4 类" in note_text
     assert "计数是样本覆盖不是全行业统计" in note_text
+    assert "初始六条方法已有方法图" in note_text
     assert_rendered_contains(
         html,
         [
@@ -607,8 +642,13 @@ def test_overview_matches_derived_stats_and_source_groups():
             "一手 19 · 官方 3 · 产品 4 · 二手 3",
             "共识最强",
             "覆盖最低",
+            "sample-multiple-and-select",
+            "初始六条中覆盖最低",
+            "parallelize-after-boundaries",
             "6 条方法都覆盖 4 类来源",
+            "全部 11 条中有 8 条覆盖 4 类",
             "计数是样本覆盖不是全行业统计",
+            "初始六条方法已有方法图",
             "generated by diagram_kit",
         ],
     )
@@ -621,7 +661,9 @@ def test_method_specs_match_dataset_stats_quotes_and_limits():
     claims = {claim.id: claim for claim in dataset.claims}
     sources = {source.id: source for source in dataset.sources}
     specs = method_specs()
-    assert set(specs) == set(stats_by_id)
+    assert set(specs) == set(INITIAL_METHOD_IDS)
+    assert len(stats_by_id) == len(dataset.methods) == 11
+    assert set(INITIAL_METHOD_IDS) <= set(stats_by_id)
 
     for slug, spec in specs.items():
         expected = stats_by_id[slug]
@@ -1266,7 +1308,9 @@ def test_kit_layout_primitives_and_validation_guards():
 
 def test_png_sources_registry_and_all_diagram_artifacts():
     dataset = load_dataset(str(DATA_DIR))
-    slugs = ["matrix-overview"] + [method.id for method in dataset.methods]
+    method_ids = {method.id for method in dataset.methods}
+    assert set(INITIAL_METHOD_IDS) <= method_ids
+    slugs = ["matrix-overview"] + INITIAL_METHOD_IDS
     assert len(slugs) == 7
     assert list(DIAGRAM_KIT_SPECS) == [
         "matrix-overview",
