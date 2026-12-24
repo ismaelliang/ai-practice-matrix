@@ -1,0 +1,241 @@
+schema_version: 1
+method_id: verify-inside-loop
+status: draft
+nstack_candidate:
+  target_path: skills/principle-prove-it-works/SKILL.md
+  change: 在 principle-prove-it-works 增加“循环内验证”小节，把完成前验证扩展为循环内自检与修正（量化目标、测试/构建/截图检查、失败重跑、独立检查判定完成），并扩展 frontmatter description；在 skills/poteto-mode/playbooks/feature.md 第 5 步与 skills/nathan-mode/playbooks/feature.md 第 3–4 步各加一行引用，不复制正文。
+  snippet: |
+    ## Inside the loop
+
+    1. State a quantifiable target the agent can check without asking: "All tests in <file> pass", "the screenshot matches the attached mock", or "the endpoint returns 200 with <field>".
+    2. Give the agent a way to verify its own work (tests, a build, or a screenshot diff); have it check and fix its own mistakes before an engineer sees them.
+    3. Iterate against tests as a clear target: make changes, evaluate results, improve until it succeeds. For UI work, let the agent control a browser to take screenshots and verify visual changes.
+    4. Use typed languages, linters, and tests to give the agent clear signals for whether changes are correct.
+    5. A task is complete only once automated tests and visual checks have passed; compiling is not the finish line. An independent check, not the model's own say-so, decides when the work is done.
+  verification: 结构检查：在 nstack fork 上确认 skills/principle-prove-it-works/SKILL.md 的 frontmatter 含 name/description，grep 能找到“## Inside the loop”，两个 playbook 引用行存在且目标路径存在。行为干跑：临时仓库放一个故意失败的测试，只读更新后 skill 的 agent 须先给出可量化目标、观察到测试失败、修改后复跑通过并报告命令输出与证据位置；负向对照（不带该 skill）不得停在“构建通过”。
+entries:
+- id: step-quantify-target
+  claim_id: anthropic-quantifiable-target
+  kind: step
+  text: 先陈述目标并把它变得可量化，让 agent 不用追问就能检查工作，例如 "All tests in test_status.py pass"、"the screenshot matches the attached mock" 或 "the endpoint returns 200 with the new field"。
+- id: step-give-verify-loop
+  claim_id: anthropic-feedback-loop
+  kind: step
+  text: 始终给 agent 一种验证自己工作的方式（测试、构建或截图对比），让会话在工程师看到之前检查自己的工作并修正自己的错误。
+- id: step-iterate-against-tests
+  claim_id: cursor-iterate-tests
+  kind: step
+  text: 把测试当作清晰目标：让 agent 做出改动、评估结果，并逐步改进直到成功。
+- id: step-browser-check
+  claim_id: cursor-browser-verify
+  kind: step
+  text: 需要界面或视觉验证时，让 agent 控制浏览器自己截图、测试应用并验证视觉改动。
+- id: step-hook-until-tests-pass
+  claim_id: cursor-hook-until-tests-pass
+  kind: step
+  text: 需要长循环时，用 skill 构建长时间运行的 agent，并配置 hook 让 agent 持续工作到所有测试通过。
+- id: step-clear-signals
+  claim_id: cursor-verifiable-goals
+  kind: step
+  text: 使用带类型的语言、配置 linter 并编写测试，给 agent 判断改动是否正确的清晰信号。
+- id: step-verification-bar
+  claim_id: meta-forum-ai-native-verification-bar
+  kind: step
+  text: 把完成标准定在验证上：自动化测试和视觉检查都通过，任务才算完成；让 agent 在工程师看到之前先检查自己的工作。
+- id: step-stress-scenarios
+  claim_id: meta-forum-ai-native-stress-testing
+  kind: step
+  text: 设置可重复的压力场景来模拟真实用户行为（快速滚动、随机浏览群组、快速跳转、反复加载媒体），在各构建版本上例行运行，让 agent 分流异常、缩小触发序列并调查根因。
+- id: step-outer-loop
+  claim_id: kol-addy-outer-independent-check
+  kind: step
+  text: 把工具链包进可重复循环：investigate → implement → verify → repeat；由独立检查而不是模型自报决定工作何时完成。
+- id: prompt-target-examples
+  claim_id: anthropic-quantifiable-target
+  kind: prompt
+  text: 把量化目标交给 agent 自检："All tests in test_status.py pass"、"the screenshot matches the attached mock"、"the endpoint returns 200 with the new field"。
+- id: prompt-clear-signals
+  claim_id: cursor-verifiable-goals
+  kind: prompt
+  text: 给 agent 清晰信号：使用带类型的语言、配置 linter、编写测试；agent 无法修复它不知道的问题。
+- id: prompt-independent-check
+  claim_id: kol-addy-outer-independent-check
+  kind: prompt
+  text: 规定完成条件时写明：由独立检查而不是模型自己的说法（the model’s own say-so）决定工作何时完成。
+- id: template-iteration-loop
+  claim_id: cursor-iterate-tests
+  kind: template
+  text: 迭代模板：目标 = 清晰目标（如测试）；每轮 = 做出改动 → 评估结果 → 逐步改进，直到成功。
+- id: template-stress-scenario
+  claim_id: meta-forum-ai-native-stress-testing
+  kind: template
+  text: 压力场景模板：行为 = 模拟真实用户的可重复操作（快速滚动 / 随机浏览群组 / 快速跳转 / 反复加载媒体）；运行 = 在各构建版本上例行执行；信号 = 崩溃 / 内存增长 / 缺页 / UI 回归；处理 = 分流异常 → 缩小触发序列 → 调查根因。
+- id: check-self-check-before-review
+  claim_id: anthropic-feedback-loop
+  kind: check
+  text: 交审前确认：会话已经在工程师看到结果之前检查自己的工作并修正自己的错误。
+- id: check-tests-pass-loop
+  claim_id: cursor-hook-until-tests-pass
+  kind: check
+  text: 长循环的退出检查：所有测试通过（hook 保持 agent 工作到所有测试通过）。
+- id: check-completion-bar
+  claim_id: meta-forum-ai-native-verification-bar
+  kind: check
+  text: 完成检查：编译通过不是终点；只有自动化测试和视觉检查都通过，任务才算完成。
+- id: check-independent-verdict
+  claim_id: kol-addy-outer-independent-check
+  kind: check
+  text: 完成检查：工作何时完成由独立检查决定，而不是模型的自我说法。
+- id: failure-compile-finish
+  claim_id: meta-forum-ai-native-verification-bar
+  kind: failure_signal
+  text: 把编译通过当成终点（Compiling isn’t the finish line）。
+- id: failure-model-say-so
+  claim_id: kol-addy-outer-independent-check
+  kind: failure_signal
+  text: 由模型自己的说法（the model’s own say-so）宣布完成，而不是独立检查。
+- id: failure-unknown-problem
+  claim_id: cursor-verifiable-goals
+  kind: failure_signal
+  text: 缺少类型检查、linter 或测试，导致 agent 看不到错误——它无法修复它不知道的问题（Agents can't fix what they don't know about）。
+- id: failure-no-verify-way
+  claim_id: anthropic-feedback-loop
+  kind: failure_signal
+  text: 没有给 agent 任何验证自己工作的方式（测试、构建或截图对比），它就无法在交审前检查并修正自己的错误。
+- id: applies-when-verify-way
+  claim_id: anthropic-feedback-loop
+  kind: applies_when
+  text: 任务有测试、构建或截图对比可作为验证方式时适用。
+- id: applies-when-test-target
+  claim_id: cursor-iterate-tests
+  kind: applies_when
+  text: 有清晰目标（通常是测试）可供 agent 反复对照、逐步改进时适用。
+- id: applies-when-browser-ui
+  claim_id: cursor-browser-verify
+  kind: applies_when
+  text: 任务涉及界面或视觉改动，可由 agent 控制浏览器截图并验证视觉变化时适用。
+- id: applies-when-repeatable-stress
+  claim_id: meta-forum-ai-native-stress-testing
+  kind: applies_when
+  text: 能为真实用户行为设置可重复的压力场景，并在各构建版本上例行运行时适用。
+- id: applies-when-outer-loop
+  claim_id: kol-addy-outer-independent-check
+  kind: applies_when
+  text: 能把工具链包进 investigate → implement → verify → repeat 的可重复循环，并有独立检查判定完成时适用。
+- id: limit-quantifiable-target
+  claim_id: anthropic-quantifiable-target
+  kind: limit
+  text: 依赖可量化目标：目标必须能让 agent 自行检查（如测试通过、截图匹配附上的 mock、端点返回 200 并包含新字段）。
+- id: limit-long-running-loop
+  claim_id: cursor-hook-until-tests-pass
+  kind: limit
+  text: 面向长时间运行（run for extended periods）的 agent 循环，需持续迭代直到达成目标（所有测试通过）。
+- id: limit-browser-control
+  claim_id: cursor-browser-verify
+  kind: limit
+  text: 前提是 agent 能控制浏览器，才能自己截图、测试应用并验证视觉改动。
+- id: limit-clear-signals
+  claim_id: cursor-verifiable-goals
+  kind: limit
+  text: 依赖带类型的语言、linter 与测试提供的清晰信号；否则无法判断改动是否正确。
+- id: limit-stress-scenarios
+  claim_id: meta-forum-ai-native-stress-testing
+  kind: limit
+  text: 需事先设置模拟真实用户行为的可重复压力场景，并在各构建版本上例行运行。
+shared_points:
+- text: 完成不靠“写完/能编译”，而靠可观察的通过结果：测试、构建、截图对比或自动化测试与视觉检查都通过。
+  claim_ids:
+  - anthropic-feedback-loop
+  - anthropic-quantifiable-target
+  - cursor-iterate-tests
+  - meta-forum-ai-native-verification-bar
+  - kol-addy-outer-independent-check
+- text: agent 在交给人审之前先检查并修正自己的错误。
+  claim_ids:
+  - anthropic-feedback-loop
+  - cursor-iterate-tests
+  - cursor-hook-until-tests-pass
+  - meta-forum-ai-native-verification-bar
+  - kol-addy-outer-independent-check
+- text: 测试是默认的第一验证信号，作为 agent 反复对照的清晰目标。
+  claim_ids:
+  - anthropic-feedback-loop
+  - anthropic-quantifiable-target
+  - cursor-iterate-tests
+  - cursor-verifiable-goals
+  - meta-forum-ai-native-verification-bar
+- text: 目标必须可量化或可由独立检查判定，agent 或检查器才能判断是否达成。
+  claim_ids:
+  - anthropic-quantifiable-target
+  - cursor-iterate-tests
+  - cursor-verifiable-goals
+  - kol-addy-outer-independent-check
+- text: 界面或视觉改动需要测试之外的第二类可观察检查（截图对比、浏览器验证、视觉检查）。
+  claim_ids:
+  - anthropic-feedback-loop
+  - cursor-browser-verify
+  - meta-forum-ai-native-verification-bar
+- text: 把检查包进可重复循环并反复运行，直到通过或定位到根因。
+  claim_ids:
+  - cursor-iterate-tests
+  - cursor-hook-until-tests-pass
+  - meta-forum-ai-native-stress-testing
+  - kol-addy-outer-independent-check
+comparisons:
+- dimension: completion_judge
+  text: Anthropic 让会话按量化目标自检并在工程师看到前修正错误；Cursor 让 agent 以测试为清晰目标迭代直到成功，hook 可把循环保持到所有测试通过；Meta 以自动化测试和视觉检查都通过为完成标准，agent 在工程师看到前先自检；Addy 要求由独立检查而不是模型自述决定完成。
+  claim_ids:
+  - anthropic-feedback-loop
+  - anthropic-quantifiable-target
+  - cursor-iterate-tests
+  - cursor-hook-until-tests-pass
+  - meta-forum-ai-native-verification-bar
+  - kol-addy-outer-independent-check
+- dimension: loop_mechanism
+  text: Anthropic 靠“给验证方式 + 把目标量化”；Cursor 靠测试目标迭代与 skill+hook 长循环；Meta 靠可重复压力场景跨构建例行运行并由 agent 分流异常、追根因；Addy 靠 investigate → implement → verify → repeat 的可重复循环。
+  claim_ids:
+  - anthropic-feedback-loop
+  - anthropic-quantifiable-target
+  - cursor-iterate-tests
+  - cursor-hook-until-tests-pass
+  - meta-forum-ai-native-stress-testing
+  - kol-addy-outer-independent-check
+- dimension: verification_surface
+  text: Anthropic 用 tests、build、screenshot diff 与端点返回；Cursor 用 tests、浏览器截图与视觉验证、类型与 linter 信号；Meta 用自动化测试、视觉检查与压力场景信号（崩溃、内存增长、缺页、UI 回归）；Addy 只规定 independent check，原文未限定具体检查面。
+  claim_ids:
+  - anthropic-feedback-loop
+  - anthropic-quantifiable-target
+  - cursor-iterate-tests
+  - cursor-browser-verify
+  - cursor-verifiable-goals
+  - meta-forum-ai-native-verification-bar
+  - meta-forum-ai-native-stress-testing
+  - kol-addy-outer-independent-check
+- dimension: target_form
+  text: Anthropic 给出可直接复用的量化目标示例（test_status.py 全部测试通过 / 截图匹配附上的 mock / 端点返回 200 并包含新字段）；Cursor 把测试与类型/linter 信号作为清晰目标；Meta 把完成门槛写成“自动化测试 + 视觉检查通过”并配可重复压力场景；Addy 把完成条件写成“独立检查决定”的循环规则。
+  claim_ids:
+  - anthropic-quantifiable-target
+  - cursor-iterate-tests
+  - cursor-verifiable-goals
+  - meta-forum-ai-native-verification-bar
+  - meta-forum-ai-native-stress-testing
+  - kol-addy-outer-independent-check
+- dimension: failure_signals_costs
+  text: Cursor 指出 agent 无法修复它不知道的问题，缺类型/linter/测试信号就看不到错误；Meta 指出编译通过不是终点；Anthropic 要求始终提供 tests/build/screenshot diff 作为验证方式；Addy 指出不能让模型自述决定完成，必须交给独立检查。
+  claim_ids:
+  - anthropic-feedback-loop
+  - cursor-verifiable-goals
+  - meta-forum-ai-native-verification-bar
+  - kol-addy-outer-independent-check
+- dimension: failure_signals_costs
+  text: Cursor 的 skill+hook 循环面向 run for extended periods 的长时间运行，迭代直到目标达成（所有测试通过）；Meta 的压力场景需要事先设置可重复场景并在各构建版本上例行运行。
+  claim_ids:
+  - cursor-hook-until-tests-pass
+  - meta-forum-ai-native-stress-testing
+- dimension: evidence_grade
+  text: 四个来源证据等级不同：Anthropic 手册与 Meta 工程博客为 first-party；Cursor 文章为 product（能力说明，不证明团队实际做法）；Addy 为 KOL 个人博客 first-party（非 Google 官方材料）。
+  claim_ids:
+  - anthropic-feedback-loop
+  - cursor-iterate-tests
+  - meta-forum-ai-native-verification-bar
+  - kol-addy-outer-independent-check
