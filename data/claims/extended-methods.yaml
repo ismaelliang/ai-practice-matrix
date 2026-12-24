@@ -1,0 +1,397 @@
+- id: ext-poteto-sequence-units
+  source_id: poteto-pstack
+  method_id: small-verifiable-increments
+  quote: Order work as small units that each end in a state you can check, and do not advance until the
+    current one is green.
+  quote_kind: direct
+  translation: 把工作排成一个个小单元，每个单元结束时都处于可检查的状态；当前单元没变绿之前不进入下一个。
+  locator: skills/principle-sequence-verifiable-units/SKILL.md, opening paragraph
+  meaning: 以“每个小单元都有可运行检查”为执行粒度，前一个单元验证通过后才推进下一个。
+  applies_when: 多步骤改动、批量迁移、连续相似编辑，或需要连续提交与交付的 PR。
+  limits: 强调小步与逐步检查，会增加检查频率和提交次数；探索性原型阶段作者在 prototype 流程里明确反过来优先速度。
+- id: ext-addy-small-chunks
+  source_id: addy-osmani-ai-coding-workflow
+  method_id: small-verifiable-increments
+  quote: 'LLMs do best when given focused prompts: implement one function, fix one bug, add one feature
+    at a time. For example, after planning, I will prompt the codegen model: “Okay, let’s implement Step
+    1 from the plan”. We code that, test it, then move to Step 2, and so on.'
+  quote_kind: direct
+  translation: LLM 在聚焦的提示下表现最好：一次实现一个函数、修一个 bug、加一个功能。例如规划之后，我会给代码生成模型下指令：“好，先实现计划里的第 1 步。”我们写完、测试，再进入第
+    2 步，依此类推。
+  locator: Break work into small, iterative chunks / 第 2 段
+  meaning: 避免让模型一次产出大块整体代码；按计划一次做一个小任务，做完测试再继续。
+  applies_when: 多文件功能或较长实现计划，模型容易在一次性大输出里跑偏时。
+  limits: 作者给的是个人工作流经验，没有对照数据；切得太碎会增加人工协调与上下文切换成本。
+- id: ext-kent-one-test-at-a-time
+  source_id: kent-beck-augmented-coding
+  method_id: small-verifiable-increments
+  quote: Always write one test at a time, make it run, then improve structure. Always run all the tests
+    (except long-running tests) each time.
+  quote_kind: direct
+  translation: 始终一次只写一个测试，让它跑起来，然后改进结构。每次都运行全部测试（长时间运行的测试除外）。
+  locator: 'Appendix 1: System Prompt — EXAMPLE WORKFLOW'
+  meaning: 把“一次一个测试、跑通再重构、每步跑全套测试”写进 Agent 的系统提示，作为可验证的推进节奏。
+  applies_when: TDD 式开发或需要严格控制改动粒度的任务。
+  limits: 这是作者写进系统提示的指令，不是强制机制；他自己也提醒要盯着 Agent 是否跳过或删改测试。
+- id: ext-huntley-one-thing-per-loop
+  source_id: geoffrey-huntley-ralph
+  method_id: small-verifiable-increments
+  quote: To get good outcomes with Ralph, you need to ask Ralph to do one thing per loop. Only one thing.
+  quote_kind: direct
+  translation: 要用 Ralph 得到好结果，你得要求 Ralph 每轮只做一件事。只做一件。
+  locator: first some fundamentals / paragraph on Ralph's loop
+  meaning: 自动循环 Agent 每轮只允许处理一个事项，避免一次多改导致验证困难。
+  applies_when: 无人值守的循环执行、需要每轮都留下可检查结果的场景。
+  limits: 作者说项目推进后可以放宽限制，但一旦跑偏就要收紧回单事项；单事项循环的墙钟时间更长。
+- id: ext-matt-review-each-phase
+  source_id: matt-pocock-workflow
+  method_id: small-verifiable-increments
+  quote: Phase two is complete and I'm reviewing it and it looks pretty nice. A quick check on context.
+    We are in a very healthy place. Let's do phase three, please.
+  quote_kind: direct
+  translation: 第二阶段完成了，我审阅了一下，看起来不错。快速检查一下上下文。我们处在一个非常健康的状态。我们来做第三阶段吧。
+  locator: 06:47–06:54
+  meaning: 把大工作拆成多阶段计划后，逐阶段执行，每阶段结束先审阅并检查上下文，再进入下一阶段。
+  applies_when: 会超出单个上下文窗口或多个实现步骤的功能开发。
+  limits: 引文来自 YouTube 自动字幕，保留口语与断句；视频展示的是个人演示流程，没有质量对照数据。
+- id: ext-google-cloud-separate-prompts
+  source_id: google-cloud-code-samples
+  method_id: small-verifiable-increments
+  quote: Breaking down the sample into these meaningful parts and then devoting separate generation prompts
+    for each part significantly reduced LLM hallucinations and deviations from our instructions.
+  quote_kind: direct
+  translation: 把样例拆成这些有意义的部分，再为每一部分分别使用生成提示，显著减少了 LLM 的幻觉和对指令的偏离。
+  locator: 'Takeaway 1: Decompose / 最后一段'
+  meaning: 把大生成目标拆成小块并分别提示生成，比一次生成整份内容更少跑偏。
+  applies_when: 目标产物可按结构或关注点拆成多段，且每段要求较细时。
+  limits: 原文强调的是拆成部分分别生成，验证由系统级 validation 子系统按整体反馈执行，未说明每部分必须先单独验收再进入下一部分。
+- id: ext-cursor-update-deps-one-by-one
+  source_id: cursor-agent-best-practices
+  method_id: small-verifiable-increments
+  quote: '/update-deps: Check for outdated dependencies and update them one by one, running tests after
+    each'
+  quote_kind: direct
+  translation: /update-deps：检查过时的依赖，逐项更新，每次更新后运行测试。
+  locator: Git workflows — Other examples of commands we use / /update-deps 条目
+  meaning: 把批量改动拆成单项操作，每改一项就跑一次测试再继续。
+  applies_when: 依赖升级、批量小改动等可以逐项验证的任务。
+  limits: 这是产品文档给出的自定义命令示例，不是团队实践统计；只在说明命令可以怎样编排，没有给出失败或回滚数据。
+- id: ext-poteto-change-repo-so-next-agent-cant
+  source_id: poteto-pstack
+  method_id: encode-lessons-in-guardrails
+  quote: The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the
+    next agent can't make them.
+  quote_kind: direct
+  translation: 操作者总在这个仓库里纠正 Agent 犯的同类错误。改仓库，让下一个 Agent 犯不了这些错。
+  locator: skills/correct/SKILL.md, opening paragraph
+  meaning: 对反复出现的 Agent 错误，不改提示词了事，而是改仓库结构、类型、lint 或测试，让错误写不出来。
+  applies_when: 同类 Agent 错误已经出现两次以上，或人工反复纠正同一类问题时。
+  limits: 作者要求先用架构、类型和自动检查，文档/规则放最后；结构性修复可能比加一条提示成本高，需先确认错误可复用。
+- id: ext-boris-spreadsheet-lint-rule
+  source_id: boris-cherny-lex-507
+  method_id: encode-lessons-in-guardrails
+  quote: Even before Claude, whenever I reviewed my peers’ code, what I would do is I kept a spreadsheet
+    where I tallied every single comment that I ever made, and I kinda grouped it by like what kind of
+    issue. And then anytime that I commented about the same kind of issue a lot, I automated it and I
+    wrote a lint rule to essentially automatically detect that kind of comment- … and just so I didn’t
+    have to do it.
+  quote_kind: direct
+  translation: 甚至在 Claude 之前，我审同事代码时就会用电子表格记录自己提过的每一条评论，并按问题类型归类。每当某类问题我提得很多，我就把它自动化，写一条 lint 规则来自动检测那类评论，这样我就不用再提了。
+  locator: (01:53:44)
+  meaning: 把高频重复的审查意见整理归类，达到一定频率就固化成 lint 规则等自动检查。
+  applies_when: 团队或个人在代码审查中反复指出同类问题时。
+  limits: 他讲的是自己审人写代码时的习惯，再类比到 Agent 时代；Lex 文字稿为人工整理，可能有转录错误。
+- id: ext-meta-forum-encode-correction-once
+  source_id: meta-forum-ai-native
+  method_id: encode-lessons-in-guardrails
+  quote: Rules are permanent project instructions. When the agent repeats a mistake more than twice, we
+    encode the correction once, for everyone.
+  quote_kind: direct
+  translation: 规则是永久的项目指令。当 Agent 重复犯错超过两次，我们就把纠正一次性编码下来，对所有人都生效。
+  locator: The Operating Model / Rules 段
+  meaning: 以“重复出现”为触发条件，把个别纠正升级为所有会话共享的永久规则。
+  applies_when: 同一 Agent 错误在项目中重复出现，人工已多次口头纠正时。
+  limits: 这是 Meta 团队自述的工程实践，没有给出规则数量、维护成本或效果对照；“超过两次”是该团队自己的门槛。
+- id: ext-cursor-rules-when-same-mistake
+  source_id: cursor-agent-best-practices
+  method_id: encode-lessons-in-guardrails
+  quote: They iterate on their setup. Start simple. Add rules only when you notice the agent making the
+    same mistake repeatedly. Add commands only after you've figured out a workflow you want to repeat.
+    Don't over-optimize before you understand your patterns.
+  quote_kind: direct
+  translation: 他们会迭代自己的配置。从简单开始。只有当你注意到 Agent 反复犯同一个错误时再加规则。只有当你已经摸清想重复的流程后再加命令。在理解自己的模式之前不要过度优化。
+  locator: Developing your workflow — They iterate on their setup
+  meaning: 规则和命令从实际重复出现的问题与流程里长出来，而不是一开始就堆很多。
+  applies_when: 给团队或个人配置 Agent 规则、命令和技能时。
+  limits: 产品文档总结的使用者习惯，不是受控实验；只说“反复犯错再加规则”，没有规定次数或验证方式。
+- id: ext-huntley-update-agent-md
+  source_id: geoffrey-huntley-ralph
+  method_id: encode-lessons-in-guardrails
+  quote: When you learn something new about how to run the compiler or examples make sure you update @AGENT.md
+    using a subagent but keep it brief. For example if you run commands multiple times before learning
+    the correct command then that file should be updated.
+  quote_kind: direct
+  translation: 当你学到运行编译器或示例的新知识时，务必用子代理更新 @AGENT.md，但保持简短。例如，如果你在弄清正确命令前反复运行了好几次命令，就应该更新那个文件。
+  locator: ralph can take himself to university / paragraph on @AGENT.md
+  meaning: Agent 在运行中踩过的命令坑要回写进 AGENT.md，让后续循环不再重复试错。
+  applies_when: 长循环或重复会话中，Agent 反复用错命令、找不到正确运行方式时。
+  limits: 作者同时提醒“更新要简短”，且依赖 Agent 主动遵守提示；该规则在原文里是示例 prompt，不是自动强制机制。
+- id: ext-mitchell-agents-md-based-on-bad-behavior
+  source_id: mitchell-hashimoto-ai-adoption
+  method_id: encode-lessons-in-guardrails
+  quote: Better implicit prompting (AGENTS.md). For simple things, like the agent repeatedly running the
+    wrong commands or finding the wrong APIs, update the AGENTS.md (or equivalent). Here is an example
+    from Ghostty. Each line in that file is based on a bad agent behavior, and it almost completely resolved
+    them all.
+  quote_kind: direct
+  translation: 更好的隐式提示（AGENTS.md）。对简单问题，比如 Agent 反复运行错误命令或找错 API，就更新 AGENTS.md（或等价文件）。这里是 Ghostty 的一个例子。那个文件里的每一行都来自一次真实的坏
+    Agent 行为，几乎把这些行为都解决了。
+  locator: 'Step 5: Engineer the Harness / Better implicit prompting (AGENTS.md)'
+  meaning: AGENTS.md 的每一行都由真实 Agent 错误驱动，专门修简单、重复的行为问题。
+  applies_when: 简单明确的重复错误，且可以直接写成文件级约定时。
+  limits: 作者把 AGENTS.md 用于简单问题，复杂问题要写脚本工具；规则变多后仍需维护，否则会变成空泛说教。
+- id: ext-anthropic-hooks-guardrails
+  source_id: anthropic-sdlc-playbook
+  method_id: encode-lessons-in-guardrails
+  quote: A policy that must always hold needs something deterministic behind the skill, such as a hook
+    that blocks the action or a review pass that re-checks the policy at the PR. The skill makes violations
+    rare and the hook makes them close to impossible.
+  quote_kind: direct
+  translation: 一条必须始终成立的政策，不能只靠技能提示，而需要背后有确定性机制，例如阻止该动作的 hook，或在 PR 上重新检查政策的审查环节。技能让违规变少，hook 让违规几乎不可能发生。
+  locator: 'Stage 3: Build — Governance considerations, p. 26'
+  meaning: 必须无条件遵守的规则要落到确定性 hook 或 PR 复查上，不能只靠给 Agent 的建议文本。
+  applies_when: 安全、合规、权限或不可越过的工程约束。
+  limits: 原文是 Applied AI 团队手册里的建议；hook 只覆盖匹配到的动作，仍需维护规则与例外，且太重或太慢的检查应放到提交/PR 阶段。
+- id: ext-kuaishou-harness-self-evolve
+  source_id: kuaishou-ai-delivery-salon
+  method_id: encode-lessons-in-guardrails
+  quote: 二是积累组织的能力复利：通过知识与Memory，把业务语义、历史踩坑这类没有写进代码的“暗知识”沉淀下来，跨任务、跨工程师复用；再从Agent的执行轨迹中发现共性问题，推动Harness持续自进化。
+  quote_kind: direct
+  locator: 编码快了，交付没快：复杂任务怎样真正托付给AI > 李思分享段（能力复利段）
+  meaning: 把业务语义和历史踩坑沉淀进知识与 Memory，并从 Agent 执行轨迹里找共性问题，推动 Harness 持续进化。
+  applies_when: 团队希望把个人 AI 经验转成组织可复用能力，或同类问题在多个任务里重复出现时。
+  limits: 来源是快手技术沙龙的媒体报道（secondary），讲的是方向性做法，没有给出落地机制、频率或效果数据。
+- id: ext-huntley-context-window-budget
+  source_id: geoffrey-huntley-ralph
+  method_id: context-economy
+  quote: The name of the game is that you only have approximately 170k of context window to work with.
+    So it's essential to use as little of it as possible. The more you use the context window, the worse
+    the outcomes you'll get.
+  quote_kind: direct
+  translation: 关键是你大约只有 170k 的上下文窗口可用。所以尽量少用它很重要。上下文窗口用得越多，得到的结果越差。
+  locator: one item per loop / 第 2 段
+  meaning: 把上下文窗口当稀缺预算，主动少占用来换取更稳定的输出质量。
+  applies_when: 长循环、多轮工具调用或上下文接近上限的 Agent 会话。
+  limits: 170k 是作者使用 Claude 3.7 时观察到的有效窗口，不同模型与版本的数值会变；他也承认通过子代理扩展上下文本身有成本。
+- id: ext-simon-reset-conversation
+  source_id: simon-willison-using-llms-for-code
+  method_id: context-economy
+  quote: When you start a new conversation you reset that context back to zero. This is important to know,
+    as often the fix for a conversation that has stopped being useful is to wipe the slate clean and start
+    again.
+  quote_kind: direct
+  translation: 当你开始新对话时，你就把上下文重置回零。这一点很重要，因为当一段对话已经不再有用时，解决办法常常是清空重来。
+  locator: Context is king / paragraph on starting a new conversation
+  meaning: 上下文不是越多越好；对话失去价值时，清空并从干净上下文重新开始。
+  applies_when: 上下文被无关内容污染、同一问题绕圈或切换任务时。
+  limits: 重置会丢失已有推理与约束，需要先把关键结论或规格写到外部文件；作者也强调要能看清到底什么进入了上下文。
+- id: ext-addy-select-parts-what-not-focus
+  source_id: addy-osmani-ai-coding-workflow
+  method_id: context-economy
+  quote: I often selectively include just the portions of code relevant to the task at hand, and explicitly
+    tell the AI what not to focus on if something is out of scope (to save tokens).
+  quote_kind: direct
+  translation: 我经常只选择性放入与当前任务相关的代码片段，并明确告诉 AI 如果某些内容超出范围就不要关注它（以节省 token）。
+  locator: Provide extensive context and guidance / 第 4 段
+  meaning: 既给足任务所需材料，也明确划出无关内容，减少 token 与注意力浪费。
+  applies_when: 仓库大、任务只涉及部分模块，或上下文里混有容易分散注意力的内容时。
+  limits: 同一段还说“不要让 AI 基于不完整信息工作”，选择性给料的前提是判断哪些信息确实相关，否则会漏掉必要上下文。
+- id: ext-matt-clear-context-after-saving-plan
+  source_id: matt-pocock-workflow
+  method_id: context-economy
+  quote: And now that I have this asset outside of my context window, I can feel happy clearing it. And
+    this means if I run context now, we now have virtually nothing in the context window. No messages
+    whatsoever.
+  quote_kind: direct
+  translation: 现在这个资产已经在我上下文窗口之外了，我可以放心清空它。这意味着如果我现在查看上下文，里面几乎什么都没有。完全没有消息。
+  locator: 08:13–08:24
+  meaning: 把阶段计划外置到 GitHub issue 等持久载体后，清空对话上下文，让下一阶段从干净窗口开始。
+  applies_when: 长任务跨多个上下文窗口，且计划与进度可外置保存时。
+  limits: 引文来自 YouTube 自动字幕；清空后 Agent 需要重新读取外部计划，且该流程依赖 GitHub issue 等外部存储可用。
+- id: ext-cursor-start-new-conversation
+  source_id: cursor-agent-best-practices
+  method_id: context-economy
+  quote: Long conversations can cause the agent to lose focus. After many turns and summarizations, the
+    context accumulates noise and the agent can get distracted or switch to unrelated tasks. If you notice
+    the effectiveness of the agent decreasing, it's time to start a new conversation.
+  quote_kind: direct
+  translation: 长对话会让 Agent 失去焦点。经过多轮对话和摘要压缩后，上下文会积累噪声，Agent 可能分心或切换到无关任务。如果你注意到 Agent 的有效性下降，就是时候开始新对话了。
+  locator: When to start a new conversation / paragraph on long conversations
+  meaning: 把“有效性下降”当作上下文噪音信号，及时开新对话而不是无限续聊。
+  applies_when: 同一会话持续多轮、跨任务或出现重复犯错、跑题时。
+  limits: 产品文档的使用建议，没有量化阈值；新对话会丢掉前文细节，作者建议用 @Chats 按需引用旧对话。
+- id: ext-karpathy-context-precious-resource
+  source_id: karpathy-how-i-use-llms
+  method_id: context-economy
+  quote: think of the tokens in the context window as a precious resource um think of that as the working
+    memory of the model and don't overload it with irrelevant information and keep it as short as you
+    can and you can expect that to work faster and slightly better
+  quote_kind: direct
+  translation: 把上下文窗口里的 token 想成一种宝贵资源，把它当成模型的工作记忆；不要用无关信息把它塞满，尽量保持简短，这样它会跑得更快、效果也略好。
+  locator: 17:36–17:51
+  meaning: 上下文 token 是工作记忆资源，应尽量短、只放相关信息。
+  applies_when: 每次组织提示词和往会话里追加材料时。
+  limits: 这是个人日常用法分享（视频自动字幕），不是编码 Agent 工作流实测；他同时说与任务真正相关的信息该留就留。
+- id: ext-poteto-guard-context-window
+  source_id: poteto-pstack
+  method_id: context-economy
+  quote: 'Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning.
+    Route bulk to subagents; keep summaries in the main thread, not raw payloads.'
+  quote_kind: direct
+  translation: 当上下文正在被填满时适用：大输出、长文件、重复读取、扇出规划。把批量内容交给子代理；主线程只保留摘要，不放原始负载。
+  locator: skills/principle-guard-the-context-window/SKILL.md, frontmatter description
+  meaning: 上下文快满时，把大块读取和输出路由给子代理，主线程只保留摘要。
+  applies_when: 大输出、长文件、重复读取或需要并行规划导致上下文膨胀时。
+  limits: 该技能是流程建议，不是硬限制；把工作交给子代理也需要整理摘要，且子代理自身仍消耗上下文与 token。
+- id: ext-meta-tribal-no-fluff-context-budget
+  source_id: meta-tribal-knowledge
+  method_id: context-economy
+  quote: No fluff, every line earns its place. All 59 files together consume less than 0.1% of a modern
+    model’s context window.
+  quote_kind: direct
+  translation: 没有废话，每一行都要有价值。59 个文件加起来占现代模型上下文窗口不到 0.1%。
+  locator: 'What We Built: A Compass, Not An Encyclopedia / context file size paragraph'
+  meaning: 上下文文件按极小预算编写，只保留命令、关键文件和非常识模式。
+  applies_when: 为代码库编写 AGENTS.md、模块地图或上下文文件时。
+  limits: “每个文件约 1000 token、25–35 行”是 Meta 针对其特定代码库的设计；作者也说明这类文件要按需加载并定期刷新，否则会过期。
+- id: ext-google-gemini-aiignore-context
+  source_id: google-gemini-code-assist
+  method_id: context-economy
+  quote: This allows you to permanently instruct Gemini to ignore specific files or directories—such as
+    build artifacts, node_modules, or files containing sensitive keys.
+  quote_kind: direct
+  translation: 这让你可以永久指示 Gemini 忽略特定文件或目录，例如构建产物、node_modules 或包含敏感密钥的文件。
+  locator: 正文功能列表 / Configurable Codebase Awareness 条目
+  meaning: 用 .aiignore 之类的排除文件永久限制进入上下文的目录和敏感文件。
+  applies_when: 仓库有大量构建产物、依赖目录或敏感配置不想让模型读取时。
+  limits: 产品功能说明，不是团队实践或效果数据；排除规则需要维护，且只控制可见范围，不解决上下文组织问题。
+- id: ext-addy-second-model-review
+  source_id: addy-osmani-ai-coding-workflow
+  method_id: cross-model-review
+  quote: Sometimes I’ll spawn a second AI session (or a different model) and ask it to critique or review
+    code produced by the first. For example, I might have Claude write the code and then ask Gemini, “Can
+    you review this function for any errors or improvements?” This can catch subtle issues.
+  quote_kind: direct
+  translation: 有时我会开第二个 AI 会话（或换一个不同模型），让它批评或审查第一个会话产出的代码。比如我让 Claude 写代码，再问 Gemini：“你能检查一下这个函数有没有错误或可改进之处吗？”这能抓出细微问题。
+  locator: Keep a human in the loop - verify, test, and review everything / 第 3 段
+  meaning: 用第二个会话或另一个模型审查第一份产出，专门抓作者模型容易忽略的问题。
+  applies_when: 代码看似合理但风险较高，或想获得不同模型的盲区检查时。
+  limits: 作者是个人经验分享，没有量化效果；他同时强调人工逐行审查和测试，第二模型不能替代人。
+- id: ext-poteto-cross-model-review
+  source_id: poteto-pstack
+  method_id: cross-model-review
+  quote: Before handing back, spawn a subagent on another vendor's model than the one that did the work.
+    Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then
+    flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal
+    or risky.
+  quote_kind: direct
+  translation: 交回之前，启动一个与干活模型不同厂商的子代理。自我审查不能替代这一步。子代理阅读审计记录和运行记录，标出用户该注意的地方。它不是重做工作，而是扫描次优或有风险之处。
+  locator: skills/show-me-your-work/SKILL.md, section 'Cross-model review of the trail'
+  meaning: 在交付前让另一厂商模型读审计记录和会话记录做独立扫描，而且明确不接受自审。
+  applies_when: 长任务、无人值守运行，或需要向人提交可信任决策记录时。
+  limits: 需要能调度另一个厂商的模型；作者把它限定为“扫描风险与次优”，不是重做实现，也可能产生误报需人判断。
+- id: ext-boris-katelyn-grader-advisor
+  source_id: boris-cherny-lex-507
+  method_id: cross-model-review
+  quote: you could say maybe you have an agent that’s job is to grade the work of the executor agent and
+    tell it to iterate until it got the work done. Or maybe you have an agent that is powered by a bigger
+    model that’s an advisor to the executor agent, and it can reach out to the advisor and get help when
+    it needs to.
+  quote_kind: direct
+  translation: 你可以说，也许你有一个 Agent，它的工作是给执行 Agent 的工作打分，并告诉它持续迭代直到完成。或者你有一个由更大模型驱动的 Agent，作为执行 Agent 的顾问；执行
+    Agent 需要时可以找顾问求助。
+  locator: (00:55:59)
+  meaning: 给 Agent 分配不同“工作”：用评审/打分 Agent 监督执行 Agent，或用更强模型做顾问。
+  applies_when: 单 Agent 执行质量不稳，需要独立评估或更强模型指导时。
+  limits: 这是 Katelyn Lesse 在访谈中提出的思路与实验方向，不是落地指标报告；她说实验显示有收益，但未给出可核对的数据。
+- id: ext-anthropic-verifier-fresh-context
+  source_id: anthropic-sdlc-playbook
+  method_id: cross-model-review
+  quote: The verifier subagent, on the other hand, is one way to package the final check by running a
+    fresh context window once the session believes the work is done. This way the verdict is not colored
+    by the assumptions that produced the code.
+  quote_kind: direct
+  translation: 另一方面，验证子代理是一种打包最终检查的方式：当会话认为工作已经完成时，用一个全新上下文窗口运行验证。这样结论不会被产出代码时的假设所影响。
+  locator: 'Stage 4: Test — Give Claude a feedback loop, p. 31'
+  meaning: 最终验证用独立子代理和全新上下文运行，避免被写代码时的假设带偏。
+  applies_when: 主会话已完成实现、需要在交付前做一次独立判断时。
+  limits: 手册把它与贯穿任务的反馈循环区分开；独立子代理仍可能漏检，原文没有给出不同模型是硬性要求。
+- id: ext-google-cloud-generator-evaluator
+  source_id: google-cloud-code-samples
+  method_id: cross-model-review
+  quote: The generator-evaluator model works well because — similar to us, humans — LLMs are generally
+    better at evaluating content than they are at creating the content to be evaluated.
+  quote_kind: direct
+  translation: 生成器—评估器模式之所以有效，是因为——和我们人类类似——LLM 通常更擅长评估内容，而不是创造要被评估的内容。
+  locator: 'Takeaway 4: Evaluate your evaluator / 第 2 段'
+  meaning: 把生成与评估拆给不同角色/模型，利用模型更擅长评价的特点提高产出质量。
+  applies_when: 有明确评估标准、可以把生成和评审分开的流程。
+  limits: 团队也强调必须评估评估器本身，并发现 LLM 评判存在“flaky”问题；引文未说明评估器必须是不同厂商模型。
+- id: ext-bitsai-reviewfilter-secondary-validation
+  source_id: bytedance-bitsai-cr
+  method_id: cross-model-review
+  quote: The ReviewFilter takes a review comment as input and outputs a binary decision (yes/no) to determine
+    whether the comment should be retained. This component enhances pipeline precision by addressing hallucination
+    and factual errors in the output of RuleChecker.
+  quote_kind: direct
+  translation: ReviewFilter 以一条审查评论为输入，输出一个二元决定（是/否），判断这条评论是否应保留。该组件通过处理 RuleChecker 输出中的幻觉和事实错误来提高流水线精度。
+  locator: Section 3.3 The Pipeline of Review Comment Generation > ReviewFilter / 第 1 段
+  meaning: 在生成器之后再加一个独立模型做二次校验，专门过滤前者产生的幻觉和错误评论。
+  applies_when: 第一模型生成候选判断，且有足够数据训练或配置第二校验模型时。
+  limits: 论文里是 ByteDance 针对代码审查训练的专用模型，不是通用做法；第二模型本身也基于 fine-tuned LLM，原文未给出跨厂商模型的对比。
+- id: ext-openai-best-of-n
+  source_id: openai-codex-usage
+  method_id: sample-multiple-and-select
+  quote: The Best-of-N feature lets you simultaneously generate multiple responses for a single task to
+    quickly explore multiple solutions and pick the best one. For more complicated tasks, you can review
+    several iterations and combine parts of different responses to get a stronger result.
+  quote_kind: direct
+  translation: Best-of-N 功能让你针对同一个任务同时生成多个回复，快速探索多种解法并挑出最好的一个。对更复杂的任务，你可以审查几个迭代版本，并把不同回复中的部分组合起来，得到更强的结果。
+  locator: Best practices — Leverage “Best of N” to improve output
+  meaning: 同一任务并行采样多个候选，再挑选最佳或组合不同候选的强项。
+  applies_when: 解法空间大、单次输出质量不稳，或有明确标准可比较候选时。
+  limits: 官方指南只描述了功能与用法，没有给质量提升数据；候选越多，生成与审阅成本越高。
+- id: ext-cursor-multiple-models-once
+  source_id: cursor-agent-best-practices
+  method_id: sample-multiple-and-select
+  quote: A powerful pattern is running the same prompt across multiple models simultaneously. Select multiple
+    models from the dropdown, submit your prompt, and compare the results side by side. Cursor will also
+    suggest which solution it believes is best.
+  quote_kind: direct
+  translation: 一个强大的模式是用同一个提示同时跑多个模型。从下拉菜单选择多个模型，提交提示，并排比较结果。Cursor 还会提示它认为哪个方案最好。
+  locator: Run multiple models at once / 第 1 段
+  meaning: 同一提示同时发给多个模型，并排比较结果后择优。
+  applies_when: 难题、需要比较不同模型族风格，或想找单个模型漏掉的边界情况时。
+  limits: 产品功能说明；文中也提醒并行跑很多 Agent 时要配置通知和声音；比较仍需人来判断，Cursor 的推荐不是保证。
+- id: ext-poteto-arena-parallel-candidates
+  source_id: poteto-pstack
+  method_id: sample-multiple-and-select
+  quote: Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers
+    into it.
+  quote_kind: direct
+  translation: 针对同一个任务并行生成 N 个候选，选出一个基础版本，再把落选者里最强的部分嫁接进去。
+  locator: skills/arena/SKILL.md, frontmatter description
+  meaning: 同一任务并行生成多个候选，选最佳作基底并移植其他候选的强项。
+  applies_when: 一次尝试就可能锁死错误方案的非平凡设计或实现任务。
+  limits: 作者在技能里要求先定评分标准并用独立裁判；成本是 N 份产出与评审时间，简单任务不划算。
+- id: ext-addy-try-llms-in-parallel
+  source_id: addy-osmani-ai-coding-workflow
+  method_id: sample-multiple-and-select
+  quote: Sometimes it can be valuable to even try two or more LLMs in parallel to cross-check how they
+    might approach the same problem differently.
+  quote_kind: direct
+  translation: 有时，同时尝试两个或更多 LLM 来交叉检查它们会如何以不同方式处理同一个问题，会很有价值。
+  locator: Choose the right model (and use multiple when needed) / 第 2 段
+  meaning: 同一问题并行问多个模型，比较不同解法的思路差异。
+  applies_when: 模型卡住、输出平庸，或想降低单一模型盲区风险时。
+  limits: 作者把它作为选模型工作流的一部分，没有给出质量数据；多模型并行会增加费用和结果整合成本。
