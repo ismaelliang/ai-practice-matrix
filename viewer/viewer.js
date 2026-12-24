@@ -22,6 +22,46 @@ let mode = 'map'
 let renderSeq = 0
 let resizeTimer = 0
 
+const LINK_CURVE_RE = /[CQSTcqst]/
+
+function roundCoord(value) {
+  return Number(value.toFixed(2))
+}
+
+function elbowFromLink(d) {
+  const numbers = d.match(/-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi)
+  if (!numbers || numbers.length < 4) return null
+  const values = numbers.map(Number)
+  const x1 = values[0]
+  const y1 = values[1]
+  const x2 = values[values.length - 2]
+  const y2 = values[values.length - 1]
+  const [fx1, fy1, fx2, fy2] = [x1, y1, x2, y2].map(roundCoord)
+  if (Math.abs(fy2 - fy1) < 0.01) return `M${fx1},${fy1} H${fx2}`
+  const midX = roundCoord((x1 + x2) / 2)
+  return `M${fx1},${fy1} H${midX} V${fy2} H${fx2}`
+}
+
+function elbowifyLinks() {
+  let changed = 0
+  for (const path of svg.querySelectorAll('path.markmap-link')) {
+    const d = path.getAttribute('d')
+    if (!d || !LINK_CURVE_RE.test(d)) continue
+    const elbow = elbowFromLink(d)
+    if (!elbow || elbow === d) continue
+    path.setAttribute('d', elbow)
+    changed += 1
+  }
+  return changed
+}
+
+new MutationObserver(() => elbowifyLinks()).observe(svg, {
+  subtree: true,
+  childList: true,
+  attributes: true,
+  attributeFilter: ['d'],
+})
+
 function setStatus(text, isError = false) {
   statusEl.textContent = text
   statusEl.classList.toggle('is-error', isError)
@@ -71,12 +111,15 @@ async function draw() {
     await waitForMapSize(svg)
     const expand = level === 'all' ? -1 : Number(level)
     await core.render(markdown, { initialExpandLevel: expand })
+    elbowifyLinks()
     await waitForMapSize(svg)
     await waitForImages()
     if (seq !== renderSeq) return
     await core.markmap.renderData()
+    elbowifyLinks()
     if (seq !== renderSeq) return
     await core.fit()
+    elbowifyLinks()
     if (seq !== renderSeq) return
     paintControls()
     paintStatus()
@@ -113,7 +156,10 @@ function refitAfterResize() {
   if (!renderer || mode !== 'map') return
   window.clearTimeout(resizeTimer)
   resizeTimer = window.setTimeout(() => {
-    renderer.fit().catch((err) => console.error(err))
+    renderer
+      .fit()
+      .then(() => elbowifyLinks())
+      .catch((err) => console.error(err))
   }, 80)
 }
 
@@ -135,7 +181,10 @@ levelButtons.forEach((button) => {
 
 document.getElementById('fit').addEventListener('click', () => {
   if (!renderer || mode !== 'map') return
-  renderer.fit().catch((err) => console.error(err))
+  renderer
+    .fit()
+    .then(() => elbowifyLinks())
+    .catch((err) => console.error(err))
 })
 
 lightboxClose.addEventListener('click', closeLightbox)

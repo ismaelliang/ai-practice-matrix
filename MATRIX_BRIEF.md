@@ -5,17 +5,18 @@ markmap:
   maxWidth: 680
   spacingHorizontal: 64
   colorFreezeLevel: 2
-  color: ['#2563eb', '#c2410c', '#0f766e', '#be123c', '#6d28d9', '#0e7490', '#a21caf', '#4d7c0f', '#4338ca', '#a16207']
+  color: ['#0891b2', '#e11d48', '#d97706', '#059669', '#7c3aed', '#db2777', '#2563eb', '#0d9488', '#65a30d', '#ea580c']
 ---
 
 # AI 实践矩阵
 
 ## 怎么读
 
-- 每个方法一行：总览对比里每个方法占一行，下面各有一节展开。
+- 每个方法一行：总览对比里每个方法占一行，下面各有一节展开；当前共 11 个方法、29 个来源、186 条主张。
 - 四类来源：ai-vendor、kol、global-company、china-company。
 - 证据分级：first-party、company-official、product、secondary；product 只说明产品能做什么，不证明团队实际怎么做。
 - 点图看大图：点击导图中的图片可打开原始 PNG。
+- 配图范围：总览图覆盖全部 11 个方法；初始六项各有单方法图，新增五项的方法图待补。
 - 计数口径：只反映已收集样本的覆盖情况，不是全行业统计。
 
 ## 总览对比
@@ -28,10 +29,15 @@ markmap:
 | 4 | provide-project-context · 给够用且可维护的上下文 | 21 | 28 | first-party 14 · company-official 3 · product 8 · secondary 3 |
 | 5 | measure-outcomes-not-usage · 看交付结果，不追使用量 | 15 | 19 | first-party 12 · company-official 3 · secondary 4 |
 | 6 | parallelize-after-boundaries · 在任务可拆、结果可验后再并行 | 14 | 17 | first-party 12 · product 3 · secondary 2 |
+| 7 | encode-lessons-in-guardrails · 把教训固化进规则与护栏 | 8 | 8 | first-party 6 · product 1 · secondary 1 |
+| 8 | cross-model-review · 让第二个独立模型审查 | 6 | 6 | first-party 6 |
+| 9 | context-economy · 主动管理上下文预算 | 9 | 9 | first-party 7 · product 2 |
+| 10 | small-verifiable-increments · 一次只做一个可验证的小步 | 7 | 7 | first-party 6 · product 1 |
+| 11 | sample-multiple-and-select · 并行采样多个候选再择优 | 4 | 4 | first-party 2 · company-official 1 · product 1 |
 
 ## 总览图
 
-![AI 实践矩阵总览图](diagrams/matrix-overview.png)
+![AI 实践矩阵总览图（11 个方法）](diagrams/matrix-overview.png)
 
 ## 1. verify-inside-loop · 在循环里自测并修正
 
@@ -48,7 +54,7 @@ markmap:
 
 - 来源 23 · 类别 4 · 主张 31
 - 证据构成：first-party 23 · product 5 · secondary 3
-- 看点：来源数与主张数都是六项最高，一手证据 23 条。
+- 看点：来源数与主张数都是 11 项最高，一手证据 23 条。
 
 ### 代表说法
 
@@ -130,7 +136,7 @@ markmap:
 
 - 来源 22 · 类别 4 · 主张 30
 - 证据构成：first-party 18 · company-official 4 · product 5 · secondary 3
-- 看点：来源 22、主张 30；一手 18 条，company-official 4 条为六项最多。
+- 看点：来源 22、主张 30；一手 18 条，company-official 4 条为 11 项最多。
 
 ### 代表说法
 
@@ -171,7 +177,7 @@ markmap:
 
 - 来源 21 · 类别 4 · 主张 28
 - 证据构成：first-party 14 · company-official 3 · product 8 · secondary 3
-- 看点：四类来源各有 7 条主张，分布最均衡；产品材料 8 条为六项最多。
+- 看点：四类来源各有 7 条主张，分布最均衡；产品材料 8 条为 11 项最多。
 
 ### 代表说法
 
@@ -212,7 +218,7 @@ markmap:
 
 - 来源 15 · 类别 4 · 主张 19
 - 证据构成：first-party 12 · company-official 3 · secondary 4
-- 看点：没有产品材料；二手来源 4 条为六项最多。
+- 看点：没有产品材料；二手来源 4 条为 11 项最多。
 
 ### 代表说法
 
@@ -253,7 +259,7 @@ markmap:
 
 - 来源 14 · 类别 4 · 主张 17
 - 证据构成：first-party 12 · product 3 · secondary 2
-- 看点：覆盖面为六项最小；一手 12 条，其余为产品材料 3 条与二手 2 条。
+- 看点：在最初六项中覆盖面最小（全部 11 项里最小的是 sample-multiple-and-select，4 个来源、4 条主张）；一手 12 条，其余为产品材料 3 条与二手 2 条。
 
 ### 代表说法
 
@@ -274,10 +280,210 @@ markmap:
 
 ### 代价与反例
 
-- 覆盖面最低：只有 14 个来源、17 条主张，少于其余五条；结论需谨慎，部分来源是产品说明或二手报道。
+- 在最初六项中覆盖面最低：只有 14 个来源、17 条主张，少于其余五条；放到全部 11 项里，新增的 5 条方法都更小，结论需谨慎，部分来源是产品说明或二手报道。
 - 共享文件的任务必须串行；文件隔离不等于依赖或外部资源隔离。
 - 并行受人的认知带宽约束：有编排税，盯多条线程很耗神；多数问题一个 Agent 就够。
 - 只有结果可信时并行才成立；缺少验证时，未确认的代码会把负担转移到评审。
+
+## 7. encode-lessons-in-guardrails · 把教训固化进规则与护栏
+
+### 核心
+
+- 共同问题：同一类 Agent 错误反复出现，靠口头提醒改不掉。
+- 归并方法：把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。
+
+### 方法图
+
+- 方法图待补：当前只有总览图与初始六项的单方法图。
+
+### 覆盖与证据
+
+- 来源 8 · 类别 4 · 主张 8
+- 证据构成：first-party 6 · product 1 · secondary 1
+- 看点：四类来源齐全，KOL 4 条贡献最多；8 条主张里一手 6 条。
+
+### 代表说法
+
+| 来源 | 类别 | 证据 | 摘录 |
+|---|---|---|---|
+| [poteto-pstack](https://github.com/cursor/plugins/tree/main/pstack) | kol | first-party | 操作者总在这个仓库里纠正 Agent 犯的同类错误。改仓库，让下一个 Agent 犯不了这些错。 |
+| [meta-forum-ai-native](https://engineering.fb.com/2026/10/15/ml-applications/how-meta-built-forum-ai-native-engineering/) | global-company | first-party | 规则是永久的项目指令。当 Agent 重复犯错超过两次，我们就把纠正一次性编码下来，对所有人都生效。 |
+| [anthropic-sdlc-playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf) | ai-vendor | first-party | 一条必须始终成立的政策，不能只靠技能提示，而需要背后有确定性机制，例如阻止该动作的 hook，或在 PR 上重新检查政策的审查环节。 |
+| [kuaishou-ai-delivery-salon](https://www.lukeji.com.cn/news/zx/66751.html) | china-company | secondary | 从Agent的执行轨迹中发现共性问题，推动Harness持续自进化。 |
+
+### 适用条件
+
+- 同类 Agent 错误已经出现两次以上，或人工反复纠正同一类问题时。
+- 团队或个人在代码审查中反复指出同类问题时。
+- 长循环或重复会话中，Agent 反复用错命令、找不到正确运行方式时。
+- 安全、合规、权限或不可越过的工程约束，需要确定性 hook 或 PR 复查兜底时。
+
+### 代价与反例
+
+- 结构性修复可能比加一条提示成本高；作者要求先用架构、类型和自动检查，文档/规则放最后，并先确认错误可复用。
+- 规则变多后仍需维护，否则会变成空泛说教；hook 只覆盖匹配到的动作，太重或太慢的检查应放到提交或 PR 阶段。
+- Meta 的“超过两次”是团队自己的门槛；其自述实践没有给出规则数量、维护成本或效果对照。
+- 快手来源是媒体报道（secondary），只讲方向性做法，没有给出落地机制、频率或效果数据；Cursor 来源为产品文档总结，未规定次数或验证方式。
+
+## 8. cross-model-review · 让第二个独立模型审查
+
+### 核心
+
+- 共同问题：只让写代码的模型自查，容易放过自己的盲区。
+- 归并方法：让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。
+
+### 方法图
+
+- 方法图待补：当前只有总览图与初始六项的单方法图。
+
+### 覆盖与证据
+
+- 来源 6 · 类别 4 · 主张 6
+- 证据构成：first-party 6
+- 看点：6 条主张全部是一手材料，四类来源齐全（KOL 3 条，其余各 1 条）。
+
+### 代表说法
+
+| 来源 | 类别 | 证据 | 摘录 |
+|---|---|---|---|
+| [poteto-pstack](https://github.com/cursor/plugins/tree/main/pstack) | kol | first-party | 交回之前，启动一个与干活模型不同厂商的子代理。自我审查不能替代这一步。 |
+| [anthropic-sdlc-playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf) | ai-vendor | first-party | 当会话认为工作已经完成时，用一个全新上下文窗口运行验证。 |
+| [google-cloud-code-samples](https://cloud.google.com/blog/topics/developers-practitioners/7-technical-takeaways-from-using-gemini-to-generate-code-samples-at-scale) | global-company | first-party | 生成器—评估器模式之所以有效，是因为——和我们人类类似——LLM 通常更擅长评估内容，而不是创造要被评估的内容。 |
+| [bytedance-bitsai-cr](https://arxiv.org/html/2501.15134v1) | china-company | first-party | 该组件通过处理 RuleChecker 输出中的幻觉和事实错误来提高流水线精度。 |
+
+### 适用条件
+
+- 代码看似合理但风险较高，或想获得不同模型的盲区检查时。
+- 长任务、无人值守运行，或需要向人提交可信任决策记录时。
+- 主会话已完成实现、需要在交付前做一次独立判断时。
+- 单 Agent 执行质量不稳，需要独立评估或更强模型指导时；或有明确评估标准、可把生成和评审分开的流程。
+
+### 代价与反例
+
+- 第二模型不能替代人：作者同时强调人工逐行审查和测试；Poteto 把它限定为“扫描风险与次优”，不是重做实现，也可能产生误报。
+- 需要能调度另一个厂商的模型；手册没有把不同模型设为硬性要求，独立子代理仍可能漏检。
+- Boris/Katelyn 的评审 Agent 与顾问思路是访谈中的实验方向，说实验有收益但未给出可核对的数据。
+- Google Cloud 发现 LLM 评判存在“flaky”问题，必须评估评估器本身；ByteDance 的 ReviewFilter 是代码审查专用模型，不是通用做法。
+
+## 9. context-economy · 主动管理上下文预算
+
+### 核心
+
+- 共同问题：上下文越长越杂，Agent 反而更容易跑偏。
+- 归并方法：主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。
+
+### 方法图
+
+- 方法图待补：当前只有总览图与初始六项的单方法图。
+
+### 覆盖与证据
+
+- 来源 9 · 类别 3 · 主张 9
+- 证据构成：first-party 7 · product 2
+- 看点：KOL 6 条贡献最多，global-company 2 条、ai-vendor 1 条；没有 company-official 与 secondary。
+
+### 代表说法
+
+| 来源 | 类别 | 证据 | 摘录 |
+|---|---|---|---|
+| [poteto-pstack](https://github.com/cursor/plugins/tree/main/pstack) | kol | first-party | 当上下文正在被填满时适用：大输出、长文件、重复读取、扇出规划。把批量内容交给子代理；主线程只保留摘要，不放原始负载。 |
+| [karpathy-how-i-use-llms](https://www.youtube.com/watch?v=EWvNQjAaOHw) | kol | first-party | 把上下文窗口里的 token 想成一种宝贵资源，把它当成模型的工作记忆；不要用无关信息把它塞满，尽量保持简短，这样它会跑得更快、效果也略好。 |
+| [cursor-agent-best-practices](https://cursor.com/blog/agent-best-practices) | ai-vendor | product | 长对话会让 Agent 失去焦点。经过多轮对话和摘要压缩后，上下文会积累噪声，Agent 可能分心或切换到无关任务。 |
+| [meta-tribal-knowledge](https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/) | global-company | first-party | 没有废话，每一行都要有价值。59 个文件加起来占现代模型上下文窗口不到 0.1%。 |
+
+### 适用条件
+
+- 长循环、多轮工具调用或上下文接近上限的 Agent 会话。
+- 上下文被无关内容污染、同一问题绕圈或需要切换任务时。
+- 仓库大、任务只涉及部分模块，或上下文里混有容易分散注意力的内容时。
+- 为代码库编写 AGENTS.md、模块地图或上下文文件，或需要排除构建产物、依赖目录和敏感配置时。
+
+### 代价与反例
+
+- 重置上下文会丢失已有推理与约束，需要先把关键结论或规格写到外部文件；清空后 Agent 还要重新读取外部计划。
+- 选择性给料的前提是判断哪些信息确实相关；原文同时提醒不要让 AI 基于不完整信息工作，否则会漏掉必要上下文。
+- 交给子代理也要整理摘要，且子代理自身仍消耗上下文与 token；170k 是作者使用 Claude 3.7 时观察到的有效窗口，不同模型与版本会变。
+- Google 的 .aiignore 是产品功能说明，不是团队实践或效果数据；排除规则需要维护，且只控制可见范围，不解决上下文组织问题。
+
+## 10. small-verifiable-increments · 一次只做一个可验证的小步
+
+### 核心
+
+- 共同问题：一次让 Agent 做太大一块，出错后难定位、难回退。
+- 归并方法：把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。
+
+### 方法图
+
+- 方法图待补：当前只有总览图与初始六项的单方法图。
+
+### 覆盖与证据
+
+- 来源 7 · 类别 3 · 主张 7
+- 证据构成：first-party 6 · product 1
+- 看点：KOL 5 条贡献最多，global-company 与 ai-vendor 各 1 条；没有 company-official 与 secondary。
+
+### 代表说法
+
+| 来源 | 类别 | 证据 | 摘录 |
+|---|---|---|---|
+| [poteto-pstack](https://github.com/cursor/plugins/tree/main/pstack) | kol | first-party | 把工作排成一个个小单元，每个单元结束时都处于可检查的状态；当前单元没变绿之前不进入下一个。 |
+| [addy-osmani-ai-coding-workflow](https://addyosmani.com/blog/ai-coding-workflow/) | kol | first-party | LLM 在聚焦的提示下表现最好：一次实现一个函数、修一个 bug、加一个功能。 |
+| [google-cloud-code-samples](https://cloud.google.com/blog/topics/developers-practitioners/7-technical-takeaways-from-using-gemini-to-generate-code-samples-at-scale) | global-company | first-party | 把样例拆成这些有意义的部分，再为每一部分分别使用生成提示，显著减少了 LLM 的幻觉和对指令的偏离。 |
+| [cursor-agent-best-practices](https://cursor.com/blog/agent-best-practices) | ai-vendor | product | /update-deps：检查过时的依赖，逐项更新，每次更新后运行测试。 |
+
+### 适用条件
+
+- 多步骤改动、批量迁移、连续相似编辑，或需要连续提交与交付的 PR。
+- 多文件功能或较长实现计划，模型容易在一次性大输出里跑偏时。
+- TDD 式开发，或无人值守循环中需要每轮留下可检查结果时。
+- 目标产物可按结构或关注点拆成多段，且每段要求较细时。
+
+### 代价与反例
+
+- 强调小步与逐步检查，会增加检查频率和提交次数；探索性原型阶段，作者在 prototype 流程里明确反过来优先速度。
+- 切得太碎会增加人工协调与上下文切换成本；部分来源是个人工作流经验，没有对照数据。
+- “一次只写一个测试”等写法是指令或提示，不是强制机制；需要盯着 Agent 是否跳过或删改测试。
+- 无人值守循环里每个循环只做一件事会拉长墙钟时间；Google Cloud 来源讲的是拆分分别生成，验证由系统级 validation 子系统按整体反馈执行，未说明每部分必须先单独验收。
+
+## 11. sample-multiple-and-select · 并行采样多个候选再择优
+
+### 核心
+
+- 共同问题：只生成一个方案时，质量不稳，也看不到其他解法。
+- 归并方法：同一任务并行生成多个候选（可跨模型），按明确标准比较，选出最佳或合并各自强项。
+
+### 方法图
+
+- 方法图待补：当前只有总览图与初始六项的单方法图。
+
+### 覆盖与证据
+
+- 来源 4 · 类别 2 · 主张 4
+- 证据构成：first-party 2 · company-official 1 · product 1
+- 看点：全部 11 项中覆盖面最小，只有 ai-vendor 与 kol 两类来源。
+
+### 代表说法
+
+| 来源 | 类别 | 证据 | 摘录 |
+|---|---|---|---|
+| [openai-codex-usage](https://openai.com/business/learn/how-openai-uses-codex/) | ai-vendor | company-official | Best-of-N 功能让你针对同一个任务同时生成多个回复，快速探索多种解法并挑出最好的一个。 |
+| [cursor-agent-best-practices](https://cursor.com/blog/agent-best-practices) | ai-vendor | product | 一个强大的模式是用同一个提示同时跑多个模型。从下拉菜单选择多个模型，提交提示，并排比较结果。 |
+| [poteto-pstack](https://github.com/cursor/plugins/tree/main/pstack) | kol | first-party | 针对同一个任务并行生成 N 个候选，选出一个基础版本，再把落选者里最强的部分嫁接进去。 |
+| [addy-osmani-ai-coding-workflow](https://addyosmani.com/blog/ai-coding-workflow/) | kol | first-party | 有时，同时尝试两个或更多 LLM 来交叉检查它们会如何以不同方式处理同一个问题，会很有价值。 |
+
+### 适用条件
+
+- 解法空间大、单次输出质量不稳，或有明确标准可比较候选时。
+- 难题、需要比较不同模型族风格，或想找单个模型漏掉的边界情况时。
+- 一次尝试就可能锁死错误方案的非平凡设计或实现任务。
+- 模型卡住、输出平庸，或想降低单一模型盲区风险时。
+
+### 代价与反例
+
+- 候选越多，生成与审阅成本越高；N 份产出与评审时间，简单任务不划算。
+- OpenAI 官方指南只描述功能与用法，没有给出质量提升数据；Cursor 的产品说明提醒并行跑很多 Agent 时要配置通知和声音，比较仍需人来判断，推荐不是保证。
+- Poteto 要求先定评分标准并用独立裁判；作者也强调成本与评审时间。
+- 来源只有 ai-vendor 与 kol 两类、4 个来源 4 条主张，是全部方法中覆盖面最小的，结论需谨慎。
 
 ## 来源与证据构成
 
@@ -285,26 +491,25 @@ markmap:
 
 | 类别 | 来源数 | 主张数 | 代表组织 |
 |---|---|---|---|
-| ai-vendor | 3 | 33 | OpenAI · Anthropic · Cursor |
-| kol | 13 | 54 | Independent（5）· Google（2）· Cursor · AI Hero · Snowflake · DeepLearning.AI · Anthropic · Zed |
-| global-company | 6 | 33 | Meta（2）· Google · Google Cloud · Amazon · Amazon Web Services |
-| china-company | 7 | 32 | 阿里云（2）· 腾讯（2）· 快手 · 爱奇艺 · 字节跳动 |
+| ai-vendor | 3 | 40 | OpenAI · Anthropic · Cursor |
+| kol | 13 | 74 | Independent（5）· Google（2）· Cursor · AI Hero · Snowflake · DeepLearning.AI · Anthropic · Zed |
+| global-company | 6 | 38 | Meta（2）· Google · Google Cloud · Amazon · Amazon Web Services |
+| china-company | 7 | 34 | 阿里云（2）· 腾讯（2）· 快手 · 爱奇艺 · 字节跳动 |
 
 ### 证据分级
 
 | 分级 | 来源数 | 主张数 | 含义 |
 |---|---|---|---|
-| first-party | 19 | 94 | 本人或团队的一手材料：本人文章、演讲、视频、仓库，公司工程团队博客 |
-| company-official | 3 | 13 | 公司官方公告、官方博客、领导层公开备忘录、官方案例 |
-| product | 4 | 27 | 产品文档、能力说明或宣传材料；只说明产品能做什么，不证明团队实际怎么做 |
-| secondary | 3 | 18 | 媒体或第三方转述；找不到一手来源时才使用 |
+| first-party | 19 | 121 | 本人或团队的一手材料：本人文章、演讲、视频、仓库，公司工程团队博客 |
+| company-official | 3 | 14 | 公司官方公告、官方博客、领导层公开备忘录、官方案例 |
+| product | 4 | 32 | 产品文档、能力说明或宣传材料；只说明产品能做什么，不证明团队实际怎么做 |
+| secondary | 3 | 19 | 媒体或第三方转述；找不到一手来源时才使用 |
 
-## 候选新方法未入矩阵
+## 新增 5 条方法与待补图
 
-- encode-lessons-in-guardrails：把重复出现的错误固化为规则、检查或工具，避免同类错误再犯。
-- small-verifiable-increments：一次只做一个可验证的小步，验证通过再继续。
-- context-economy：主动筛选并限制进入上下文的材料。
-- cross-model-review：用第二个模型审查第一个模型的输出。
+- 新增的 5 条方法（small-verifiable-increments、encode-lessons-in-guardrails、context-economy、cross-model-review、sample-multiple-and-select）已进入矩阵；总览图覆盖全部 11 条方法。
+- 单方法图目前只覆盖初始六项，新增五项的方法图待补，各节「方法图」只写待补说明。
+- 新增主张来自 data/claims/extended-methods.yaml；计数、代表说法与来源链接由 tests/test_brief.py 对照 data/ 与 derive 核对。
 
 ## 深入阅读
 

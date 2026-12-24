@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Live verification for MATRIX_BRIEF.md + viewer: starts `matrix preview`, drives headless
-// Chromium through Playwright, checks the map, images, depth controls, source toggle, lightbox,
-// captures docs/verification/matrix-brief.png, and measures navigation + build timings.
+// Chromium through Playwright, checks the map, elbow links, vivid branch colors, images, depth
+// controls, source toggle, lightbox, captures docs/verification/matrix-brief.png, and measures
+// navigation + build timings.
 //
 // Run with Node 18+ and Playwright available (default /tmp/task-window-pw/node_modules/playwright).
-// Set MARKBRIEF_CORE_DIST to the MarkBriefCore/dist checkout, and BRIEF_BUILD_BASELINE_MS to the
-// trunk build median to enforce the 2x / 1 s build threshold.
+// Set MARKBRIEF_CORE_DIST to the MarkBriefCore/dist checkout, BRIEF_PREVIEW_PORT to change the
+// temporary preview port (default 8783), and BRIEF_BUILD_BASELINE_MS to the trunk build median to
+// enforce the 2x / 1 s build threshold.
 import { spawn, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -16,7 +18,7 @@ const OUT_DIR = path.join(ROOT, 'docs', 'verification')
 const SHOT_PATH = path.join(OUT_DIR, 'matrix-brief.png')
 const RESULT_PATH = path.join(OUT_DIR, 'matrix-brief-result.json')
 const BRIEF_PATH = path.join(ROOT, 'MATRIX_BRIEF.md')
-const PORT = Number(process.env.BRIEF_PREVIEW_PORT || 8781)
+const PORT = Number(process.env.BRIEF_PREVIEW_PORT || 8783)
 const BASE = `http://127.0.0.1:${PORT}`
 const PLAYWRIGHT_MODULE =
   process.env.PLAYWRIGHT_MODULE || '/tmp/task-window-pw/node_modules/playwright/index.mjs'
@@ -28,11 +30,20 @@ const METHOD_IDS = [
   'provide-project-context',
   'measure-outcomes-not-usage',
   'parallelize-after-boundaries',
+  'encode-lessons-in-guardrails',
+  'cross-model-review',
+  'context-economy',
+  'small-verifiable-increments',
+  'sample-multiple-and-select',
 ]
+const DIAGRAM_METHOD_IDS = METHOD_IDS.slice(0, 6)
 const DIAGRAMS = [
   'diagrams/matrix-overview.png',
-  ...METHOD_IDS.map((id) => `diagrams/${id}.png`),
+  ...DIAGRAM_METHOD_IDS.map((id) => `diagrams/${id}.png`),
 ]
+const H2_COUNT = (fs.readFileSync(BRIEF_PATH, 'utf8').match(/^## /gm) || []).length
+const EXPECTED_LEVEL2_NODES = 1 + H2_COUNT
+const ELBOW_PATTERN = /^M[-0-9.,\s]+H[-0-9.,\s]+(?:V[-0-9.,\s]+H[-0-9.,\s]+)?$/
 
 fs.mkdirSync(OUT_DIR, { recursive: true })
 
@@ -94,30 +105,33 @@ async function measureNavigation(browser, runs = 5) {
   for (let i = 0; i < runs; i += 1) {
     const context = await browser.newContext({ viewport: { width: 1600, height: 1000 } })
     const page = await context.newPage()
-    await page.addInitScript((ids) => {
-      window.__briefReadyMs = null
-      const check = () => {
-        if (window.__briefReadyMs != null) return
-        const svg = document.querySelector('svg.markmap')
-        if (!svg) return
-        const text = svg.textContent || ''
-        if (!text.includes('AI 实践矩阵')) return
-        if (!ids.every((id) => text.includes(id))) return
-        if (svg.querySelectorAll('g.markmap-node').length < 7) return
-        window.__briefReadyMs = performance.now()
-      }
-      const start = () => {
-        const observer = new MutationObserver(check)
-        observer.observe(document.documentElement, {
-          childList: true,
-          subtree: true,
-          characterData: true,
-        })
-        check()
-      }
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start)
-      else start()
-    }, METHOD_IDS)
+    await page.addInitScript(
+      ({ ids, minNodes }) => {
+        window.__briefReadyMs = null
+        const check = () => {
+          if (window.__briefReadyMs != null) return
+          const svg = document.querySelector('svg.markmap')
+          if (!svg) return
+          const text = svg.textContent || ''
+          if (!text.includes('AI 实践矩阵')) return
+          if (!ids.every((id) => text.includes(id))) return
+          if (svg.querySelectorAll('g.markmap-node').length < minNodes) return
+          window.__briefReadyMs = performance.now()
+        }
+        const start = () => {
+          const observer = new MutationObserver(check)
+          observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+          })
+          check()
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start)
+        else start()
+      },
+      { ids: METHOD_IDS, minNodes: EXPECTED_LEVEL2_NODES },
+    )
     await page.goto(`${BASE}/viewer/`, { waitUntil: 'domcontentloaded' })
     await page.waitForFunction(() => window.__briefReadyMs != null, null, { timeout: 10000 })
     times.push(Number((await page.evaluate(() => window.__briefReadyMs)).toFixed(1)))
@@ -159,6 +173,53 @@ async function waitForImages(page, expectedCount) {
     expectedCount,
     { timeout: 60000 },
   )
+}
+
+async function waitForSettledLinks(page, timeoutMs = 6000) {
+  const deadline = Date.now() + timeoutMs
+  let goodSamples = 0
+  let state = null
+  while (Date.now() < deadline) {
+    state = await inspectLinks(page)
+    const settled =
+      state.cubic === 0 &&
+      state.invalid === 0 &&
+      (state.paths > 0 ||
+        (await page.evaluate(
+          () => document.querySelectorAll('svg.markmap g.markmap-node').length <= 1,
+        )))
+    if (!settled) {
+      goodSamples = 0
+    } else {
+      goodSamples += 1
+      if (goodSamples >= 3) {
+        await page.waitForTimeout(80)
+        const confirm = await inspectLinks(page)
+        if (confirm.cubic === 0 && confirm.invalid === 0) return confirm
+        goodSamples = 0
+      }
+    }
+    await page.waitForTimeout(120)
+  }
+  return state
+}
+
+function inspectLinks(page) {
+  return page.evaluate((pattern) => {
+    const paths = [...document.querySelectorAll('svg.markmap path.markmap-link')]
+    const elbow = new RegExp(pattern)
+    const colors = new Set()
+    let cubic = 0
+    let invalid = 0
+    for (const path of paths) {
+      const d = path.getAttribute('d') || ''
+      if (/[CQSTcqst]/.test(d)) cubic += 1
+      if (!elbow.test(d)) invalid += 1
+      const stroke = getComputedStyle(path).stroke
+      if (stroke && stroke !== 'none') colors.add(stroke)
+    }
+    return { paths: paths.length, cubic, invalid, colors: [...colors].sort() }
+  }, ELBOW_PATTERN.source)
 }
 
 function clickNodeCircle(page, needle) {
@@ -212,6 +273,7 @@ try {
     METHOD_IDS,
     { timeout: 30000 },
   )
+  await waitForSettledLinks(page)
   const initial = await page.evaluate((ids) => {
     const svg = document.querySelector('svg.markmap')
     const texts = [...svg.querySelectorAll('foreignObject')].map((node) =>
@@ -227,31 +289,41 @@ try {
       hasBase: document.querySelector('base')?.getAttribute('href') === '/',
     }
   }, METHOD_IDS)
+  const initialLinks = await inspectLinks(page)
 
   const levelCounts = {}
+  const levelLinks = {}
   const levelRenders = {}
   await page.locator('#levels [data-level="1"]').click()
   await waitForLevel(page, '1', 1)
+  await waitForSettledLinks(page)
   levelCounts['1'] = await page.evaluate(
     () => document.querySelectorAll('svg.markmap g.markmap-node').length,
   )
+  levelLinks['1'] = await inspectLinks(page)
   await page.locator('#levels [data-level="2"]').click()
-  await waitForLevel(page, '2', 7)
+  await waitForLevel(page, '2', EXPECTED_LEVEL2_NODES)
+  await waitForSettledLinks(page)
   levelCounts['2'] = await page.evaluate(
     () => document.querySelectorAll('svg.markmap g.markmap-node').length,
   )
+  levelLinks['2'] = await inspectLinks(page)
   await page.locator('#levels [data-level="3"]').click()
-  await waitForLevel(page, '3', 20)
+  await waitForLevel(page, '3', EXPECTED_LEVEL2_NODES + 1)
+  await waitForSettledLinks(page)
   levelCounts['3'] = await page.evaluate(
     () => document.querySelectorAll('svg.markmap g.markmap-node').length,
   )
+  levelLinks['3'] = await inspectLinks(page)
   await page.locator('#levels [data-level="all"]').click()
-  await waitForLevel(page, '全部', 100)
+  await waitForLevel(page, '全部', levelCounts['3'] + 1)
   await waitForImages(page, 7)
+  await waitForSettledLinks(page)
   await page.waitForTimeout(500)
   levelCounts.all = await page.evaluate(
     () => document.querySelectorAll('svg.markmap g.markmap-node').length,
   )
+  levelLinks.all = await inspectLinks(page)
   const allState = await page.evaluate(() => {
     const images = [...document.querySelectorAll('svg.markmap img')]
     return {
@@ -302,25 +374,33 @@ try {
     Math.min(levelCounts.all, 100),
   )
   await waitForImages(page, 7)
+  await waitForSettledLinks(page)
   const backToMapState = await page.evaluate(() => ({
     mapVisible: !document.getElementById('map').hasAttribute('hidden'),
     sourceHidden: document.getElementById('source').hidden,
     nodes: document.querySelectorAll('svg.markmap g.markmap-node').length,
   }))
+  const backToMapLinks = await inspectLinks(page)
 
   await page.locator('#levels [data-level="2"]').click()
-  await waitForLevel(page, '2', 7)
+  await waitForLevel(page, '2', EXPECTED_LEVEL2_NODES)
+  await waitForSettledLinks(page)
   const expandedBranch = await clickNodeCircle(page, 'verify-inside-loop')
   await page.waitForFunction(
-    () => document.querySelectorAll('svg.markmap g.markmap-node').length > 13,
-    null,
+    (baseNodes) => document.querySelectorAll('svg.markmap g.markmap-node').length > baseNodes,
+    levelCounts['2'],
     { timeout: 10000 },
   )
+  await waitForSettledLinks(page)
   const expandedDiagramNode = await clickNodeCircle(page, '方法图')
   await waitForImages(page, 1)
+  await waitForSettledLinks(page)
   await page.waitForTimeout(400)
+  const diagramLinks = await inspectLinks(page)
   await page.locator('#fit').click()
   await page.waitForTimeout(900)
+  await waitForSettledLinks(page)
+  const fitLinks = await inspectLinks(page)
   const diagramNodeState = await page.evaluate(() => {
     const img = document.querySelector('svg.markmap img')
     const rect = img.getBoundingClientRect()
@@ -366,21 +446,37 @@ try {
   await page.screenshot({ path: SHOT_PATH })
 
   const briefBytes = fs.statSync(BRIEF_PATH).size
+  const distinctColors = new Set(levelLinks.all.colors).size
   const checks = {
     noErrors: errors.length === 0,
     baseHrefRoot: initial.hasBase,
-    rootAndSixBranches:
+    rootAndElevenBranches:
       initial.root && METHOD_IDS.every((id) => initial.methodBranches.includes(id)),
-    initialNodes: initial.nodes >= 7,
+    initialNodes: initial.nodes === EXPECTED_LEVEL2_NODES,
+    levelTwoMatchesSections: levelCounts['2'] === EXPECTED_LEVEL2_NODES,
     depthButtonsChangeNodes:
+      levelCounts['1'] === 1 &&
       levelCounts['1'] < levelCounts['2'] &&
       levelCounts['2'] < levelCounts['3'] &&
       levelCounts['3'] < levelCounts.all,
+    elbowsOnInitialRender:
+      initialLinks.paths > 0 && initialLinks.cubic === 0 && initialLinks.invalid === 0,
+    elbowsAfterDepthSwitches:
+      Object.values(levelLinks).every((state) => state.cubic === 0 && state.invalid === 0) &&
+      levelLinks.all.paths > 0,
+    elbowsAfterFit: fitLinks.cubic === 0 && fitLinks.invalid === 0 && diagramLinks.cubic === 0,
+    elbowsAfterRerender:
+      backToMapLinks.cubic === 0 &&
+      backToMapLinks.invalid === 0 &&
+      backToMapLinks.paths > 0 &&
+      diagramLinks.invalid === 0 &&
+      diagramLinks.paths > 0,
+    vividLinkColors: distinctColors >= 5 && new Set(initialLinks.colors).size >= 5,
     allSevenImagesLoad:
       allState.images.length === 7 &&
       allState.images.every((image) => image.naturalWidth > 0) &&
       DIAGRAMS.every((diagram) => allState.images.some((image) => image.src === diagram)),
-    richTablesPresent: allState.tables >= 7,
+    richTablesPresent: allState.tables >= 14,
     sourceToggleShowsMarkdown:
       sourceState.sourceVisible &&
       sourceState.mapHidden &&
@@ -388,7 +484,9 @@ try {
       sourceState.hasTitle &&
       sourceState.hasOverview,
     mapToggleReturnsToMap:
-      backToMapState.mapVisible && backToMapState.sourceHidden && backToMapState.nodes >= 7,
+      backToMapState.mapVisible &&
+      backToMapState.sourceHidden &&
+      backToMapState.nodes === levelCounts.all,
     oneDiagramNodeExpanded:
       expandedBranch &&
       expandedDiagramNode &&
@@ -412,7 +510,16 @@ try {
     url: `${BASE}/viewer/`,
     checks,
     initial,
+    expected_level2_nodes: EXPECTED_LEVEL2_NODES,
     levelCounts,
+    links: {
+      initial: initialLinks,
+      levels: levelLinks,
+      fit: fitLinks,
+      backToMap: backToMapLinks,
+      diagram: diagramLinks,
+      distinct_colors: distinctColors,
+    },
     all: {
       status: allState.status,
       nodes: allState.nodes,

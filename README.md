@@ -145,7 +145,7 @@ python3 -m matrix build --data data --out MATRIX.md
 
 ## 交互简报与本地预览
 
-`MATRIX_BRIEF.md` 是写给 MarkBriefCore 的阅读版简报：总览对比、总览图、六个方法各一节（核心、方法图、覆盖与证据、代表说法、适用条件、代价与反例）、来源与证据构成、候选新方法和延伸阅读。导图节点里包含表格与图片，点击图片可打开大图。
+`MATRIX_BRIEF.md` 是写给 MarkBriefCore 的阅读版简报：总览对比、总览图、11 个方法各一节（核心、方法图、覆盖与证据、代表说法、适用条件、代价与反例；新增 5 项的方法图待补）、来源与证据构成、新增方法说明和延伸阅读。导图节点里包含表格与图片，点击图片可打开大图。
 
 `MATRIX.md` 是 `python3 -m matrix build` 从 `data/` 生成的完整矩阵，保留全部主张的原话、译文、来源链接与定位；`MATRIX_BRIEF.md` 是同一份数据的摘要，其中计数、代表说法和来源链接都由 `tests/test_brief.py` 对照 `data/` 与 `derive` 结果核对。数据口径变了先更新 `MATRIX.md`，再同步简报。
 
@@ -156,15 +156,15 @@ python3 -m matrix preview --port 8781 --core-dist /path/to/MarkBriefCore/dist
 # 未传 --core-dist 时读取 MARKBRIEF_CORE_DIST；再没有就找仓库根目录的 ../../MarkBriefCore/dist
 ```
 
-启动后打开 `http://127.0.0.1:8781/viewer/`。预览服务托管仓库根目录，并把 `/markbrief-core/` 指向 MarkBriefCore 的 `dist/`；`viewer/index.html` 用 `<base href="/">` 让 `diagrams/x.png` 等相对图片从仓库根解析。页面支持层级 `1`/`2`/`3`/全部、适应窗口、导图/原文切换，以及点击导图里的图片打开大图。
+启动后打开 `http://127.0.0.1:8781/viewer/`。预览服务托管仓库根目录，并把 `/markbrief-core/` 指向 MarkBriefCore 的 `dist/`；`viewer/index.html` 用 `<base href="/">` 让 `diagrams/x.png` 等相对图片从仓库根解析。导图在白底上使用亮色多色分支配色，渲染后的连线会转成直角折线；页面支持层级 `1`/`2`/`3`/全部、适应窗口、导图/原文切换，以及点击导图里的图片打开大图。
 
-实时校验脚本（需要 Node 18+ 与 Playwright，默认从 `/tmp/task-window-pw` 加载；若本机 Chromium 缺少系统库，按环境设置 `LD_LIBRARY_PATH`）：
+实时校验脚本（需要 Node 18+ 与 Playwright，默认从 `/tmp/task-window-pw` 加载；若本机 Chromium 缺少系统库，按环境设置 `LD_LIBRARY_PATH`；脚本默认在 8783 端口启动临时预览服务，可用 `BRIEF_PREVIEW_PORT` 覆盖）：
 
 ```
 MARKBRIEF_CORE_DIST=/path/to/MarkBriefCore/dist node tools/verify_brief_viewer.mjs
 ```
 
-脚本会断言导图根节点与 6 个方法分支、7 张方法图加载、层级按钮改变节点数、导图/原文切换、点击图片打开大图，并把截图与结果写到 `docs/verification/matrix-brief.png` 和 `docs/verification/matrix-brief-result.json`。
+脚本会断言导图根节点与 11 个方法分支、7 张图加载、层级按钮节点数与 11 方法简报一致、连线为直角折线（无贝塞尔曲线）且至少有 5 种分支颜色、导图/原文切换、点击图片打开大图，并把截图与结果写到 `docs/verification/matrix-brief.png` 和 `docs/verification/matrix-brief-result.json`。
 
 ## 新增来源
 

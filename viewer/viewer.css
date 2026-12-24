@@ -150,6 +150,11 @@ button {
   color: inherit;
 }
 
+.brief-map path.markmap-link {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .brief-map .markmap-node[data-depth='1'] .markmap-foreign {
   font-size: 17px;
   font-weight: 700;

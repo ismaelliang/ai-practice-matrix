@@ -18,13 +18,33 @@ from matrix.preview import (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 BRIEF_PATH = REPO_ROOT / "MATRIX_BRIEF.md"
-GROUPS = {"ai-vendor", "kol", "global-company", "china-company"}
-CANDIDATES = [
-    "encode-lessons-in-guardrails",
+EXPECTED_COLORS = [
+    "#0891b2",
+    "#e11d48",
+    "#d97706",
+    "#059669",
+    "#7c3aed",
+    "#db2777",
+    "#2563eb",
+    "#0d9488",
+    "#65a30d",
+    "#ea580c",
+]
+NEW_METHOD_IDS = [
     "small-verifiable-increments",
+    "encode-lessons-in-guardrails",
     "context-economy",
     "cross-model-review",
+    "sample-multiple-and-select",
 ]
+
+
+def diagram_spec_slugs():
+    return sorted(
+        path.stem.replace("_", "-")
+        for path in (REPO_ROOT / "diagram_specs").glob("*.py")
+        if path.name != "__init__.py"
+    )
 
 
 def read_brief():
@@ -76,33 +96,43 @@ def test_brief_is_utf8_with_front_matter():
     assert markmap["initialExpandLevel"] == 2
     assert markmap["maxWidth"] >= 480
     assert markmap["spacingHorizontal"] > 0
-    assert len(markmap["color"]) >= 6
+    assert markmap["color"] == EXPECTED_COLORS
+    assert all(re.fullmatch(r"#[0-9a-f]{6}", color) for color in markmap["color"])
     assert body.lstrip().startswith("# AI 实践矩阵")
 
 
-def test_image_links_exist_and_have_excalidraw_sources():
+def test_image_links_exist_and_have_diagram_kit_specs():
     _, _, _, body = read_brief()
     dataset = load_dataset(str(DATA_DIR))
-    expected = {"diagrams/matrix-overview.png"} | {
-        "diagrams/{}.png".format(method.id) for method in dataset.methods
-    }
+    slugs = diagram_spec_slugs()
+    assert "matrix-overview" in slugs
+    assert len(slugs) == 7
+    expected = {"diagrams/{}.png".format(slug) for slug in slugs}
 
     images = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", body)
 
-    assert len(images) == 7
+    assert len(images) == len(slugs)
     assert set(images) == expected
+    assert list((REPO_ROOT / "diagrams").glob("*.excalidraw")) == []
     for relative in images:
         image_path = REPO_ROOT / relative
         assert image_path.is_file(), relative
         assert image_path.stat().st_size > 0
         assert image_path.suffix == ".png"
-        excalidraw_path = image_path.with_suffix(".excalidraw")
-        assert excalidraw_path.is_file(), excalidraw_path
-        assert excalidraw_path.stat().st_size > 0
+        slug = image_path.stem
+        spec_path = REPO_ROOT / "diagram_specs" / (slug.replace("-", "_") + ".py")
+        assert spec_path.is_file(), spec_path
+        assert spec_path.stat().st_size > 0
+        assert '"slug": "{}"'.format(slug) in spec_path.read_text(encoding="utf-8")
+        assert not image_path.with_suffix(".excalidraw").exists()
     for method in dataset.methods:
         section = method_section(body, method.id)
         diagram = h3_section(section, "### 方法图")
-        assert "![{} 方法图](diagrams/{}.png)".format(method.id, method.id) in diagram
+        if method.id in slugs:
+            assert "![{} 方法图](diagrams/{}.png)".format(method.id, method.id) in diagram
+        else:
+            assert "待补" in diagram
+            assert "![" not in diagram
 
 
 def test_every_url_in_brief_is_a_data_source_url():
@@ -130,7 +160,7 @@ def test_overview_table_matches_derive_for_all_methods():
     overview = h2_section(body, "## 总览对比")
     rows = [line for line in overview.splitlines() if re.match(r"^\| \d+ \|", line)]
 
-    assert len(rows) == 6 == len(stats)
+    assert len(rows) == len(stats) == 11
     for rank, (row, expected) in enumerate(zip(rows, stats), 1):
         cells = split_row(row)
         assert len(cells) == 5
@@ -179,7 +209,12 @@ def test_representative_quotes_are_faithful_and_span_all_groups():
         section = method_section(body, expected.method.id)
         block = h3_section(section, "### 代表说法")
         rows = [line for line in block.splitlines() if line.startswith("| [")]
-        assert 4 <= len(rows) <= 6, expected.method.id
+        assert 2 <= len(rows) <= 6, expected.method.id
+        expected_groups = {
+            sources[claim.source_id].group.value
+            for claim in dataset.claims
+            if claim.method_id == expected.method.id
+        }
 
         groups = set()
         for row in rows:
@@ -205,10 +240,10 @@ def test_representative_quotes_are_faithful_and_span_all_groups():
                 or (claim.translation is not None and cells[3] in claim.translation)
                 for claim in claims
             ), (expected.method.id, source_id, cells[3])
-        assert groups == GROUPS, expected.method.id
+        assert groups == expected_groups, expected.method.id
 
 
-def test_required_limits_counterexamples_and_candidates_appear():
+def test_required_limits_counterexamples_and_new_methods_appear():
     _, _, _, body = read_brief()
 
     align_limits = h3_section(method_section(body, "align-goal-before-building"), "### 代价与反例")
@@ -231,9 +266,11 @@ def test_required_limits_counterexamples_and_candidates_appear():
     assert "自报" in outcome_limits
     assert "未经独立验证" in outcome_limits
 
-    candidates = h2_section(body, "## 候选新方法未入矩阵")
-    for candidate in CANDIDATES:
-        assert candidate in candidates
+    new_methods = h2_section(body, "## 新增 5 条方法与待补图")
+    for method_id in NEW_METHOD_IDS:
+        assert method_id in new_methods
+    assert "待补" in new_methods
+    assert "候选新方法未入矩阵" not in body
 
     reading = h2_section(body, "## 深入阅读")
     assert "(MATRIX.md)" in reading
@@ -299,6 +336,8 @@ def test_viewer_entry_and_script_assets():
     assert "MindmapRenderer" in script
     assert "/MATRIX_BRIEF.md" in script
     assert "diagrams/" not in script
+    assert "markmap-link" in script
+    assert "MutationObserver" in script
     assert "background: #fff" in styles
 
 
