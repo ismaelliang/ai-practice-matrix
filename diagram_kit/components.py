@@ -590,14 +590,21 @@ def pipeline_section(pipeline_spec):
                     svg.icon_arrow(), label
                 )
             )
+    note = _note_html(pipeline_spec["note"]) if pipeline_spec.get("note") else ""
+    legend = (
+        _legend_html(pipeline_spec["legend"]) if pipeline_spec.get("legend") else ""
+    )
     return (
         '<section class="block pipeline-section">'
         "{head}"
         '<div class="pipeline">{pieces}</div>'
+        "{note}{legend}"
         "</section>"
     ).format(
         head=section_head(pipeline_spec["section"]),
         pieces="".join(pieces),
+        note=note,
+        legend=legend,
     )
 
 
