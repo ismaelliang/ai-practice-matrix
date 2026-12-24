@@ -1,8 +1,12 @@
-"""Spec for the align-goal-before-building single-method sheet.
+"""Spec for the align-goal-before-building compact method sheet.
 
-Content and numbers are verified against data/methods.yaml, data/claims/*.yaml
-and matrix.derive. Graph geometry sits on the 8px rhythm used by
-diagram_kit/tokens.py and fits the 1440px content width.
+MarkBrief renders the method sheet beside the mind map, where the sibling
+nodes already carry stats, problem/method, counterexamples, quotes and limits.
+This sheet therefore keeps only the minimal header and the alignment flow
+graph so the image illustrates its own 方法图 node without repeating them.
+
+Graph geometry sits on the 8px rhythm used by diagram_kit/tokens.py and fits
+the 1440px content width.
 """
 
 SPEC = {
@@ -13,35 +17,6 @@ SPEC = {
         "top_note": "AI 实践矩阵 · 单方法图解",
         "slug": "align-goal-before-building",
         "title_zh": "先对齐目标再动手",
-        "stats": [
-            {"value": "22", "label": "来源"},
-            {"value": "27", "label": "主张"},
-            {"value": "4", "label": "类来源全覆盖"},
-            {"value": "15", "label": "一手证据"},
-        ],
-        "mix": {
-            "label": "证据构成",
-            "summary": "一手 15 · 官方 3 · 产品 6 · 二手 3",
-            "segments": [
-                {"tone": "accent", "count": 15},
-                {"tone": "muted", "count": 3},
-                {"tone": "secondary", "count": 6},
-                {"tone": "neutral", "count": 3},
-            ],
-        },
-    },
-    "problem_method": {
-        "problem": {
-            "kicker": "共同问题",
-            "text": "Agent 不清楚要做什么，容易直接写偏。",
-        },
-        "method": {
-            "kicker": "归并方法",
-            "text": (
-                "先对齐目标再动手：写清意图、规格、边界和验收条件；"
-                "大任务先拆阶段或出计划。"
-            ),
-        },
     },
     "sections": [
         {
@@ -53,7 +28,7 @@ SPEC = {
             },
             "layout": {
                 "width": 1440,
-                "height": 560,
+                "height": 568,
                 "arrow_head": 8,
                 "nodes": {
                     "intent": {"left": 16, "top": 16, "width": 352, "height": 128},
@@ -149,146 +124,6 @@ SPEC = {
                 {"kind": "diamond", "label": "判定"},
                 {"kind": "loop", "label": "不符合预期回环"},
             ],
-        },
-        {
-            "kind": "panel",
-            "section": {
-                "index": "02",
-                "kicker": "反例与边界",
-                "en": "COUNTEREXAMPLES",
-            },
-            "tone": "warn",
-            "columns": 2,
-            "items": [
-                {
-                    "claim_id": "kol-boris-no-planning-limit",
-                    "title": "Boris Cherny",
-                    "meta": "00:24:16 · 一手",
-                    "text": (
-                        "I don’t do planning with Claude. "
-                        "I just tell it broadly to do stuff."
-                    ),
-                    "note": "限制：依赖强模型 + 自动检查链。",
-                },
-                {
-                    "claim_id": "kol-poteto-pstack-align-goal",
-                    "title": "Poteto",
-                    "meta": "Cursor · pstack · 一手",
-                    "text": "就个人而言，我不信规划。最好的规格就是代码。",
-                    "lang": "zh",
-                    "note": "限制：不是否定目标对齐。",
-                },
-            ],
-        },
-        {
-            "kind": "quotes",
-            "section": {
-                "index": "03",
-                "kicker": "代表原话",
-                "en": "SELECTED QUOTES · 5",
-            },
-            "items": [
-                {
-                    "claim_id": "anthropic-intent-artifact",
-                    "text": (
-                        "The originator brainstorms with Claude and writes the "
-                        "result down as intent.md, a proto-spec in the originator's "
-                        "own terms."
-                    ),
-                    "lang": "en",
-                    "who": "Anthropic",
-                    "tier": "一手",
-                    "tier_kind": "first",
-                    "source": "The AI-Native SDLC Playbook · p. 11",
-                },
-                {
-                    "claim_id": "kol-addy-workflow-spec-first",
-                    "text": (
-                        "For a new project, I’ll describe the idea and ask the LLM "
-                        "to iteratively ask me questions until we’ve fleshed out "
-                        "requirements and edge cases. By the end, we compile this "
-                        "into a comprehensive spec.md - containing requirements, "
-                        "architecture decisions, data models, and even a testing "
-                        "strategy."
-                    ),
-                    "lang": "en",
-                    "who": "Addy Osmani",
-                    "tier": "一手",
-                    "tier_kind": "first",
-                    "source": (
-                        "My LLM coding workflow going into 2026 · Start with a "
-                        "clear plan"
-                    ),
-                },
-                {
-                    "claim_id": "kol-kent-plan-md-go",
-                    "text": (
-                        'Always follow the instructions in plan.md. When I say '
-                        '"go", find the next unmarked test in plan.md, implement '
-                        "the test, then implement only enough code to make that "
-                        "test pass."
-                    ),
-                    "lang": "en",
-                    "who": "Kent Beck",
-                    "tier": "一手",
-                    "tier_kind": "first",
-                    "source": "Augmented Coding: Beyond the Vibes · Appendix 1",
-                },
-                {
-                    "claim_id": "openai-ask-mode-plan",
-                    "text": (
-                        "For large changes, start by prompting Codex for an "
-                        "implementation plan using Ask mode, which then becomes "
-                        "the input for follow-up prompts when you switch to Code "
-                        "Mode."
-                    ),
-                    "lang": "en",
-                    "who": "OpenAI",
-                    "tier": "官方",
-                    "tier_kind": "official",
-                    "source": "How OpenAI uses Codex · Ask Mode",
-                },
-                {
-                    "claim_id": "kol-matt-pocock-plan-first",
-                    "text": (
-                        "Whenever I embark out on a big piece of work, I'm always "
-                        "thinking about creating a plan first."
-                    ),
-                    "lang": "en",
-                    "who": "Matt Pocock",
-                    "tier": "一手",
-                    "tier_kind": "first",
-                    "source": "How I use Claude Code for real engineering · 00:50",
-                    "wide": True,
-                },
-            ],
-        },
-        {
-            "kind": "limits",
-            "section": {
-                "index": "04",
-                "kicker": "适用边界",
-                "en": "Limits & Signals",
-            },
-            "conditions": {
-                "title": "适用条件",
-                "en": "WHEN IT WORKS",
-                "items": [
-                    "需求模糊或改动大，写偏代价高",
-                    "验收条件能写清楚、可检查",
-                    "计划可拆成阶段并随进展更新",
-                ],
-            },
-            "failures": {
-                "title": "失效信号",
-                "en": "FAILURE SIGNALS",
-                "items": [
-                    "小改动也写长计划",
-                    "只有计划，没有验收条件",
-                    "计划不更新，没有回环",
-                    "用计划替代理解代码",
-                ],
-            },
         },
     ],
     "footer": {

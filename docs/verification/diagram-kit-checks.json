@@ -109,12 +109,12 @@
     "align-goal-before-building": {
       "module": "diagram_specs.align_goal_before_building",
       "html": "dist/diagrams/align-goal-before-building.html",
-      "html_bytes": 47208,
+      "html_bytes": 39513,
       "png": "diagrams/align-goal-before-building.png",
-      "png_bytes": 713761,
+      "png_bytes": 276259,
       "png_dimensions": {
         "width": 3200,
-        "height": 4862
+        "height": 2202
       },
       "check": {
         "ok": true,
@@ -143,17 +143,17 @@
         "metrics": {
           "canvas": {
             "width": 1600,
-            "height": 2431,
+            "height": 1101,
             "viewport_width": 1600
           },
-          "elements": 282,
-          "svg_shapes": 38,
-          "text_boxes_checked": 103,
+          "elements": 126,
+          "svg_shapes": 29,
+          "text_boxes_checked": 36,
           "content_box": {
             "left": 80,
             "right": 1520,
             "top": 64,
-            "bottom": 2366.95
+            "bottom": 1037.39
           }
         }
       }
