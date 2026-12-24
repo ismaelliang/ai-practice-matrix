@@ -30,6 +30,7 @@
 - `YYYY` 年份日期算“有日期”，但不虚构季度：`date_precision: "year"`，`quarter: null`。时间轴把它放在仅年份列表，不画进季度曲线。
 - 方法显示名取方法文本第一个冒号前的内容，没有冒号时回退到 `problem`，再回退到 `id`；完整问题与方法文本仍在契约中。
 - 来源显示名取 `author`（压缩合著列表与括号说明）或 `org` 作为干净的 `base_label`；重名时不追加日期、年份或 `id`，而是取规范化并截断的文章短标题 `short_title`，用 `base_label · short_title` 作为唯一 `label`。短标题在同一重名组内仍冲突时逐步加长，只有文章标题完全相同才按来源 `id` 排序追加 `(1)`、`(2)` 序号。
+- 知识图谱另用顶层 `graph` 字段：`graph.sources` 按干净的作者/机构名（`base_label`）把同一作者或机构的多个来源合并为一个节点，节点携带 `label`、`groups`/`group`、`evidences`/`evidence`、`formats`/`format`、`orgs`/`org`、`titles`/`title`、`first_date`/`last_date`、`source_ids`、`source_count` 以及合并后的 `claim_ids`、`method_counts`、`scenario_counts`、`dominant_scenario`；单来源节点沿用原 `source.id`，多来源节点使用确定性 `id`。`graph.source_to_node` 给出每个原始来源到节点的映射，`graph.edges.source_method` 是合并后的节点-方法连线（`weight` 与 `claim_ids` 为成员主张之和）。原始 `sources`、`edges` 与 `claims` 不变，供时间轴与主张卡片使用。
 - 临时场景规则、标签、计数在 `matrix/scenarios.py` 与契约中；前端不保存规则、场景名或任何方法/来源常量。
 - 分类颜色由前端调色板按契约中维度或场景顺序分配，前端不硬编码 `ai-vendor` 等取值。
 
@@ -49,7 +50,7 @@
 
 ## 知识图谱的来源分组与临时场景筛选
 
-知识图谱的筛选完全在前端基于 `/api/matrix.json` 完成，不改后端或视图数据契约。顶部有「来源分组筛选」和「临时场景筛选」两行：来源分组是多选，选中值按数据中的分组顺序保存在 `window.__graphState.groups`；临时场景保持单选，保存在 `window.__graphState.filter`。两种筛选同时生效时取交集，只保留命中的来源、方法与来源-方法连线，方法、来源与临时场景详情中的主张和统计也按筛选后的主张集合计算。每一行的「全部」只清除本行筛选；筛选横幅、空状态和详情里的「清除筛选」会清除两行并恢复完整图谱；`Escape` 依次清除搜索、选择与全部筛选。图谱来源节点主标签显示干净的 `base_label`，重名来源在下方用小字显示 `short_title`；来源详情标题与提示也用 `base_label`，主张卡片使用 `base_label` 作为来源名，场景详情来源芯片与节点无障碍标签仍使用唯一 `label`。
+知识图谱的筛选完全在前端基于 `/api/matrix.json` 完成，不改后端或视图数据契约。顶部有「来源分组筛选」和「临时场景筛选」两行：来源分组是多选，选中值按数据中的分组顺序保存在 `window.__graphState.groups`；临时场景保持单选，保存在 `window.__graphState.filter`。两种筛选同时生效时取交集，只保留命中的来源、方法与来源-方法连线，方法、来源与临时场景详情中的主张和统计也按筛选后的主张集合计算。每一行的「全部」只清除本行筛选；筛选横幅、空状态和详情里的「清除筛选」会清除两行并恢复完整图谱；`Escape` 依次清除搜索、选择与全部筛选。图谱来源节点主标签显示干净的 `base_label`，同一作者/机构的多个来源合并为一个节点；节点详情标题与提示使用 `base_label`，并列出合并的来源文章；主张卡片使用 `base_label` 作为来源名并保留每篇文章的链接，场景详情来源芯片也按合并节点去重。
 
 ## 服务端
 

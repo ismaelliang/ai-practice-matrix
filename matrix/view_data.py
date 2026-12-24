@@ -404,6 +404,166 @@ def _source_ref(source: Source, parsed: Dict[str, dict]) -> dict:
     }
 
 
+def _build_graph_view(
+    sources: List[Source],
+    claims: List[Claim],
+    parsed: Dict[str, dict],
+    method_order: List[str],
+    bases: Dict[str, str],
+) -> dict:
+    """Build graph-only source nodes: one node per author/organization label.
+
+    Sources that share a clean author label (e.g. two articles by the same
+    person or company) merge into one graph node; claims, methods, scenarios and
+    edges are aggregated onto that node. The per-source records stay unchanged
+    for the timeline and for claim source links.
+    """
+    grouped: "OrderedDict[str, List[Source]]" = OrderedDict()
+    for source in sorted(sources, key=lambda item: item.id):
+        grouped.setdefault(bases[source.id], []).append(source)
+
+    used_ids = set()
+    for items in grouped.values():
+        if len(items) == 1:
+            used_ids.add(items[0].id)
+
+    source_to_node: Dict[str, str] = {}
+    node_by_source: Dict[str, dict] = {}
+    sources_by_node: Dict[str, List[Source]] = {}
+    claims_by_node: Dict[str, List[Claim]] = {}
+
+    node_specs = []
+    for key, items in grouped.items():
+        if len(items) == 1:
+            node_id = items[0].id
+        else:
+            node_id = _entity_id(key, used_ids)
+        ordered_items = sorted(
+            items,
+            key=lambda source: (
+                (0, parsed[source.id]["lower"], source.id)
+                if parsed[source.id] is not None
+                else (1, (0, 0, 0), source.id)
+            ),
+        )
+        sources_by_node[node_id] = ordered_items
+        claims_by_node[node_id] = []
+        for source in ordered_items:
+            source_to_node[source.id] = node_id
+        node_specs.append((node_id, key, ordered_items))
+
+    for claim in claims:
+        node_id = source_to_node.get(claim.source_id)
+        if node_id is not None:
+            claims_by_node[node_id].append(claim)
+
+    graph_sources = []
+    for node_id, key, ordered_items in node_specs:
+        node_claims = claims_by_node[node_id]
+        groups = sorted(
+            {source.group.value for source in ordered_items},
+            key=GROUP_ORDER.index,
+        )
+        orgs = sorted({source.org.strip() for source in ordered_items if source.org.strip()})
+        evidence_counts = Counter(source.evidence.value for source in ordered_items)
+        evidences = sorted(
+            evidence_counts,
+            key=lambda value: (-evidence_counts[value], EVIDENCE_ORDER.index(value)),
+        )
+        format_counts = Counter(source.format.value for source in ordered_items)
+        formats = sorted(
+            format_counts,
+            key=lambda value: (-format_counts[value], FORMAT_ORDER.index(value)),
+        )
+        method_counts = {method_id: 0 for method_id in method_order}
+        scenario_counts = {rule["key"]: 0 for rule in SCENARIO_RULES}
+        for claim in node_claims:
+            method_counts[claim.method_id] = method_counts.get(claim.method_id, 0) + 1
+            for tag in tag_applies_when(claim.applies_when):
+                scenario_counts[tag["id"]] += 1
+        nonzero_methods = OrderedDict(
+            (method_id, method_counts[method_id])
+            for method_id in method_order
+            if method_counts.get(method_id)
+        )
+        dominant = None
+        if any(scenario_counts.values()):
+            dominant = max(
+                scenario_counts,
+                key=lambda scenario_key: (scenario_counts[scenario_key], -RULE_ORDER[scenario_key]),
+            )
+        dated_items = [source for source in ordered_items if parsed[source.id] is not None]
+        if dated_items:
+            earliest = min(
+                dated_items,
+                key=lambda source: (parsed[source.id]["lower"], source.id),
+            )
+            latest = sorted(
+                dated_items,
+                key=lambda source: (parsed[source.id]["upper"], source.id),
+            )[-1]
+            first_date = earliest.published
+            last_date = latest.published
+        else:
+            first_date = None
+            last_date = None
+        single = ordered_items[0] if len(ordered_items) == 1 else None
+        graph_sources.append(
+            {
+                "id": node_id,
+                "label": key,
+                "base_label": key,
+                "short_title": "",
+                "label_disambiguated": False,
+                "group": groups[0],
+                "groups": groups,
+                "evidence": evidences[0],
+                "evidences": evidences,
+                "format": formats[0],
+                "formats": formats,
+                "org": orgs[0] if len(orgs) == 1 else " / ".join(orgs),
+                "orgs": orgs,
+                "author": key,
+                "title": single.title if single else None,
+                "titles": [source.title for source in ordered_items],
+                "url": single.url if single else None,
+                "published": single.published if single else None,
+                "first_date": first_date,
+                "last_date": last_date,
+                "note": single.note if single else None,
+                "source_count": len(ordered_items),
+                "source_ids": [source.id for source in ordered_items],
+                "claim_count": len(node_claims),
+                "method_counts": dict(nonzero_methods),
+                "method_ids": list(nonzero_methods.keys()),
+                "scenario_counts": scenario_counts,
+                "dominant_scenario": dominant,
+                "claim_ids": [claim.id for claim in node_claims],
+            }
+        )
+
+    graph_grouped: Dict[Tuple[str, str], List[str]] = OrderedDict()
+    for claim in claims:
+        node_id = source_to_node.get(claim.source_id)
+        if node_id is None:
+            continue
+        graph_grouped.setdefault((node_id, claim.method_id), []).append(claim.id)
+    graph_source_method_edges = [
+        {
+            "source": node_id,
+            "method": method_id,
+            "weight": len(claim_ids),
+            "claim_ids": claim_ids,
+        }
+        for (node_id, method_id), claim_ids in sorted(graph_grouped.items())
+    ]
+    return {
+        "sources": graph_sources,
+        "edges": {"source_method": graph_source_method_edges},
+        "source_to_node": source_to_node,
+    }
+
+
 def build_view_data(dataset: Dataset) -> dict:
     """Return the single JSON-serialisable dataset consumed by both views."""
     sources = list(dataset.sources)
@@ -700,6 +860,7 @@ def build_view_data(dataset: Dataset) -> dict:
         date_range = {"min": earliest.published, "max": latest.published}
 
     entities = _build_entities(sources, parsed, claims_by_source, method_order)
+    graph = _build_graph_view(sources, claims, parsed, method_order, bases)
 
     counts = {
         "methods": len(dataset.methods),
@@ -786,6 +947,7 @@ def build_view_data(dataset: Dataset) -> dict:
         "methods": methods,
         "sources": source_records,
         "entities": entities,
+        "graph": graph,
         "claims": claim_records,
         "edges": {
             "source_method": source_method_edges,

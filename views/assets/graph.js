@@ -15,6 +15,7 @@
   var GROUP_RANK = new Map();
   var FILTER_CACHE = new Map();
   var BASE_MODEL = null;
+  var NODES = null;
 
   var state = {
     dim: 'group',
@@ -311,7 +312,7 @@
 
   function computeLayout(data) {
     var methods = (data && data.methods) || [];
-    var sources = (data && data.sources) || [];
+    var sources = (data && data.graph && data.graph.sources) || (data && data.sources) || [];
     var methodCount = methods.length;
     var sourceCount = sources.length;
     var pad = 24;
@@ -533,6 +534,25 @@
     return (def && def.untagged && def.untagged.label) || '';
   }
 
+  function graphSources() {
+    if (DATA && DATA.graph && DATA.graph.sources) return DATA.graph.sources;
+    return (DATA && DATA.sources) || [];
+  }
+
+  function graphEdges() {
+    if (DATA && DATA.graph && DATA.graph.edges && DATA.graph.edges.source_method) {
+      return DATA.graph.edges.source_method;
+    }
+    return (DATA && DATA.edges && DATA.edges.source_method) || [];
+  }
+
+  function nodeOfSource(sourceId) {
+    if (DATA && DATA.graph && DATA.graph.source_to_node && DATA.graph.source_to_node[sourceId]) {
+      return DATA.graph.source_to_node[sourceId];
+    }
+    return sourceId;
+  }
+
   function getFilterModel() {
     var filterId = state.filter && IDX.scenarios.has(state.filter) ? state.filter : null;
     var groupItems = dimensionItems('group');
@@ -547,7 +567,7 @@
           scenarioActive: false,
           groups: [],
           groupSet: null,
-          edges: (DATA.edges && DATA.edges.source_method) || [],
+          edges: graphEdges(),
           claims: DATA.claims || [],
           claimSet: new Set((DATA.claims || []).map(function (c) { return c.id; })),
           methodHits: null,
@@ -574,10 +594,11 @@
     var sourceHits = new Map();
     claims.forEach(function (claim) {
       methodHits.set(claim.method_id, (methodHits.get(claim.method_id) || 0) + 1);
-      sourceHits.set(claim.source_id, (sourceHits.get(claim.source_id) || 0) + 1);
+      var nodeId = nodeOfSource(claim.source_id);
+      sourceHits.set(nodeId, (sourceHits.get(nodeId) || 0) + 1);
     });
     var edges = [];
-    (((DATA.edges && DATA.edges.source_method) || [])).forEach(function (edge) {
+    graphEdges().forEach(function (edge) {
       var ids = (edge.claim_ids || []).filter(function (id) { return claimSet.has(id); });
       if (ids.length) {
         edges.push({ source: edge.source, method: edge.method, weight: ids.length, claim_ids: ids });
@@ -630,8 +651,13 @@
       }
       if (hit) matches.add('method:' + method.id);
     });
-    (DATA.sources || []).forEach(function (source) {
-      var hit = test([source.base_label, source.short_title || '', source.title, source.org, source.author || '', source.id, source.label].join(' '));
+    graphSources().forEach(function (source) {
+      var memberText = (source.source_ids || []).map(function (sid) {
+        var member = IDX.sources.get(sid);
+        return member ? [member.title, member.org, member.author].join(' ') : '';
+      }).join(' ');
+      var hit = test([source.base_label, source.short_title || '', source.org, (source.orgs || []).join(' '),
+        source.author || '', source.id, source.label, (source.titles || []).join(' '), memberText].join(' '));
       if (!hit && scenarioHits.length) {
         hit = scenarioHits.some(function (scenario) {
           return ((source.scenario_counts && source.scenario_counts[scenario.id]) || 0) > 0;
@@ -687,7 +713,7 @@
     model.edges.forEach(function (edge) {
       var sp = layout.sourceMap.get(edge.source);
       var mp = layout.methodMap.get(edge.method);
-      var source = IDX.sources.get(edge.source);
+      var source = NODES.get(edge.source) || IDX.sources.get(edge.source);
       if (!sp || !mp || !source) return;
       var style = edgeStyle(edge.weight);
       var mx = (sp.x + mp.x) / 2;
@@ -745,7 +771,7 @@
 
     out += '<g id="nodes-sources">';
     layout.sources.forEach(function (sl) {
-      var source = IDX.sources.get(sl.id);
+      var source = NODES.get(sl.id);
       if (!source) return;
       var color = MV.sourceColor(data, source, state.dim);
       var cls = 'node node-source' + (source.claim_count === 0 ? ' zero-claim' : '');
@@ -822,6 +848,7 @@
     if (!el) return;
     var counts = (DATA.meta && DATA.meta.counts) || {};
     el.textContent = (counts.methods || 0) + ' 个方法 · ' +
+      graphSources().length + ' 个作者/机构 · ' +
       (counts.sources || 0) + ' 个来源 · ' +
       (counts.claims || 0) + ' 条主张 · ' +
       PRESENT.length + ' 个临时场景';
@@ -940,7 +967,7 @@
       '<span class="legend-item"><i class="legend-line dotted"></i>1 条</span>' +
       '<span class="legend-item"><i class="legend-line dashed"></i>2 条</span>' +
       '<span class="legend-item"><i class="legend-line solid"></i>≥3 条（越粗越多）</span>' +
-      '<span class="legend-note">节点大小 = 来源主张数</span></div>';
+      '<span class="legend-note">节点大小 = 该作者/机构的主张数</span></div>';
     var caveat = '<div class="caveat legend-caveat"><b>临时场景：</b>' + esc(meta.provisional_note || '') +
       (meta.scenario_rule_note ? ' ' + esc(meta.scenario_rule_note) : '') + '</div>';
     bar.innerHTML = '<div class="legend-group"><span class="legend-title">着色：' + esc(dimensionLabel(dim)) + '</span>' +
@@ -1027,7 +1054,7 @@
     }
     el.hidden = false;
     el.innerHTML = '<span>' + filterSummaryHtml(model) + ' · 仅显示 ' +
-      modelSourceCount(model) + ' 个来源、' + model.claims.length + ' 条主张与 ' +
+      modelSourceCount(model) + ' 个来源主体、' + model.claims.length + ' 条主张与 ' +
       model.edges.length + ' 条连线</span>' +
       '<button type="button" class="btn" data-clear-filter>清除筛选</button>';
   }
@@ -1093,6 +1120,26 @@
   function sourceInfoHtml(source) {
     var parts = sourceAffiliationParts(source).map(esc);
     parts.push(esc(source.published || '未注明日期'));
+    return parts.join(' · ');
+  }
+
+  function nodeDateLabel(node) {
+    if (node.first_date && node.last_date) {
+      return node.first_date === node.last_date ? node.first_date : node.first_date + ' – ' + node.last_date;
+    }
+    return node.published || '未注明日期';
+  }
+
+  function nodeAffiliationParts(node) {
+    var base = node.base_label || node.label || '';
+    var orgs = node.orgs || (node.org ? [node.org] : []);
+    return orgs.filter(function (org) { return org && org !== base; });
+  }
+
+  function nodeInfoHtml(node) {
+    var parts = nodeAffiliationParts(node).map(esc);
+    if ((node.source_count || 1) > 1) parts.push(esc(node.source_count + ' 篇来源'));
+    parts.push(esc(nodeDateLabel(node)));
     return parts.join(' · ');
   }
 
@@ -1178,13 +1225,13 @@
     html += '<p class="d-desc">内圈是方法枢纽，外圈是来源节点。连线表示来源在某方法下有主张，连线越粗表示主张越多；节点大小按来源的主张数缩放。</p>';
     html += statGridHtml([
       [counts.methods || 0, '方法'],
-      [counts.sources || 0, '来源'],
+      [graphSources().length, '作者/机构'],
       [counts.claims || 0, '主张'],
-      [counts.source_method_edges || 0, '来源-方法连线']
+      [graphEdges().length, '主体-方法连线']
     ], false);
     html += '<h3 class="section-title">怎么读</h3><ul class="hint-list">' +
       '<li><b>悬停节点</b>：高亮相邻的节点与连线，其余变淡。</li>' +
-      '<li><b>点击方法或来源</b>：在右侧查看统计、分布与全部主张。</li>' +
+      '<li><b>点击方法、作者或机构</b>：在右侧查看统计、分布与全部主张。</li>' +
       '<li><b>搜索</b>：按名称、作者、机构、方法文本或当前临时场景筛选节点。</li>' +
       '<li><b>来源分组筛选</b>：上方' + esc(dimensionLabel('group')) + '可多选，' + groupFilterExample() +
       '；可与' + esc(dimensionLabel('scenario')) + '筛选组合，每一行的「全部」只清除本行筛选。</li>' +
@@ -1278,21 +1325,22 @@
     }
     var bySource = new Map();
     claims.forEach(function (claim) {
-      if (!bySource.has(claim.source_id)) bySource.set(claim.source_id, []);
-      bySource.get(claim.source_id).push(claim);
+      var nodeId = nodeOfSource(claim.source_id);
+      if (!bySource.has(nodeId)) bySource.set(nodeId, []);
+      bySource.get(nodeId).push(claim);
     });
     var sourceIdsSorted = Array.from(bySource.keys()).sort(function (a, b) {
-      var sa = IDX.sources.get(a);
-      var sb = IDX.sources.get(b);
+      var sa = NODES.get(a);
+      var sb = NODES.get(b);
       var ga = sa ? rankOf(GROUP_RANK, sa.group) : 9999;
       var gb = sb ? rankOf(GROUP_RANK, sb.group) : 9999;
       return (ga - gb) || (rankOf(SOURCE_RANK, a) - rankOf(SOURCE_RANK, b)) || (a < b ? -1 : a > b ? 1 : 0);
     });
     sourceIdsSorted.forEach(function (sid) {
-      var source = IDX.sources.get(sid);
+      var source = NODES.get(sid);
       if (!source) return;
       html += '<div class="src-block"><div class="src-head" data-select-source="' + esc(sid) + '" role="button" tabindex="0">' +
-        '<b>' + esc(source.base_label || source.label) + '</b><span class="muted">' + sourceInfoHtml(source) + '</span>' +
+        '<b>' + esc(source.base_label || source.label) + '</b><span class="muted">' + nodeInfoHtml(source) + '</span>' +
         '<span class="badge"><i class="dot" style="background:' + MV.colorFor(DATA, 'evidence', source.evidence) + '"></i>' +
         esc(evidenceLabel(source.evidence)) + '</span></div>';
       bySource.get(sid).forEach(function (claim) {
@@ -1304,10 +1352,10 @@
   }
 
   function sourceDetailHtml(id) {
-    var source = IDX.sources.get(id);
+    var source = NODES.get(id);
     if (!source) return overviewHtml();
     var model = getFilterModel();
-    var allClaims = IDX.claimsBySource.get(id) || [];
+    var allClaims = (source.claim_ids || []).map(function (claimId) { return IDX.claims.get(claimId); }).filter(Boolean);
     var claims = model.active ? allClaims.filter(function (claim) { return model.claimSet.has(claim.id); }) : allClaims;
     var methodCounts, scenarioCounts, untaggedCount;
     if (model.active) {
@@ -1330,18 +1378,47 @@
       return (scenarioCounts[scenario.id] || 0) > 0;
     }).length;
 
-    var html = detailHeadHtml('来源 · SOURCE', source.base_label || source.label, false);
-    if (source.title) html += '<div class="d-desc">' + esc(source.title) + '</div>';
-    html += '<div class="badge-row">' +
-      '<span class="badge"><i class="dot" style="background:' + MV.colorFor(DATA, 'group', source.group) + '"></i>' + esc(groupLabel(source.group)) + '</span>' +
-      '<span class="badge"><i class="dot" style="background:' + MV.colorFor(DATA, 'evidence', source.evidence) + '"></i>' + esc(evidenceLabel(source.evidence)) + '</span>' +
-      '<span class="badge">' + esc(formatLabel(source.format)) + '</span>' +
-      (source.org ? '<span class="badge">' + esc(source.org) + '</span>' : '') +
-      (source.author && source.author !== source.org ? '<span class="badge">' + esc(source.author) + '</span>' : '') +
-      '<span class="date-pill' + (source.published ? '' : ' date-pill--undated') + '">' + esc(source.published || '未注明日期') + '</span>' +
-      '</div>';
-    if (source.note) html += '<div class="note-box"><b>备注：</b>' + esc(source.note) + '</div>';
-    html += '<a class="d-link" href="' + esc(source.url) + '" target="_blank" rel="noopener">' + esc(source.url) + ' ↗</a>';
+    var baseLabel = source.base_label || source.label;
+    var html = detailHeadHtml('来源 · SOURCE', baseLabel, false);
+    var titles = source.titles || (source.title ? [source.title] : []);
+    if (titles.length === 1) html += '<div class="d-desc">' + esc(titles[0]) + '</div>';
+    else if (titles.length > 1) html += '<div class="d-desc">' + source.source_count + ' 篇来源</div>';
+    html += '<div class="badge-row">';
+    (source.groups || [source.group]).forEach(function (group) {
+      html += '<span class="badge"><i class="dot" style="background:' + MV.colorFor(DATA, 'group', group) + '"></i>' + esc(groupLabel(group)) + '</span>';
+    });
+    (source.evidences || [source.evidence]).forEach(function (evidence) {
+      html += '<span class="badge"><i class="dot" style="background:' + MV.colorFor(DATA, 'evidence', evidence) + '"></i>' + esc(evidenceLabel(evidence)) + '</span>';
+    });
+    (source.formats || [source.format]).forEach(function (format) {
+      html += '<span class="badge">' + esc(formatLabel(format)) + '</span>';
+    });
+    nodeAffiliationParts(source).forEach(function (org) {
+      html += '<span class="badge">' + esc(org) + '</span>';
+    });
+    var hasDate = !!(source.first_date || source.last_date || source.published);
+    html += '<span class="date-pill' + (hasDate ? '' : ' date-pill--undated') + '">' + esc(nodeDateLabel(source)) + '</span>';
+    html += '</div>';
+
+    if ((source.source_ids || []).length > 1) {
+      html += '<h3 class="section-title">来源文章 <small>' + source.source_count + ' 篇</small></h3>';
+      (source.source_ids || []).forEach(function (sid) {
+        var member = IDX.sources.get(sid);
+        if (!member) return;
+        html += '<div class="src-block"><div class="src-head">' +
+          '<a class="src-link" href="' + esc(member.url) + '" target="_blank" rel="noopener"><b>' + esc(member.title) + ' ↗</b></a>' +
+          '<span class="muted">' + esc([member.published || '未注明日期', formatLabel(member.format), evidenceLabel(member.evidence)].join(' · ')) + '</span></div>';
+        if (member.note) html += '<div class="note-box"><b>备注：</b>' + esc(member.note) + '</div>';
+        html += '</div>';
+      });
+    } else {
+      var member = IDX.sources.get(source.id);
+      if (member) {
+        if (member.note) html += '<div class="note-box"><b>备注：</b>' + esc(member.note) + '</div>';
+        html += '<a class="d-link" href="' + esc(member.url) + '" target="_blank" rel="noopener">' + esc(member.url) + ' ↗</a>';
+      }
+    }
+
     html += statGridHtml([
       [claims.length, '主张'],
       [methodCount, '方法'],
@@ -1349,7 +1426,7 @@
     ], true);
     if (model.active) html += filterBannerHtml('共 ' + source.claim_count + ' 条主张');
 
-    html += '<h3 class="section-title">主张的方法 <small>按该来源的主张数</small></h3>';
+    html += '<h3 class="section-title">主张的方法 <small>按该作者/机构的主张数</small></h3>';
     var methodRows = (DATA.methods || []).map(function (method, index) {
       return { method: method, value: methodCounts[method.id] || 0, order: index };
     }).filter(function (row) { return row.value > 0; });
@@ -1414,10 +1491,11 @@
     methodRows.sort(function (a, b) { return b.value - a.value || a.order - b.order; });
     var sourceCounts = new Map();
     claims.forEach(function (claim) {
-      sourceCounts.set(claim.source_id, (sourceCounts.get(claim.source_id) || 0) + 1);
+      var nodeId = nodeOfSource(claim.source_id);
+      sourceCounts.set(nodeId, (sourceCounts.get(nodeId) || 0) + 1);
     });
     var sourceRows = Array.from(sourceCounts.entries()).map(function (pair) {
-      return { source: IDX.sources.get(pair[0]), value: pair[1], rank: rankOf(SOURCE_RANK, pair[0]) };
+      return { source: NODES.get(pair[0]), value: pair[1], rank: rankOf(SOURCE_RANK, pair[0]) };
     }).filter(function (row) { return !!row.source; });
     sourceRows.sort(function (a, b) { return b.value - a.value || a.rank - b.rank; });
 
@@ -1507,17 +1585,22 @@
       return html;
     }
     if (entity.type === 'source') {
-      var source = IDX.sources.get(entity.id);
+      var source = NODES.get(entity.id);
       if (!source) return '';
       var baseLabel = source.base_label || source.label;
       var out = '<b>' + esc(baseLabel) + '</b>';
-      var sub = sourceAffiliationParts(source).map(esc);
+      var sub = nodeAffiliationParts(source).map(esc);
       if (sub.length) out += '<div class="tip-sub">' + sub.join(' · ') + '</div>';
-      if (source.title) out += '<div class="tip-line">' + esc(source.title) + '</div>';
+      var titles = source.titles || (source.title ? [source.title] : []);
+      if (titles.length === 1) out += '<div class="tip-line">' + esc(titles[0]) + '</div>';
+      else if (titles.length > 1) {
+        out += '<div class="tip-line">' + esc(titles.slice(0, 2).join('；') + (titles.length > 2 ? ' 等 ' + titles.length + ' 篇' : '')) + '</div>';
+      }
       out += '<div class="tip-line">' + esc(groupLabel(source.group)) + ' · ' + esc(evidenceLabel(source.evidence)) +
-        ' · ' + esc(source.published || '未注明日期') + '</div>';
+        ' · ' + esc(nodeDateLabel(source)) + '</div>';
       out += '<div class="tip-line">' + source.claim_count + ' 条主张 · ' +
-        (source.method_ids ? source.method_ids.length : 0) + ' 个方法</div>';
+        (source.method_ids ? source.method_ids.length : 0) + ' 个方法' +
+        (source.source_count > 1 ? ' · ' + source.source_count + ' 篇来源' : '') + '</div>';
       if (model.active) {
         var sourceHits = model.sourceHits.get(source.id) || 0;
         out += '<div class="tip-line">筛选命中：' + (sourceHits ? sourceHits + ' 条' : '无') + '</div>';
@@ -1582,7 +1665,7 @@
 
   function selectEntity(type, id) {
     if (type === 'method' && !IDX.methods.has(id)) return;
-    if (type === 'source' && !IDX.sources.has(id)) return;
+    if (type === 'source' && !NODES.has(id)) return;
     if (type === 'scenario' && !IDX.scenarios.has(id)) return;
     state.selected = { type: type, id: id };
     state.hovered = null;
@@ -1817,7 +1900,8 @@
     PRESENT = (data.scenarios || []).filter(function (scenario) { return scenario.claim_count > 0; });
     BASE_MODEL = null;
     FILTER_CACHE = new Map();
-    SOURCE_RANK = new Map((data.sources || []).map(function (source, index) { return [source.id, index]; }));
+    NODES = new Map(graphSources().map(function (source) { return [source.id, source]; }));
+    SOURCE_RANK = new Map(graphSources().map(function (source, index) { return [source.id, index]; }));
     METHOD_RANK = new Map((data.methods || []).map(function (method, index) { return [method.id, index]; }));
     GROUP_RANK = new Map(((data.labels && data.labels.group_order) || []).map(function (value, index) { return [value, index]; }));
     LAYOUT = computeLayout(data);

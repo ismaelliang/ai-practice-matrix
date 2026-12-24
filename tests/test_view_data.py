@@ -700,3 +700,62 @@ def test_frontend_assets_contain_no_matrix_data():
         if re.search(r"20\d{2}Q[1-4]", text):
             hits.append((name, "quarter literal"))
     assert hits == [], f"frontend files contain matrix data: {hits[:20]}"
+
+
+def test_graph_merges_sources_sharing_author_label():
+    dataset = load_dataset(str(DATA_DIR))
+    view = build_view_data(dataset)
+    graph = view["graph"]
+    nodes = {node["id"]: node for node in graph["sources"]}
+    mapping = graph["source_to_node"]
+
+    assert set(mapping) == {source.id for source in dataset.sources}
+    assert len(nodes) == 26
+    assert len({node["label"] for node in graph["sources"]}) == len(graph["sources"])
+    assert all(node["label"] == node["base_label"] for node in graph["sources"])
+
+    for source_ids, expected_label, expected_count in (
+        (("andrew-ng-snowflake-talk", "andrew-ng-three-key-loops"), "吴恩达", 2),
+        (("addy-osmani-ai-coding-workflow", "addy-osmani-outer-loop"), "Addy Osmani", 2),
+        (("meta-tribal-knowledge", "meta-forum-ai-native"), "Meta", 2),
+        (("alibaba-lingma-ai-programmer", "alibaba-qoder-docs"), "阿里云", 2),
+        (("gstack-site", "gstack-repo"), "Garry Tan", 2),
+    ):
+        node_ids = {mapping[source_id] for source_id in source_ids}
+        assert len(node_ids) == 1
+        node = nodes[next(iter(node_ids))]
+        assert node["base_label"] == expected_label
+        assert node["source_count"] == expected_count
+        assert set(node["source_ids"]) == set(source_ids)
+
+    claude_sources = sorted(
+        source.id for source in dataset.sources if source.id.startswith("claude-dev-")
+    )
+    claude_ids = {mapping[source_id] for source_id in claude_sources}
+    assert len(claude_ids) == 1
+    claude = nodes[next(iter(claude_ids))]
+    assert claude["base_label"] == "Claude"
+    assert claude["source_count"] == 7
+    assert claude["groups"] == ["ai-vendor"]
+    assert claude["claim_count"] == sum(
+        1 for claim in dataset.claims if claim.source_id in claude_sources
+    )
+
+    expected_edges = {}
+    for claim in dataset.claims:
+        key = (mapping[claim.source_id], claim.method_id)
+        expected_edges[key] = expected_edges.get(key, 0) + 1
+    actual_edges = {
+        (edge["source"], edge["method"]): edge["weight"]
+        for edge in graph["edges"]["source_method"]
+    }
+    assert actual_edges == expected_edges
+    for edge in graph["edges"]["source_method"]:
+        assert edge["weight"] == len(edge["claim_ids"])
+
+    all_claim_ids = [claim_id for node in graph["sources"] for claim_id in node["claim_ids"]]
+    assert sorted(all_claim_ids) == sorted(claim.id for claim in dataset.claims)
+    single = nodes["openai-codex-usage"]
+    assert single["source_count"] == 1
+    assert single["title"] == "How OpenAI uses Codex"
+    assert single["url"] == "https://openai.com/business/learn/how-openai-uses-codex/"
