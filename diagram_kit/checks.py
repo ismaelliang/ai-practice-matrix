@@ -324,7 +324,8 @@ CHECK_JS = r"""
 
   const overlaps = [];
   const majorEls = Array.from(document.querySelectorAll(
-    '.flow-node, .diamond-shape, .quote, .limit-col, .legend, .flow-note .pill'
+    '.flow-node, .diamond-shape, .quote, .limit-col, .legend, .flow-note .pill, ' +
+    '.pipeline-node, .info-card, .compare-col, .lane, .tl-step, .panel, .callout'
   ));
   const majorRects = majorEls.map(el => ({ el: el, rect: rectOf(el), selector: selectorFor(el) }));
   for (let i = 0; i < majorRects.length; i += 1) {
@@ -337,6 +338,42 @@ CHECK_JS = r"""
           area: Math.round(area * 100) / 100
         });
       }
+    }
+  }
+
+  // Container overflow and bounds for the major cards/panels of every layout.
+  const contentOverflow = [];
+  const contentBounds = [];
+  for (const el of majorEls) {
+    if (el.closest('svg')) continue;
+    const selector = selectorFor(el);
+    if (!el.classList.contains('flow-node')) {
+      if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
+        contentOverflow.push({
+          selector: selector,
+          text: snippet(el),
+          clientWidth: el.clientWidth,
+          scrollWidth: el.scrollWidth,
+          clientHeight: el.clientHeight,
+          scrollHeight: el.scrollHeight
+        });
+      }
+    }
+    const r = rectOf(el);
+    if (
+      r.left < contentBox.left - 1 ||
+      r.right > contentBox.right + 1 ||
+      r.top < contentBox.top - 1 ||
+      r.bottom > contentBox.bottom + 1
+    ) {
+      contentBounds.push({
+        selector: selector,
+        text: snippet(el),
+        rect: {
+          left: Math.round(r.left), top: Math.round(r.top),
+          right: Math.round(r.right), bottom: Math.round(r.bottom)
+        }
+      });
     }
   }
 
@@ -391,7 +428,9 @@ CHECK_JS = r"""
     clipped: clipped,
     textOutOfBounds: textOutOfBounds,
     overlaps: overlaps,
-    labelOverlaps: labelOverlaps
+    labelOverlaps: labelOverlaps,
+    contentOverflow: contentOverflow,
+    contentBounds: contentBounds
   };
 }
 """
@@ -603,6 +642,16 @@ def _evaluate_report(html_path, data):
             "label_overlap",
             len(data["labelOverlaps"]) == 0,
             {"failures": data["labelOverlaps"]},
+        ),
+        "content_overflow": check(
+            "content_overflow",
+            len(data["contentOverflow"]) == 0,
+            {"failures": data["contentOverflow"]},
+        ),
+        "content_bounds": check(
+            "content_bounds",
+            len(data["contentBounds"]) == 0,
+            {"failures": data["contentBounds"]},
         ),
     }
     metrics = {

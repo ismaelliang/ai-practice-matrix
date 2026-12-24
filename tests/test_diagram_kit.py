@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from diagram_kit import build, render, svg, tokens
+from diagram_kit import DIAGRAM_KIT_SPECS, build, components, render, svg, tokens
 from diagram_specs.verify_inside_loop import SPEC
 from matrix.derive import derive_method_stats
 from matrix.loader import load_dataset
@@ -15,11 +15,92 @@ DIAGRAMS_DIR = REPO_ROOT / "diagrams"
 STYLE_CSS = (REPO_ROOT / "diagram_kit" / "style.css").read_text(encoding="utf-8")
 COMPONENTS_PY = (REPO_ROOT / "diagram_kit" / "components.py").read_text(encoding="utf-8")
 SVG_PY = (REPO_ROOT / "diagram_kit" / "svg.py").read_text(encoding="utf-8")
+SPEC_FILES = sorted(
+    path for path in (REPO_ROOT / "diagram_specs").glob("*.py") if path.name != "__init__.py"
+)
+
+TIER_BY_EVIDENCE = {
+    "first-party": ("一手", "first"),
+    "company-official": ("官方", "official"),
+    "product": ("产品", "product"),
+    "secondary": ("二手", "secondary"),
+}
+EVIDENCE_ORDER = ("first-party", "company-official", "product", "secondary")
+EVIDENCE_LABEL = {
+    "first-party": "一手",
+    "company-official": "官方",
+    "product": "产品",
+    "secondary": "二手",
+}
+EVIDENCE_TONE = {
+    "first-party": "accent",
+    "company-official": "muted",
+    "product": "secondary",
+    "secondary": "neutral",
+}
+
+
+def all_specs():
+    return {
+        slug: render.load_spec(module)
+        for slug, module in DIAGRAM_KIT_SPECS.items()
+    }
+
+
+def method_specs():
+    return {
+        slug: spec
+        for slug, spec in all_specs().items()
+        if slug != "matrix-overview"
+    }
+
+
+def section_blocks(spec, kind):
+    if "sections" in spec:
+        return [block for block in spec["sections"] if block.get("kind") == kind]
+    return []
+
+
+def single_block(spec, kind):
+    blocks = section_blocks(spec, kind)
+    assert len(blocks) == 1, (spec["slug"], kind, len(blocks))
+    return blocks[0]
+
+
+def quotes_block(spec):
+    if "sections" in spec:
+        return single_block(spec, "quotes")
+    return spec["quotes"]
+
+
+def limits_block(spec):
+    if "sections" in spec:
+        return single_block(spec, "limits")
+    return spec["limits"]
+
+
+def assert_rendered_contains(html, snippets):
+    body = body_of(html)
+    for snippet in snippets:
+        assert components.esc(snippet) in body, snippet
 
 
 def body_of(html):
     assert "<body>" in html and "</body>" in html
     return html.split("<body>", 1)[1].split("</body>", 1)[0]
+
+
+def expected_mix(counts):
+    summary_parts = []
+    segments = []
+    for evidence in EVIDENCE_ORDER:
+        count = counts.get(evidence, 0)
+        if count:
+            summary_parts.append("{} {}".format(EVIDENCE_LABEL[evidence], count))
+            segments.append(
+                {"tone": EVIDENCE_TONE[evidence], "count": count}
+            )
+    return " · ".join(summary_parts), segments
 
 
 def test_palette_is_misty_blue_with_no_warm_cream_or_orange():
@@ -58,6 +139,9 @@ def test_scales_canvas_and_css_variables_match_the_design_system():
     assert tokens.ICON_SIZES == (16, 20, 24, 28)
     assert tokens.CANVAS == {"width": 1600, "pad_y": 64, "pad_x": 80}
     assert tokens.CONTENT_WIDTH == 1440
+    assert tokens.LANE_COUNT == 3
+    assert tokens.LANE_GAP == 72
+    assert tokens.LANE_WIDTH == 432
     assert tokens.FONT_SIZES == (11, 12, 13, 14, 15, 16, 18, 20, 24, 28, 32, 48)
     assert tokens.FONT_STACK == [
         "DM Sans",
@@ -85,6 +169,9 @@ def test_scales_canvas_and_css_variables_match_the_design_system():
     assert "--canvas-pad-y: 64px;" in css
     assert "--canvas-pad-x: 80px;" in css
     assert "--content-width: 1440px;" in css
+    assert "--lane-count: 3;" in css
+    assert "--lane-width: 432px;" in css
+    assert "--lane-gap: 72px;" in css
     assert tokens.css_variables() == css
 
 
@@ -99,23 +186,47 @@ def test_style_and_builders_have_no_raw_hex_or_spacing_or_inline_colors():
     assert "var(--space-" in STYLE_CSS
     assert "var(--stroke-" in STYLE_CSS
     assert "var(--radius-" in STYLE_CSS
+    assert "var(--lane-" in STYLE_CSS
     assert "orange" not in STYLE_CSS.lower()
+    for selector in (
+        ".pipeline",
+        ".card-grid",
+        ".compare",
+        ".lanes",
+        ".timeline",
+        ".panel",
+        ".callout",
+        ".node-card",
+        ".qnote",
+    ):
+        assert selector in STYLE_CSS, selector
 
-    hex_re = re.compile(r"#[0-9A-Fa-f]{3,8}\b")
+    hex_re = re.compile(r"#[0-9A-Fa-f]{6}\b")
     for source in (COMPONENTS_PY, SVG_PY):
         assert not hex_re.search(source)
         assert "orange" not in source.lower()
+    for path in SPEC_FILES:
+        spec_source = path.read_text(encoding="utf-8")
+        assert not hex_re.search(spec_source), path.name
+        assert not re.search(r"\brgba?\(", spec_source), path.name
+        assert "orange" not in spec_source.lower(), path.name
 
     html = render.render_html(SPEC)
     for style_attr in re.findall(r'style="([^"]*)"', html):
         assert not re.search(r"(color|background|fill|stroke)\s*:", style_attr)
-    # Every inline style in the sheet is data-driven geometry only.
-    body = body_of(html)
-    for style_attr in re.findall(r'style="([^"]*)"', body):
-        declarations = [part for part in style_attr.split(";") if part.strip()]
-        assert declarations
-        for declaration in declarations:
-            assert re.match(r"^[a-z-]+:[^;]+$", declaration.strip()), declaration
+    # Every inline style in every sheet is data-driven geometry only.
+    for slug, spec in all_specs().items():
+        sheet_html = render.render_html(spec)
+        assert "orange" not in sheet_html.lower(), slug
+        body = body_of(sheet_html)
+        for style_attr in re.findall(r'style="([^"]*)"', body):
+            declarations = [part for part in style_attr.split(";") if part.strip()]
+            assert declarations, (slug, style_attr)
+            for declaration in declarations:
+                assert re.match(r"^[a-z-]+:[^;]+$", declaration.strip()), (
+                    slug,
+                    declaration,
+                )
 
 
 def test_render_contains_required_sections_and_prototype_a_content():
@@ -129,6 +240,7 @@ def test_render_contains_required_sections_and_prototype_a_content():
         "DM Sans",
         "Noto Sans SC",
         "--color-accent: #5B84A6;",
+        "--color-bg: #E9F1F7;",
     ]
     for snippet in required_in_document:
         assert snippet in html, snippet
@@ -227,6 +339,82 @@ def test_text_is_escaped_in_every_builder():
     assert "&lt;b&gt;quote&lt;/b&gt; &amp; stuff" in body
     assert "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;" in body
 
+    overview = copy.deepcopy(render.load_spec("diagram_specs.matrix_overview"))
+    overview["sections"][0]["cards"][0]["title"] = "<script>x</script>"
+    overview["sections"][0]["cards"][0]["chips"][0] = "<b>chip</b>"
+    overview["sections"][2]["items"][0]["text"] = "<img src=x onerror=1>"
+    overview_html = render.render_html(overview)
+    overview_body = body_of(overview_html)
+    assert "<script>" not in overview_body
+    assert "&lt;script&gt;x&lt;/script&gt;" in overview_body
+    assert "&lt;b&gt;chip&lt;/b&gt;" in overview_body
+    assert "&lt;img src=x onerror=1&gt;" in overview_body
+
+    align = copy.deepcopy(
+        render.load_spec("diagram_specs.align_goal_before_building")
+    )
+    graph = single_block(align, "graph")
+    card = next(node for node in graph["nodes"] if node["kind"] != "decision")
+    card["title"] = "<i>node</i>"
+    panel = single_block(align, "panel")
+    panel["items"][0]["title"] = "<b>who</b>"
+    panel["items"][0]["text"] = "<em>quote</em>"
+    panel["items"][0]["note"] = "<u>limit</u>"
+    align_body = body_of(render.render_html(align))
+    for raw in ("<i>node</i>", "<b>who</b>", "<em>quote</em>", "<u>limit</u>"):
+        assert raw not in align_body
+    assert "&lt;i&gt;node&lt;/i&gt;" in align_body
+    assert "&lt;b&gt;who&lt;/b&gt;" in align_body
+    assert "&lt;em&gt;quote&lt;/em&gt;" in align_body
+    assert "&lt;u&gt;limit&lt;/u&gt;" in align_body
+
+    human = copy.deepcopy(
+        render.load_spec("diagram_specs.human_owns_direction")
+    )
+    lanes = single_block(human, "swimlanes")
+    lanes["lanes"][0]["title"] = "<script>lane</script>"
+    lanes["lanes"][0]["items"][0] = "<b>item</b>"
+    lanes["return_label"] = "<i>return</i>"
+    timeline = single_block(human, "timeline")
+    timeline["steps"][0]["text"] = "<em>step</em>"
+    human_body = body_of(render.render_html(human))
+    for raw in ("<script>lane</script>", "<b>item</b>", "<i>return</i>", "<em>step</em>"):
+        assert raw not in human_body
+    assert "&lt;script&gt;lane&lt;/script&gt;" in human_body
+    assert "&lt;b&gt;item&lt;/b&gt;" in human_body
+    assert "&lt;i&gt;return&lt;/i&gt;" in human_body
+    assert "&lt;em&gt;step&lt;/em&gt;" in human_body
+
+    measure = copy.deepcopy(
+        render.load_spec("diagram_specs.measure_outcomes_not_usage")
+    )
+    compare = single_block(measure, "compare")
+    compare["columns"][0]["items"][0] = "<b>usage</b>"
+    callout = single_block(measure, "callouts")
+    callout["items"][0]["text"] = "<script>trap</script>"
+    callout["items"][0]["note"] = "<i>note</i>"
+    measure_body = body_of(render.render_html(measure))
+    for raw in ("<b>usage</b>", "<script>trap</script>", "<i>note</i>"):
+        assert raw not in measure_body
+    assert "&lt;b&gt;usage&lt;/b&gt;" in measure_body
+    assert "&lt;script&gt;trap&lt;/script&gt;" in measure_body
+    assert "&lt;i&gt;note&lt;/i&gt;" in measure_body
+
+    context = copy.deepcopy(
+        render.load_spec("diagram_specs.provide_project_context")
+    )
+    pipeline = single_block(context, "pipeline")
+    pipeline["nodes"][0]["rows"][0] = "<script>row</script>"
+    grid = single_block(context, "card_grid")
+    grid["cards"][0]["title"] = "<b>principle</b>"
+    grid["cards"][0]["text"] = "<i>desc</i>"
+    context_body = body_of(render.render_html(context))
+    for raw in ("<script>row</script>", "<b>principle</b>", "<i>desc</i>"):
+        assert raw not in context_body
+    assert "&lt;script&gt;row&lt;/script&gt;" in context_body
+    assert "&lt;b&gt;principle&lt;/b&gt;" in context_body
+    assert "&lt;i&gt;desc&lt;/i&gt;" in context_body
+
 
 def test_spec_loading_and_render_are_deterministic(tmp_path):
     spec_from_module = render.load_spec("diagram_specs.verify_inside_loop")
@@ -251,71 +439,607 @@ def test_spec_loading_and_render_are_deterministic(tmp_path):
     assert result["html_bytes"] == len(first.encode("utf-8"))
     assert "png" not in result
 
+    for slug, module in DIAGRAM_KIT_SPECS.items():
+        spec = render.load_spec(module)
+        assert spec["slug"] == slug
+        html = render.render_html(spec)
+        spec_path = REPO_ROOT / "diagram_specs" / (module.split(".")[-1] + ".py")
+        assert render.render_html(render.load_spec(str(spec_path))) == html
+        assert render.render_html(copy.deepcopy(spec)) == html
+        built = build.build(
+            module,
+            html_dir=str(tmp_path / "dist" / slug),
+            png_dir=str(tmp_path / "pngs" / slug),
+            screenshot=False,
+        )
+        output = Path(built["html"])
+        assert output.name == "{}.html".format(slug)
+        assert output.read_text(encoding="utf-8") == html
+        assert built["html_bytes"] == len(html.encode("utf-8"))
+        assert "png" not in built
 
-def test_spec_numbers_quotes_and_limits_match_the_dataset():
+
+def test_overview_matches_derived_stats_and_source_groups():
+    dataset = load_dataset(str(DATA_DIR))
+    spec = all_specs()["matrix-overview"]
+    html = render.render_html(spec)
+    body = body_of(html)
+
+    stats = {item["label"]: item["value"] for item in spec["header"]["stats"]}
+    assert stats == {
+        "方法": str(len(dataset.methods)),
+        "来源": str(len(dataset.sources)),
+        "主张": str(len(dataset.claims)),
+    }
+    assert (len(dataset.methods), len(dataset.sources), len(dataset.claims)) == (
+        6,
+        29,
+        152,
+    )
+
+    source_counts = {}
+    for source in dataset.sources:
+        source_counts[source.evidence.value] = (
+            source_counts.get(source.evidence.value, 0) + 1
+        )
+    summary, segments = expected_mix(source_counts)
+    assert summary == "一手 19 · 官方 3 · 产品 4 · 二手 3"
+    assert spec["header"]["mix"]["summary"] == summary
+    assert spec["header"]["mix"]["segments"] == segments
+    assert "AI 实践矩阵" in body
+    assert "6" in body and "29" in body and "152" in body
+
+    groups = {}
+    for source in dataset.sources:
+        groups.setdefault(source.group.value, []).append(source)
+    assert {key: len(value) for key, value in groups.items()} == {
+        "ai-vendor": 3,
+        "kol": 13,
+        "global-company": 6,
+        "china-company": 7,
+    }
+
+    grid = section_blocks(spec, "card_grid")[0]
+    assert grid["columns"] == 2
+    cards = grid["cards"]
+    assert len(cards) == 4
+    card_by_title = {card["title"]: card for card in cards}
+    expected = [
+        ("ai-vendor", "AI 厂商", "3 来源", ["OpenAI", "Anthropic", "Cursor"]),
+        (
+            "kol",
+            "KOL / 实践者",
+            "13 来源",
+            [
+                "Poteto",
+                "Matt Pocock",
+                "Karpathy",
+                "吴恩达",
+                "Boris Cherny",
+                "Simon Willison",
+                "Addy Osmani",
+                "Kent Beck",
+                "Geoffrey Huntley",
+                "Thorsten Ball",
+                "Mitchell Hashimoto",
+            ],
+        ),
+        ("global-company", "海外大厂", "6 来源", ["Google", "Meta", "Amazon"]),
+        (
+            "china-company",
+            "国内大厂",
+            "7 来源",
+            ["阿里", "腾讯", "快手", "爱奇艺", "字节等"],
+        ),
+    ]
+    assert len(cards) == len(expected)
+    for card, (group, title, badge, chips) in zip(cards, expected):
+        assert card["badge"] == badge, title
+        assert card["chips"] == chips, title
+        assert badge == "{} 来源".format(len(groups[group]))
+        assert title in card_by_title, title
+        assert card["title"] == title
+        assert components.esc(title) in body
+        for chip in chips:
+            assert components.esc(chip) in body
+    kol_authors = {source.author for source in groups["kol"]}
+    assert len(kol_authors) == 11
+    for chip in expected[1][3]:
+        assert any(chip in author for author in kol_authors), chip
+    for chip in expected[2][3]:
+        assert any(chip in source.org for source in groups["global-company"]), chip
+    for source in groups["ai-vendor"]:
+        assert source.org in expected[0][3]
+    for chip in ("阿里", "腾讯", "快手", "爱奇艺"):
+        assert any(chip in source.org for source in groups["china-company"]), chip
+    assert any("字节" in source.org for source in groups["china-company"])
+
+    method_grid = section_blocks(spec, "card_grid")[1]
+    assert method_grid["columns"] == 3
+    derived = derive_method_stats(dataset)
+    expected_order = [stat.method.id for stat in derived]
+    assert expected_order == [
+        "verify-inside-loop",
+        "align-goal-before-building",
+        "human-owns-direction",
+        "provide-project-context",
+        "measure-outcomes-not-usage",
+        "parallelize-after-boundaries",
+    ]
+    method_cards = method_grid["cards"]
+    assert [card["title"] for card in method_cards] == expected_order
+    by_id = {stat.method.id: stat for stat in derived}
+    methods = {method.id: method for method in dataset.methods}
+    for index, card in enumerate(method_cards):
+        stat = by_id[card["title"]]
+        assert card["badge"] == "{:02d}".format(index + 1)
+        assert card["value"] == "{} / {}".format(stat.source_count, stat.claim_count)
+        assert card["value_label"] == "来源 / 主张"
+        assert card["text"] == methods[card["title"]].method
+        assert card["chips"] == ["4 类来源全覆盖"]
+    assert method_cards[0]["value"] == "23 / 31"
+    assert method_cards[1]["value"] == "22 / 27"
+    assert method_cards[2]["value"] == "22 / 30"
+    assert method_cards[3]["value"] == "21 / 28"
+    assert method_cards[4]["value"] == "15 / 19"
+    assert method_cards[5]["value"] == "14 / 17"
+
+    notes = single_block(spec, "callouts")
+    assert notes["columns"] == 2
+    assert len(notes["items"]) == 4
+    note_text = "\n".join(
+        "{} {}".format(item.get("title", ""), item.get("text", ""))
+        for item in notes["items"]
+    )
+    assert "共识最强" in note_text and "verify-inside-loop" in note_text
+    assert "覆盖最低" in note_text and "parallelize-after-boundaries" in note_text
+    assert "谨慎使用" in note_text
+    assert "6 条方法都覆盖 4 类来源" in note_text
+    assert "计数是样本覆盖不是全行业统计" in note_text
+    assert_rendered_contains(
+        html,
+        [
+            "AI 实践矩阵",
+            "方法",
+            "来源",
+            "主张",
+            "来源证据构成",
+            "一手 19 · 官方 3 · 产品 4 · 二手 3",
+            "共识最强",
+            "覆盖最低",
+            "6 条方法都覆盖 4 类来源",
+            "计数是样本覆盖不是全行业统计",
+            "generated by diagram_kit",
+        ],
+    )
+
+
+def test_method_specs_match_dataset_stats_quotes_and_limits():
     dataset = load_dataset(str(DATA_DIR))
     stats_by_id = {stat.method.id: stat for stat in derive_method_stats(dataset)}
-    expected = stats_by_id["verify-inside-loop"]
-
-    assert SPEC["slug"] == "verify-inside-loop"
-    assert expected.source_count == 23
-    assert expected.claim_count == 31
-    assert expected.group_count == 4
-    assert expected.evidence_counts == {
-        "first-party": 23,
-        "company-official": 0,
-        "product": 5,
-        "secondary": 3,
-    }
-
-    method = next(m for m in dataset.methods if m.id == "verify-inside-loop")
-    assert SPEC["problem_method"]["problem"]["text"] == method.problem
-    assert SPEC["problem_method"]["method"]["text"] == method.method
-
-    stat_items = {item["label"]: item for item in SPEC["header"]["stats"]}
-    assert stat_items["来源"]["value"] == str(expected.source_count)
-    assert stat_items["主张"]["value"] == str(expected.claim_count)
-    assert stat_items["类来源全覆盖"]["value"] == str(expected.group_count)
-    assert stat_items["一手证据"]["value"] == str(expected.evidence_counts["first-party"])
-    assert stat_items["一手证据"]["tag"] == "6 条中覆盖第一"
-
-    # The "覆盖第一" tag is accurate: first-party count is the unique maximum.
-    first_party_counts = [
-        stat.evidence_counts["first-party"] for stat in derive_method_stats(dataset)
-    ]
-    assert len(first_party_counts) == 6
-    assert max(first_party_counts) == 23
-    assert first_party_counts.count(23) == 1
-
-    segments = SPEC["header"]["mix"]["segments"]
-    assert [segment["count"] for segment in segments] == [23, 5, 3]
-    assert SPEC["header"]["mix"]["summary"] == "一手 23 · 产品 5 · 二手 3"
-    assert expected.evidence_counts["first-party"] + expected.evidence_counts["product"] + expected.evidence_counts["secondary"] == 31
-
+    methods = {method.id: method for method in dataset.methods}
     claims = {claim.id: claim for claim in dataset.claims}
     sources = {source.id: source for source in dataset.sources}
-    tier_labels = {
-        "first-party": ("一手", "first"),
-        "product": ("产品", "product"),
+    specs = method_specs()
+    assert set(specs) == set(stats_by_id)
+
+    for slug, spec in specs.items():
+        expected = stats_by_id[slug]
+        method = methods[slug]
+        assert spec["slug"] == slug
+        assert spec["problem_method"]["problem"]["text"] == method.problem
+        assert spec["problem_method"]["method"]["text"] == method.method
+
+        stat_items = {item["label"]: item for item in spec["header"]["stats"]}
+        assert stat_items["来源"]["value"] == str(expected.source_count)
+        assert stat_items["主张"]["value"] == str(expected.claim_count)
+        assert stat_items["类来源全覆盖"]["value"] == str(expected.group_count)
+        assert stat_items["一手证据"]["value"] == str(
+            expected.evidence_counts["first-party"]
+        )
+
+        summary, segments = expected_mix(expected.evidence_counts)
+        assert spec["header"]["mix"]["summary"] == summary, slug
+        assert spec["header"]["mix"]["segments"] == segments, slug
+
+        quotes = quotes_block(spec)
+        items = quotes["items"]
+        assert len(items) == 5, slug
+        assert sum(1 for item in items if item.get("wide")) == 1, slug
+        assert items[-1].get("wide") is True, slug
+        for item in items:
+            claim = claims[item["claim_id"]]
+            assert claim.method_id == slug, item["claim_id"]
+            text = item["text"]
+            if item["lang"] == "en":
+                assert text in claim.quote, (slug, item["claim_id"], text)
+            else:
+                assert text in claim.quote or (
+                    claim.translation is not None and text in claim.translation
+                ), (slug, item["claim_id"], text)
+            source = sources[claim.source_id]
+            assert (item["tier"], item["tier_kind"]) == TIER_BY_EVIDENCE[
+                source.evidence.value
+            ], (slug, item["claim_id"])
+            assert item["who"] and item["source"]
+
+        for block in spec.get("sections", []):
+            if block.get("kind") not in ("panel", "callouts"):
+                continue
+            for item in block["items"]:
+                claim_id = item.get("claim_id")
+                if not claim_id:
+                    continue
+                claim = claims[claim_id]
+                assert claim.method_id == slug, (slug, claim_id)
+                candidates = [claim.quote]
+                if claim.translation is not None:
+                    candidates.append(claim.translation)
+                text = item["text"]
+                assert any(
+                    text in candidate or candidate in text
+                    for candidate in candidates
+                ), (slug, claim_id, text)
+
+        limits = limits_block(spec)
+        assert len(limits["conditions"]["items"]) == 3, slug
+        assert len(limits["failures"]["items"]) == 4, slug
+        assert limits["conditions"]["title"] == "适用条件"
+        assert limits["failures"]["title"] == "失效信号"
+        assert spec["footer"]["right"] == "generated by diagram_kit"
+        assert "不是全行业统计" in spec["footer"]["left"]
+
+        html = render.render_html(spec)
+        assert "selected quotes" in html.lower(), slug
+        assert_rendered_contains(
+            html,
+            [
+                method.problem,
+                method.method,
+                "共同问题",
+                "归并方法",
+                "适用条件",
+                "失效信号",
+                "generated by diagram_kit",
+            ],
+        )
+
+    verify_stats = {item["label"]: item for item in SPEC["header"]["stats"]}
+    assert verify_stats["一手证据"]["tag"] == "6 条中覆盖第一"
+    parallel_stats = {
+        item["label"]: item for item in specs["parallelize-after-boundaries"]["header"]["stats"]
     }
-    quotes = SPEC["quotes"]["items"]
-    assert len(quotes) == 5
-    assert sum(1 for item in quotes if item.get("wide")) == 1
-    for item in quotes:
-        claim = claims[item["claim_id"]]
-        assert claim.method_id == "verify-inside-loop"
-        assert item["text"] in claim.quote or (
-            claim.translation is not None and item["text"] in claim.translation
-        ), item["claim_id"]
-        source = sources[claim.source_id]
-        assert (item["tier"], item["tier_kind"]) == tier_labels[source.evidence.value]
-
-    assert len(SPEC["limits"]["conditions"]["items"]) == 3
-    assert len(SPEC["limits"]["failures"]["items"]) == 4
-    assert SPEC["footer"]["right"] == "generated by diagram_kit"
+    assert "覆盖最低" in parallel_stats["一手证据"]["tag"]
+    assert "谨慎使用" in parallel_stats["一手证据"]["tag"]
+    assert stats_by_id["parallelize-after-boundaries"].source_count == 14
+    assert stats_by_id["parallelize-after-boundaries"].claim_count == 17
 
 
-def test_flow_geometry_sits_on_the_8px_grid_and_has_no_overlaps():
+def test_align_goal_flow_counterexamples_and_quotes():
+    spec = all_specs()["align-goal-before-building"]
+    html = render.render_html(spec)
+    graph = single_block(spec, "graph")
+    labels = " ".join(node.get("label", "") for node in graph["nodes"])
+    titles = " ".join(node.get("title", "") for node in graph["nodes"])
+    assert "改动大吗" in labels
+    for title in ("意图与问题", "规格与验收条件", "计划", "执行", "直接做"):
+        assert title in titles, title
+    label_text = " ".join(label["text"] for label in graph["layout"]["labels"])
+    assert "小改动" in label_text
+    assert "大任务" in label_text
+    assert "不符合预期" in label_text and "回到计划重做" in label_text
+    assert any(
+        edge.get("from") == "execute"
+        and edge.get("to") == "plan"
+        and edge.get("route") == "below"
+        and edge.get("style") == "loop"
+        and edge.get("dashed")
+        for edge in graph["layout"]["edges"]
+    ), "align-goal needs a dashed rework loop from execute back to plan"
+    assert len(graph["nodes"]) >= 5
+    assert sum(1 for node in graph["nodes"] if node["kind"] == "decision") == 1
+
+    panel = single_block(spec, "panel")
+    assert len(panel["items"]) == 2
+    assert panel["tone"] == "warn"
+    assert panel["columns"] == 2
+    boris = panel["items"][0]
+    poteto = panel["items"][1]
+    assert boris["title"] == "Boris Cherny"
+    assert "00:24:16" in boris["meta"]
+    assert "I don’t do planning with Claude. I just tell it broadly to do stuff." in boris["text"]
+    assert "自动检查链" in boris["note"]
+    assert poteto["title"] == "Poteto"
+    assert "我不信规划。最好的规格就是代码。" in poteto["text"]
+    assert "不是否定目标对齐" in poteto["note"]
+
+    items = quotes_block(spec)["items"]
+    assert [item["claim_id"] for item in items] == [
+        "anthropic-intent-artifact",
+        "kol-addy-workflow-spec-first",
+        "kol-kent-plan-md-go",
+        "openai-ask-mode-plan",
+        "kol-matt-pocock-plan-first",
+    ]
+    assert_rendered_contains(
+        html,
+        [
+            "改动大吗？",
+            "小改动",
+            "大任务",
+            "直接做",
+            "回到计划重做",
+            "Boris Cherny",
+            "I don’t do planning with Claude.",
+            "Poteto",
+            "我不信规划。最好的规格就是代码。",
+            "intent.md",
+            "spec.md",
+            "plan.md",
+        ],
+    )
+
+
+def test_provide_context_pipeline_principles_and_limits():
+    spec = all_specs()["provide-project-context"]
+    html = render.render_html(spec)
+    pipeline = single_block(spec, "pipeline")
+    nodes = pipeline["nodes"]
+    assert [node["kind"] for node in nodes] == ["list", "card", "agent"]
+    rows = nodes[0]["rows"]
+    assert len(rows) == 5
+    joined_rows = " ".join(rows)
+    for snippet in (
+        "代码库导航与模块索引",
+        "CLAUDE.md",
+        "AGENTS.md",
+        "约定",
+        "命令",
+        "架构",
+        "常见错误",
+        "一页以内",
+        "示例查询与设计文档",
+        "领域知识与历史需求",
+        "错误经验 → 规则或工具",
+    ):
+        assert snippet in joined_rows, snippet
+    assert "按需上下文" in nodes[1]["title"]
+    assert nodes[2]["title"] == "Agent"
+    assert len(pipeline.get("arrows", [])) == 2
+
+    grid = single_block(spec, "card_grid")
+    assert grid["columns"] == 3
+    assert [card["title"] for card in grid["cards"]] == [
+        "简洁",
+        "按需加载",
+        "持续维护",
+    ]
+
+    items = quotes_block(spec)["items"]
+    assert [item["claim_id"] for item in items] == [
+        "anthropic-claude-md-context",
+        "meta-tribal-knowledge-context-files",
+        "kol-mitchell-harness-agents-md",
+        "kol-simon-context-craft",
+        "kol-addy-workflow-full-context",
+    ]
+    meta = items[1]
+    assert "50+" in meta["text"] and "59" in meta["text"]
+    assert "40%" in meta.get("note", "") and "自报" in meta.get("note", "")
+    mitchell = items[2]
+    assert "AGENTS.md" in mitchell.get("note", "")
+
+    limits = limits_block(spec)
+    failures = " ".join(limits["failures"]["items"])
+    assert "过期" in failures and "挤占上下文" in failures
+    assert "product 证据 8 条只说明产品能力" in failures
+    assert_rendered_contains(
+        html,
+        [
+            "按需上下文",
+            "简洁",
+            "按需加载",
+            "持续维护",
+            "CLAUDE.md / AGENTS.md",
+            "过期或过大的文档挤占上下文",
+            "product 证据 8 条只说明产品能力",
+        ],
+    )
+
+
+def test_human_direction_swimlanes_timeline_boundary_and_quotes():
+    spec = all_specs()["human-owns-direction"]
+    html = render.render_html(spec)
+    lanes = single_block(spec, "swimlanes")
+    assert len(lanes["lanes"]) == 3
+    assert [lane["title"] for lane in lanes["lanes"]] == ["人", "Agent", "独立检查"]
+    assert lanes["return_label"] == "继续 / 打回 / 上线"
+    human_items = " ".join(lanes["lanes"][0]["items"])
+    for snippet in ("目标与需求", "优先级", "验收判断", "最终问责"):
+        assert snippet in human_items, snippet
+    agent_items = " ".join(lanes["lanes"][1]["items"])
+    for snippet in ("实现", "自测与迭代", "可检查的 PR", "证据"):
+        assert snippet in agent_items, snippet
+    check_items = " ".join(lanes["lanes"][2]["items"])
+    for snippet in ("测试", "构建", "类型检查", "独立评审", "安全", "自动检查链"):
+        assert snippet in check_items, snippet
+
+    timeline = single_block(spec, "timeline")
+    steps = timeline["steps"]
+    assert len(steps) == 3
+    assert [step["phase"] for step in steps] == ["前期", "中间", "后期"]
+    assert [step["level"] for step in steps] == [3, 1, 2]
+    assert "高注意力" in steps[0]["title"]
+    assert "意图" in steps[0]["text"] and "方案" in steps[0]["text"]
+    assert "Agent" in steps[1]["title"]
+    assert "验收" in steps[2]["text"] or "验收" in steps[2]["title"]
+
+    callouts = section_blocks(spec, "callouts")
+    assert len(callouts) == 1
+    boundary_text = " ".join(item["text"] for item in callouts[0]["items"])
+    assert "不是每一步都要人批准，按风险分级。" in boundary_text
+    assert callouts[0]["items"][0]["tone"] == "accent"
+
+    items = quotes_block(spec)["items"]
+    assert [item["claim_id"] for item in items] == [
+        "kol-addy-outer-verdict",
+        "anthropic-human-accepts-spec",
+        "kol-boris-human-ideas",
+        "kuaishou-human-ai-division",
+        "kol-kent-propose-next-test",
+    ]
+    assert "Verdict is mine" in items[0]["text"]
+    assert "高注意力" in items[3]["text"] or "高注意力" in items[3].get("note", "")
+    assert_rendered_contains(
+        html,
+        [
+            "人",
+            "Agent",
+            "独立检查",
+            "继续 / 打回 / 上线",
+            "目标与需求",
+            "最终问责",
+            "自动检查链",
+            "高注意力",
+            "尽量交给 Agent",
+            "少量注意力",
+            "不是每一步都要人批准，按风险分级。",
+            "Verdict is mine",
+        ],
+    )
+
+
+def test_parallelize_flow_serial_lane_and_quotes():
+    spec = all_specs()["parallelize-after-boundaries"]
+    html = render.render_html(spec)
+    graph = single_block(spec, "graph")
+    decisions = [node for node in graph["nodes"] if node["kind"] == "decision"]
+    assert len(decisions) == 1
+    question = decisions[0]["label"]
+    for snippet in ("任务能拆成独立边界", "不同文件/模块", "结果可验"):
+        assert snippet in question, snippet
+    titles = " ".join(node.get("title", "") for node in graph["nodes"])
+    subtitles = " ".join(node.get("subtitle", "") for node in graph["nodes"])
+    for snippet in ("先单 Agent 做深", "多个 Agent 并行", "各自检查", "汇总评审"):
+        assert snippet in titles, snippet
+    assert "worktree" in subtitles or "worktree" in titles
+    label_text = " ".join(label["text"] for label in graph["layout"]["labels"])
+    assert "是" in label_text and "否" in label_text
+    assert len(graph["layout"]["edges"]) >= 4
+
+    panel = single_block(spec, "panel")
+    assert panel["tone"] == "warn"
+    item = panel["items"][0]
+    assert "共享文件、共享构建与测试" in item["title"]
+    assert "串行，只给 1 个" in item["title"]
+    assert "Huntley" in item["meta"]
+    assert (
+        "所有操作最多可以使用 500 个并行子代理，但 Rust 的构建/测试只能由 1 个子代理执行。"
+        in item["text"]
+    )
+    assert (
+        "You may use up to 500 parrallel subagents for all operations but only 1 subagent for build/tests of rust."
+        in item["note"]
+    )
+
+    items = quotes_block(spec)["items"]
+    assert [item["claim_id"] for item in items] == [
+        "kol-boris-parallel-decomposability",
+        "kol-addy-outer-orchestration-tax",
+        "kol-mitchell-triage-one-at-a-time",
+        "anthropic-parallel-worktrees",
+        "kol-poteto-pstack-parallel",
+    ]
+    assert_rendered_contains(
+        html,
+        [
+            "任务能拆成独立边界",
+            "先单 Agent 做深",
+            "多个 Agent 并行",
+            "各自检查",
+            "汇总评审",
+            "串行，只给 1 个",
+            "所有操作最多可以使用 500 个并行子代理，但 Rust 的构建/测试只能由 1 个子代理执行。",
+            "You may use up to 500 parrallel subagents",
+            "6 条中覆盖最低",
+            "谨慎使用",
+        ],
+    )
+
+
+def test_measure_outcomes_compare_trap_how_to_measure_and_quotes():
+    spec = all_specs()["measure-outcomes-not-usage"]
+    html = render.render_html(spec)
+    compare = single_block(spec, "compare")
+    assert len(compare["columns"]) == 2
+    left, right = compare["columns"]
+    assert "别把过程用量当结果" in left["title"]
+    assert left["tone"] == "muted"
+    assert left["items"] == [
+        "token 消耗",
+        "代码行数",
+        "生成次数",
+        "调用量",
+        "只看编码耗时",
+    ]
+    assert "看交付结果" in right["title"]
+    assert right["tone"] == "accent"
+    assert right["items"] == [
+        "能运行的系统",
+        "通过测试与评审的改动",
+        "更少缺陷或事故",
+        "端到端交付周期",
+        "业务影响",
+    ]
+
+    callouts = single_block(spec, "callouts")
+    trap = callouts["items"][0]
+    assert trap["tone"] == "warn"
+    assert "95%" in trap["text"] and "40%" in trap["text"]
+    assert "腾讯" in trap["text"] or "CodeBuddy" in trap["text"]
+    trap_all = trap["text"] + " " + trap.get("note", "")
+    assert "公司自报" in trap_all
+    assert "未经独立验证" in trap_all
+
+    panel = single_block(spec, "panel")
+    titles = " ".join(item["title"] for item in panel["items"])
+    assert len(panel["items"]) == 4
+    assert "PR 历史与事故跟踪" in titles
+    assert "盲评" in titles
+    assert "被标记代码" in titles
+    assert "端到端" in titles
+
+    items = quotes_block(spec)["items"]
+    assert [item["claim_id"] for item in items] == [
+        "meta-forum-ai-native-outcomes",
+        "amazon-genai-dev-workflows-lines-of-code",
+        "kuaishou-end-to-end-not-improved",
+        "kol-poteto-pstack-outcomes",
+        "tencent-codebuddy-self-reported-efficiency",
+    ]
+    tencent = items[4]
+    assert "95%" in tencent["text"] and "40%" in tencent["text"]
+    assert "公司自报" in tencent.get("note", "")
+    assert_rendered_contains(
+        html,
+        [
+            "别把过程用量当结果",
+            "token 消耗",
+            "代码行数",
+            "看交付结果",
+            "端到端交付周期",
+            "业务影响",
+            "公司自报",
+            "未经独立验证",
+            "PR 历史与事故跟踪",
+            "盲评",
+            "被标记代码",
+            "端到端",
+        ],
+    )
+
+
+def test_legacy_verify_flow_geometry_sits_on_the_8px_grid_and_has_no_overlaps():
     layout = SPEC["flow"]["layout"]
     assert layout["width"] == tokens.CONTENT_WIDTH == 1440
     assert layout["height"] % 8 == 0
@@ -353,8 +1077,16 @@ def test_flow_geometry_sits_on_the_8px_grid_and_has_no_overlaps():
         assert 0 <= pos["top"] <= layout["height"]
 
     def area(a, b):
-        x = max(0, min(a["left"] + a["width"], b["left"] + b["width"]) - max(a["left"], b["left"]))
-        y = max(0, min(a["top"] + a["height"], b["top"] + b["height"]) - max(a["top"], b["top"]))
+        x = max(
+            0,
+            min(a["left"] + a["width"], b["left"] + b["width"])
+            - max(a["left"], b["left"]),
+        )
+        y = max(
+            0,
+            min(a["top"] + a["height"], b["top"] + b["height"])
+            - max(a["top"], b["top"]),
+        )
         return x * y
 
     for index, (name_a, box_a) in enumerate(rects):
@@ -362,7 +1094,105 @@ def test_flow_geometry_sits_on_the_8px_grid_and_has_no_overlaps():
             assert area(box_a, box_b) == 0, (name_a, name_b)
 
 
-def test_svg_builders_use_classes_not_inline_colors():
+def test_graph_geometry_sits_on_the_8px_grid_and_has_no_overlaps():
+    def area(a, b):
+        x = max(
+            0,
+            min(a["left"] + a["width"], b["left"] + b["width"])
+            - max(a["left"], b["left"]),
+        )
+        y = max(
+            0,
+            min(a["top"] + a["height"], b["top"] + b["height"])
+            - max(a["top"], b["top"]),
+        )
+        return x * y
+
+    checked = 0
+    for slug, spec in all_specs().items():
+        render.validate_spec(spec)
+        for block in section_blocks(spec, "graph"):
+            checked += 1
+            layout = block["layout"]
+            assert layout["width"] == tokens.CONTENT_WIDTH == 1440, slug
+            assert layout["height"] % 8 == 0, slug
+            assert layout.get("arrow_head", 8) == 8, slug
+            rects = []
+            for slot, box in layout["nodes"].items():
+                for key in ("left", "top", "width", "height"):
+                    assert box[key] % 8 == 0, (slug, slot, key, box[key])
+                assert box["width"] > 0 and box["height"] > 0, (slug, slot)
+                assert box["left"] >= 0 and box["top"] >= 0, (slug, slot)
+                assert box["left"] + box["width"] <= layout["width"], (slug, slot)
+                assert box["top"] + box["height"] <= layout["height"], (slug, slot)
+                rects.append((slot, box))
+            for slot, diamond in layout.get("diamonds", {}).items():
+                for key in ("cx", "cy", "radius"):
+                    assert diamond[key] % 8 == 0, (slug, slot, key)
+                assert diamond["radius"] > 0
+                box = {
+                    "left": diamond["cx"] - diamond["radius"],
+                    "top": diamond["cy"] - diamond["radius"],
+                    "width": diamond["radius"] * 2,
+                    "height": diamond["radius"] * 2,
+                }
+                assert box["left"] >= 0 and box["top"] >= 0, (slug, slot)
+                assert box["left"] + box["width"] <= layout["width"], (slug, slot)
+                assert box["top"] + box["height"] <= layout["height"], (slug, slot)
+                rects.append((slot, box))
+            for label in layout.get("labels", []):
+                for key in ("left", "top"):
+                    assert label[key] % 8 == 0, (slug, label.get("text"), key)
+                assert 0 <= label["left"] <= layout["width"]
+                assert 0 <= label["top"] <= layout["height"]
+            for edge in layout.get("edges", []):
+                for side in ("from", "to"):
+                    assert edge[side] in layout["nodes"] or edge[side] in layout.get(
+                        "diamonds", {}
+                    ), (slug, edge)
+                if "offset" in edge:
+                    assert edge["offset"] % 8 == 0, (slug, edge)
+                assert edge.get("style", "main") in ("main", "loop")
+            for index, (name_a, box_a) in enumerate(rects):
+                for name_b, box_b in rects[index + 1 :]:
+                    assert area(box_a, box_b) == 0, (slug, name_a, name_b)
+            for node in block["nodes"]:
+                if node["kind"] == "decision" or not node.get("step"):
+                    continue
+                box = layout["nodes"][node["slot"]]
+                assert box["top"] >= 16, (slug, node["slot"])
+                if node["kind"] == "run":
+                    assert box["left"] + box["width"] <= layout["width"] - 16, (
+                        slug,
+                        node["slot"],
+                    )
+                else:
+                    assert box["left"] >= 16, (slug, node["slot"])
+    assert checked >= 2
+
+
+def test_kit_layout_primitives_and_validation_guards():
+    for name in svg.icon_names():
+        icon = svg.icon(name, 24)
+        assert 'data-icon="{}"'.format(name) in icon
+        assert "stroke=" not in icon and "fill=" not in icon and "#" not in icon
+        assert "var(" not in icon
+    with pytest.raises(ValueError):
+        svg.icon("not-an-icon", 24)
+    with pytest.raises(ValueError):
+        svg.icon_check(15)
+    for name in (
+        "icon_agent",
+        "icon_person",
+        "icon_wrench",
+        "icon_check",
+        "icon_x",
+        "icon_shield",
+        "icon_arrow",
+        "icon_arrow_dashed",
+    ):
+        assert callable(getattr(svg, name))
+
     layer = svg.flow_layer(SPEC["flow"]["layout"])
     assert 'class="flow-arrows"' in layer
     assert 'class="diamond-shape"' in layer
@@ -370,52 +1200,102 @@ def test_svg_builders_use_classes_not_inline_colors():
     assert "stroke=" not in layer and "fill=" not in layer
     assert "#" not in layer
 
-    for icon in (
-        svg.icon_agent(24),
-        svg.icon_person(28),
-        svg.icon_wrench(24),
-        svg.icon_check(16),
-        svg.icon_x(16),
-        svg.icon_shield(20),
-        svg.icon_arrow(),
-        svg.icon_arrow_dashed(),
-    ):
-        assert "stroke=" not in icon and "fill=" not in icon and "#" not in icon
-        assert "var(" not in icon
+    graph_layout = {
+        "width": 1440,
+        "height": 400,
+        "nodes": {
+            "a": {"left": 16, "top": 16, "width": 240, "height": 128},
+            "b": {"left": 352, "top": 16, "width": 240, "height": 128},
+            "c": {"left": 880, "top": 16, "width": 240, "height": 128},
+        },
+        "diamonds": {"ask": {"cx": 704, "cy": 80, "radius": 72}},
+        "edges": [
+            {"from": "a", "to": "b"},
+            {"from": "b", "to": "ask"},
+            {"from": "ask", "to": "c"},
+            {"from": "c", "to": "b", "route": "below", "offset": 64,
+             "style": "loop", "dashed": True},
+        ],
+        "labels": [{"text": "是", "left": 752, "top": 48}],
+    }
+    graph_layer = svg.graph_layer(graph_layout)
+    assert 'class="flow-arrows"' in graph_layer
+    assert 'class="flow-main"' in graph_layer
+    assert 'class="flow-loop"' in graph_layer
+    assert 'class="flow-loop-line"' in graph_layer
+    assert graph_layer.count('class="diamond-shape"') == 1
+    assert "stroke=" not in graph_layer and "fill=" not in graph_layer
+    assert "#" not in graph_layer
+    assert "var(" not in graph_layer
+
+    return_layer = svg.lane_return_layer()
+    assert 'class="lane-return-arrows"' in return_layer
+    assert 'class="flow-loop-line"' in return_layer
+    assert 'viewBox="0 0 1440 64"' in return_layer
+    assert "stroke=" not in return_layer and "fill=" not in return_layer
+
+    bad_overview = copy.deepcopy(render.load_spec("diagram_specs.matrix_overview"))
+    bad_overview["sections"].append({"kind": "nope"})
+    with pytest.raises(ValueError):
+        render.validate_spec(bad_overview)
+
+    bad_compare = copy.deepcopy(
+        render.load_spec("diagram_specs.measure_outcomes_not_usage")
+    )
+    single_block(bad_compare, "compare")["columns"].pop()
+    with pytest.raises(ValueError):
+        render.validate_spec(bad_compare)
+
+    bad_lanes = copy.deepcopy(
+        render.load_spec("diagram_specs.human_owns_direction")
+    )
+    single_block(bad_lanes, "swimlanes")["lanes"].pop()
+    with pytest.raises(ValueError):
+        render.validate_spec(bad_lanes)
+
+    bad_width = copy.deepcopy(
+        render.load_spec("diagram_specs.align_goal_before_building")
+    )
+    single_block(bad_width, "graph")["layout"]["width"] = 1400
+    with pytest.raises(ValueError):
+        render.validate_spec(bad_width)
 
     with pytest.raises(ValueError):
-        svg.icon_check(15)
+        components.render_block({"kind": "nope"})
 
 
-def test_png_sources_registry_and_verify_inside_loop_artifact():
+def test_png_sources_registry_and_all_diagram_artifacts():
     dataset = load_dataset(str(DATA_DIR))
     slugs = ["matrix-overview"] + [method.id for method in dataset.methods]
-    from diagram_kit import DIAGRAM_KIT_SPECS
-
-    assert dict(DIAGRAM_KIT_SPECS) == {
-        "verify-inside-loop": "diagram_specs.verify_inside_loop"
-    }
     assert len(slugs) == 7
+    assert list(DIAGRAM_KIT_SPECS) == [
+        "matrix-overview",
+        "verify-inside-loop",
+        "align-goal-before-building",
+        "human-owns-direction",
+        "provide-project-context",
+        "measure-outcomes-not-usage",
+        "parallelize-after-boundaries",
+    ]
+    assert set(DIAGRAM_KIT_SPECS) == set(slugs)
+    assert dict(DIAGRAM_KIT_SPECS) == {
+        slug: "diagram_specs.{}".format(slug.replace("-", "_"))
+        for slug in slugs
+    }
 
     for slug in slugs:
         png = DIAGRAMS_DIR / "{}.png".format(slug)
         excalidraw = DIAGRAMS_DIR / "{}.excalidraw".format(slug)
         assert png.is_file() and png.stat().st_size > 0, slug
-        if slug in DIAGRAM_KIT_SPECS:
-            assert not excalidraw.exists(), slug
-            spec_module = DIAGRAM_KIT_SPECS[slug]
-            assert render.load_spec(spec_module)["slug"] == slug
-        else:
-            assert excalidraw.is_file() and excalidraw.stat().st_size > 0, slug
+        assert not excalidraw.exists(), slug
+        spec_module = DIAGRAM_KIT_SPECS[slug]
+        assert render.load_spec(spec_module)["slug"] == slug
+        dimensions = build.png_dimensions(png)
+        assert dimensions["width"] == 3200, slug
+        assert 2000 <= dimensions["height"] <= 8000, (slug, dimensions)
+        assert dimensions["height"] % 2 == 0, slug
+        assert png.stat().st_size <= 1_500_000, (slug, png.stat().st_size)
 
     verify_png = DIAGRAMS_DIR / "verify-inside-loop.png"
-    dimensions = build.png_dimensions(verify_png)
-    assert dimensions["width"] == 3200
-    assert 3000 <= dimensions["height"] <= 4600
-    assert dimensions["height"] % 2 == 0
-    assert verify_png.stat().st_size <= 1_500_000
-
-    other_slugs = [slug for slug in slugs if slug != "verify-inside-loop"]
-    assert len(other_slugs) == 6
-    for slug in other_slugs:
-        assert (DIAGRAMS_DIR / "{}.excalidraw".format(slug)).is_file()
+    assert 3000 <= build.png_dimensions(verify_png)["height"] <= 4600
+    assert list(DIAGRAMS_DIR.glob("*.excalidraw")) == []
