@@ -1,0 +1,6 @@
+Implemented the inventory UI features:
+
+- **`inventory.js`**: extended `visibleItems(items, state)` with trimmed case-insensitive name/SKU search, exact category filtering, sortable columns (name, sku, price, qty) with case-insensitive text comparison, and SKU-ascending tie-breaking regardless of direction.
+- **`app.js`**: added UI state and synchronous rendering for rows, low-stock class/badge, empty state visibility, summary count and low-stock count, `aria-sort` header state, search/category/sort event handlers resetting to page 1, and 5-per-page pagination with prev/next disabled states.
+
+`make check` passes all 4 tests.

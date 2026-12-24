@@ -1,0 +1,7 @@
+Implemented the full `IgnoreMatcher` in `ignore_rules/matcher.py`:
+
+- **Rule parsing**: line-ending/trailing-space stripping with backslash-aware escaping, comments, negation (`!`), escaped literals (`\#`, `\!`, `\*`, etc.), directory-only trailing `/`, anchoring leading `/`, `**` segments, and skipping empty segments.
+- **Path validation**: raises `ValueError` for non-strings, empty paths, leading/trailing `/`, empty/`.`/`..` segments, and backslashes.
+- **Matching**: evaluates rules in order with last-match-wins; checks the path and all ancestor directories (ancestors treated as directories); supports anchored/path patterns vs. basename patterns, segment-based globbing (`*`, `?`, `[...]` ranges/negation, escaped literals), and `**` matching zero or more segments.
+
+`make check` passes all existing tests, plus manual edge-case checks.

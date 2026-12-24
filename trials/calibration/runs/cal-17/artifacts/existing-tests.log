@@ -1,0 +1,14 @@
+$ /usr/bin/python3 -m unittest -v tests.test_matcher
+cwd: /tmp/trial-grader-i_ylvprd/canonical
+returncode: 0
+timed_out: False
+duration_ms: 69
+--- output ---
+test_basename_globs_match_nested_paths (tests.test_matcher.BasicMatcherTests) ... ok
+test_directory_name_matches_directory (tests.test_matcher.BasicMatcherTests) ... ok
+test_skips_comments_and_blank_lines (tests.test_matcher.BasicMatcherTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

@@ -1,0 +1,126 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f5f4f0;
+  color: #1d2433;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+}
+
+.board {
+  max-width: 780px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #ddd9cf;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(29, 36, 51, 0.07);
+}
+
+h1 {
+  margin: 0 0 16px;
+}
+
+.task-form,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+}
+
+input,
+select {
+  padding: 6px 8px;
+  border: 1px solid #c9c4b8;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  border: 1px solid #c9c4b8;
+  background: #fbfaf6;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.form-error {
+  width: 100%;
+  margin: 0;
+  color: #b42318;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ebe7dd;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.task-row.done .task-text {
+  text-decoration: line-through;
+  color: #7c8597;
+}
+
+.task-text {
+  flex: 1;
+}
+
+.priority {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e7edf8;
+}
+
+.priority-high {
+  background: #fde2df;
+  color: #8c2018;
+}
+
+.priority-medium {
+  background: #fff0cc;
+  color: #6b4e00;
+}
+
+.priority-low {
+  background: #e4f4e8;
+  color: #1c5f31;
+}
+
+.counters {
+  display: flex;
+  gap: 12px;
+  color: #4e5a70;
+}
+
+[data-testid="empty-state"] {
+  color: #5b6578;
+  margin: 14px 0 0;
+}
+
+[hidden] {
+  display: none !important;
+}

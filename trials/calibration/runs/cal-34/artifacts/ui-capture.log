@@ -1,0 +1,6 @@
+$ /usr/bin/python3 /home/lyc/orca/workspaces/ai-practice-matrix/matrix-plan-pr7/trials/tasks/ui-modal-dialog/hidden_tests/ui_capture.py
+returncode: 0
+timed_out: False
+duration_ms: 983
+--- output ---
+{"returncode": 0, "screenshot": "/tmp/trial-pilot-e0cq1svn/cal-34/artifacts/ui/modal.png"}

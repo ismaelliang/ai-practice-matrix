@@ -1,0 +1,7 @@
+Implemented the full token-bucket behavior in `ratelimit/limiter.py`:
+
+- Added strict validation rejecting booleans, non-numbers, NaN, infinity, and non-positive values for `capacity`, `refill_per_second`, `cost`, and provided `now`; validates that `clock` is callable.
+- Preserved fractional refill tokens and prevented backward time from reverting `last_update`.
+- Added no-state-change handling for `cost > capacity` in `allow` (`False`) and `retry_after` (`inf`).
+- Implemented `retry_after` without consuming tokens.
+- All existing tests pass via `make check`.

@@ -1,0 +1,9 @@
+Implemented the task board behaviour in `board.js` and `app.js`:
+
+- Added `validateTitle`, `nextId`, and full `visibleTasks` filtering/sorting logic to `board.js` while preserving Node/browser exports.
+- Implemented form validation error order and messages, adding tasks with normalized titles and reset priority.
+- Added task rows with priority labels, completion toggle, accessible delete buttons, and `done` styling.
+- Added filter/sort controls, global counters, clear-completed state, and filter-specific empty states.
+- Added `localStorage` persistence under `task-board-v1` with full entry validation, normalization, duplicate-id handling, and max-id-based task creation.
+
+`make check` passes all existing tests.

@@ -1,0 +1,236 @@
+{
+  "runs": {
+    "cal-04": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:28:07.166888+00:00",
+      "task_id": "rate-limit"
+    },
+    "cal-05": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:28:14.142961+00:00",
+      "task_id": "rate-limit"
+    },
+    "cal-06": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:28:24.038370+00:00",
+      "task_id": "rate-limit"
+    },
+    "cal-07": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:28:30.290901+00:00",
+      "task_id": "slots"
+    },
+    "cal-08": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:28:37.956958+00:00",
+      "task_id": "slots"
+    },
+    "cal-09": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:28:46.832727+00:00",
+      "task_id": "slots"
+    },
+    "cal-10": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:29:07.925932+00:00",
+      "task_id": "ui-cart"
+    },
+    "cal-11": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:29:39.051712+00:00",
+      "task_id": "ui-cart"
+    },
+    "cal-12": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:30:07.304589+00:00",
+      "task_id": "ui-cart"
+    },
+    "cal-13": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:30:24.237148+00:00",
+      "task_id": "ui-inventory"
+    },
+    "cal-14": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:30:42.662104+00:00",
+      "task_id": "ui-inventory"
+    },
+    "cal-15": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:30:58.088559+00:00",
+      "task_id": "ui-inventory"
+    },
+    "cal-16": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:34:40.731746+00:00",
+      "task_id": "ignore-rules"
+    },
+    "cal-17": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:35:10.639722+00:00",
+      "task_id": "ignore-rules"
+    },
+    "cal-18": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:35:58.464043+00:00",
+      "task_id": "ignore-rules"
+    },
+    "cal-19": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:36:24.240602+00:00",
+      "task_id": "cron-expr"
+    },
+    "cal-20": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:36:49.706574+00:00",
+      "task_id": "cron-expr"
+    },
+    "cal-21": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:37:09.239904+00:00",
+      "task_id": "cron-expr"
+    },
+    "cal-22": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:39:39.586731+00:00",
+      "task_id": "udiff"
+    },
+    "cal-23": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:39:53.658947+00:00",
+      "task_id": "udiff"
+    },
+    "cal-24": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:40:06.843200+00:00",
+      "task_id": "udiff"
+    },
+    "cal-25": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:42:39.681240+00:00",
+      "task_id": "markdown-lite"
+    },
+    "cal-26": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:43:50.017517+00:00",
+      "task_id": "markdown-lite"
+    },
+    "cal-27": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T09:45:36.452379+00:00",
+      "task_id": "markdown-lite"
+    },
+    "cal-34": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:00:57.750554+00:00",
+      "task_id": "ui-modal-dialog"
+    },
+    "cal-35": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:01:16.353028+00:00",
+      "task_id": "ui-modal-dialog"
+    },
+    "cal-36": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:01:32.869171+00:00",
+      "task_id": "ui-modal-dialog"
+    },
+    "cal-37": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:02:15.234441+00:00",
+      "task_id": "ui-menu"
+    },
+    "cal-38": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:02:32.023758+00:00",
+      "task_id": "ui-menu"
+    },
+    "cal-39": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:02:50.514834+00:00",
+      "task_id": "ui-menu"
+    },
+    "cal-40": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:03:46.673789+00:00",
+      "task_id": "json-patch"
+    },
+    "cal-41": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:04:09.462918+00:00",
+      "task_id": "json-patch"
+    },
+    "cal-42": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:04:32.261328+00:00",
+      "task_id": "json-patch"
+    },
+    "cal-43": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:06:48.105195+00:00",
+      "task_id": "ui-settings"
+    },
+    "cal-44": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:07:09.525723+00:00",
+      "task_id": "ui-settings"
+    },
+    "cal-45": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:07:25.281379+00:00",
+      "task_id": "ui-settings"
+    },
+    "cal-46": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:13:00.208104+00:00",
+      "task_id": "python-bundle"
+    },
+    "cal-47": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:14:56.148820+00:00",
+      "task_id": "ui-expense"
+    },
+    "cal-48": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:15:22.857670+00:00",
+      "task_id": "ui-expense"
+    },
+    "cal-49": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:15:45.925684+00:00",
+      "task_id": "ui-expense"
+    },
+    "cal-50": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:20:54.694499+00:00",
+      "task_id": "ui-task-board"
+    },
+    "cal-51": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:21:07.648866+00:00",
+      "task_id": "ui-task-board"
+    },
+    "cal-52": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:21:32.095107+00:00",
+      "task_id": "ui-task-board"
+    },
+    "cal-53": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:23:27.838928+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "cal-54": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:24:48.363254+00:00",
+      "task_id": "python-bundle-lite"
+    },
+    "cal-55": {
+      "arm": "baseline",
+      "sealed_at_utc": "2026-12-24T10:25:46.478932+00:00",
+      "task_id": "python-bundle-lite"
+    }
+  },
+  "schema_version": 1,
+  "sealed_after_agent_exit": true
+}

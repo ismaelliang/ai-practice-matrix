@@ -1,0 +1,6 @@
+Implemented the inventory table UI:
+
+- `inventory.js`: `visibleItems(items, state)` now filters by trimmed case-insensitive search (name or SKU) combined with exact category filtering, and sorts by the active column with case-insensitive name/SKU comparison, numeric price/qty comparison, ascending/descending direction, and SKU-ascending tie-breaks. Defaults to SKU ascending.
+- `app.js`: wired search input, category select, sortable header buttons with `aria-sort` management, pagination (5 per page, prev/next disabling, `Page X of Y`), empty-state visibility, formatted prices, low-stock row class and badge, and summary text counting all matching items and low-stock items. All controls reset to page 1 on filter/sort changes and render synchronously.
+
+`make check` passes all 4 existing tests.

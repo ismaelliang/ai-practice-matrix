@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="settings">
+    <h1>Settings</h1>
+    <form class="settings-form" data-testid="settings-form" id="settings-form">
+      <label for="settings-name">Name</label>
+      <input id="settings-name" data-testid="settings-name" type="text" autocomplete="off">
+      <p class="field-error" data-testid="error-name" role="alert" hidden></p>
+
+      <label for="settings-email">Email</label>
+      <input id="settings-email" data-testid="settings-email" type="text" autocomplete="off">
+      <p class="field-error" data-testid="error-email" role="alert" hidden></p>
+
+      <label for="settings-theme">Theme</label>
+      <select id="settings-theme" data-testid="settings-theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="system" selected>System</option>
+      </select>
+
+      <label for="settings-font-size">Font size</label>
+      <input id="settings-font-size" data-testid="settings-font-size" type="text" autocomplete="off">
+      <p class="field-error" data-testid="error-font-size" role="alert" hidden></p>
+
+      <label class="checkbox-row" for="settings-notifications">
+        <input id="settings-notifications" data-testid="settings-notifications" type="checkbox" checked>
+        Enable notifications
+      </label>
+
+      <div class="actions">
+        <button type="submit" data-testid="save-settings">Save</button>
+        <button type="button" data-testid="reset-changes">Reset changes</button>
+        <span class="dirty" data-testid="dirty" hidden>Unsaved changes</span>
+        <span class="saved" data-testid="save-status" hidden>Saved</span>
+      </div>
+    </form>
+  </main>
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

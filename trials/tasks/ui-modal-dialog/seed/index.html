@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="profile-card" data-testid="profile-card">
+      <h1>Profile</h1>
+      <p><span class="label">Name</span> <strong data-testid="profile-name" id="profile-name">Ada Lovelace</strong></p>
+      <p><span class="label">Email</span> <strong data-testid="profile-email" id="profile-email">ada@example.com</strong></p>
+      <button type="button" data-testid="open-dialog" id="open-dialog">Edit profile</button>
+    </section>
+  </main>
+  <div class="dialog-backdrop" data-testid="dialog-backdrop" id="dialog-backdrop" hidden>
+    <div class="dialog" data-testid="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <form data-testid="dialog-form" id="dialog-form">
+        <h2 id="dialog-title" data-testid="dialog-title">Edit profile</h2>
+        <label for="dialog-name">Name</label>
+        <input id="dialog-name" data-testid="dialog-name" type="text" autocomplete="off">
+        <label for="dialog-email">Email</label>
+        <input id="dialog-email" data-testid="dialog-email" type="text" autocomplete="off">
+        <p class="dialog-error" data-testid="dialog-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" data-testid="dialog-cancel" id="dialog-cancel">Cancel</button>
+          <button type="submit" data-testid="dialog-save" id="dialog-save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="dialog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

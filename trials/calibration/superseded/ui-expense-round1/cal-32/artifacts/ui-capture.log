@@ -1,0 +1,6 @@
+$ /usr/bin/python3 /home/lyc/orca/workspaces/ai-practice-matrix/matrix-plan-pr7/trials/tasks/ui-expense/hidden_tests/ui_capture.py
+returncode: 0
+timed_out: False
+duration_ms: 1521
+--- output ---
+{"returncode": 0, "screenshot": "/tmp/trial-pilot-8hng_wjy/cal-32/artifacts/ui/expenses.png"}

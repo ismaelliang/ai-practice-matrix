@@ -1,0 +1,18 @@
+$ /usr/bin/python3 -m unittest -v test_hidden_expense
+cwd: /tmp/trial-grader-viqmkx03/hidden
+returncode: 0
+timed_out: False
+duration_ms: 5926
+--- output ---
+test_delete_and_clear (test_hidden_expense.HiddenExpenseUiTests) ... ok
+test_empty_states (test_hidden_expense.HiddenExpenseUiTests) ... ok
+test_initial (test_hidden_expense.HiddenExpenseUiTests) ... ok
+test_persistence (test_hidden_expense.HiddenExpenseUiTests) ... ok
+test_screenshot_artifact (test_hidden_expense.HiddenExpenseUiTests) ... ok
+test_sort_filter_summary (test_hidden_expense.HiddenExpenseUiTests) ... ok
+test_validation_and_add (test_hidden_expense.HiddenExpenseUiTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.847s
+
+OK

@@ -1,0 +1,17 @@
+$ /usr/bin/python3 -m unittest -v test_hidden_menu
+cwd: /tmp/trial-grader-pnefgeg6/hidden
+returncode: 0
+timed_out: False
+duration_ms: 2664
+--- output ---
+test_activation (test_hidden_menu.HiddenMenuUiTests) ... ok
+test_click_open_close (test_hidden_menu.HiddenMenuUiTests) ... ok
+test_disabled_typeahead_and_outside (test_hidden_menu.HiddenMenuUiTests) ... ok
+test_initial_aria (test_hidden_menu.HiddenMenuUiTests) ... ok
+test_keyboard_navigation (test_hidden_menu.HiddenMenuUiTests) ... ok
+test_screenshot_artifact (test_hidden_menu.HiddenMenuUiTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.578s
+
+OK

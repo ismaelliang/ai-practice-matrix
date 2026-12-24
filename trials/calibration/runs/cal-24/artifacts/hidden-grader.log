@@ -1,0 +1,25 @@
+$ /usr/bin/python3 -m unittest -v test_hidden_udiff
+cwd: /tmp/trial-grader-j5pw23pp/hidden
+returncode: 0
+timed_out: False
+duration_ms: 80
+--- output ---
+test_content_preserved (test_hidden_udiff.HunkFormattingTests) ... ok
+test_deletions (test_hidden_udiff.HunkFormattingTests) ... ok
+test_insertions (test_hidden_udiff.HunkFormattingTests) ... ok
+test_no_newline_markers (test_hidden_udiff.HunkFormattingTests) ... ok
+test_tie_break_prefers_deletion (test_hidden_udiff.HunkFormattingTests) ... ok
+test_context_zero_merges_adjacent_changes_only (test_hidden_udiff.HunkGroupingTests) ... ok
+test_custom_context_thresholds (test_hidden_udiff.HunkGroupingTests) ... ok
+test_empty_added_or_removed_file_with_context (test_hidden_udiff.HunkGroupingTests) ... ok
+test_merge_when_gap_equals_two_context (test_hidden_udiff.HunkGroupingTests) ... ok
+test_split_when_gap_exceeds_two_context (test_hidden_udiff.HunkGroupingTests) ... ok
+test_two_hunks_default_context (test_hidden_udiff.HunkGroupingTests) ... ok
+test_argument_validation (test_hidden_udiff.SplitAndValidationTests) ... ok
+test_identical_and_custom_headers (test_hidden_udiff.SplitAndValidationTests) ... ok
+test_split_lines_edge_cases (test_hidden_udiff.SplitAndValidationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK

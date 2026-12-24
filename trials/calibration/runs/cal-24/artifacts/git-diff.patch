@@ -1,0 +1,4 @@
+
+--- stderr ---
+error: cannot run : No such file or directory
+fatal: external diff died, stopping at diffkit/unified.py

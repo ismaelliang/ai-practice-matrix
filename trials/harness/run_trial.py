@@ -313,8 +313,6 @@ def git_capture(sandbox: str, seed_commit: str, artifacts_dir: str) -> dict:
         "core.fsmonitor=false",
         "-c",
         "core.attributesFile=/dev/null",
-        "-c",
-        "diff.external=",
     ]
 
     def run_git(arguments):

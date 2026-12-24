@@ -1,0 +1,143 @@
+schema_version: 1
+tasks:
+- id: ui-cart
+  path: trials/tasks/ui-cart
+  notes: 'selected calibrated task (ui_browser): baseline pass rate 0.6667 (2/3 valid
+    runs)'
+- id: json-patch
+  path: trials/tasks/json-patch
+  notes: 'selected calibrated task (python_stdlib): baseline pass rate 0.6667 (2/3
+    valid runs)'
+- id: python-bundle-lite
+  path: trials/tasks/python-bundle-lite
+  notes: 'selected calibrated task (python_stdlib): baseline pass rate 0.6667 (2/3
+    valid runs)'
+candidates:
+- id: cron-expr
+  path: trials/tasks/cron-expr
+  status: rejected
+  kind: python_stdlib
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: ignore-rules
+  path: trials/tasks/ignore-rules
+  status: rejected
+  kind: python_stdlib
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: json-patch
+  path: trials/tasks/json-patch
+  status: selected
+  kind: python_stdlib
+  baseline_pass_rate: 0.6667
+  baseline_verified: 2
+  baseline_runs: 3
+  reason: 'selected: baseline pass rate 0.6667 (2/3 valid) within [0.20, 0.80]'
+- id: markdown-lite
+  path: trials/tasks/markdown-lite
+  status: rejected
+  kind: python_stdlib
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: python-bundle
+  path: trials/tasks/python-bundle
+  status: rejected
+  kind: python_stdlib
+  baseline_pass_rate: 0.0
+  baseline_verified: 0
+  baseline_runs: 1
+  reason: 'invalid calibration: 1 valid baseline run(s) of 3 required (attrition recorded)'
+- id: python-bundle-lite
+  path: trials/tasks/python-bundle-lite
+  status: selected
+  kind: python_stdlib
+  baseline_pass_rate: 0.6667
+  baseline_verified: 2
+  baseline_runs: 3
+  reason: 'selected: baseline pass rate 0.6667 (2/3 valid) within [0.20, 0.80]'
+- id: rate-limit
+  path: trials/tasks/rate-limit
+  status: rejected
+  kind: python_stdlib
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: slots
+  path: trials/tasks/slots
+  status: rejected
+  kind: python_stdlib
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: udiff
+  path: trials/tasks/udiff
+  status: rejected
+  kind: python_stdlib
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: ui-cart
+  path: trials/tasks/ui-cart
+  status: selected
+  kind: ui_browser
+  baseline_pass_rate: 0.6667
+  baseline_verified: 2
+  baseline_runs: 3
+  reason: 'selected: baseline pass rate 0.6667 (2/3 valid) within [0.20, 0.80]'
+- id: ui-expense
+  path: trials/tasks/ui-expense
+  status: rejected
+  kind: ui_browser
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: ui-inventory
+  path: trials/tasks/ui-inventory
+  status: rejected
+  kind: ui_browser
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: ui-menu
+  path: trials/tasks/ui-menu
+  status: rejected
+  kind: ui_browser
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: ui-modal-dialog
+  path: trials/tasks/ui-modal-dialog
+  status: rejected
+  kind: ui_browser
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: ui-settings
+  path: trials/tasks/ui-settings
+  status: rejected
+  kind: ui_browser
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'
+- id: ui-task-board
+  path: trials/tasks/ui-task-board
+  status: rejected
+  kind: ui_browser
+  baseline_pass_rate: 1.0
+  baseline_verified: 3
+  baseline_runs: 3
+  reason: 'ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound'

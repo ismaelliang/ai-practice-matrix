@@ -1,0 +1,5 @@
+Implemented the expense log behaviour:
+
+- `expense.js`: added date validation (real Gregorian dates incl. leap years), amount parsing to integer cents, and filtering/sorting by date or amount with id tie-breaking. Existing `formatMoney`/`normalizeNote` exports remain intact.
+- `app.js`: added full form validation and error messages, duplicate detection, add/delete/clear-all handling, category filter and sort controls, visible count/total summaries, empty-state logic, accessible delete labels, and `localStorage` persistence with strict loading validation and duplicate-id handling.
+- Verified `make check` passes all existing tests and spot-checked helper edge cases.

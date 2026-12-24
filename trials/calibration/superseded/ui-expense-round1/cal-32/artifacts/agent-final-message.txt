@@ -1,0 +1,8 @@
+Implemented the expense log in `expense.js` and `app.js`:
+
+- Added date, amount, note, category, and duplicate validation with the required error ordering/messages.
+- Added filtering and sorting via `visibleExpenses`, including tie-breaking by id.
+- Added expense creation with `max(id) + 1`, delete buttons with accessible labels, clear-all, counts/totals, and empty-state handling.
+- Added strict `localStorage` persistence under `expense-log-v1` with sanitization and duplicate-id handling on load.
+- Added helper exports for date/amount validation and stored-expense normalization.
+- Verified `make check` passes all existing tests.
