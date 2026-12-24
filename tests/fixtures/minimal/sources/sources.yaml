@@ -1,0 +1,8 @@
+- id: example-source
+  group: kol
+  evidence: first-party
+  format: article
+  url: https://example.com/example-article
+  title: 示例来源
+  org: Example Org
+  accessed: 2026-12-24

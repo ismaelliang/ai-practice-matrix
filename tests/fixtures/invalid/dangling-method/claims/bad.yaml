@@ -1,0 +1,9 @@
+- id: claim-dangling-method
+  source_id: source-one
+  method_id: no-such-method
+  quote: 一段原话。
+  quote_kind: direct
+  locator: 第 1 节
+  meaning: 含义。
+  applies_when: 条件。
+  limits: 代价。

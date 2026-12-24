@@ -1,0 +1,8 @@
+- id: source-one
+  group: kol
+  org: Example Org
+  title: 示例来源
+  url: https://example.com/x
+  format: article
+  evidence: first-party
+  accessed: 2026-12-24

@@ -1,0 +1,19 @@
+- id: source-with-claim
+  group: kol
+  org: Example Org
+  author: 示例作者
+  title: 示例视频来源
+  url: https://example.com/paraphrase-video
+  format: video
+  evidence: secondary
+  published: 2026
+  accessed: 2026-12-24
+  note: 视频内容，无逐字字幕
+- id: source-no-claims
+  group: global-company
+  org: Example Corp
+  title: 暂无主张的来源
+  url: https://example.com/no-claims
+  format: docs
+  evidence: product
+  accessed: 2026-12-24

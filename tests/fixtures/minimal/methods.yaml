@@ -1,0 +1,3 @@
+- id: align-goal-before-building
+  problem: Agent 不清楚要做什么，容易直接写偏。
+  method: 先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。

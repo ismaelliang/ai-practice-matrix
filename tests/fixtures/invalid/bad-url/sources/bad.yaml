@@ -1,0 +1,8 @@
+- id: source-bad-url
+  group: kol
+  org: Example Org
+  title: 示例来源
+  url: ftp://example.com/file
+  format: article
+  evidence: first-party
+  accessed: 2026-12-24

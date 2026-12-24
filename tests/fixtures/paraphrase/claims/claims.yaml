@@ -1,0 +1,9 @@
+- id: claim-paraphrase
+  source_id: source-with-claim
+  method_id: verify-inside-loop
+  quote: You should run the tests and fix failures before handing anything over.
+  quote_kind: paraphrase
+  translation: 交付前自己跑测试并修正失败。
+  meaning: 交付前用可观察的检查确认结果可用。
+  applies_when: 生成结果影响他人或下游系统时。
+  limits: 检查本身也有盲区，人审仍然必要。
