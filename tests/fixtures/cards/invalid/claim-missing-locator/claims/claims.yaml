@@ -1,0 +1,35 @@
+- id: card-claim-a
+  source_id: card-source-a
+  method_id: verify-inside-loop
+  quote: 先定义可量化的验收目标，再让 agent 动手。
+  quote_kind: direct
+  locator: 第 1 节
+  meaning: card-claim-a 的含义。
+  applies_when: card-claim-a 的适用条件。
+  limits: card-claim-a 的代价。
+- id: card-claim-b
+  source_id: card-source-b
+  method_id: verify-inside-loop
+  quote: 测试通过、构建通过、截图一致才算完成。
+  quote_kind: direct
+  locator: 第 2 节
+  meaning: card-claim-b 的含义。
+  applies_when: card-claim-b 的适用条件。
+  limits: card-claim-b 的代价。
+- id: card-claim-c
+  source_id: card-source-c
+  method_id: verify-inside-loop
+  quote: 失败时先修正再重跑同一检查。
+  quote_kind: direct
+  locator: 第 3 节
+  meaning: card-claim-c 的含义。
+  applies_when: card-claim-c 的适用条件。
+  limits: card-claim-c 的代价。
+- id: claim-no-locator
+  source_id: card-source-a
+  method_id: verify-inside-loop
+  quote: 缺少定位的引文。
+  quote_kind: direct
+  meaning: claim-no-locator 的含义。
+  applies_when: claim-no-locator 的适用条件。
+  limits: claim-no-locator 的代价。

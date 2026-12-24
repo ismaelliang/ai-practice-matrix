@@ -1,6 +1,7 @@
 import argparse
 import sys
 
+from .cards import CardsError, load_cards
 from .loader import DatasetError, load_dataset
 from .model import QuoteKind
 from .render_md import render_markdown
@@ -15,6 +16,25 @@ def _validate(data_dir):
             print(entry, file=sys.stderr)
         return 1
     print(f"OK: {len(dataset.sources)} sources, {len(dataset.claims)} claims, {len(dataset.methods)} methods")
+    return 0
+
+
+def _cards_validate(data_dir):
+    try:
+        cards = load_cards(data_dir)
+    except CardsError as error:
+        for entry in error.errors:
+            print(entry, file=sys.stderr)
+        return 1
+    entry_count = sum(len(card.entries) for card in cards)
+    source_ids = set()
+    for card in cards:
+        source_ids.update(card.source_ids)
+    comparison_count = sum(len(card.comparisons) for card in cards)
+    print(
+        f"OK: {len(cards)} cards, {entry_count} entries, "
+        f"{len(source_ids)} sources, {comparison_count} comparisons"
+    )
     return 0
 
 
@@ -114,6 +134,10 @@ def _build_parser():
     build.add_argument("--check", action="store_true", help="只检查输出是否与当前数据一致")
     build.add_argument("--data", default="data", help="数据目录，默认 data")
     build.add_argument("--out", default="MATRIX.md", help="输出路径，默认 MATRIX.md")
+    cards = subparsers.add_parser("cards", help="方法卡加载与校验")
+    cards_sub = cards.add_subparsers(dest="cards_command", required=True)
+    cards_validate = cards_sub.add_parser("validate", help="校验方法卡")
+    cards_validate.add_argument("--data", default="data", help="数据目录，默认 data")
     views = subparsers.add_parser("views", help="时间轴与知识图谱视图")
     views_sub = views.add_subparsers(dest="views_command", required=True)
     serve = views_sub.add_parser("serve", help="启动本地视图服务")
@@ -139,6 +163,8 @@ def main(argv=None):
         return _validate(args.data)
     if args.command == "show":
         return _show(args.method_id, args.data)
+    if args.command == "cards":
+        return _cards_validate(args.data)
     if args.command == "views":
         if args.views_command == "export":
             return export_views(args.data, args.out)

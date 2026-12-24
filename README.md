@@ -15,9 +15,10 @@ data/
   methods.yaml        方法，必填
   sources/*.yaml      来源登记，可选
   claims/*.yaml       主张，可选
+  method_cards/*.yaml 方法卡（派生层），可选
 ```
 
-`methods.yaml` 必须存在，是顶层 YAML 列表。`sources/` 与 `claims/` 可以整个目录不存在，视为零条记录。两个目录只读取 `.yaml` 文件，按文件名排序读取。空文件视为空列表。
+`methods.yaml` 必须存在，是顶层 YAML 列表。`sources/`、`claims/` 与 `method_cards/` 可以整个目录不存在：前两者视为零条记录，`method_cards/` 视为零张卡。目录只读取 `.yaml` 文件，按文件名排序读取。`sources/` 与 `claims/` 的空文件视为空列表；`method_cards/` 每个 `.yaml` 文件是一张方法卡（顶层键值映射）。
 
 ## 来源类别
 
@@ -100,6 +101,39 @@ data/
 - `url` 只接受 http 或 https 链接。`accessed` 与 `published` 必须是合法日期。
 - `quote_kind` 为 `direct` 时必须提供非空 `locator`。`paraphrase` 在查看输出中显示“转述”标记。
 - 允许来源暂时没有主张，也允许方法没有主张。
+
+## 方法卡
+
+`method_cards/*.yaml` 是派生层：每张卡把同一方法的原文支撑整理成可执行内容，不改动 claims 与 `MATRIX.md`。每张卡的字段（未知字段报错）：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `schema_version` | 是 | 整数 `1` |
+| `method_id` | 是 | 必须存在于 `methods.yaml`；同一方法只能有一张卡 |
+| `status` | 是 | `draft` 或 `trial-backed` |
+| `nstack_candidate` | 是 | 键值映射，含非空字符串 `target_path`、`change`、`snippet`、`verification` |
+| `entries` | 是 | 非空列表。每项 `id`（卡内唯一）、`claim_id`、`kind`、`text`（非空） |
+| `shared_points` | 是 | 非空列表。每项 `text`（非空）、`claim_ids`（非空且不重复） |
+| `comparisons` | 是 | 非空列表。每项 `dimension`、`text`（非空）、`claim_ids`（非空且不重复） |
+
+- `entries[].kind` 取值：`step`、`prompt`、`template`、`check`、`failure_signal`、`applies_when`、`limit`。
+- `comparisons[].dimension` 取值：`completion_judge`、`loop_mechanism`、`verification_surface`、`target_form`、`failure_signals_costs`、`evidence_grade`。
+- 所有 `claim_id` 必须存在、属于本卡的 `method_id`、`quote_kind` 为 `direct`、`quote` 与 `locator` 非空。不接受转述或【推断】条目。
+- 每张卡引用的 claim 自动推断出去重后的 `source_ids`，不同 `source_id` 至少 3 个。
+
+校验方法卡，`--data` 默认 `data`：
+
+```
+python3 -m matrix cards validate --data tests/fixtures/cards/valid
+```
+
+输出一行统计，其中 `sources` 为所有卡引用到的不同 `source_id` 总数：
+
+```
+OK: 1 cards, 4 entries, 3 sources, 2 comparisons
+```
+
+`method_cards/` 不存在或为空时输出 `OK: 0 cards, 0 entries, 0 sources, 0 comparisons` 并退出 0。错误按现有格式写到 stderr，每条带文件路径、记录 id 与字段名，一次报告全部错误，退出码 1。
 
 ## 命令
 

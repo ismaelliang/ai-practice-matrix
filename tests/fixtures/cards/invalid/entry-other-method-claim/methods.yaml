@@ -1,0 +1,6 @@
+- id: verify-inside-loop
+  problem: 生成结果无法确认是否真的可用。
+  method: 让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。
+- id: other-method
+  problem: 另一个共同问题。
+  method: 另一个方法。

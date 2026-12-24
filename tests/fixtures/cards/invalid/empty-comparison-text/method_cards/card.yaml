@@ -1,0 +1,40 @@
+schema_version: 1
+method_id: verify-inside-loop
+status: draft
+nstack_candidate:
+  target_path: skills/principle-prove-it-works/SKILL.md
+  change: 增加循环内验证小节。
+  snippet: 1. 写下可量化目标；2. 跑检查；3. 失败修正后重跑。
+  verification: 用测试命令与截图检查核对目标达成。
+entries:
+- id: entry-step-a
+  claim_id: card-claim-a
+  kind: step
+  text: 先写下可验证的量化目标。
+- id: entry-prompt-b
+  claim_id: card-claim-b
+  kind: prompt
+  text: 用测试、构建和截图作为完成信号。
+- id: entry-check-c
+  claim_id: card-claim-c
+  kind: check
+  text: 失败后修正并重跑同一检查。
+- id: entry-failure-a
+  claim_id: card-claim-a
+  kind: failure_signal
+  text: 没有量化目标就开工。
+shared_points:
+- text: 完成由可观察的检查结果决定。
+  claim_ids:
+  - card-claim-a
+  - card-claim-b
+comparisons:
+- dimension: completion_judge
+  text: ''
+  claim_ids:
+  - card-claim-a
+  - card-claim-b
+- dimension: loop_mechanism
+  text: 来源 C 强调失败后重跑同一检查。
+  claim_ids:
+  - card-claim-c
