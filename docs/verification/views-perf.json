@@ -9,32 +9,33 @@
     "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.29",
     "cores": 10,
     "loadavg": [
-      1.01,
-      1.25,
-      1.1
+      0.46,
+      0.32,
+      0.32
     ]
   },
   "export": {
     "runs_ms": [
-      23.022,
-      22.501,
-      26.278,
-      22.193,
-      22.323
+      22.768,
+      23.297,
+      25.603,
+      25.827,
+      25.036
     ],
-    "median_ms": 22.501,
-    "min_ms": 22.193,
-    "max_ms": 26.278,
+    "median_ms": 25.036,
+    "min_ms": 22.768,
+    "max_ms": 25.827,
     "count": 5,
     "fail_line_ms": 500,
     "limiter_breakdown_ms": {
-      "load_dataset": 18.271,
-      "build_view_data": 4.7,
-      "dump_view_data": 2.985
+      "load_dataset": 21.776,
+      "build_view_data": 5.721,
+      "dump_view_data": 3.217
     },
-    "json_bytes": 315446,
+    "json_bytes": 333524,
     "counts": {
       "methods": 11,
+      "entities": 24,
       "sources": 29,
       "dated_sources": 26,
       "quarter_dated_sources": 26,
@@ -54,19 +55,20 @@
   },
   "api": {
     "runs_ms": [
-      28.834,
-      28.767,
-      28.389,
-      28.829,
-      32.741
+      39.572,
+      31.737,
+      31.273,
+      38.163,
+      30.794
     ],
-    "median_ms": 28.829,
-    "min_ms": 28.389,
-    "max_ms": 32.741,
+    "median_ms": 31.737,
+    "min_ms": 30.794,
+    "max_ms": 39.572,
     "count": 5,
     "fail_line_ms": 500,
     "counts": {
       "methods": 11,
+      "entities": 24,
       "sources": 29,
       "dated_sources": 26,
       "quarter_dated_sources": 26,

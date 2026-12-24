@@ -31,6 +31,7 @@ import struct
 import sys
 import time
 import urllib.request
+import urllib.parse
 from urllib.parse import urlparse
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -394,6 +395,79 @@ TIMELINE_SNAPSHOT_JS = r"""(function(){
 })()"""
 
 
+ENTITY_SNAPSHOT_JS = r"""(function(){
+  var rows = function(sel, root){ return Array.from((root || document).querySelectorAll(sel)); };
+  var app = document.getElementById('entityApp');
+  var side = app ? app.querySelector('.entity-side') : null;
+  var main = app ? app.querySelector('.entity-main') : null;
+  return {
+    dim: window.__timelineState ? window.__timelineState.dim : null,
+    selectedEntity: window.__timelineState ? window.__timelineState.selectedEntity : null,
+    visibleEntityIds: window.__timelineState ? (window.__timelineState.visibleEntityIds || []).slice() : [],
+    openEntitySources: window.__timelineState ? Array.from(window.__timelineState.openEntitySources || []) : [],
+    entityQuery: window.__timelineState ? window.__timelineState.entityQuery : '',
+    entityInvalid: window.__timelineState ? !!window.__timelineState.entityInvalid : false,
+    entityAppHidden: document.getElementById('entityApp').hidden,
+    timelineAppHidden: document.getElementById('timelineApp').hidden,
+    summaryHidden: document.getElementById('summarySection').hidden,
+    switchButtons: rows('#dimensionSwitch button[data-dim]').map(function(b){ return {dim: b.dataset.dim, active: b.classList.contains('active'), selected: b.getAttribute('aria-selected'), text: b.textContent}; }),
+    note: document.getElementById('dimensionNote').textContent,
+    groups: side ? rows('.entity-group', side).map(function(g){
+      return {
+        group: g.dataset.group,
+        label: (g.querySelector('.entity-group-head h3') || {}).textContent || '',
+        count: g.querySelectorAll('.entity-item').length,
+        headerCount: (g.querySelector('.entity-group-count') || {}).textContent || '',
+        empty: !!g.querySelector('.empty-state')
+      };
+    }) : [],
+    items: side ? rows('.entity-item', side).map(function(b){
+      return {id: b.dataset.entityId, active: b.classList.contains('active'), text: b.textContent, title: b.title};
+    }) : [],
+    searchPresent: !!(side && document.getElementById('entity-search')),
+    searchValue: (document.getElementById('entity-search') || {}).value || '',
+    listEmpty: !!(side && side.querySelector('[data-entity-list-empty]')),
+    mainEmpty: !!(main && main.querySelector('[data-entity-main-empty]')),
+    mainText: main ? main.textContent : '',
+    title: main && main.querySelector('.entity-title') ? main.querySelector('.entity-title').textContent : '',
+    headerText: main && main.querySelector('.entity-header') ? main.querySelector('.entity-header').textContent : '',
+    badges: main ? rows('.entity-badges .badge', main).map(function(b){ return b.textContent; }) : [],
+    datedSourceIds: main ? rows('.entity-dated-section .entity-source-card', main).map(function(c){ return c.dataset.sourceId; }) : [],
+    undatedSourceIds: main ? rows('.entity-undated-bucket .entity-source-card', main).map(function(c){ return c.dataset.sourceId; }) : [],
+    datedCards: main ? rows('.entity-dated-section .entity-source-card', main).map(function(c){
+      return {
+        id: c.dataset.sourceId, text: c.textContent,
+        date: (c.querySelector('.date-pill') || {}).textContent || '',
+        title: (c.querySelector('.entity-source-title') || {}).textContent || '',
+        chips: rows('.mchip', c).map(function(m){ return m.textContent; })
+      };
+    }) : [],
+    undatedCards: main ? rows('.entity-undated-bucket .entity-source-card', main).map(function(c){
+      return {
+        id: c.dataset.sourceId, text: c.textContent,
+        date: (c.querySelector('.date-pill') || {}).textContent || '',
+        title: (c.querySelector('.entity-source-title') || {}).textContent || '',
+        chips: rows('.mchip', c).map(function(m){ return m.textContent; })
+      };
+    }) : [],
+    openCards: main ? rows('.entity-source-card.open', main).map(function(c){
+      var body = c.querySelector('.entity-source-body');
+      return {
+        id: c.dataset.sourceId,
+        claims: c.querySelectorAll('.claim-card').length,
+        text: body ? body.textContent : '',
+        links: rows('a', c).map(function(a){ return a.getAttribute('href'); })
+      };
+    }) : [],
+    appText: app ? app.textContent : '',
+    overflowX: document.documentElement.scrollWidth - window.innerWidth,
+    errorVisible: !document.getElementById('app-error').hidden,
+    resources: performance.getEntriesByType('resource').map(function(e){ return e.name; }),
+    url: location.search
+  };
+})()"""
+
+
 def expected_stage_map(api):
     """group -> expected first source id per method, mirroring the contract."""
     source_by_id = {s["id"]: s for s in api["sources"]}
@@ -627,6 +701,202 @@ def verify_timeline(cdp, chk, base, api, out_dir):
     render = summarize(render_samples)
     chk.check("timeline: median render under fail line 3000ms", render["median_ms"] <= 3000, render)
     return render
+
+
+def _entity_for_source(api, source_id):
+    return next(
+        (entity for entity in api["entities"] if source_id in entity["source_ids"]),
+        None,
+    )
+
+
+def _assert_claim_fields(chk, prefix, text, claim, source):
+    for field in ("quote", "meaning", "applies_when", "limits"):
+        chk.check("%s shows %s" % (prefix, field), claim[field] in text, claim[field][:50])
+    chk.check("%s shows locator or fallback" % prefix,
+              (claim["locator"] in text) if claim["locator"] else ("未提供" in text),
+              claim["locator"])
+    chk.check("%s shows translation or fallback" % prefix,
+              (claim["translation"] in text) if claim["translation"] else ("未提供" in text), "")
+    chk.check("%s shows source link" % prefix, source["url"] in text or source["title"] in text, source["url"])
+
+
+def verify_timeline_entities(cdp, chk, base, api, out_dir):
+    entities = api["entities"]
+    entity_by_id = {entity["id"]: entity for entity in entities}
+    sources = {source["id"]: source for source in api["sources"]}
+    claims_by_source = {}
+    for claim in api["claims"]:
+        claims_by_source.setdefault(claim["source_id"], []).append(claim)
+    group_items = api["dimensions"]["group"]["items"]
+    group_labels = {item["value"]: item["label"] for item in group_items}
+
+    lauren = _entity_for_source(api, "poteto-pstack")
+    ng = _entity_for_source(api, "andrew-ng-snowflake-talk")
+    meta = _entity_for_source(api, "meta-tribal-knowledge")
+    tencent = _entity_for_source(api, "tencent-codebuddy")
+    chk.check("entities: required real entities exist", all(e is not None for e in (lauren, ng, meta, tencent)),
+              [bool(lauren), bool(ng), bool(meta), bool(tencent)])
+    chk.check("entities: contract counts match", len(entities) == api["meta"]["counts"]["entities"] and len(entities) > 0, len(entities))
+
+    # Enter entity mode via the dimension switch from the default page.
+    navigate(cdp, base + "/timeline")
+    click_el(cdp, js_find("#dimensionSwitch button[data-dim]", "dim", "entity"))
+    time.sleep(0.3)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline: dimension switch activates entity mode", s["dim"] == "entity" and any(b["dim"] == "entity" and b["active"] for b in s["switchButtons"]) and not s["entityAppHidden"] and s["timelineAppHidden"] and s["summaryHidden"], (s["dim"], s["switchButtons"], s["entityAppHidden"], s["timelineAppHidden"]))
+    chk.check("entity timeline: rule note from data", api["meta"]["entity_rule_note"][:20] in s["note"], s["note"][:80])
+    chk.check("entity timeline: search field present", s["searchPresent"], s["searchPresent"])
+    chk.check("entity timeline: all entities listed", [item["id"] for item in s["items"]] == [entity["id"] for entity in entities], (len(s["items"]), len(entities)))
+    expected_groups = [item["value"] for item in group_items]
+    chk.check("entity timeline: grouped under the four roles from data", [g["group"] for g in s["groups"]] == expected_groups and all(g["label"] == group_labels[g["group"]] for g in s["groups"]), s["groups"])
+    for group in expected_groups:
+        expected = [entity for entity in entities if entity["primary_group"] == group]
+        actual = next(g for g in s["groups"] if g["group"] == group)
+        chk.check("entity timeline[%s]: role count" % group, actual["count"] == len(expected) and actual["headerCount"] == str(len(expected)), (actual["count"], len(expected)))
+    chk.check("entity timeline: first entity selected and shown", s["selectedEntity"] == entities[0]["id"] and s["title"] == entities[0]["name"] and any(item["active"] and item["id"] == entities[0]["id"] for item in s["items"]), (s["selectedEntity"], s["title"]))
+    chk.check("entity timeline: no overflow or load error", s["overflowX"] <= 1 and not s["errorVisible"], (s["overflowX"], s["errorVisible"]))
+    bad_res = resource_origin_ok(s["resources"], base)
+    chk.check("entity timeline: all requests local", not bad_res, bad_res[:5])
+    for entity in entities[:6]:
+        item = next(item for item in s["items"] if item["id"] == entity["id"])
+        ok = entity["name"] in item["text"] and str(entity["source_count"]) in item["text"] and str(entity["claim_count"]) in item["text"]
+        chk.check("entity timeline list: stats for %s" % entity["name"], ok, item["text"][:100])
+
+    cdp.evaluate("window.scrollTo(0, 0)")
+    time.sleep(0.1)
+    size = screenshot(cdp, os.path.join(out_dir, "timeline-entities.png"), full_page=True)
+    chk.check("entity timeline: overview screenshot saved", size > 30000, size)
+
+    # Search: filter, auto-select, empty state, clear, Escape.
+    box = element_box(cdp, "document.getElementById('entity-search')", scroll=True)
+    click(cdp, box["x"], box["y"])
+    type_text(cdp, "Meta")
+    time.sleep(0.3)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline: search filters list", s["visibleEntityIds"] == [meta["id"]] and len(s["items"]) == 1 and s["items"][0]["id"] == meta["id"], (s["visibleEntityIds"], [i["id"] for i in s["items"]]))
+    chk.check("entity timeline: search auto-selects match", s["selectedEntity"] == meta["id"] and s["title"] == meta["name"], (s["selectedEntity"], s["title"]))
+    chk.check("entity timeline: search hides unrelated role sections", [g["group"] for g in s["groups"]] == [meta["primary_group"]], [g["group"] for g in s["groups"]])
+    type_text(cdp, "zzzzzz")
+    time.sleep(0.3)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline: no-match search shows empty states", s["listEmpty"] and s["mainEmpty"] and not s["items"] and not s["visibleEntityIds"] and "没有匹配" in s["mainText"], (s["listEmpty"], s["mainEmpty"], s["visibleEntityIds"]))
+    press_escape(cdp)
+    time.sleep(0.25)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline: Escape clears search", s["entityQuery"] == "" and len(s["items"]) == len(entities) and not s["listEmpty"] and s["searchValue"] == "", (s["entityQuery"], len(s["items"])))
+    # Search no-match then clear button
+    box = element_box(cdp, "document.getElementById('entity-search')", scroll=True)
+    click(cdp, box["x"], box["y"])
+    type_text(cdp, "zzzzzz")
+    time.sleep(0.25)
+    click_el(cdp, "Array.from(document.querySelectorAll('[data-entity-clear-search]')).find(function(b){return b.offsetParent !== null;})")
+    time.sleep(0.25)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline: clear-search button restores list", s["entityQuery"] == "" and len(s["items"]) == len(entities) and not s["listEmpty"], (s["entityQuery"], len(s["items"])))
+    # Case-insensitive search
+    box = element_box(cdp, "document.getElementById('entity-search')", scroll=True)
+    click(cdp, box["x"], box["y"])
+    type_text(cdp, "lauren")
+    time.sleep(0.25)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline: search is case-insensitive", lauren["id"] in s["visibleEntityIds"] and s["selectedEntity"] == lauren["id"], (s["visibleEntityIds"], s["selectedEntity"]))
+    click_el(cdp, "document.getElementById('entity-search-clear')")
+    time.sleep(0.25)
+
+    # Lauren Tan: one undated source, honest undated bucket, expandable full claims.
+    click_el(cdp, js_find(".entity-item", "entityId", lauren["id"]))
+    time.sleep(0.3)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    pstack = sources["poteto-pstack"]
+    chk.check("entity timeline[lauren]: selected and URL updated", s["selectedEntity"] == lauren["id"] and ("entity=" + lauren["id"]) in s["url"] and "dim=entity" in s["url"], s["url"])
+    chk.check("entity timeline[lauren]: header name, group, orgs", s["title"] == lauren["name"] and group_labels[lauren["primary_group"]] in s["badges"] and "Cursor" in s["badges"], (s["title"], s["badges"]))
+    chk.check("entity timeline[lauren]: header counts and date range", str(lauren["source_count"]) in s["headerText"] and str(lauren["claim_count"]) in s["headerText"] and "暂无有日期来源" in s["headerText"], s["headerText"][:160])
+    chk.check("entity timeline[lauren]: no dated sources", s["datedSourceIds"] == [] and "没有有日期来源" in s["mainText"], s["datedSourceIds"])
+    chk.check("entity timeline[lauren]: undated bucket holds pstack", s["undatedSourceIds"] == ["poteto-pstack"] and len(s["undatedCards"]) == 1, s["undatedSourceIds"])
+    card = s["undatedCards"][0]
+    chk.check("entity timeline[lauren]: undated card shows no invented date", "未注明日期" in card["date"] and not any(str(y) in card["date"] for y in range(2000, 2100)), card["date"])
+    chk.check("entity timeline[lauren]: source card has title, format, evidence, method chips", pstack["title"] in card["text"] and api["labels"]["formats"][pstack["format"]] in card["text"] and api["labels"]["evidence"][pstack["evidence"]] in card["text"] and len(card["chips"]) == len(pstack["method_ids"]), card["chips"])
+    toggle_finder = ("Array.from(document.querySelectorAll('.entity-source-card')).find(function(c){return c.dataset.sourceId===%s;}).querySelector('.expand-toggle')"
+                     % json.dumps("poteto-pstack"))
+    click_el(cdp, toggle_finder)
+    time.sleep(0.3)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    opened = next((c for c in s["openCards"] if c["id"] == "poteto-pstack"), None)
+    pstack_claims = claims_by_source["poteto-pstack"]
+    chk.check("entity timeline[lauren]: pstack claims expand", opened is not None and opened["claims"] == pstack["claim_count"], opened and (opened["claims"], pstack["claim_count"]))
+    first_claim = pstack_claims[0]
+    _assert_claim_fields(chk, "entity timeline[lauren] claim", opened["text"], first_claim, pstack)
+    chk.check("entity timeline[lauren]: claim links source", pstack["url"] in opened["links"], pstack["url"])
+    cdp.evaluate("window.scrollTo(0, 0)")
+    time.sleep(0.1)
+    size = screenshot(cdp, os.path.join(out_dir, "timeline-entity-lauren.png"), full_page=True)
+    chk.check("entity timeline[lauren]: screenshot saved", size > 30000, size)
+    click_el(cdp, toggle_finder)
+    time.sleep(0.2)
+
+    # 吴恩达: two dated sources in chronological order, full claims.
+    click_el(cdp, js_find(".entity-item", "entityId", ng["id"]))
+    time.sleep(0.3)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline[ng]: selected and URL updated", s["selectedEntity"] == ng["id"] and ("entity=" + ng["id"]) in s["url"], s["url"])
+    chk.check("entity timeline[ng]: header name, key, group, orgs", s["title"] == ng["name"] and ng["key"] in s["headerText"] and group_labels[ng["primary_group"]] in s["badges"] and all(org in s["badges"] for org in ng["orgs"]), (s["title"], s["badges"]))
+    chk.check("entity timeline[ng]: two sources in chronological order", s["datedSourceIds"] == ng["source_ids"] == ["andrew-ng-snowflake-talk", "andrew-ng-three-key-loops"], s["datedSourceIds"])
+    chk.check("entity timeline[ng]: date range in header", ng["first_date"] in s["headerText"] and ng["last_date"] in s["headerText"], s["headerText"][:160])
+    first_card, second_card = s["datedCards"]
+    chk.check("entity timeline[ng]: first card date 2024", first_card["date"].startswith("2024-06-11") and sources[first_card["id"]]["title"] in first_card["text"], first_card["date"])
+    chk.check("entity timeline[ng]: second card date 2026", second_card["date"].startswith("2026-06-26") and sources[second_card["id"]]["title"] in second_card["text"], second_card["date"])
+    chk.check("entity timeline[ng]: card method chips", len(first_card["chips"]) == len(sources[first_card["id"]]["method_ids"]) and len(second_card["chips"]) == len(sources[second_card["id"]]["method_ids"]), (first_card["chips"], second_card["chips"]))
+    chk.check("entity timeline[ng]: empty undated bucket note", s["undatedSourceIds"] == [] and "没有未注明日期的来源" in s["mainText"], s["undatedSourceIds"])
+    ng_toggle = ("Array.from(document.querySelectorAll('.entity-source-card')).find(function(c){return c.dataset.sourceId===%s;}).querySelector('.expand-toggle')"
+                 % json.dumps("andrew-ng-snowflake-talk"))
+    click_el(cdp, ng_toggle)
+    time.sleep(0.3)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    opened = next((c for c in s["openCards"] if c["id"] == "andrew-ng-snowflake-talk"), None)
+    ng_src = sources["andrew-ng-snowflake-talk"]
+    first_ng_claim = claims_by_source["andrew-ng-snowflake-talk"][0]
+    chk.check("entity timeline[ng]: first source claims expand", opened is not None and opened["claims"] == ng_src["claim_count"], opened and (opened["claims"], ng_src["claim_count"]))
+    _assert_claim_fields(chk, "entity timeline[ng] claim", opened["text"], first_ng_claim, ng_src)
+    cdp.evaluate("window.scrollTo(0, 0)")
+    time.sleep(0.1)
+    size = screenshot(cdp, os.path.join(out_dir, "timeline-entity-ng.png"), full_page=True)
+    chk.check("entity timeline[ng]: screenshot saved", size > 30000, size)
+    click_el(cdp, ng_toggle)
+    time.sleep(0.2)
+
+    # Meta: two dated sources.
+    click_el(cdp, js_find(".entity-item", "entityId", meta["id"]))
+    time.sleep(0.3)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline[meta]: selects Meta and shows two sources", s["title"] == meta["name"] and s["datedSourceIds"] == meta["source_ids"] == ["meta-tribal-knowledge", "meta-forum-ai-native"], (s["title"], s["datedSourceIds"]))
+    chk.check("entity timeline[meta]: undated bucket empty", s["undatedSourceIds"] == [] and "没有未注明日期的来源" in s["mainText"], s["undatedSourceIds"])
+
+    # 腾讯: two dated sources.
+    click_el(cdp, js_find(".entity-item", "entityId", tencent["id"]))
+    time.sleep(0.3)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline[tencent]: selects 腾讯 and shows two sources", s["title"] == tencent["name"] and s["datedSourceIds"] == tencent["source_ids"] == ["tencent-codebuddy", "tencent-testmate"], (s["title"], s["datedSourceIds"]))
+
+    # Deep link restore on reload.
+    deep_url = base + "/timeline?dim=entity&entity=" + urllib.parse.quote(ng["id"])
+    navigate(cdp, deep_url)
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline: deep link restores entity selection", s["dim"] == "entity" and s["selectedEntity"] == ng["id"] and s["title"] == ng["name"] and s["datedSourceIds"] == ng["source_ids"], (s["dim"], s["selectedEntity"], s["title"]))
+    chk.check("entity timeline: deep link mode visible", not s["entityAppHidden"] and s["timelineAppHidden"] and s["summaryHidden"], (s["entityAppHidden"], s["timelineAppHidden"], s["summaryHidden"]))
+
+    # Invalid entity id: empty state, no crash.
+    navigate(cdp, base + "/timeline?dim=entity&entity=no-such-entity")
+    s = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline: unknown entity shows empty state", s["mainEmpty"] and "未找到该来源主体" in s["mainText"] and len(s["items"]) == len(entities), (s["mainEmpty"], s["mainText"][:60]))
+
+    # Switch back to question mode; existing view still renders.
+    click_el(cdp, js_find("#dimensionSwitch button[data-dim]", "dim", "question"))
+    time.sleep(0.3)
+    s2 = cdp.evaluate(TIMELINE_SNAPSHOT_JS)
+    es = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("entity timeline: switching back restores question mode", es["dim"] == "question" and es["entityAppHidden"] and not es["timelineAppHidden"] and not es["summaryHidden"] and s2["cardIds"] == [m["id"] for m in api["methods"]], (es["dim"], len(s2["cardIds"])))
+    chk.check("entity timeline: question mode URL clean", "dim=entity" not in es["url"] and "entity=" not in es["url"], es["url"])
 
 
 GRAPH_SNAPSHOT_JS = r"""(function(){
@@ -953,6 +1223,22 @@ def verify_extra(cdp, chk, extra_base, api, out_dir):
     size = screenshot(cdp, os.path.join(out_dir, "timeline-extra-method.png"), full_page=True)
     chk.check("extra timeline: screenshot saved", size > 30000, size)
 
+    extra_entity = next(
+        (entity for entity in api["entities"] if "extra-verification-source" in entity["source_ids"]),
+        None,
+    )
+    chk.check("extra entities: new entity derived without code change", extra_entity is not None and api["meta"]["counts"]["entities"] == len(api["entities"]), extra_entity and extra_entity["name"])
+    navigate(cdp, extra_base + "/timeline?dim=entity&entity=" + urllib.parse.quote(extra_entity["id"]))
+    es = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("extra entities: deep link renders new entity", es["dim"] == "entity" and es["selectedEntity"] == extra_entity["id"] and es["title"] == extra_entity["name"] and es["datedSourceIds"] == ["extra-verification-source"], (es["title"], es["datedSourceIds"]))
+    chk.check("extra entities: new source date and claims visible", "2027-02-15" in es["mainText"] and extra_entity["name"] in next(i["text"] for i in es["items"] if i["id"] == extra_entity["id"]), es["mainText"][:100])
+    extra_toggle = ("Array.from(document.querySelectorAll('.entity-source-card')).find(function(c){return c.dataset.sourceId===%s;}).querySelector('.expand-toggle')"
+                    % json.dumps("extra-verification-source"))
+    click_el(cdp, extra_toggle)
+    time.sleep(0.25)
+    es = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("extra entities: new claim expands", any(c["id"] == "extra-verification-source" and c["claims"] == 1 and "Extra verification quote." in c["text"] for c in es["openCards"]), es["openCards"])
+
     navigate(cdp, extra_base + "/graph")
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     chk.check("extra graph: renders all method and source nodes", s["methodCount"] == len(methods) and s["sourceCount"] == len(sources), (s["methodCount"], s["sourceCount"]))
@@ -1077,7 +1363,33 @@ def verify_edge(cdp, chk, edge_base, api, out_dir):
     size = screenshot(cdp, os.path.join(out_dir, "graph-edge-cases.png"))
     chk.check("edge graph: screenshot saved", size > 20000, size)
 
+    # Entity mode on edge cases: multi-group year-only entity, zero-claim and undated entities.
+    edge_entities = {source_id: _entity_for_source(api, source_id) for source_id in ("edge-year", "edge-undated", "edge-undated-zero")}
+    chk.check("edge entities: expected entities derived", all(edge_entities.values()) and edge_entities["edge-year"]["primary_group"] == "ai-vendor" and edge_entities["edge-year"]["groups"] == ["ai-vendor", "global-company"], {k: v and (v["primary_group"], v["groups"]) for k, v in edge_entities.items()})
+    navigate(cdp, edge_base + "/timeline?dim=entity")
+    es = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("edge entity timeline: layers render with empty role section", len(es["items"]) == len(api["entities"]) and [g["group"] for g in es["groups"]] == [it["value"] for it in api["dimensions"]["group"]["items"]] and any(g["group"] == "global-company" and g["count"] == 0 and g["empty"] for g in es["groups"]), (len(es["items"]), es["groups"]))
+    org_entity = edge_entities["edge-year"]
+    click_el(cdp, js_find(".entity-item", "entityId", org_entity["id"]))
+    time.sleep(0.25)
+    es = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("edge entity timeline: multi-group year-only entity", es["title"] == org_entity["name"] and set(es["badges"]) >= set(api["labels"]["group_short"][g] for g in org_entity["groups"]) and es["datedSourceIds"] == ["edge-year", "edge-year-duplicate"], (es["title"], es["badges"], es["datedSourceIds"]))
+    chk.check("edge entity timeline: year-only cards show 仅年份", all("仅年份" in card["text"] for card in es["datedCards"]) and es["datedCards"][0]["date"].startswith("2024") and es["datedCards"][1]["date"].startswith("2026"), [c["date"] for c in es["datedCards"]])
+    zero_entity = edge_entities["edge-undated-zero"]
+    click_el(cdp, js_find(".entity-item", "entityId", zero_entity["id"]))
+    time.sleep(0.25)
+    es = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("edge entity timeline: zero-claim undated entity renders empty bucket card", es["title"] == zero_entity["name"] and es["undatedSourceIds"] == ["edge-undated-zero"] and es["datedSourceIds"] == [], (es["title"], es["undatedSourceIds"]))
+    zero_toggle = ("Array.from(document.querySelectorAll('.entity-source-card')).find(function(c){return c.dataset.sourceId===%s;}).querySelector('.expand-toggle')"
+                   % json.dumps("edge-undated-zero"))
+    click_el(cdp, zero_toggle)
+    time.sleep(0.25)
+    es = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    opened_zero = next((c for c in es["openCards"] if c["id"] == "edge-undated-zero"), None)
+    chk.check("edge entity timeline: zero-claim source expands with empty message", opened_zero is not None and opened_zero["claims"] == 0 and "暂无主张" in opened_zero["text"], opened_zero and opened_zero["text"][:80])
+
     # Layout scaling: 20 methods / 70 sources evaluated in the browser
+    navigate(cdp, edge_base + "/graph")
     scale = cdp.evaluate(r"""(function(){
       var methods = [];
       for (var i = 0; i < 20; i++) methods.push({id: 'sm' + i, label: '扩展方法标签' + i, source_count: 2 + (i % 4), claim_count: 3 + (i % 7)});
@@ -1112,11 +1424,24 @@ def verify_edge(cdp, chk, edge_base, api, out_dir):
     })()""")
     chk.check("edge graph: deterministic layout scales to 20 methods and 70 sources", scale["finite"] and scale["methods"] == 20 and scale["sources"] == 70 and scale["outside"] == 0 and scale["overlaps"] == 0 and scale["emptyFinite"], scale)
 
+def verify_empty(cdp, chk, empty_base, out_dir):
+    api = http_json(empty_base.rstrip("/") + "/api/matrix.json")
+    chk.check("empty data: no methods, sources or entities", api["meta"]["counts"]["methods"] == 0 and api["meta"]["counts"]["sources"] == 0 and api["meta"]["counts"]["entities"] == 0 and api["entities"] == [], api["meta"]["counts"])
+    navigate(cdp, empty_base + "/timeline?dim=entity")
+    es = cdp.evaluate(ENTITY_SNAPSHOT_JS)
+    chk.check("empty entity timeline: empty state shown", not es["errorVisible"] and not es["entityAppHidden"] and es["items"] == [] and "数据中还没有来源主体" in es["appText"], (es["entityAppHidden"], es["items"], es["appText"][:80]))
+    chk.check("empty entity timeline: no overflow or external requests", es["overflowX"] <= 1 and not resource_origin_ok(es["resources"], empty_base), (es["overflowX"], resource_origin_ok(es["resources"], empty_base)[:3]))
+    navigate(cdp, empty_base + "/timeline")
+    s = cdp.evaluate(TIMELINE_SNAPSHOT_JS)
+    chk.check("empty question timeline: renders empty state without error", not s["errorVisible"] and s["cardIds"] == [] and s["overflowX"] <= 1, (s["errorVisible"], s["cardIds"], s["overflowX"]))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", required=True, help="views server base URL for repo data")
     parser.add_argument("--extra-base", default=None, help="views server base URL for extra-method data dir")
     parser.add_argument("--edge-base", default=None, help="views server base URL for edge-case data dir")
+    parser.add_argument("--empty-base", default=None, help="views server base URL for an empty data dir")
     parser.add_argument("--cdp", default="http://127.0.0.1:9222")
     parser.add_argument("--out-dir", required=True)
     args = parser.parse_args()
@@ -1152,6 +1477,7 @@ def main():
     chk = Checker()
     result = {"base": args.base, "counts": api["meta"]["counts"], "checks": chk.checks}
     timeline_render = verify_timeline(cdp, chk, args.base, api, args.out_dir)
+    verify_timeline_entities(cdp, chk, args.base, api, args.out_dir)
     graph_render = verify_graph(cdp, chk, args.base, api, args.out_dir)
     extra_render = None
     if args.extra_base:
@@ -1165,6 +1491,10 @@ def main():
         edge_api = http_json(args.edge_base.rstrip("/") + "/api/matrix.json")
         result["edge_counts"] = edge_api["meta"]["counts"]
         verify_edge(cdp, chk, args.edge_base, edge_api, args.out_dir)
+    if args.empty_base:
+        empty_api = http_json(args.empty_base.rstrip("/") + "/api/matrix.json")
+        result["empty_counts"] = empty_api["meta"]["counts"]
+        verify_empty(cdp, chk, args.empty_base, args.out_dir)
     cdp.evaluate("1")
     errors = list(cdp.console_errors) + list(cdp.exceptions) + list(cdp.log_errors)
     chk.check("no console errors, log errors, or JS exceptions", not errors, errors[:5])

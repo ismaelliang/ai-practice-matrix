@@ -2,6 +2,7 @@
   "base": "http://172.21.21.20:8780",
   "counts": {
     "methods": 11,
+    "entities": 24,
     "sources": 29,
     "dated_sources": 26,
     "quarter_dated_sources": 26,
@@ -134,12 +135,12 @@
     {
       "name": "timeline: header totals present",
       "ok": true,
-      "detail": "11 个方法29 个来源26 个有日期 · 3 个未注明日期可定位到季度 26186 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 157 条主张 · 未注明日期 29 条主张"
+      "detail": "11 个方法29 个来源24 个来源主体26 个有日期 · 3 个未注明日期可定位到季度 26186 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 157 条主张 · 未注明日期 29 条主张"
     },
     {
       "name": "timeline: header date range",
       "ok": true,
-      "detail": "11 个方法29 个来源26 个有日期 · 3 个未注明日期可定位到季度 26186 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 157 条主张 · 未注明日期 29 条主张"
+      "detail": "11 个方法29 个来源24 个来源主体26 个有日期 · 3 个未注明日期可定位到季度 26186 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 157 条主张 · 未注明日期 29 条主张"
     },
     {
       "name": "timeline[verify-inside-loop]: stage cards match contract",
@@ -1504,24 +1505,547 @@
     {
       "name": "timeline: screenshot saved",
       "ok": true,
-      "detail": 1334751
+      "detail": 1349688
     },
     {
       "name": "timeline: median render under fail line 3000ms",
       "ok": true,
       "detail": {
         "runs_ms": [
-          152.2,
-          159.6,
-          203,
-          236.8,
-          177.4
+          366.4,
+          307.5,
+          310.7,
+          281.8,
+          274.9
         ],
-        "median_ms": 177.4,
-        "min_ms": 152.2,
-        "max_ms": 236.8,
+        "median_ms": 307.5,
+        "min_ms": 274.9,
+        "max_ms": 366.4,
         "count": 5
       }
+    },
+    {
+      "name": "entities: required real entities exist",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "entities: contract counts match",
+      "ok": true,
+      "detail": 24
+    },
+    {
+      "name": "entity timeline: dimension switch activates entity mode",
+      "ok": true,
+      "detail": [
+        "entity",
+        [
+          {
+            "dim": "question",
+            "active": false,
+            "selected": "false",
+            "text": "按问题场景"
+          },
+          {
+            "dim": "entity",
+            "active": true,
+            "selected": "true",
+            "text": "按来源主体"
+          }
+        ],
+        false,
+        true
+      ]
+    },
+    {
+      "name": "entity timeline: rule note from data",
+      "ok": true,
+      "detail": "来源主体：KOL 按作者归并（缺少作者时用组织）；其他来源类别按组织归并（缺少组织时用作者）。同一归并键的来源合为一个主体，可跨多个来源类别。"
+    },
+    {
+      "name": "entity timeline: search field present",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "entity timeline: all entities listed",
+      "ok": true,
+      "detail": [
+        24,
+        24
+      ]
+    },
+    {
+      "name": "entity timeline: grouped under the four roles from data",
+      "ok": true,
+      "detail": [
+        {
+          "group": "ai-vendor",
+          "label": "AI 厂商",
+          "count": 3,
+          "headerCount": "3",
+          "empty": false
+        },
+        {
+          "group": "kol",
+          "label": "个人 KOL",
+          "count": 11,
+          "headerCount": "11",
+          "empty": false
+        },
+        {
+          "group": "global-company",
+          "label": "海外大厂",
+          "count": 5,
+          "headerCount": "5",
+          "empty": false
+        },
+        {
+          "group": "china-company",
+          "label": "国内大厂",
+          "count": 5,
+          "headerCount": "5",
+          "empty": false
+        }
+      ]
+    },
+    {
+      "name": "entity timeline[ai-vendor]: role count",
+      "ok": true,
+      "detail": [
+        3,
+        3
+      ]
+    },
+    {
+      "name": "entity timeline[kol]: role count",
+      "ok": true,
+      "detail": [
+        11,
+        11
+      ]
+    },
+    {
+      "name": "entity timeline[global-company]: role count",
+      "ok": true,
+      "detail": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "entity timeline[china-company]: role count",
+      "ok": true,
+      "detail": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "entity timeline: first entity selected and shown",
+      "ok": true,
+      "detail": [
+        "cursor-2239943c",
+        "Cursor"
+      ]
+    },
+    {
+      "name": "entity timeline: no overflow or load error",
+      "ok": true,
+      "detail": [
+        -15,
+        false
+      ]
+    },
+    {
+      "name": "entity timeline: all requests local",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "entity timeline list: stats for Cursor",
+      "ok": true,
+      "detail": "Cursor2026-01-091 来源 · 20 主张 · Cursor"
+    },
+    {
+      "name": "entity timeline list: stats for Anthropic",
+      "ok": true,
+      "detail": "Anthropic未注明日期1 来源 · 14 主张 · Anthropic"
+    },
+    {
+      "name": "entity timeline list: stats for OpenAI",
+      "ok": true,
+      "detail": "OpenAI2026-01-141 来源 · 6 主张 · OpenAI"
+    },
+    {
+      "name": "entity timeline list: stats for Addy Osmani",
+      "ok": true,
+      "detail": "Addy Osmani2026-01-04 → 2026-07-152 来源 · 13 主张 · Google"
+    },
+    {
+      "name": "entity timeline list: stats for Lauren Tan",
+      "ok": true,
+      "detail": "Lauren Tan未注明日期1 来源 · 11 主张 · Cursor"
+    },
+    {
+      "name": "entity timeline list: stats for Boris Cherny",
+      "ok": true,
+      "detail": "Boris Cherny2026-12-201 来源 · 8 主张 · Anthropic"
+    },
+    {
+      "name": "entity timeline: overview screenshot saved",
+      "ok": true,
+      "detail": 306287
+    },
+    {
+      "name": "entity timeline: search filters list",
+      "ok": true,
+      "detail": [
+        [
+          "meta-8d546a6d"
+        ],
+        [
+          "meta-8d546a6d"
+        ]
+      ]
+    },
+    {
+      "name": "entity timeline: search auto-selects match",
+      "ok": true,
+      "detail": [
+        "meta-8d546a6d",
+        "Meta"
+      ]
+    },
+    {
+      "name": "entity timeline: search hides unrelated role sections",
+      "ok": true,
+      "detail": [
+        "global-company"
+      ]
+    },
+    {
+      "name": "entity timeline: no-match search shows empty states",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        []
+      ]
+    },
+    {
+      "name": "entity timeline: Escape clears search",
+      "ok": true,
+      "detail": [
+        "",
+        24
+      ]
+    },
+    {
+      "name": "entity timeline: clear-search button restores list",
+      "ok": true,
+      "detail": [
+        "",
+        24
+      ]
+    },
+    {
+      "name": "entity timeline: search is case-insensitive",
+      "ok": true,
+      "detail": [
+        [
+          "lauren-tan-poteto-04a8c8d6"
+        ],
+        "lauren-tan-poteto-04a8c8d6"
+      ]
+    },
+    {
+      "name": "entity timeline[lauren]: selected and URL updated",
+      "ok": true,
+      "detail": "?_nav=7&dim=entity&entity=lauren-tan-poteto-04a8c8d6"
+    },
+    {
+      "name": "entity timeline[lauren]: header name, group, orgs",
+      "ok": true,
+      "detail": [
+        "Lauren Tan",
+        [
+          "个人 KOL",
+          "Cursor"
+        ]
+      ]
+    },
+    {
+      "name": "entity timeline[lauren]: header counts and date range",
+      "ok": true,
+      "detail": "来源主体 · ENTITYLauren Tan归并键：Lauren Tan (Poteto)个人 KOLCursor1 来源有日期 0 · 未注明日期 111 主张11 方法日期范围 暂无有日期来源覆盖方法让代理在循环里自测并修正 ×1先对齐目标再动手 ×1人把握方向，Agent 承担执行 ×1给够用且可维护的上下文 "
+    },
+    {
+      "name": "entity timeline[lauren]: no dated sources",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "entity timeline[lauren]: undated bucket holds pstack",
+      "ok": true,
+      "detail": [
+        "poteto-pstack"
+      ]
+    },
+    {
+      "name": "entity timeline[lauren]: undated card shows no invented date",
+      "ok": true,
+      "detail": "未注明日期"
+    },
+    {
+      "name": "entity timeline[lauren]: source card has title, format, evidence, method chips",
+      "ok": true,
+      "detail": [
+        "让代理在循环里自测并修正 ×1",
+        "先对齐目标再动手 ×1",
+        "人把握方向，Agent 承担执行 ×1",
+        "给够用且可维护的上下文 ×1",
+        "看交付结果，不追使用量本身 ×1",
+        "在任务可拆、结果可验后再并行 ×1",
+        "把错误教训固化进结构 ×1",
+        "让第二个独立模型或检查者审第一份产出 ×1",
+        "主动管理上下文预算 ×1",
+        "把工作拆成一个个可验证的小单元 ×1",
+        "只生成一个方案时，质量不稳，也看不到其他解法。 ×1"
+      ]
+    },
+    {
+      "name": "entity timeline[lauren]: pstack claims expand",
+      "ok": true,
+      "detail": [
+        11,
+        11
+      ]
+    },
+    {
+      "name": "entity timeline[lauren] claim shows quote",
+      "ok": true,
+      "detail": "Order work as small units that each end in a state"
+    },
+    {
+      "name": "entity timeline[lauren] claim shows meaning",
+      "ok": true,
+      "detail": "以“每个小单元都有可运行检查”为执行粒度，前一个单元验证通过后才推进下一个。"
+    },
+    {
+      "name": "entity timeline[lauren] claim shows applies_when",
+      "ok": true,
+      "detail": "多步骤改动、批量迁移、连续相似编辑，或需要连续提交与交付的 PR。"
+    },
+    {
+      "name": "entity timeline[lauren] claim shows limits",
+      "ok": true,
+      "detail": "强调小步与逐步检查，会增加检查频率和提交次数；探索性原型阶段作者在 prototype 流程里明确反"
+    },
+    {
+      "name": "entity timeline[lauren] claim shows locator or fallback",
+      "ok": true,
+      "detail": "skills/principle-sequence-verifiable-units/SKILL.md, opening paragraph"
+    },
+    {
+      "name": "entity timeline[lauren] claim shows translation or fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "entity timeline[lauren] claim shows source link",
+      "ok": true,
+      "detail": "https://github.com/cursor/plugins/tree/main/pstack"
+    },
+    {
+      "name": "entity timeline[lauren]: claim links source",
+      "ok": true,
+      "detail": "https://github.com/cursor/plugins/tree/main/pstack"
+    },
+    {
+      "name": "entity timeline[lauren]: screenshot saved",
+      "ok": true,
+      "detail": 1012625
+    },
+    {
+      "name": "entity timeline[ng]: selected and URL updated",
+      "ok": true,
+      "detail": "?_nav=7&dim=entity&entity=andrew-ng-922acc9f"
+    },
+    {
+      "name": "entity timeline[ng]: header name, key, group, orgs",
+      "ok": true,
+      "detail": [
+        "吴恩达",
+        [
+          "个人 KOL",
+          "DeepLearning.AI",
+          "Snowflake"
+        ]
+      ]
+    },
+    {
+      "name": "entity timeline[ng]: two sources in chronological order",
+      "ok": true,
+      "detail": [
+        "andrew-ng-snowflake-talk",
+        "andrew-ng-three-key-loops"
+      ]
+    },
+    {
+      "name": "entity timeline[ng]: date range in header",
+      "ok": true,
+      "detail": "来源主体 · ENTITY吴恩达归并键：吴恩达 (Andrew Ng)个人 KOLDeepLearning.AISnowflake2 来源有日期 2 · 未注明日期 06 主张4 方法日期范围 2024-06-11 → 2026-06-26覆盖方法让代理在循环里自测并修正 ×2先对齐目标再动手 ×2人把握方向，Agen"
+    },
+    {
+      "name": "entity timeline[ng]: first card date 2024",
+      "ok": true,
+      "detail": "2024-06-11"
+    },
+    {
+      "name": "entity timeline[ng]: second card date 2026",
+      "ok": true,
+      "detail": "2026-06-26"
+    },
+    {
+      "name": "entity timeline[ng]: card method chips",
+      "ok": true,
+      "detail": [
+        [
+          "让代理在循环里自测并修正 ×1",
+          "先对齐目标再动手 ×1",
+          "在任务可拆、结果可验后再并行 ×1"
+        ],
+        [
+          "让代理在循环里自测并修正 ×1",
+          "先对齐目标再动手 ×1",
+          "人把握方向，Agent 承担执行 ×1"
+        ]
+      ]
+    },
+    {
+      "name": "entity timeline[ng]: empty undated bucket note",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "entity timeline[ng]: first source claims expand",
+      "ok": true,
+      "detail": [
+        3,
+        3
+      ]
+    },
+    {
+      "name": "entity timeline[ng] claim shows quote",
+      "ok": true,
+      "detail": "a coder agent first runs a planner to build a plan"
+    },
+    {
+      "name": "entity timeline[ng] claim shows meaning",
+      "ok": true,
+      "detail": "把任务先拆成步骤计划，再检索工具描述并生成代码；计划是执行前的对齐步骤。"
+    },
+    {
+      "name": "entity timeline[ng] claim shows applies_when",
+      "ok": true,
+      "detail": "多步骤编码或视觉任务，且工具与步骤可被显式列出时。"
+    },
+    {
+      "name": "entity timeline[ng] claim shows limits",
+      "ok": true,
+      "detail": "这是 agent 内部自动规划，不是人写的规格；演示来自单一开源视觉 agent，他后文还说提示词措"
+    },
+    {
+      "name": "entity timeline[ng] claim shows locator or fallback",
+      "ok": true,
+      "detail": "20:18–20:24"
+    },
+    {
+      "name": "entity timeline[ng] claim shows translation or fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "entity timeline[ng] claim shows source link",
+      "ok": true,
+      "detail": "https://www.youtube.com/watch?v=q1XFm21I-VQ"
+    },
+    {
+      "name": "entity timeline[ng]: screenshot saved",
+      "ok": true,
+      "detail": 486219
+    },
+    {
+      "name": "entity timeline[meta]: selects Meta and shows two sources",
+      "ok": true,
+      "detail": [
+        "Meta",
+        [
+          "meta-tribal-knowledge",
+          "meta-forum-ai-native"
+        ]
+      ]
+    },
+    {
+      "name": "entity timeline[meta]: undated bucket empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "entity timeline[tencent]: selects 腾讯 and shows two sources",
+      "ok": true,
+      "detail": [
+        "腾讯",
+        [
+          "tencent-codebuddy",
+          "tencent-testmate"
+        ]
+      ]
+    },
+    {
+      "name": "entity timeline: deep link restores entity selection",
+      "ok": true,
+      "detail": [
+        "entity",
+        "andrew-ng-922acc9f",
+        "吴恩达"
+      ]
+    },
+    {
+      "name": "entity timeline: deep link mode visible",
+      "ok": true,
+      "detail": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "entity timeline: unknown entity shows empty state",
+      "ok": true,
+      "detail": [
+        true,
+        "未找到该来源主体。"
+      ]
+    },
+    {
+      "name": "entity timeline: switching back restores question mode",
+      "ok": true,
+      "detail": [
+        "question",
+        11
+      ]
+    },
+    {
+      "name": "entity timeline: question mode URL clean",
+      "ok": true,
+      "detail": "?_nav=9"
     },
     {
       "name": "graph: method nodes",
@@ -2040,15 +2564,15 @@
       "ok": true,
       "detail": {
         "runs_ms": [
-          307.2,
-          319.3,
-          311.2,
-          305.1,
-          306.6
+          365.8,
+          358.1,
+          305.9,
+          314.7,
+          339.7
         ],
-        "median_ms": 307.2,
-        "min_ms": 305.1,
-        "max_ms": 319.3,
+        "median_ms": 339.7,
+        "min_ms": 305.9,
+        "max_ms": 365.8,
         "count": 5
       }
     },
@@ -2091,7 +2615,43 @@
     {
       "name": "extra timeline: screenshot saved",
       "ok": true,
-      "detail": 1371217
+      "detail": 1385264
+    },
+    {
+      "name": "extra entities: new entity derived without code change",
+      "ok": true,
+      "detail": "Extra Org"
+    },
+    {
+      "name": "extra entities: deep link renders new entity",
+      "ok": true,
+      "detail": [
+        "Extra Org",
+        [
+          "extra-verification-source"
+        ]
+      ]
+    },
+    {
+      "name": "extra entities: new source date and claims visible",
+      "ok": true,
+      "detail": "来源主体 · ENTITYExtra OrgAI 厂商Extra Org1 来源有日期 1 · 未注明日期 01 主张1 方法日期范围 2027-02-15覆盖方法第七个方法 ×1有日期来源1 个 ·"
+    },
+    {
+      "name": "extra entities: new claim expands",
+      "ok": true,
+      "detail": [
+        {
+          "id": "extra-verification-source",
+          "claims": 1,
+          "text": "来源 ID extra-verification-source · 访问日期 2026-12-24查看来源原文 ↗第七个方法直接引语新项目 0 到 1多 Agent 并行与长时自治Extra verification quote.译文未提供含义Extra verification meaning.适用条件新项目并行验证时。代价 / 限制Extra verification limits.定位Section 1出处Extra Verification Source ↗ · Extra Authorextra-verification-claim",
+          "links": [
+            "https://example.com/extra-verification",
+            "https://example.com/extra-verification",
+            "https://example.com/extra-verification"
+          ]
+        }
+      ]
     },
     {
       "name": "extra graph: renders all method and source nodes",
@@ -2270,7 +2830,7 @@
     {
       "name": "edge timeline: header shows year-only and no-range-safe totals",
       "ok": true,
-      "detail": "2 个方法4 个来源2 个有日期 · 2 个未注明日期可定位到季度 0仅注明年份 23 条主张发布日期 2024 → 2026有日期来源 2 条主张 · 未注明日期 1 条主张 · 1 个来源暂无主张"
+      "detail": "2 个方法4 个来源3 个来源主体2 个有日期 · 2 个未注明日期可定位到季度 0仅注明年份 23 条主张发布日期 2024 → 2026有日期来源 2 条主张 · 未注明日期 1 条主张 · 1 个来源暂无主张"
     },
     {
       "name": "edge timeline: no overflow or load error",
@@ -2351,7 +2911,7 @@
     {
       "name": "edge timeline: screenshot saved",
       "ok": true,
-      "detail": 326327
+      "detail": 339998
     },
     {
       "name": "edge graph: node and edge counts",
@@ -2515,6 +3075,107 @@
       "detail": 177574
     },
     {
+      "name": "edge entities: expected entities derived",
+      "ok": true,
+      "detail": {
+        "edge-year": [
+          "ai-vendor",
+          [
+            "ai-vendor",
+            "global-company"
+          ]
+        ],
+        "edge-undated": [
+          "kol",
+          [
+            "kol"
+          ]
+        ],
+        "edge-undated-zero": [
+          "china-company",
+          [
+            "china-company"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "edge entity timeline: layers render with empty role section",
+      "ok": true,
+      "detail": [
+        3,
+        [
+          {
+            "group": "ai-vendor",
+            "label": "AI 厂商",
+            "count": 1,
+            "headerCount": "1",
+            "empty": false
+          },
+          {
+            "group": "kol",
+            "label": "个人 KOL",
+            "count": 1,
+            "headerCount": "1",
+            "empty": false
+          },
+          {
+            "group": "global-company",
+            "label": "海外大厂",
+            "count": 0,
+            "headerCount": "0",
+            "empty": true
+          },
+          {
+            "group": "china-company",
+            "label": "国内大厂",
+            "count": 1,
+            "headerCount": "1",
+            "empty": false
+          }
+        ]
+      ]
+    },
+    {
+      "name": "edge entity timeline: multi-group year-only entity",
+      "ok": true,
+      "detail": [
+        "Edge Org",
+        [
+          "AI 厂商",
+          "海外大厂",
+          "Edge Org"
+        ],
+        [
+          "edge-year",
+          "edge-year-duplicate"
+        ]
+      ]
+    },
+    {
+      "name": "edge entity timeline: year-only cards show 仅年份",
+      "ok": true,
+      "detail": [
+        "2024",
+        "2026"
+      ]
+    },
+    {
+      "name": "edge entity timeline: zero-claim undated entity renders empty bucket card",
+      "ok": true,
+      "detail": [
+        "Edge China",
+        [
+          "edge-undated-zero"
+        ]
+      ]
+    },
+    {
+      "name": "edge entity timeline: zero-claim source expands with empty message",
+      "ok": true,
+      "detail": "来源 ID edge-undated-zero · 访问日期 2026-12-24查看来源原文 ↗该来源暂无主张。"
+    },
+    {
       "name": "edge graph: deterministic layout scales to 20 methods and 70 sources",
       "ok": true,
       "detail": {
@@ -2529,6 +3190,55 @@
       }
     },
     {
+      "name": "empty data: no methods, sources or entities",
+      "ok": true,
+      "detail": {
+        "methods": 0,
+        "entities": 0,
+        "sources": 0,
+        "dated_sources": 0,
+        "quarter_dated_sources": 0,
+        "year_only_sources": 0,
+        "undated_sources": 0,
+        "claims": 0,
+        "dated_claims": 0,
+        "undated_claims": 0,
+        "source_method_edges": 0,
+        "method_scenario_edges": 0,
+        "scenarios": 9,
+        "scenario_tags": 0,
+        "tagged_claims": 0,
+        "untagged_claims": 0,
+        "sources_without_claims": 0
+      }
+    },
+    {
+      "name": "empty entity timeline: empty state shown",
+      "ok": true,
+      "detail": [
+        false,
+        [],
+        "数据中还没有来源主体。"
+      ]
+    },
+    {
+      "name": "empty entity timeline: no overflow or external requests",
+      "ok": true,
+      "detail": [
+        0,
+        []
+      ]
+    },
+    {
+      "name": "empty question timeline: renders empty state without error",
+      "ok": true,
+      "detail": [
+        false,
+        [],
+        0
+      ]
+    },
+    {
       "name": "no console errors, log errors, or JS exceptions",
       "ok": true,
       "detail": []
@@ -2536,6 +3246,7 @@
   ],
   "extra_counts": {
     "methods": 12,
+    "entities": 25,
     "sources": 30,
     "dated_sources": 27,
     "quarter_dated_sources": 27,
@@ -2554,6 +3265,7 @@
   },
   "edge_counts": {
     "methods": 2,
+    "entities": 3,
     "sources": 4,
     "dated_sources": 2,
     "quarter_dated_sources": 0,
@@ -2570,37 +3282,56 @@
     "untagged_claims": 1,
     "sources_without_claims": 1
   },
+  "empty_counts": {
+    "methods": 0,
+    "entities": 0,
+    "sources": 0,
+    "dated_sources": 0,
+    "quarter_dated_sources": 0,
+    "year_only_sources": 0,
+    "undated_sources": 0,
+    "claims": 0,
+    "dated_claims": 0,
+    "undated_claims": 0,
+    "source_method_edges": 0,
+    "method_scenario_edges": 0,
+    "scenarios": 9,
+    "scenario_tags": 0,
+    "tagged_claims": 0,
+    "untagged_claims": 0,
+    "sources_without_claims": 0
+  },
   "render": {
     "timeline": {
       "runs_ms": [
-        152.2,
-        159.6,
-        203,
-        236.8,
-        177.4
+        366.4,
+        307.5,
+        310.7,
+        281.8,
+        274.9
       ],
-      "median_ms": 177.4,
-      "min_ms": 152.2,
-      "max_ms": 236.8,
+      "median_ms": 307.5,
+      "min_ms": 274.9,
+      "max_ms": 366.4,
       "count": 5
     },
     "graph": {
       "runs_ms": [
-        307.2,
-        319.3,
-        311.2,
-        305.1,
-        306.6
+        365.8,
+        358.1,
+        305.9,
+        314.7,
+        339.7
       ],
-      "median_ms": 307.2,
-      "min_ms": 305.1,
-      "max_ms": 319.3,
+      "median_ms": 339.7,
+      "min_ms": 305.9,
+      "max_ms": 365.8,
       "count": 5
     },
     "fail_line_ms": 3000
   },
-  "total_checks": 312,
-  "passed": 312,
+  "total_checks": 396,
+  "passed": 396,
   "console_errors": [],
   "exceptions": [],
   "log_errors": []
