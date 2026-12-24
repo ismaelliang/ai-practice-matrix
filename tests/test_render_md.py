@@ -245,8 +245,8 @@ def test_repo_matrix_matches_current_data():
     rendered = render_markdown(dataset)
 
     assert (REPO_ROOT / "MATRIX.md").read_bytes() == rendered.encode("utf-8")
-    assert len(re.findall(r"^## ", rendered, flags=re.MULTILINE)) == 6
-    assert len([line for line in rendered.splitlines() if line.startswith("|")]) == 8
+    assert len(re.findall(r"^## ", rendered, flags=re.MULTILINE)) == len(dataset.methods)
+    assert len([line for line in rendered.splitlines() if line.startswith("|")]) == len(dataset.methods) + 2
 
 
 def test_module_build_check_from_repo_root():
