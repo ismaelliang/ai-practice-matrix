@@ -94,7 +94,7 @@ def header(header_spec):
     if header_spec.get("eyebrow_note"):
         eyebrow_bits.append(header_spec["eyebrow_note"])
     eyebrow_text = " · ".join(eyebrow_bits)
-    stats = "".join(_stat(stat) for stat in header_spec["stats"])
+    stats = "".join(_stat(stat) for stat in header_spec.get("stats", []))
     if header_spec.get("title_zh"):
         title_html = (
             '<h1 class="title">'
@@ -108,6 +108,14 @@ def header(header_spec):
             '<h1 class="title"><span class="slug">{slug}</span></h1>'
         ).format(slug=esc(header_spec["slug"]))
     mix = _mix(header_spec["mix"]) if header_spec.get("mix") else ""
+    meta_row = ""
+    if stats or mix:
+        meta_row = (
+            '<div class="meta-row">'
+            '<div class="stats">{stats}</div>'
+            "{mix}"
+            "</div>"
+        ).format(stats=stats, mix=mix)
     return (
         "<header>"
         '<div class="top-row">'
@@ -115,17 +123,13 @@ def header(header_spec):
         '<div class="top-note">{note}</div>'
         "</div>"
         "{title}"
-        '<div class="meta-row">'
-        '<div class="stats">{stats}</div>'
-        "{mix}"
-        "</div>"
+        "{meta_row}"
         "</header>"
     ).format(
         eyebrow=esc(eyebrow_text),
         note=esc(header_spec["top_note"]),
         title=title_html,
-        stats=stats,
-        mix=mix,
+        meta_row=meta_row,
     )
 
 
