@@ -80,6 +80,14 @@ markmap:
 - 独立检查必须可信；Meta 承认验证是最难的部分，最终仍需工程师签字确认。
 - 反压或检查链太慢会拖垮循环；禁用或删除测试是作弊信号。
 
+### 可执行方法卡
+
+- 完整方法卡：[verify-inside-loop 方法卡](docs/method-cards/verify-inside-loop.md)
+- 先陈述目标并把它变得可量化，让 agent 不用追问就能检查工作，例如 "All tests in test_status.py pass"、"the screenshot matches the attached mock" 或 "the endpoint returns 200 with the new field"。（claim `anthropic-quantifiable-target`）
+- 把测试当作清晰目标：让 agent 做出改动、评估结果，并逐步改进直到成功。（claim `cursor-iterate-tests`）
+- 把完成标准定在验证上：自动化测试和视觉检查都通过，任务才算完成；让 agent 在工程师看到之前先检查自己的工作。（claim `meta-forum-ai-native-verification-bar`）
+- 把工具链包进可重复循环：investigate → implement → verify → repeat；由独立检查而不是模型自报决定工作何时完成。（claim `kol-addy-outer-independent-check`）
+
 ## 2. align-goal-before-building · 先对齐目标再动手
 
 ### 核心
@@ -120,6 +128,14 @@ markmap:
 - 他能这样做依赖强模型和自动审查、安全/隐私扫描、另一 Claude 批准等检查链；缺这类系统的团队不能直接照搬。
 - Poteto 也说“我不信规划。最好的规格就是代码”；熟悉的小改动直接交给 Agent 可能更快。
 - 规格写错会让整个构建走偏；有人因一条错误规格浪费了一个月；规格每轮还消耗上下文。
+
+### 可执行方法卡
+
+- 完整方法卡：[align-goal-before-building 方法卡](docs/method-cards/align-goal-before-building.md)
+- 提出者与 Claude 头脑风暴，把结果写成 intent.md，一份用提出者自己的话写的准规格。（claim `anthropic-intent-artifact`）
+- 大改动先在 Ask 模式让 Codex 给出实施计划，再切到 Code 模式，以该计划作为后续提示的输入。（claim `openai-ask-mode-plan`）
+- 始终遵循 plan.md 的指令；当人说“go”时，找到下一个未标记测试，实现该测试，然后只写让该测试通过的最小代码。（claim `kol-kent-plan-md-go`）
+- 执行前确认：多步计划已提交审批。（claim `google-gemini-code-assist-plan-approval`）
 
 ## 3. human-owns-direction · 人把握方向，Agent 承担执行
 

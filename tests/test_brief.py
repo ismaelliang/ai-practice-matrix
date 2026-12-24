@@ -5,6 +5,7 @@ from pathlib import Path
 
 import yaml
 
+from matrix.cards import EntryKind, load_cards
 from matrix.cli import _build_parser, main
 from matrix.derive import derive_method_stats
 from matrix.loader import load_dataset
@@ -37,6 +38,7 @@ NEW_METHOD_IDS = [
     "cross-model-review",
     "sample-multiple-and-select",
 ]
+METHOD_CARD_IDS = ["verify-inside-loop", "align-goal-before-building"]
 
 
 def diagram_spec_slugs():
@@ -279,6 +281,72 @@ def test_required_limits_counterexamples_and_new_methods_appear():
     how_to_read = h2_section(body, "## 怎么读")
     for phrase in ("每个方法一行", "四类来源", "证据分级", "点图看大图"):
         assert phrase in how_to_read
+
+
+def test_method_card_sections_link_to_existing_generated_cards():
+    _, _, _, body = read_brief()
+    dataset = load_dataset(str(DATA_DIR))
+
+    for method in dataset.methods:
+        section = method_section(body, method.id)
+        if method.id not in METHOD_CARD_IDS:
+            assert "### 可执行方法卡" not in section
+            continue
+        assert "### 可执行方法卡" in section
+        card_section = h3_section(section, "### 可执行方法卡")
+        content_lines = [line.strip() for line in card_section.splitlines() if line.strip()]
+        assert content_lines
+        assert all(line.startswith("- ") for line in content_lines)
+        assert "![" not in card_section
+        assert not any(line.startswith("|") for line in content_lines)
+        links = re.findall(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", card_section)
+        assert len(links) == 1
+        label, target = links[0]
+        assert label
+        assert target == "docs/method-cards/{}.md".format(method.id)
+        assert (REPO_ROOT / target).is_file(), target
+
+
+def test_method_card_steps_are_traceable_to_card_entries():
+    _, _, _, body = read_brief()
+    cards = {card.method_id: card for card in load_cards(str(DATA_DIR))}
+
+    for method_id in METHOD_CARD_IDS:
+        assert method_id in cards
+        card = cards[method_id]
+        card_doc = (REPO_ROOT / "docs" / "method-cards" / (method_id + ".md")).read_text(
+            encoding="utf-8"
+        )
+        card_section = h3_section(method_section(body, method_id), "### 可执行方法卡")
+        bullets = [
+            line.strip()[2:].strip()
+            for line in card_section.splitlines()
+            if line.strip().startswith("- ")
+        ]
+        step_bullets = [bullet for bullet in bullets if not re.search(r"\[[^\]]+\]\([^)]+\)", bullet)]
+        assert 2 <= len(step_bullets) <= 4, method_id
+        assert len(set(step_bullets)) == len(step_bullets)
+        entries_by_text = {}
+        for entry in card.entries:
+            entries_by_text.setdefault(entry.text, []).append(entry)
+        for bullet in step_bullets:
+            match = re.search(r"（claim `([^`]+)`）$", bullet)
+            assert match is not None, bullet
+            claim_id = match.group(1)
+            text = bullet[: match.start()].strip()
+            assert text
+            candidates = [
+                entry
+                for entry in entries_by_text.get(text, [])
+                if entry.kind in (EntryKind.STEP, EntryKind.CHECK)
+            ]
+            assert candidates, (method_id, text)
+            matched = [entry for entry in candidates if entry.claim_id == claim_id]
+            assert matched, (method_id, text, claim_id)
+            entry = matched[0]
+            assert text in card_doc
+            assert claim_id in card_doc
+            assert "**{}**".format(entry.id) in card_doc
 
 
 def test_source_group_and_evidence_tables_match_data():
