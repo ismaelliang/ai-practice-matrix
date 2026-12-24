@@ -4,24 +4,24 @@
 
 | 共同问题 | 归并方法 | 来源覆盖 | 证据构成 |
 |---|---|---|---|
-| 生成结果无法确认是否真的可用。 | 让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。 | 来源 27 · 类别 4 · 主张 37 | first-party 30 · product 5 · secondary 2 |
-| 代理能执行，但不掌握用户需求和产品取舍。 | 人把握方向，Agent 承担执行：人补充场景、优先级和验收判断，Agent 完成可检查的工作。 | 来源 26 · 类别 4 · 主张 37 | first-party 26 · company-official 4 · product 5 · secondary 2 |
-| Agent 不清楚要做什么，容易直接写偏。 | 先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。 | 来源 23 · 类别 4 · 主张 28 | first-party 17 · company-official 3 · product 6 · secondary 2 |
-| Agent 不懂项目的约定和隐性知识。 | 给够用且可维护的上下文：代码导航、关键约定、依赖关系和领域知识按需提供。 | 来源 23 · 类别 4 · 主张 30 | first-party 17 · company-official 3 · product 8 · secondary 2 |
-| 单个 Agent 处理复杂任务慢，或越做越乱。 | 在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。 | 来源 18 · 类别 4 · 主张 22 | first-party 18 · product 3 · secondary 1 |
-| 团队把使用量误当成实际收益。 | 看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。 | 来源 17 · 类别 4 · 主张 22 | first-party 17 · company-official 3 · secondary 2 |
-| 只让写代码的模型自查，容易放过自己的盲区。 | 让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。 | 来源 10 · 类别 4 · 主张 12 | first-party 12 |
-| 同一类 Agent 错误反复出现，靠口头提醒改不掉。 | 把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。 | 来源 14 · 类别 3 · 主张 16 | first-party 15 · product 1 |
-| 上下文越长越杂，Agent 反而更容易跑偏。 | 主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。 | 来源 12 · 类别 3 · 主张 12 | first-party 10 · product 2 |
-| 一次让 Agent 做太大一块，出错后难定位、难回退。 | 把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。 | 来源 10 · 类别 3 · 主张 10 | first-party 9 · product 1 |
-| 只生成一个方案时，质量不稳，也看不到其他解法。 | 同一任务并行生成多个候选（可跨模型），按明确标准比较，选出最佳或合并各自强项。 | 来源 4 · 类别 2 · 主张 4 | first-party 2 · company-official 1 · product 1 |
+| 生成结果无法确认是否真的可用。 | 让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。 | 来源 29 · 类别 4 · 主张 42 | first-party 35 · product 5 · secondary 2 |
+| 代理能执行，但不掌握用户需求和产品取舍。 | 人把握方向，Agent 承担执行：人补充场景、优先级和验收判断，Agent 完成可检查的工作。 | 来源 27 · 类别 4 · 主张 40 | first-party 29 · company-official 4 · product 5 · secondary 2 |
+| Agent 不清楚要做什么，容易直接写偏。 | 先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。 | 来源 25 · 类别 4 · 主张 31 | first-party 20 · company-official 3 · product 6 · secondary 2 |
+| Agent 不懂项目的约定和隐性知识。 | 给够用且可维护的上下文：代码导航、关键约定、依赖关系和领域知识按需提供。 | 来源 25 · 类别 4 · 主张 33 | first-party 20 · company-official 3 · product 8 · secondary 2 |
+| 单个 Agent 处理复杂任务慢，或越做越乱。 | 在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。 | 来源 19 · 类别 4 · 主张 23 | first-party 19 · product 3 · secondary 1 |
+| 团队把使用量误当成实际收益。 | 看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。 | 来源 18 · 类别 4 · 主张 24 | first-party 19 · company-official 3 · secondary 2 |
+| 只让写代码的模型自查，容易放过自己的盲区。 | 让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。 | 来源 11 · 类别 4 · 主张 14 | first-party 14 |
+| 同一类 Agent 错误反复出现，靠口头提醒改不掉。 | 把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。 | 来源 15 · 类别 3 · 主张 19 | first-party 18 · product 1 |
+| 上下文越长越杂，Agent 反而更容易跑偏。 | 主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。 | 来源 13 · 类别 3 · 主张 13 | first-party 11 · product 2 |
+| 一次让 Agent 做太大一块，出错后难定位、难回退。 | 把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。 | 来源 11 · 类别 3 · 主张 11 | first-party 10 · product 1 |
+| 只生成一个方案时，质量不稳，也看不到其他解法。 | 同一任务并行生成多个候选（可跨模型），按明确标准比较，选出最佳或合并各自强项。 | 来源 5 · 类别 2 · 主张 5 | first-party 3 · company-official 1 · product 1 |
 
 ## 1. verify-inside-loop
 
 - **共同问题**：生成结果无法确认是否真的可用。
 - **归并方法**：让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。
-- **来源覆盖**：来源 27 · 类别 4 · 主张 37
-- **证据构成**：first-party 30 · product 5 · secondary 2
+- **来源覆盖**：来源 29 · 类别 4 · 主张 42
+- **证据构成**：first-party 35 · product 5 · secondary 2
 
 ### ai-vendor
 
@@ -143,6 +143,51 @@
   - **代价**：需要项目已有可运行的检查或设计对照；原文也说这只是第一层，后面还有自动审查、安全审查与 CI。
 
 ### kol
+
+- **原话**（直接引语）：/qa opens a real browser, walks the app like a user, fixes issues, and turns them into regression coverage.
+  - **译文**：/qa 打开真实浏览器，像用户一样走查应用，修复问题，并把它们变成回归测试覆盖。
+  - **来源**：[gstack \| Garry Tan's Workflow for Claude Code and Codex](https://gstack.lol/)
+  - **定位**：Sprint workflow, Test
+  - **证据分级**：`first-party`
+  - **含义**：用真实浏览器走用户路径发现问题，修复后补回归覆盖，让验证闭环包含可观察界面。
+  - **适用条件**：改动涉及 Web 界面或用户可见流程，需要端到端走查时。
+  - **代价**：站点自述；需要应用可启动、浏览器可用；只覆盖浏览器路径，非界面改动仍需其他检查；README 说 /qa 会在能做到时补回归测试（where it can），并非总能补上。
+
+- **原话**（直接引语）：Runs the release checklist so code lands with the tests, docs, and process support it needs.
+  - **译文**：运行发布检查清单，让代码带着所需的测试、文档和流程支持落地。
+  - **来源**：[gstack \| Garry Tan's Workflow for Claude Code and Codex](https://gstack.lol/)
+  - **定位**：Sprint workflow, Ship
+  - **证据分级**：`first-party`
+  - **含义**：发布前跑检查清单，把测试、文档和流程要求作为落地门槛。
+  - **适用条件**：分支准备合并或发布前。
+  - **代价**：站点只描述 /ship 做什么；README 更具体地说明 /gstack-ship 跑测试、多审查者面板与文档检查并在 PR 正文展示检查项；检查清单本身不保证覆盖所有风险，仍需人审。
+
+- **原话**（直接引语）：Reproduces bugs, fixes the cause, adds a regression test where it can and re-verifies.
+  - **译文**：复现 bug，修复根因，在能做到时补一个回归测试，并重新验证。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Start with four skills', /qa row
+  - **证据分级**：`first-party`
+  - **含义**：/qa 的闭环是复现、修根因、补回归、重新验证，交付前用可重复步骤确认。
+  - **适用条件**：发现 bug 或准备验证站点、API、CLI、任务或 webhook 时。
+  - **代价**：README 自述；回归测试只在 where it can 时补；需要可运行的应用、接口与测试环境；根因与验证结果仍可能漏检。
+
+- **原话**（直接引语）：Runs tests, the multi-reviewer panel (including a second model when configured), and a docs check, then opens a PR whose body shows what was checked.
+  - **译文**：运行测试、多审查者小组（配置了第二模型时包含第二模型）和文档检查，然后打开一个 PR，PR 正文展示检查了什么。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Start with four skills', /gstack-ship row
+  - **证据分级**：`first-party`
+  - **含义**：发布命令在开 PR 前跑测试、多审查者面板和文档检查，并把检查记录写进 PR 正文，让验证可回查。
+  - **适用条件**：本地改动完成、准备推送并开 PR 时。
+  - **代价**：README 自述；第二模型只在另一宿主 CLI 已登录且开启外部审查时运行，否则回退单模型；检查项与结果由技能生成，仍需要人判断 PR；/gstack-ship 本身不保证修复所有问题。
+
+- **原话**（直接引语）：Runs the repo's typecheck, lint, build and the tests your change needs; fixes and reruns until green, or says why it could not verify.
+  - **译文**：运行仓库的类型检查、lint、构建以及改动所需的测试；修复并重跑直到通过，或者说明为什么无法验证。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'The rest of the sprint', /build-check row
+  - **证据分级**：`first-party`
+  - **含义**：把类型检查、lint、构建和所需测试作为循环内检查，失败就修复重跑；无法验证时明确说明而不是假装通过。
+  - **适用条件**：改动需要一组确定性检查且可以本地重复运行，或希望 agent 在交回前自证绿灯时。
+  - **代价**：/build-check 属 opt-in release 包，默认 Core-10 不包含；or says why it could not verify 允许检查缺失时报告而不能验证；检查通过不等于功能正确，仍需评审与端到端验证。
 
 - **原话**（直接引语）：Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count.
   - **译文**：验证每个产出都要直接检查真实产物：运行功能、读取真实值、检查 diff。文件时间戳、自报、缓存输出和“能编译”都不算数。
@@ -365,8 +410,8 @@
 
 - **共同问题**：代理能执行，但不掌握用户需求和产品取舍。
 - **归并方法**：人把握方向，Agent 承担执行：人补充场景、优先级和验收判断，Agent 完成可检查的工作。
-- **来源覆盖**：来源 26 · 类别 4 · 主张 37
-- **证据构成**：first-party 26 · company-official 4 · product 5 · secondary 2
+- **来源覆盖**：来源 27 · 类别 4 · 主张 40
+- **证据构成**：first-party 29 · company-official 4 · product 5 · secondary 2
 
 ### ai-vendor
 
@@ -506,6 +551,33 @@
   - **代价**：这是责任规范，不能替代检查；原文同节列出人仍负责方向、风险评审、架构与读证据。
 
 ### kol
+
+- **原话**（直接引语）：Writes one plan and brings it to you in one plain-English approval step.
+  - **译文**：写出一份计划，并用一步通俗易懂的审批交给你确认。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'The rest of the sprint', /autoplan row
+  - **证据分级**：`first-party`
+  - **含义**：规划可以自动生成，但构建前把计划压缩成一次明确的批准步骤交给人决定。
+  - **适用条件**：希望 agent 先出方案，但进入实现前需要人批准方向时。
+  - **代价**：README 自述；/autoplan 属默认 Core-10，但 README 注明规划评审尚未显示可测收益；审批只覆盖计划层，实施中仍可能偏离，且 you can ask for more 表示默认只有一次审查。
+
+- **原话**（直接引语）：Reads your changes for bugs that pass CI and break production, fixes the obvious ones, and asks about the rest.
+  - **译文**：检查你的改动中那些能通过 CI 却会在生产出问题的 bug，修复显而易见的部分，其余问题先问你。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Start with four skills', /review row
+  - **证据分级**：`first-party`
+  - **含义**：Agent 自动修复明显问题，把需要判断的风险项交回给人决定，而不是全自动改完。
+  - **适用条件**：代码改动进入评审，部分问题需要产品、风险或范围判断时。
+  - **代价**：README 自述；obvious 与 the rest 的边界由技能判断，没有说明人工确认流程或指标；bugs that pass CI 提示 CI 覆盖不足，/review 也可能有误报或漏报。
+
+- **原话**（直接引语）：[AUTO-FIXED] 2 issues. [ASK] Race condition → you approve the fix.
+  - **译文**：[已自动修复] 2 个问题。[询问] 竞态条件 → 由你批准修复。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'How it works', illustrative end-to-end session
+  - **证据分级**：`first-party`
+  - **含义**：示例会话里 /review 自动处理 2 个问题，但竞态条件这类有风险改动标为 ASK 等人批准。
+  - **适用条件**：Agent 评审可以分类自动修复与需要人批准的改动时。
+  - **代价**：这是 README 的示意会话（illustrative），不是实测数据；哪些问题归为 ASK 未给出规则；仍需测试与 CI 兜底。
 
 - **原话**（直接引语）：You own every subagent's work. Review the diff and write your own summary.
   - **译文**：每个子代理的工作都由你负责。审查 diff 并写你自己的总结。
@@ -711,8 +783,8 @@
 
 - **共同问题**：Agent 不清楚要做什么，容易直接写偏。
 - **归并方法**：先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。
-- **来源覆盖**：来源 23 · 类别 4 · 主张 28
-- **证据构成**：first-party 17 · company-official 3 · product 6 · secondary 2
+- **来源覆盖**：来源 25 · 类别 4 · 主张 31
+- **证据构成**：first-party 20 · company-official 3 · product 6 · secondary 2
 
 ### ai-vendor
 
@@ -798,6 +870,33 @@
   - **代价**：原文补充：只有步骤顺序或完整性确实重要时才规定步骤；复杂风险仍需边界与检查。
 
 ### kol
+
+- **原话**（直接引语）：/office-hours turns a feature request into a sharper problem, a better wedge, and a design doc the rest of the stack can use.
+  - **译文**：/office-hours 把一个功能请求变成更清晰的问题、更好的切入点，以及其余技能栈可以使用的设计文档。
+  - **来源**：[gstack \| Garry Tan's Workflow for Claude Code and Codex](https://gstack.lol/)
+  - **定位**：Sprint Shape, 01 Think
+  - **证据分级**：`first-party`
+  - **含义**：动手前先用 /office-hours 重新框定问题，产出可被后续命令继承的设计文档，再进入规划与实现。
+  - **适用条件**：新想法或功能请求尚停留在表层描述，需要先澄清问题与方向时。
+  - **代价**：站点自述，没有给出效果数据；README 也承认规划类评审命令尚未显示可测量收益；框定偏产品取向，纯重构或修 bug 任务未必适用。
+
+- **原话**（直接引语）：/plan-ceo-review, /plan-eng-review, and /plan-design-review pressure-test scope, architecture, UX, and tests before code starts.
+  - **译文**：/plan-ceo-review、/plan-eng-review 和 /plan-design-review 在写代码前对范围、架构、UX 和测试做压力检验。
+  - **来源**：[gstack \| Garry Tan's Workflow for Claude Code and Codex](https://gstack.lol/)
+  - **定位**：Sprint Shape, 02 Plan
+  - **证据分级**：`first-party`
+  - **含义**：在实现前用专门评审命令从产品、工程、设计角度审视范围、架构、UX 与测试计划。
+  - **适用条件**：计划已经成形、但范围、架构或测试安排需要先被挑战时。
+  - **代价**：站点自述；README 说明规划评审尚未显示可测收益，且 /plan-design-review 为 opt-in 设计包，默认只装 Core-10；评审质量仍依赖输入与人的判断。
+
+- **原话**（直接引语）：Locks architecture, data flow, edge cases and the test plan before code.
+  - **译文**：在写代码前锁定架构、数据流、边界情况和测试计划。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'The rest of the sprint', /plan-eng-review row
+  - **证据分级**：`first-party`
+  - **含义**：用 /plan-eng-review 在实现前固定架构、数据流、边界用例与测试计划。
+  - **适用条件**：需要先定工程方案与测试范围，再让 agent 写代码时。
+  - **代价**：README 自述；/plan-eng-review 属默认 Core-10，但 README 同时注明规划评审尚未显示可测收益，建议把它们用于必须经历的思考过程；计划仍需人审。
 
 - **原话**（直接引语）：personally, i don't believe in planning. the best spec is code.
   - **译文**：就个人而言，我不信规划。最好的规格就是代码。
@@ -975,8 +1074,8 @@
 
 - **共同问题**：Agent 不懂项目的约定和隐性知识。
 - **归并方法**：给够用且可维护的上下文：代码导航、关键约定、依赖关系和领域知识按需提供。
-- **来源覆盖**：来源 23 · 类别 4 · 主张 30
-- **证据构成**：first-party 17 · company-official 3 · product 8 · secondary 2
+- **来源覆盖**：来源 25 · 类别 4 · 主张 33
+- **证据构成**：first-party 20 · company-official 3 · product 8 · secondary 2
 
 ### ai-vendor
 
@@ -1071,6 +1170,33 @@
   - **代价**：原文提醒要单独检查审查器是否真的遵守 REVIEW.md；且它放在默认分支，PR 改不到。
 
 ### kol
+
+- **原话**（直接引语）：Implementation runs against a real brief instead of improvised prompts and shifting intent.
+  - **译文**：实现阶段依据一份真实的简报运行，而不是临时拼凑的提示和不断变化的意图。
+  - **来源**：[gstack \| Garry Tan's Workflow for Claude Code and Codex](https://gstack.lol/)
+  - **定位**：Sprint Shape, 03 Build
+  - **证据分级**：`first-party`
+  - **含义**：用前置阶段产出的明确 brief 作为实现输入，避免临时提示和意图漂移。
+  - **适用条件**：实现需要承接前期对齐好的目标、边界与决策时。
+  - **代价**：站点自述，无效果数据；brief 的质量取决于 /office-hours 等上游步骤；README 称规划评审尚无测量收益；brief 仍需随发现更新。
+
+- **原话**（直接引语）：gstack adds roles, order, review gates, QA, and release checks so each step inherits context from the one before it.
+  - **译文**：gstack 增加角色、顺序、评审门禁、QA 和发布检查，让每一步都继承前一步的上下文。
+  - **来源**：[gstack \| Garry Tan's Workflow for Claude Code and Codex](https://gstack.lol/)
+  - **定位**：FAQ, Why not just use a blank prompt?
+  - **证据分级**：`first-party`
+  - **含义**：把上下文传递做进有序流程：前一步的产物成为后一步的输入，而不是每次从空白提示重来。
+  - **适用条件**：多阶段交付中，后一步需要理解前一步决策与产出时。
+  - **代价**：这是站点对流程设计的说明；上下文继承依赖设计文档、计划与 brief 能被后续命令正确读取，站点未说明截断、过期或冲突如何处理。
+
+- **原话**（直接引语）：Pushes back on your framing before you write code and writes a design doc the other skills read.
+  - **译文**：在写代码前先挑战你的问题框定，并写一份其余技能会读取的设计文档。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Start with four skills', /office-hours row
+  - **证据分级**：`first-party`
+  - **含义**：设计文档是仓库里共享的上下文工件，供后续技能读取，而不是只留在对话里。
+  - **适用条件**：后续多个技能需要继承同一个问题定义与设计决策时。
+  - **代价**：README 自述；设计文档需要下游技能真正读取并保持更新；README 的规划评审尚未显示可测收益，文档质量依赖上游对话。
 
 - **原话**（直接引语）：Agents usually fail in one of two ways. They misread what you want, or they don't have the context to do the work right.
   - **译文**：Agent 通常有两种失败方式：误读你的意图，或缺少完成工作所需的正确上下文。
@@ -1257,8 +1383,8 @@
 
 - **共同问题**：单个 Agent 处理复杂任务慢，或越做越乱。
 - **归并方法**：在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。
-- **来源覆盖**：来源 18 · 类别 4 · 主张 22
-- **证据构成**：first-party 18 · product 3 · secondary 1
+- **来源覆盖**：来源 19 · 类别 4 · 主张 23
+- **证据构成**：first-party 19 · product 3 · secondary 1
 
 ### ai-vendor
 
@@ -1353,6 +1479,15 @@
   - **代价**：需要为并发写入设计表和权限；原文是 1,000 个沙箱的特定实验，规模与成本不一定适用普通团队。
 
 ### kol
+
+- **原话**（直接引语）：directs parallel crews of agent threads and lands verified PRs in batched releases
+  - **译文**：指挥并行的 agent 线程小队，并把已验证的 PR 分批合入发布。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Running parallel crews'
+  - **证据分级**：`first-party`
+  - **含义**：由协调线程（/captain）指挥多组并行 agent 线程，但以 PR 通过验证后分批落地作为边界。
+  - **适用条件**：多个独立任务或 PR 可以并行推进，并有协调者统一验证和落地时。
+  - **代价**：这是 Capy 中的 /captain 设置；README 的十月测量（197 对 65 个 PR）自报是工作流变化而非 agent 对比无 agent（两段都有 agent 写 PR），且中位 PR 从 1,292 行降到 422 行，3x the PRs, not 3x the code；此外 /review --army 多 agent 专家模式已移除，standalone /review 改为 lean single-pass inline default（0 默认子代理），说明并行与多角色并非总是划算。
 
 - **原话**（直接引语）：when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence.
   - **译文**：当你把一个问题做深，并相信一个 agent 能写出好的、可验证的代码时，你才能真正放心地并行。
@@ -1469,8 +1604,8 @@
 
 - **共同问题**：团队把使用量误当成实际收益。
 - **归并方法**：看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。
-- **来源覆盖**：来源 17 · 类别 4 · 主张 22
-- **证据构成**：first-party 17 · company-official 3 · secondary 2
+- **来源覆盖**：来源 18 · 类别 4 · 主张 24
+- **证据构成**：first-party 19 · company-official 3 · secondary 2
 
 ### ai-vendor
 
@@ -1538,6 +1673,24 @@
   - **代价**：需要长期的可观测数据与口径；原文承认还要结合中位数与 95 分位、等待时间一起看，单一指标会被绕过。
 
 ### kol
+
+- **原话**（直接引语）：gstack tests itself in public against the same model running without it, and deletes the skills that lose.
+  - **译文**：gstack 公开地用同一模型对比有它和没有它的运行结果来测试自己，并删除失败的技能。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, opening paragraph
+  - **证据分级**：`first-party`
+  - **含义**：以同一模型有无工作流的对照结果判断技能价值，输掉的技能删除；指标是结果而不是使用量。
+  - **适用条件**：决定保留、调整或删除 agent 技能与工作流时。
+  - **代价**：评测由作者团队自办并自报，in public 指公开结果，不是独立第三方复现；README 自列多项局限（home-field bias、单仓库单模型居多、部分最新改动未在计数套件上重测、部分结果只是示意或未达统计等效）。
+
+- **原话**（直接引语）：Audited four-week factory scorecard (Nov 7 – Dec 5, 2026): 4,552 all-org merged PRs across 10–14 active repos, 5 genuine production reverts (0.11%), 1.88h median open-to-merge.
+  - **译文**：经审计的四周工厂记分卡（2026-11-07 至 2026-12-05）：10 至 14 个活跃仓库共合并 4,552 个跨组织 PR，5 次真实生产回滚（0.11%），打开到合并中位时长 1.88 小时。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Running parallel crews', audited four-week factory scorecard
+  - **证据分级**：`first-party`
+  - **含义**：用合并 PR 数、真实生产回滚率、开合中位时长等交付结果衡量工作流，而不是只看调用量。
+  - **适用条件**：用内部遥测评估 agent 工厂或批量工作流的效果时。
+  - **代价**：README 自列：严格观察性的内部工厂遥测，没有非 gstack 对照组，不能声称因果提升；回滚只衡量被回滚的合并，不等于修复前向 bug；归因花费不含 Captain 协调线程与独立评测；4,552 为全组织 PR，与 Capy 关联 3,703 应区分。
 
 - **原话**（直接引语）：throughput without quality is not a goal i aspire to. if you want to go fast, go deep first.
   - **译文**：没有质量的吞吐量不是我的目标。想快，先做深。
@@ -1680,8 +1833,8 @@
 
 - **共同问题**：只让写代码的模型自查，容易放过自己的盲区。
 - **归并方法**：让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。
-- **来源覆盖**：来源 10 · 类别 4 · 主张 12
-- **证据构成**：first-party 12
+- **来源覆盖**：来源 11 · 类别 4 · 主张 14
+- **证据构成**：first-party 14
 
 ### ai-vendor
 
@@ -1777,6 +1930,24 @@
   - **适用条件**：单 Agent 执行质量不稳，需要独立评估或更强模型指导时。
   - **代价**：这是 Katelyn Lesse 在访谈中提出的思路与实验方向，不是落地指标报告；她说实验显示有收益，但未给出可核对的数据。
 
+- **原话**（直接引语）：One top model from another family reads it once first; you can ask for more.
+  - **译文**：来自另一模型家族的一个顶级模型会先读一遍；你可以要求更多审查。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'The rest of the sprint', /autoplan row
+  - **证据分级**：`first-party`
+  - **含义**：/autoplan 在把计划交给人批准前，先让另一模型家族的一个顶级模型读一遍，用跨家族模型做第一道独立检查。
+  - **适用条件**：计划或重要产出需要独立模型检查盲区时。
+  - **代价**：默认只读一次，更多审查需主动要求；README 注明规划评审尚未显示可测收益；跨家族审查依赖可用模型与配置，且仍是作者工作流自述。
+
+- **原话**（直接引语）：Adding the second-model reviewer alone to two plain reads added +14.4 percentage points on Claude Opus 5.5 (+5.9 to +23.0) and +10.0 on GPT-6.2 Sol (+1.8 to +18.2).
+  - **译文**：仅在两遍普通读取上加入第二模型审查者，就使 Claude Opus 5.5 提升 14.4 个百分点（+5.9 至 +23.0），GPT-6.2 Sol 提升 10.0 个百分点（+1.8 至 +18.2）。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Measured', /gstack-ship review panel evaluation
+  - **证据分级**：`first-party`
+  - **含义**：在普通审查上叠加第二模型审查者，对植入 bug 的捕捉率有可测提升，支持独立第二模型审查。
+  - **适用条件**：单模型审查可能共享盲区、值得增加独立第二模型时。
+  - **代价**：作者自办评测：30 个 gstack 自家 PR、每臂 3 次、90 次/臂，确定性植入 bug 规则；Sol 的 95% 区间下界仅 +1.8；预注册主检验对比两遍 plain reads 加第二模型审查者，未达 no-worse 门槛；README 称 standalone /review 的第二模型执行在 Dec 5 用 --no-voice 跑过、尚未在新套件重测；第二模型需另一宿主 CLI 登录且会把代码发出去。
+
 ### global-company
 
 - **原话**（直接引语）：The generator-evaluator model works well because — similar to us, humans — LLMs are generally better at evaluating content than they are at creating the content to be evaluated.
@@ -1803,8 +1974,8 @@
 
 - **共同问题**：同一类 Agent 错误反复出现，靠口头提醒改不掉。
 - **归并方法**：把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。
-- **来源覆盖**：来源 14 · 类别 3 · 主张 16
-- **证据构成**：first-party 15 · product 1
+- **来源覆盖**：来源 15 · 类别 3 · 主张 19
+- **证据构成**：first-party 18 · product 1
 
 ### ai-vendor
 
@@ -1945,6 +2116,33 @@
   - **适用条件**：简单明确的重复错误，且可以直接写成文件级约定时。
   - **代价**：作者把 AGENTS.md 用于简单问题，复杂问题要写脚本工具；规则变多后仍需维护，否则会变成空泛说教。
 
+- **原话**（直接引语）：Review that catches blocking bugs, a guard that catches destructive commands, and a PR that carries its own evidence.
+  - **译文**：能抓住阻断性 bug 的审查、能拦住破坏性命令的 guard，以及自带证据的 PR。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, opening paragraph
+  - **证据分级**：`first-party`
+  - **含义**：把质量要求固化成结构：审查拦截、破坏性命令 guard、PR 自带检查证据，而不是靠口头提醒。
+  - **适用条件**：希望 agent 产出自带可核查证据，并对高风险命令有结构性约束时。
+  - **代价**：README 开篇概括；guard 只针对破坏性命令，且可被 --no-destructive-guard 关闭；PR 证据由技能生成，仍需人核对；该段未给出成本或误报率。
+
+- **原话**（直接引语）：Warns before destructive commands; on by default in Claude Code.
+  - **译文**：在执行破坏性命令前发出警告；在 Claude Code 中默认开启。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'The rest of the sprint', /careful row
+  - **证据分级**：`first-party`
+  - **含义**：把破坏性命令先警告做成默认启用的技能与护栏，减少同类危险操作。
+  - **适用条件**：Agent 可以运行 shell 命令且可能执行删除、覆盖等破坏性操作时。
+  - **代价**：原文说 Warns（警告）而非硬阻断；README 关于 guard 的测量注明，在 headless 运行中确认提示会变成警告，只有 hard blocks 仍能阻止 agent；/careful 只在 Claude Code 默认开启。
+
+- **原话**（直接引语）：The guard caught 98.1% of destructive commands (Nov 21, 2026).
+  - **译文**：该 guard 拦住了 98.1% 的破坏性命令（2026-11-21）。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Measured', guard evaluation
+  - **证据分级**：`first-party`
+  - **含义**：把破坏性命令护栏当作可度量的结构改进：在真实命令回放中检验拦截率与误报。
+  - **适用条件**：为 agent 增加命令级安全护栏，或评估 guard、hook 是否值得保留时。
+  - **代价**：作者自报的探索性回放：98% 的破坏性调用来自 Terminal-Bench 2 容器运维任务；共拦 930/948 破坏性命令，对 253,084 条无害命令询问或阻断 981 条（0.39%）；headless 下确认提示变警告，只有硬阻断仍生效。
+
 ### global-company
 
 - **原话**（直接引语）：Rules are permanent project instructions. When the agent repeats a mistake more than twice, we encode the correction once, for everyone.
@@ -1960,8 +2158,8 @@
 
 - **共同问题**：上下文越长越杂，Agent 反而更容易跑偏。
 - **归并方法**：主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。
-- **来源覆盖**：来源 12 · 类别 3 · 主张 12
-- **证据构成**：first-party 10 · product 2
+- **来源覆盖**：来源 13 · 类别 3 · 主张 13
+- **证据构成**：first-party 11 · product 2
 
 ### ai-vendor
 
@@ -2057,6 +2255,15 @@
   - **适用条件**：大输出、长文件、重复读取或需要并行规划导致上下文膨胀时。
   - **代价**：该技能是流程建议，不是硬限制；把工作交给子代理也需要整理摘要，且子代理自身仍消耗上下文与 token。
 
+- **原话**（直接引语）：Core-10 currently loads ~1,819 tokens of passive frontmatter at session start
+  - **译文**：Core-10 目前在会话开始时加载约 1,819 tokens 的被动 frontmatter。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Install', Light footprint item
+  - **证据分级**：`first-party`
+  - **含义**：默认只让 Core-10 技能占用约 1,819 tokens 的被动 frontmatter，其余技能通过 opt-in packs 按需安装，控制会话初始上下文预算。
+  - **适用条件**：安装或精简 agent 技能集、希望降低启动时被动上下文占用时。
+  - **代价**：只统计会话开始时的被动 frontmatter，不含运行期加载的技能正文、工具输出与对话上下文；数字为作者自报并随版本更新；README 称含 /gstack-upgrade 时约 1,893 tokens，相比全部 67 个顶层技能削减 78% 被动开销；opt-in packs 需用户主动选择，漏装会缺技能。
+
 ### global-company
 
 - **原话**（直接引语）：No fluff, every line earns its place. All 59 files together consume less than 0.1% of a modern model’s context window.
@@ -2081,8 +2288,8 @@
 
 - **共同问题**：一次让 Agent 做太大一块，出错后难定位、难回退。
 - **归并方法**：把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。
-- **来源覆盖**：来源 10 · 类别 3 · 主张 10
-- **证据构成**：first-party 9 · product 1
+- **来源覆盖**：来源 11 · 类别 3 · 主张 11
+- **证据构成**：first-party 10 · product 1
 
 ### ai-vendor
 
@@ -2169,6 +2376,15 @@
   - **适用条件**：会超出单个上下文窗口或多个实现步骤的功能开发。
   - **代价**：引文来自 YouTube 自动字幕，保留口语与断句；视频展示的是个人演示流程，没有质量对照数据。
 
+- **原话**（直接引语）：gstack adds a real delivery loop to agent-driven work: reframe the problem, lock the plan, review the code, run browser QA, ship cleanly, and learn from the sprint.
+  - **译文**：gstack 为 agent 驱动的工作增加一条真实的交付循环：重新框定问题、锁定计划、审查代码、运行浏览器 QA、干净地发布，并从冲刺中学习。
+  - **来源**：[gstack \| Garry Tan's Workflow for Claude Code and Codex](https://gstack.lol/)
+  - **定位**：Intro, delivery loop
+  - **证据分级**：`first-party`
+  - **含义**：把交付拆成有顺序和检查点的阶段（重框问题、定计划、审查、QA、发布、回顾），每阶段有对应命令再进入下一阶段，属于阶段级的可验证小步。
+  - **适用条件**：希望用固定顺序和检查点限制单次改动范围时。
+  - **代价**：站点只主张有序交付循环，没有声称把实现切成小增量或每步必须先通过什么门禁；更接近阶段顺序与出货检查，作为小步验证的证据偏弱；README 称规划类评审尚未显示可测收益。
+
 ### global-company
 
 - **原话**（直接引语）：Breaking down the sample into these meaningful parts and then devoting separate generation prompts for each part significantly reduced LLM hallucinations and deviations from our instructions.
@@ -2184,8 +2400,8 @@
 
 - **共同问题**：只生成一个方案时，质量不稳，也看不到其他解法。
 - **归并方法**：同一任务并行生成多个候选（可跨模型），按明确标准比较，选出最佳或合并各自强项。
-- **来源覆盖**：来源 4 · 类别 2 · 主张 4
-- **证据构成**：first-party 2 · company-official 1 · product 1
+- **来源覆盖**：来源 5 · 类别 2 · 主张 5
+- **证据构成**：first-party 3 · company-official 1 · product 1
 
 ### ai-vendor
 
@@ -2226,3 +2442,12 @@
   - **含义**：同一问题并行问多个模型，比较不同解法的思路差异。
   - **适用条件**：模型卡住、输出平庸，或想降低单一模型盲区风险时。
   - **代价**：作者把它作为选模型工作流的一部分，没有给出质量数据；多模型并行会增加费用和结果整合成本。
+
+- **原话**（直接引语）：first-pass review panel caught 71 of 90 (78.9%) on Claude Opus 5.5 against 38 of 90 (42.2%) for one plain review prompt (+36.7 percentage points, 95.2% range +24.6 to +48.7), at $1.60 vs $0.66 per run (~2.4x cost).
+  - **译文**：首轮审查小组在 Claude Opus 5.5 上抓到 71/90（78.9%），而单次普通审查提示只抓到 38/90（42.2%）（高 36.7 个百分点，95.2% 区间 +24.6 至 +48.7），每次成本 $1.60 对 $0.66（约 2.4 倍）。
+  - **来源**：[gstack](https://github.com/garrytan/gstack)
+  - **定位**：README, section 'Measured', /gstack-ship review panel evaluation
+  - **证据分级**：`first-party`
+  - **含义**：把多个审查角色、多路审查作为候选采样再汇总，比只跑一次普通审查抓到更多植入 bug；属于审查发现层面的多路采样择优，不是生成多个实现方案。
+  - **适用条件**：审查召回率重要、且能接受约 2.4 倍成本时。
+  - **代价**：多审查者采样的是审查发现而非代码候选，映射到多样本择优是有限度的；30 个 PR 全部来自 gstack 仓库，植入 bug 来自 gstack PR，作者自办评测；预注册主检验对比两遍 plain reads 加第二模型审查者时面板未胜出（74.4%，每次 $1.61），且未达 no-worse；/review --army 多 agent 专家模式已移除，当前 standalone /review 已改为单遍内联默认（0 默认子代理），未在该面板上重测。

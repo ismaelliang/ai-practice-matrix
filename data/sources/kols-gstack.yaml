@@ -1,0 +1,20 @@
+- id: gstack-site
+  group: kol
+  org: gstack
+  author: Garry Tan
+  title: "gstack | Garry Tan's Workflow for Claude Code and Codex"
+  url: https://gstack.lol/
+  format: docs
+  evidence: first-party
+  accessed: '2026-12-24'
+  note: Garry Tan 的开源 gstack 工作流站点，页面链接 GitHub 仓库 https://github.com/garrytan/gstack；页面未标注发布日期。
+- id: gstack-repo
+  group: kol
+  org: gstack
+  author: Garry Tan
+  title: gstack
+  url: https://github.com/garrytan/gstack
+  format: repo
+  evidence: first-party
+  accessed: '2026-12-24'
+  note: Garry Tan 的 gstack GitHub 仓库与首页 README；仓库创建于 2026-03-11，README 无发布日期，故省略 published。
