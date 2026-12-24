@@ -162,15 +162,6 @@
   meaning: 必须无条件遵守的规则要落到确定性 hook 或 PR 复查上，不能只靠给 Agent 的建议文本。
   applies_when: 安全、合规、权限或不可越过的工程约束。
   limits: 原文是 Applied AI 团队手册里的建议；hook 只覆盖匹配到的动作，仍需维护规则与例外，且太重或太慢的检查应放到提交/PR 阶段。
-- id: ext-kuaishou-harness-self-evolve
-  source_id: kuaishou-ai-delivery-salon
-  method_id: encode-lessons-in-guardrails
-  quote: 二是积累组织的能力复利：通过知识与Memory，把业务语义、历史踩坑这类没有写进代码的“暗知识”沉淀下来，跨任务、跨工程师复用；再从Agent的执行轨迹中发现共性问题，推动Harness持续自进化。
-  quote_kind: direct
-  locator: 编码快了，交付没快：复杂任务怎样真正托付给AI > 李思分享段（能力复利段）
-  meaning: 把业务语义和历史踩坑沉淀进知识与 Memory，并从 Agent 执行轨迹里找共性问题，推动 Harness 持续进化。
-  applies_when: 团队希望把个人 AI 经验转成组织可复用能力，或同类问题在多个任务里重复出现时。
-  limits: 来源是快手技术沙龙的媒体报道（secondary），讲的是方向性做法，没有给出落地机制、频率或效果数据。
 - id: ext-huntley-context-window-budget
   source_id: geoffrey-huntley-ralph
   method_id: context-economy

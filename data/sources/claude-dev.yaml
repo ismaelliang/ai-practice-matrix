@@ -1,0 +1,77 @@
+- id: claude-dev-verification
+  group: ai-vendor
+  org: Anthropic
+  author: Addy Osmani
+  title: How the Claude Code team thinks about verification
+  url: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/
+  format: article
+  evidence: first-party
+  published: '2026-11-16'
+  accessed: '2026-12-24'
+  note: 'Claude Dev（claude.dev）是 Anthropic 的开发者博客（页面自述 Sharing tips, tricks, and POVs from Anthropic''s developers）。作者与发布日期取自文章页面署名与日期（Addy Osmani，2026-11-16）。需求方链接带 #good-tests-good-results 锚点，指向文末 GOOD TESTS, GOOD RESULTS 一节；来源 URL 使用不带锚点的规范地址。文中数据（如约 90% 代码由 Claude 编写、三轮回退给人）为团队自报。'
+- id: claude-dev-rethinking
+  group: ai-vendor
+  org: Anthropic
+  author: Lydia Hallie
+  title: Rethinking Claude Code best practices
+  url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  format: article
+  evidence: first-party
+  published: '2026-12-16'
+  accessed: '2026-12-24'
+  note: Claude Dev（claude.dev）是 Anthropic 的开发者博客。作者与发布日期取自文章页面署名与日期（Lydia Hallie，2026-12-16）。页面标注约 38 分钟阅读，讲 Claude Code 团队随模型能力变化调整的长会话设置。
+- id: claude-dev-prs-doubled
+  group: ai-vendor
+  org: Anthropic
+  author: Mohamed Hegazy
+  title: Our PRs doubled every 45 days. Here's how code review kept up.
+  url: https://claude.dev/blog/our-prs-doubled-every-45-days/
+  format: article
+  evidence: first-party
+  published: '2026-12-08'
+  accessed: '2026-12-24'
+  note: Claude Dev（claude.dev）是 Anthropic 的开发者博客。作者与发布日期取自文章页面署名与日期（Mohamed Hegazy，2026-12-08）。文中回滚率、落地改动量与 96% 等数字为 Anthropic 团队自报，未经独立验证。
+- id: claude-dev-unhobbling-harnesses
+  group: ai-vendor
+  org: Anthropic
+  author: Lance Martin
+  title: Unhobbling agent harnesses
+  url: https://claude.dev/blog/unhobbling-agent-harnesses/
+  format: article
+  evidence: first-party
+  published: '2026-12-08'
+  accessed: '2026-12-24'
+  note: Claude Dev（claude.dev）是 Anthropic 的开发者博客。作者与发布日期取自文章页面署名与日期（Lance Martin，2026-12-08）。文中成本百分比来自团队自报的玩具客服基准实验。
+- id: claude-dev-work-after-pr
+  group: ai-vendor
+  org: Anthropic
+  author: Addy Osmani
+  title: A practical guide to shipping with Claude Code
+  url: https://claude.dev/blog/the-work-after-you-open-a-pr/
+  format: article
+  evidence: first-party
+  published: '2026-11-24'
+  accessed: '2026-12-24'
+  note: Claude Dev（claude.dev）是 Anthropic 的开发者博客。作者与发布日期取自文章页面署名与日期（Addy Osmani，2026-11-24）。页面标题为 A practical guide to shipping with Claude Code，URL slug 为 the-work-after-you-open-a-pr；文章介绍 Claude Ship（Code Review、PR Steward beta、Claude Approvals beta）与 /ship、/steward 等本地命令。
+- id: claude-dev-safely-scaling-agents
+  group: ai-vendor
+  org: Anthropic
+  author: Barry Zhang, Tianyi Peng, Elle Najt, Keller Scholl, and Lance Martin
+  title: Safely scaling multi-agent teams with Claude Fable 5.2
+  url: https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/
+  format: article
+  evidence: first-party
+  published: '2026-11-09'
+  accessed: '2026-12-24'
+  note: Claude Dev（claude.dev）是 Anthropic 的开发者博客。作者与发布日期取自文章页面署名与日期（页面署名 Barry Zhang, Tianyi Peng, Elle Najt, Keller Scholl, and Lance Martin；2026-11-09）。记录 1,000 个 Agent 用早期版本 Claude Fable 5.2 复现费马大定理形式化证明的玩具实验。
+- id: claude-dev-code-review
+  group: ai-vendor
+  org: Anthropic
+  author: Addy Osmani, Morgan Westlee Lunt, and Qing Wang
+  title: How the Claude Code team does code review
+  url: https://claude.dev/blog/solving-code-review-at-anthropic/
+  format: article
+  evidence: first-party
+  published: '2026-10-15'
+  accessed: '2026-12-24'
+  note: Claude Dev（claude.dev）是 Anthropic 的开发者博客。作者与发布日期取自文章页面署名与日期（Addy Osmani, Morgan Westlee Lunt, and Qing Wang；2026-10-15）。文中 90%、回滚下降 40% 等数字为团队自报，未经独立验证。

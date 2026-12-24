@@ -502,8 +502,8 @@ def test_overview_matches_derived_stats_and_source_groups():
     }
     assert (len(dataset.methods), len(dataset.sources), len(dataset.claims)) == (
         11,
-        29,
-        186,
+        35,
+        230,
     )
 
     source_counts = {}
@@ -512,20 +512,20 @@ def test_overview_matches_derived_stats_and_source_groups():
             source_counts.get(source.evidence.value, 0) + 1
         )
     summary, segments = expected_mix(source_counts)
-    assert summary == "一手 19 · 官方 3 · 产品 4 · 二手 3"
+    assert summary == "一手 26 · 官方 3 · 产品 4 · 二手 2"
     assert spec["header"]["mix"]["summary"] == summary
     assert spec["header"]["mix"]["segments"] == segments
     assert "AI 实践矩阵" in body
-    assert "11" in body and "29" in body and "186" in body
+    assert "11" in body and "35" in body and "230" in body
 
     groups = {}
     for source in dataset.sources:
         groups.setdefault(source.group.value, []).append(source)
     assert {key: len(value) for key, value in groups.items()} == {
-        "ai-vendor": 3,
+        "ai-vendor": 10,
         "kol": 13,
         "global-company": 6,
-        "china-company": 7,
+        "china-company": 6,
     }
 
     grid = section_blocks(spec, "card_grid")[0]
@@ -534,7 +534,7 @@ def test_overview_matches_derived_stats_and_source_groups():
     assert len(cards) == 4
     card_by_title = {card["title"]: card for card in cards}
     expected = [
-        ("ai-vendor", "AI 厂商", "3 来源", ["OpenAI", "Anthropic", "Cursor"]),
+        ("ai-vendor", "AI 厂商", "10 来源", ["OpenAI", "Anthropic", "Cursor"]),
         (
             "kol",
             "KOL / 实践者",
@@ -557,8 +557,8 @@ def test_overview_matches_derived_stats_and_source_groups():
         (
             "china-company",
             "国内大厂",
-            "7 来源",
-            ["阿里", "腾讯", "快手", "爱奇艺", "字节等"],
+            "6 来源",
+            ["阿里", "腾讯", "爱奇艺", "字节等"],
         ),
     ]
     assert len(cards) == len(expected)
@@ -579,8 +579,9 @@ def test_overview_matches_derived_stats_and_source_groups():
         assert any(chip in source.org for source in groups["global-company"]), chip
     for source in groups["ai-vendor"]:
         assert source.org in expected[0][3]
-    for chip in ("阿里", "腾讯", "快手", "爱奇艺"):
+    for chip in ("阿里", "腾讯", "爱奇艺"):
         assert any(chip in source.org for source in groups["china-company"]), chip
+    assert "快手" not in body
     assert any("字节" in source.org for source in groups["china-company"])
 
     method_grid = section_blocks(spec, "card_grid")[1]
@@ -589,13 +590,13 @@ def test_overview_matches_derived_stats_and_source_groups():
     expected_order = [stat.method.id for stat in derived]
     assert expected_order == [
         "verify-inside-loop",
-        "align-goal-before-building",
         "human-owns-direction",
+        "align-goal-before-building",
         "provide-project-context",
-        "measure-outcomes-not-usage",
         "parallelize-after-boundaries",
-        "encode-lessons-in-guardrails",
+        "measure-outcomes-not-usage",
         "cross-model-review",
+        "encode-lessons-in-guardrails",
         "context-economy",
         "small-verifiable-increments",
         "sample-multiple-and-select",
@@ -616,16 +617,16 @@ def test_overview_matches_derived_stats_and_source_groups():
         else:
             assert card["chips"] == ["覆盖 {} 类来源".format(stat.group_count)]
     expected_values = {
-        "verify-inside-loop": "23 / 31",
-        "align-goal-before-building": "22 / 27",
-        "human-owns-direction": "22 / 30",
-        "provide-project-context": "21 / 28",
-        "measure-outcomes-not-usage": "15 / 19",
-        "parallelize-after-boundaries": "14 / 17",
-        "encode-lessons-in-guardrails": "8 / 8",
-        "cross-model-review": "6 / 6",
-        "context-economy": "9 / 9",
-        "small-verifiable-increments": "7 / 7",
+        "verify-inside-loop": "27 / 37",
+        "human-owns-direction": "26 / 37",
+        "align-goal-before-building": "23 / 28",
+        "provide-project-context": "23 / 30",
+        "parallelize-after-boundaries": "18 / 22",
+        "measure-outcomes-not-usage": "17 / 22",
+        "cross-model-review": "10 / 12",
+        "encode-lessons-in-guardrails": "14 / 16",
+        "context-economy": "12 / 12",
+        "small-verifiable-increments": "10 / 10",
         "sample-multiple-and-select": "4 / 4",
     }
     assert {card["title"]: card["value"] for card in method_cards} == expected_values
@@ -640,14 +641,14 @@ def test_overview_matches_derived_stats_and_source_groups():
     four_group_methods = [
         stat for stat in derived if stat.group_count == 4
     ]
-    assert len(four_group_methods) == 8
+    assert len(four_group_methods) == 7
     assert "共识最强" in note_text and "verify-inside-loop" in note_text
     assert "覆盖最低" in note_text and "sample-multiple-and-select" in note_text
     assert "初始六条中覆盖最低" in note_text
-    assert "parallelize-after-boundaries" in note_text
+    assert "measure-outcomes-not-usage" in note_text
     assert "谨慎使用" in note_text
     assert "6 条方法都覆盖 4 类来源" in note_text
-    assert "全部 11 条中有 8 条覆盖 4 类" in note_text
+    assert "全部 11 条中有 7 条覆盖 4 类" in note_text
     assert "计数是样本覆盖不是全行业统计" in note_text
     assert "初始六条方法已有方法图" in note_text
     assert_rendered_contains(
@@ -658,14 +659,14 @@ def test_overview_matches_derived_stats_and_source_groups():
             "来源",
             "主张",
             "来源证据构成",
-            "一手 19 · 官方 3 · 产品 4 · 二手 3",
+            "一手 26 · 官方 3 · 产品 4 · 二手 2",
             "共识最强",
             "覆盖最低",
             "sample-multiple-and-select",
             "初始六条中覆盖最低",
-            "parallelize-after-boundaries",
+            "measure-outcomes-not-usage",
             "6 条方法都覆盖 4 类来源",
-            "全部 11 条中有 8 条覆盖 4 类",
+            "全部 11 条中有 7 条覆盖 4 类",
             "计数是样本覆盖不是全行业统计",
             "初始六条方法已有方法图",
             "generated by diagram_kit",
