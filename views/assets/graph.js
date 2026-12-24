@@ -21,6 +21,7 @@
     query: '',
     selected: null,
     filter: null,
+    groups: [],
     hovered: null,
     matches: null
   };
@@ -214,7 +215,7 @@
             var ox = Math.min(pb.x2, qb.x2) - Math.max(pb.x1, qb.x1);
             if (ox > -1) {
               var dy = p.y - q.y;
-              var need = 20;
+              var need = 24;
               if (Math.abs(dy) < need) {
                 var gap = need - Math.abs(dy);
                 if (dy <= 0) {
@@ -486,6 +487,14 @@
     return (DATA.labels && DATA.labels.groups && DATA.labels.groups[value]) || value;
   }
 
+  function groupFilterLabel(value) {
+    var items = dimensionItems('group');
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].value === value) return items[i].label || value;
+    }
+    return groupLabel(value);
+  }
+
   function evidenceLabel(value) {
     return (DATA.labels && DATA.labels.evidence && DATA.labels.evidence[value]) || value;
   }
@@ -504,11 +513,20 @@
     return (def && def.untagged && def.untagged.label) || '';
   }
 
-  function getFilterModel(filterId) {
-    if (!filterId) {
+  function getFilterModel() {
+    var filterId = state.filter && IDX.scenarios.has(state.filter) ? state.filter : null;
+    var groupItems = dimensionItems('group');
+    var selectedGroups = state.groups || [];
+    var groups = groupItems.map(function (item) { return item.value; }).filter(function (value) {
+      return selectedGroups.indexOf(value) !== -1;
+    });
+    if (!filterId && !groups.length) {
       if (!BASE_MODEL) {
         BASE_MODEL = {
           active: false,
+          scenarioActive: false,
+          groups: [],
+          groupSet: null,
           edges: (DATA.edges && DATA.edges.source_method) || [],
           claims: DATA.claims || [],
           claimSet: new Set((DATA.claims || []).map(function (c) { return c.id; })),
@@ -518,10 +536,18 @@
       }
       return BASE_MODEL;
     }
-    if (FILTER_CACHE.has(filterId)) return FILTER_CACHE.get(filterId);
-    if (!IDX.scenarios.has(filterId)) return getFilterModel(null);
+    var key = (filterId || '') + '::' + groups.join(',');
+    if (FILTER_CACHE.has(key)) return FILTER_CACHE.get(key);
+    var groupSet = groups.length ? new Set(groups) : null;
     var claims = (DATA.claims || []).filter(function (claim) {
-      return (claim.scenarios || []).some(function (tag) { return tag.id === filterId; });
+      if (filterId && !(claim.scenarios || []).some(function (tag) { return tag.id === filterId; })) {
+        return false;
+      }
+      if (groupSet) {
+        var source = IDX.sources.get(claim.source_id);
+        if (!source || !groupSet.has(source.group)) return false;
+      }
+      return true;
     });
     var claimSet = new Set(claims.map(function (claim) { return claim.id; }));
     var methodHits = new Map();
@@ -539,13 +565,16 @@
     });
     var model = {
       active: true,
+      scenarioActive: !!filterId,
+      groups: groups.slice(),
+      groupSet: groupSet,
       edges: edges,
       claims: claims,
       claimSet: claimSet,
       methodHits: methodHits,
       sourceHits: sourceHits
     };
-    FILTER_CACHE.set(filterId, model);
+    FILTER_CACHE.set(key, model);
     return model;
   }
 
@@ -621,7 +650,7 @@
 
   function buildSvg() {
     var layout = LAYOUT;
-    var model = getFilterModel(state.filter);
+    var model = getFilterModel();
     var data = DATA;
     var out = '';
 
@@ -668,7 +697,7 @@
       var method = IDX.methods.get(ml.id);
       if (!method) return;
       var meta;
-      if (state.filter) {
+      if (model.active) {
         var hits = model.methodHits.get(method.id) || 0;
         meta = hits ? '筛选命中 ' + hits + ' 条' : '筛选下无命中';
       } else {
@@ -722,11 +751,11 @@
   function applyFocusClasses() {
     var svg = $('graph');
     if (!svg) return;
-    var model = getFilterModel(state.filter);
+    var model = getFilterModel();
     var focusEntity = state.hovered || state.selected;
     var focus = computeFocus(focusEntity, model);
     var search = state.matches;
-    var hasFilter = !!state.filter;
+    var hasFilter = model.active;
 
     svg.querySelectorAll('.node').forEach(function (node) {
       var type = node.dataset.type;
@@ -819,8 +848,8 @@
       box.hidden = false;
       return;
     }
-    if (state.filter) {
-      var model = getFilterModel(state.filter);
+    if (state.filter || state.groups.length) {
+      var model = getFilterModel();
       if (filterEligibleCount(model) === 0) {
         titleEl.textContent = '当前筛选下没有命中的节点';
         subEl.textContent = '清除筛选以恢复完整网络。';
@@ -913,24 +942,66 @@
     bar.innerHTML = html;
   }
 
+  function renderGroupBar() {
+    var bar = $('groupFilterBar');
+    if (!bar) return;
+    var counts = (DATA.meta && DATA.meta.counts) || {};
+    var items = dimensionItems('group');
+    var allActive = state.groups.length === 0;
+    var html = '<span class="filter-label">' + esc(dimensionLabel('group') + '筛选') + '</span>';
+    html += '<button type="button" class="chip group-chip' + (allActive ? ' active' : '') +
+      '" data-group-filter="" aria-pressed="' + allActive + '" title="显示全部来源分组与主张">全部' +
+      '<span class="count">' + (counts.sources || 0) + '</span></button>';
+    items.forEach(function (item) {
+      var color = MV.colorFor(DATA, 'group', item.value);
+      var active = state.groups.indexOf(item.value) !== -1;
+      var label = item.label || item.value;
+      var title = (item.long_label || label) + ' · ' + item.source_count + ' 个来源 · ' + item.claim_count + ' 条主张';
+      html += '<button type="button" class="chip group-chip' + (active ? ' active' : '') +
+        '" data-group-filter="' + esc(item.value) + '" aria-pressed="' + active + '"' +
+        ' style="--chip-color:' + color + ';--chip-tint:' + color + '1c"' +
+        ' title="' + esc(title) + '">' +
+        '<i class="swatch" style="background:' + color + '"></i>' + esc(label) +
+        '<span class="count">' + item.source_count + '</span></button>';
+    });
+    bar.innerHTML = html;
+  }
+
+  function modelSourceCount(model) {
+    var total = 0;
+    if (model && model.sourceHits) {
+      model.sourceHits.forEach(function (value) { if (value > 0) total++; });
+    }
+    return total;
+  }
+
+  function filterSummaryHtml(model) {
+    var parts = [];
+    if (model.groups && model.groups.length) {
+      parts.push('来源分组 <b>' + model.groups.map(function (value) {
+        return esc(groupFilterLabel(value));
+      }).join('、') + '</b>');
+    }
+    if (model.scenarioActive) {
+      var scenario = IDX.scenarios.get(state.filter);
+      if (scenario) parts.push('临时场景 <b>' + esc(scenario.label) + '</b>');
+    }
+    return '筛选：' + parts.join(' · ');
+  }
+
   function renderFilterBanner() {
     var el = $('filterBanner');
     if (!el) return;
-    if (!state.filter) {
+    var model = getFilterModel();
+    if (!model.active) {
       el.hidden = true;
       el.innerHTML = '';
       return;
     }
-    var scenario = IDX.scenarios.get(state.filter);
-    if (!scenario) {
-      el.hidden = true;
-      el.innerHTML = '';
-      return;
-    }
-    var model = getFilterModel(state.filter);
     el.hidden = false;
-    el.innerHTML = '<span>临时场景筛选：<b>' + esc(scenario.label) + '</b> · 仅显示命中的 ' +
-      model.claims.length + ' 条主张与 ' + model.edges.length + ' 条连线</span>' +
+    el.innerHTML = '<span>' + filterSummaryHtml(model) + ' · 仅显示 ' +
+      modelSourceCount(model) + ' 个来源、' + model.claims.length + ' 条主张与 ' +
+      model.edges.length + ' 条连线</span>' +
       '<button type="button" class="btn" data-clear-filter>清除筛选</button>';
   }
 
@@ -1014,12 +1085,10 @@
   }
 
   function filterBannerHtml(totalText) {
-    if (!state.filter) return '';
-    var scenario = IDX.scenarios.get(state.filter);
-    if (!scenario) return '';
-    var model = getFilterModel(state.filter);
-    return '<div class="filter-banner detail-banner"><span>临时场景筛选：<b>' + esc(scenario.label) +
-      '</b> · 仅显示命中的 ' + model.claims.length + ' 条主张' +
+    var model = getFilterModel();
+    if (!model.active) return '';
+    return '<div class="filter-banner detail-banner"><span>' + filterSummaryHtml(model) +
+      ' · 仅显示命中的 ' + model.claims.length + ' 条主张' +
       (totalText ? '（' + esc(totalText) + '）' : '') + '</span>' +
       '<button type="button" class="btn" data-clear-filter>清除筛选</button></div>';
   }
@@ -1029,11 +1098,26 @@
       (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   }
 
+  function groupFilterExample() {
+    var items = dimensionItems('group');
+    if (!items.length) return '';
+    if (items.length >= 4) {
+      return '例如只选' + esc(items[1].label || items[1].value) + '，或同时选' +
+        esc(items[2].label || items[2].value) + '与' + esc(items[3].label || items[3].value) + '看科技大厂';
+    }
+    if (items.length >= 2) {
+      return '例如只选' + esc(items[0].label || items[0].value) + '，或同时选' +
+        esc(items[0].label || items[0].value) + '与' + esc(items[1].label || items[1].value);
+    }
+    return '例如只选' + esc(items[0].label || items[0].value);
+  }
+
   function overviewHtml() {
     var meta = DATA.meta || {};
     var counts = meta.counts || {};
+    var model = getFilterModel();
     var html = detailHeadHtml('图例与说明', '从一个节点开始探索', false);
-    if (state.filter) html += filterBannerHtml('');
+    if (model.active) html += filterBannerHtml('');
     html += '<p class="d-desc">内圈是方法枢纽，外圈是来源节点。连线表示来源在某方法下有主张，连线越粗表示主张越多；节点大小按来源的主张数缩放。</p>';
     html += statGridHtml([
       [counts.methods || 0, '方法'],
@@ -1045,6 +1129,8 @@
       '<li><b>悬停节点</b>：高亮相邻的节点与连线，其余变淡。</li>' +
       '<li><b>点击方法或来源</b>：在右侧查看统计、分布与全部主张。</li>' +
       '<li><b>搜索</b>：按名称、作者、机构、方法文本或当前临时场景筛选节点。</li>' +
+      '<li><b>来源分组筛选</b>：上方' + esc(dimensionLabel('group')) + '可多选，' + groupFilterExample() +
+      '；可与' + esc(dimensionLabel('scenario')) + '筛选组合，每一行的「全部」只清除本行筛选。</li>' +
       '<li><b>场景筛选</b>：点击上方临时场景，只保留命中该场景的连线与主张。</li>' +
       '</ul>';
     html += '<div class="caveat"><b>临时场景：</b>' + esc(meta.provisional_note || '') + '</div>';
@@ -1069,7 +1155,7 @@
   function methodDetailHtml(id) {
     var method = IDX.methods.get(id);
     if (!method) return overviewHtml();
-    var model = getFilterModel(state.filter);
+    var model = getFilterModel();
     var allClaims = IDX.claimsByMethod.get(id) || [];
     var claims = model.active ? allClaims.filter(function (claim) { return model.claimSet.has(claim.id); }) : allClaims;
     var sourceIds = new Set();
@@ -1118,7 +1204,7 @@
       [groupCount, '来源分组'],
       [scenarioCount, '命中临时场景']
     ], false);
-    if (state.filter) html += filterBannerHtml('共 ' + method.claim_count + ' 条主张');
+    if (model.active) html += filterBannerHtml('共 ' + method.claim_count + ' 条主张');
 
     html += '<h3 class="section-title">来源构成 <small>按来源数</small></h3>';
     html += groupBars(groupCounts) || '<div class="empty-state empty-state--small">暂无数据</div>';
@@ -1128,9 +1214,9 @@
       esc(String((DATA.meta && DATA.meta.max_tags_per_claim) || 0)) + ' 个标签</small></h3>';
     html += scenarioBars(scenarioCounts, untaggedCount) || '<div class="empty-state empty-state--small">暂无数据</div>';
 
-    html += '<h3 class="section-title">来源与主张 <small>' + claimCount + ' 条' + (state.filter ? '（已筛选）' : '') + '</small></h3>';
+    html += '<h3 class="section-title">来源与主张 <small>' + claimCount + ' 条' + (model.active ? '（已筛选）' : '') + '</small></h3>';
     if (!claims.length) {
-      html += '<div class="empty-state">' + (state.filter ? '当前筛选下暂无命中的主张。' : '暂无主张。') + '</div>';
+      html += '<div class="empty-state">' + (model.active ? '当前筛选下暂无命中的主张。' : '暂无主张。') + '</div>';
       return html;
     }
     var bySource = new Map();
@@ -1163,7 +1249,7 @@
   function sourceDetailHtml(id) {
     var source = IDX.sources.get(id);
     if (!source) return overviewHtml();
-    var model = getFilterModel(state.filter);
+    var model = getFilterModel();
     var allClaims = IDX.claimsBySource.get(id) || [];
     var claims = model.active ? allClaims.filter(function (claim) { return model.claimSet.has(claim.id); }) : allClaims;
     var methodCounts, scenarioCounts, untaggedCount;
@@ -1204,7 +1290,7 @@
       [methodCount, '方法'],
       [scenarioCount, '临时场景']
     ], true);
-    if (state.filter) html += filterBannerHtml('共 ' + source.claim_count + ' 条主张');
+    if (model.active) html += filterBannerHtml('共 ' + source.claim_count + ' 条主张');
 
     html += '<h3 class="section-title">主张的方法 <small>按该来源的主张数</small></h3>';
     var methodRows = (DATA.methods || []).map(function (method, index) {
@@ -1223,7 +1309,7 @@
     html += '<h3 class="section-title">临时场景分布 <small>按主张标签数</small></h3>';
     html += scenarioBars(scenarioCounts, untaggedCount) || '<div class="empty-state empty-state--small">暂无数据</div>';
 
-    html += '<h3 class="section-title">主张 <small>' + claims.length + ' 条' + (state.filter ? '（已筛选）' : '') + '</small></h3>';
+    html += '<h3 class="section-title">主张 <small>' + claims.length + ' 条' + (model.active ? '（已筛选）' : '') + '</small></h3>';
     if (!claims.length) {
       html += '<div class="empty-state">' + (source.claim_count === 0 ? '暂无主张' : '当前筛选下暂无命中的主张。') + '</div>';
       return html;
@@ -1251,10 +1337,20 @@
   function scenarioDetailHtml(id) {
     var scenario = IDX.scenarios.get(id);
     if (!scenario) return overviewHtml();
-    var claims = (DATA.claims || []).filter(function (claim) {
+    var model = getFilterModel();
+    var scenarioClaims = (DATA.claims || []).filter(function (claim) {
       return (claim.scenarios || []).some(function (tag) { return tag.id === id; });
     }).sort(claimSort);
-    var methodCounts = scenario.method_counts || {};
+    var claims = model.active ? scenarioClaims.filter(function (claim) { return model.claimSet.has(claim.id); }) : scenarioClaims;
+    var methodCounts;
+    if (model.active) {
+      methodCounts = {};
+      claims.forEach(function (claim) {
+        methodCounts[claim.method_id] = (methodCounts[claim.method_id] || 0) + 1;
+      });
+    } else {
+      methodCounts = scenario.method_counts || {};
+    }
     var methodRows = (DATA.methods || []).map(function (method, index) {
       return { method: method, value: methodCounts[method.id] || 0, order: index };
     }).filter(function (row) { return row.value > 0; });
@@ -1283,6 +1379,7 @@
       [methodRows.length, '涉及方法'],
       [sourceRows.length, '涉及来源']
     ], true);
+    if (model.active) html += filterBannerHtml('共 ' + scenario.claim_count + ' 条主张');
 
     html += '<h3 class="section-title">方法分布 <small>按命中主张数</small></h3>';
     if (!methodRows.length) {
@@ -1310,7 +1407,7 @@
 
     html += '<h3 class="section-title">命中的主张 <small>' + claims.length + ' 条</small></h3>';
     if (!claims.length) {
-      html += '<div class="empty-state">这个临时场景没有命中的主张。</div>';
+      html += '<div class="empty-state">' + (model.active ? '当前筛选下暂无命中的主张。' : '这个临时场景没有命中的主张。') + '</div>';
     } else {
       claims.forEach(function (claim) {
         html += MV.claimCardHtml(claim, DATA, IDX, { showSource: true, showMethod: true });
@@ -1338,13 +1435,13 @@
 
   function tooltipHtml(entity) {
     if (!entity) return '';
-    var model = getFilterModel(state.filter);
+    var model = getFilterModel();
     if (entity.type === 'method') {
       var method = IDX.methods.get(entity.id);
       if (!method) return '';
       var html = '<b>' + esc(method.label) + '</b><span class="tip-sub">' + esc(method.id) + '</span>' +
         '<div class="tip-line">' + method.source_count + ' 个来源 · ' + method.claim_count + ' 条主张</div>';
-      if (state.filter) {
+      if (model.active) {
         var hits = model.methodHits.get(method.id) || 0;
         html += '<div class="tip-line">筛选中：' + (hits ? '命中 ' + hits + ' 条' : '无命中') + '</div>';
       }
@@ -1365,7 +1462,7 @@
         ' · ' + esc(source.published || '未注明日期') + '</div>';
       out += '<div class="tip-line">' + source.claim_count + ' 条主张 · ' +
         (source.method_ids ? source.method_ids.length : 0) + ' 个方法</div>';
-      if (state.filter) {
+      if (model.active) {
         var sourceHits = model.sourceHits.get(source.id) || 0;
         out += '<div class="tip-line">筛选命中：' + (sourceHits ? sourceHits + ' 条' : '无') + '</div>';
       }
@@ -1417,6 +1514,7 @@
     renderDimControls();
     renderSearchUi();
     renderLegend();
+    renderGroupBar();
     renderScenarioBar();
     renderFilterBanner();
     renderGraph();
@@ -1461,9 +1559,34 @@
     renderAll();
   }
 
+  function toggleGroup(value) {
+    var items = dimensionItems('group');
+    var valid = items.some(function (item) { return item.value === value; });
+    if (!valid) return;
+    var current = state.groups.slice();
+    var index = current.indexOf(value);
+    if (index === -1) current.push(value);
+    else current.splice(index, 1);
+    state.groups = items.map(function (item) { return item.value; }).filter(function (itemValue) {
+      return current.indexOf(itemValue) !== -1;
+    });
+    state.hovered = null;
+    hideTooltip();
+    renderAll();
+  }
+
+  function clearGroups() {
+    if (!state.groups.length) return;
+    state.groups = [];
+    state.hovered = null;
+    hideTooltip();
+    renderAll();
+  }
+
   function clearFilter() {
-    if (!state.filter && !(state.selected && state.selected.type === 'scenario')) return;
+    if (!state.filter && !state.groups.length && !(state.selected && state.selected.type === 'scenario')) return;
     state.filter = null;
+    state.groups = [];
     if (state.selected && state.selected.type === 'scenario') state.selected = null;
     state.hovered = null;
     hideTooltip();
@@ -1537,6 +1660,17 @@
         var btn = event.target.closest ? event.target.closest('button[data-scenario-filter]') : null;
         if (!btn) return;
         setFilter(btn.dataset.scenarioFilter || null);
+      });
+    }
+
+    var groupBar = $('groupFilterBar');
+    if (groupBar) {
+      groupBar.addEventListener('click', function (event) {
+        var btn = event.target.closest ? event.target.closest('button[data-group-filter]') : null;
+        if (!btn) return;
+        var value = btn.dataset.groupFilter || '';
+        if (!value) clearGroups();
+        else toggleGroup(value);
       });
     }
 
@@ -1615,7 +1749,7 @@
       if (event.key !== 'Escape') return;
       if (state.query) clearSearch(false);
       else if (state.selected) clearSelection();
-      else if (state.filter) clearFilter();
+      else if (state.filter || state.groups.length) clearFilter();
     });
   }
 
