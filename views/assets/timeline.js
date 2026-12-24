@@ -23,14 +23,21 @@
   var quarterByKey = {};
   var quarterIndex = {};
   var scale = { top: 4, step: 1, ticks: [0, 1, 2, 3, 4] };
+  var entities = [];
+  var entityById = {};
 
   var state = {
+    dim: 'question',
     groups: new Set(),
     methods: new Set(),
     evidence: new Set(),
     openStage: null,
     openUndated: new Set(),
-    openYearOnly: new Set()
+    openYearOnly: new Set(),
+    entityQuery: '',
+    selectedEntity: null,
+    entityInvalid: false,
+    openEntitySources: new Set()
   };
 
   function esc(v) { return MV.esc(v); }
@@ -128,6 +135,9 @@
     var tags = [];
     tags.push('<span class="meta-pill"><b>' + c.methods + '</b> 个方法</span>');
     tags.push('<span class="meta-pill"><b>' + c.sources + '</b> 个来源</span>');
+    if (c.entities != null) {
+      tags.push('<span class="meta-pill"><b>' + c.entities + '</b> 个来源主体</span>');
+    }
     tags.push('<span class="meta-pill"><b>' + c.dated_sources + '</b> 个有日期 · <b>' + c.undated_sources + '</b> 个未注明日期</span>');
     tags.push('<span class="meta-pill">可定位到季度 <b>' + c.quarter_dated_sources + '</b></span>');
     if (c.year_only_sources) {
@@ -720,10 +730,393 @@
     els.lists.innerHTML = html;
   }
 
+  /* ---------- entity dimension ---------- */
+
+  function dateWithPrecision(raw, precision) {
+    if (!raw) return '';
+    return raw + (precision === 'year' ? '（仅年份）' : '');
+  }
+
+  function entityDateRange(entity) {
+    if (!entity.first_date) return '未注明日期';
+    var first = dateWithPrecision(entity.first_date, entity.first_date_precision);
+    var last = dateWithPrecision(entity.last_date, entity.last_date_precision);
+    if (first === last) return first;
+    return first + ' → ' + last;
+  }
+
+  function groupSectionOrder() {
+    var order = groupOrder.slice();
+    entities.forEach(function (entity) {
+      if (order.indexOf(entity.primary_group) === -1) order.push(entity.primary_group);
+    });
+    return order;
+  }
+
+  function entityView() {
+    var raw = state.entityQuery || '';
+    var query = raw.trim();
+    var tokens = query ? query.toLowerCase().split(/\s+/).filter(Boolean) : [];
+    var visible = entities.filter(function (entity) {
+      if (!tokens.length) return true;
+      var hay = [
+        entity.name, entity.key, entity.id,
+        (entity.orgs || []).join(' '),
+        (entity.groups || []).map(groupShort).join(' '),
+        (entity.groups || []).map(groupLong).join(' ')
+      ].join(' ').toLowerCase();
+      return tokens.every(function (token) { return hay.indexOf(token) !== -1; });
+    });
+    return { raw: raw, query: query, visible: visible };
+  }
+
+  function selectEntity(id, clearOpen) {
+    if (!id || !entityById[id]) return false;
+    if (state.selectedEntity !== id && clearOpen !== false) {
+      state.openEntitySources.clear();
+    }
+    state.selectedEntity = id;
+    state.entityInvalid = false;
+    return true;
+  }
+
+  function ensureEntitySelection(visible, query) {
+    if (!visible.length) return;
+    if (state.selectedEntity && visible.some(function (entity) { return entity.id === state.selectedEntity; })) return;
+    if (state.entityInvalid && !query) return;
+    selectEntity(visible[0].id);
+  }
+
+  function entityItemHtml(entity) {
+    var active = entity.id === state.selectedEntity;
+    var orgs = (entity.orgs || []).join(' · ');
+    var multiGroups = (entity.groups || []).length > 1
+      ? '<span class="entity-item-groups">' + entity.groups.map(groupBadge).join('') + '</span>'
+      : '';
+    return '<button type="button" class="entity-item' + (active ? ' active' : '') +
+      '" data-entity-id="' + esc(entity.id) + '" aria-pressed="' + (active ? 'true' : 'false') +
+      '" title="' + esc(entity.key) + '">' +
+      '<span class="entity-item-top"><span class="entity-item-name">' + esc(entity.name) + '</span>' +
+        '<span class="entity-item-range">' + esc(entityDateRange(entity)) + '</span></span>' +
+      '<span class="entity-item-meta">' + entity.source_count + ' 来源 · ' + entity.claim_count + ' 主张' +
+        (orgs ? ' · ' + esc(orgs) : '') + '</span>' +
+      multiGroups +
+    '</button>';
+  }
+
+  function entitySideHtml(view) {
+    var raw = state.entityQuery || '';
+    var search = '<div class="entity-search">' +
+      '<input id="entity-search" type="search" placeholder="搜索来源主体、组织…" value="' + esc(raw) +
+        '" autocomplete="off" spellcheck="false" aria-label="搜索来源主体">' +
+      (raw ? '<button type="button" class="entity-search-clear" id="entity-search-clear" data-entity-clear-search aria-label="清除搜索">×</button>' : '') +
+    '</div>';
+    var sections = '';
+    if (view.visible.length) {
+      groupSectionOrder().forEach(function (group) {
+        var items = view.visible.filter(function (entity) { return entity.primary_group === group; });
+        if (view.query && !items.length) return;
+        var body = items.length
+          ? items.map(entityItemHtml).join('')
+          : '<div class="empty-state empty-state--small">该来源类别暂无来源主体。</div>';
+        sections += '<section class="entity-group" data-group="' + esc(group) + '">' +
+          '<div class="entity-group-head">' +
+            '<span class="entity-group-dot" style="background:' + esc(groupColor(group)) + '" title="' + esc(groupLong(group)) + '"></span>' +
+            '<h3 title="' + esc(groupLong(group)) + '">' + esc(groupShort(group)) + '</h3>' +
+            '<span class="entity-group-count">' + items.length + '</span>' +
+          '</div>' +
+          '<div class="entity-group-items">' + body + '</div>' +
+        '</section>';
+      });
+    } else {
+      sections = '<div class="empty-state entity-list-empty" data-entity-list-empty>没有匹配“' + esc(view.query) +
+        '”的来源主体。<div class="empty-actions"><button type="button" class="btn" data-entity-clear-search>清除搜索</button></div></div>';
+    }
+    return '<aside class="entity-side card" aria-label="来源主体列表">' +
+      '<div class="entity-side-head"><h2>来源主体</h2><span class="entity-side-count">' +
+        view.visible.length + ' / ' + entities.length + '</span></div>' +
+      search +
+      '<div class="entity-groups" id="entityGroups">' + sections + '</div>' +
+    '</aside>';
+  }
+
+  function entitySourceCardHtml(source) {
+    var claims = index.claimsBySource.get(source.id) || [];
+    var isOpen = state.openEntitySources.has(source.id);
+    var methodChips = (source.method_ids || []).map(function (mid) {
+      var method = index.methods.get(mid);
+      var count = (source.method_counts && source.method_counts[mid]) || 0;
+      if (!method) return '';
+      return '<span class="mchip" title="' + esc(method.method) + '">' + esc(method.label) + ' ×' + count + '</span>';
+    }).join('');
+    var body = '';
+    if (isOpen) {
+      var bits = '';
+      if (source.note) bits += '<div class="source-note"><b>来源备注</b>：' + esc(source.note) + '</div>';
+      bits += '<div class="detail-meta-row"><span>来源 ID <span class="mono">' + esc(source.id) +
+        '</span> · 访问日期 <span class="mono">' + esc(source.accessed) + '</span></span>' +
+        '<a class="src-link" href="' + esc(source.url) + '" target="_blank" rel="noopener">查看来源原文 ↗</a></div>';
+      bits += claims.length
+        ? claims.map(function (claim) { return MV.claimCardHtml(claim, data, index, { showMethod: true }); }).join('')
+        : '<div class="empty-state empty-state--small">该来源暂无主张。</div>';
+      body = '<div class="entity-source-body">' + bits + '</div>';
+    }
+    return '<article class="entity-source-card' + (isOpen ? ' open' : '') + (source.published ? '' : ' is-undated') +
+      '" data-source-id="' + esc(source.id) + '" data-dated="' + (source.published ? 'true' : 'false') + '">' +
+      '<div class="entity-source-head" role="button" tabindex="0" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+        datePill(source) +
+        groupBadge(source.group) + evidenceBadge(source.evidence) + formatBadge(source.format) +
+        '<a class="entity-source-title row-title" href="' + esc(source.url) + '" target="_blank" rel="noopener">' + esc(source.title) + ' ↗</a>' +
+        '<span class="row-meta">' + esc(who(source)) + ' · ' + claims.length + ' 条主张</span>' +
+        (methodChips ? '<span class="mchips">' + methodChips + '</span>' : '') +
+        '<button type="button" class="expand-toggle" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+          (isOpen ? '收起主张' : '展开 ' + claims.length + ' 条主张') + ' ' + CHEV +
+        '</button>' +
+      '</div>' + body +
+    '</article>';
+  }
+
+  function entityDetailHtml(entity) {
+    var sourceList = (entity.source_ids || []).map(function (id) { return index.sources.get(id); }).filter(Boolean);
+    var dated = sourceList.filter(function (source) { return !!source.published; });
+    var undated = sourceList.filter(function (source) { return !source.published; });
+    var groupsHtml = (entity.groups || []).map(groupBadge).join('');
+    var orgsHtml = (entity.orgs || []).map(function (org) {
+      return '<span class="badge entity-org-badge">' + esc(org) + '</span>';
+    }).join('');
+    var methodChips = (entity.method_ids || []).map(function (mid) {
+      var method = index.methods.get(mid);
+      var count = (entity.method_counts && entity.method_counts[mid]) || 0;
+      if (!method) return '';
+      return '<span class="mchip" title="' + esc(method.method) + '">' + esc(method.label) + (count ? ' ×' + count : '') + '</span>';
+    }).join('');
+    var rangeHtml;
+    if (entity.first_date) {
+      var first = '<span class="mono">' + esc(entity.first_date) + '</span>' +
+        (entity.first_date_precision === 'year' ? '<span class="tag-year-only">仅年份</span>' : '');
+      var same = entity.last_date === entity.first_date && entity.last_date_precision === entity.first_date_precision;
+      var last = same ? '' : ' → <span class="mono">' + esc(entity.last_date) + '</span>' +
+        (entity.last_date_precision === 'year' ? '<span class="tag-year-only">仅年份</span>' : '');
+      rangeHtml = '<span class="entity-range">' + first + last + '</span>';
+    } else {
+      rangeHtml = '<span class="entity-range is-empty">暂无有日期来源</span>';
+    }
+    var header = '<header class="entity-header">' +
+      '<div class="entity-header-top">' +
+        '<div class="entity-header-title">' +
+          '<div class="detail-kicker">来源主体 · ENTITY</div>' +
+          '<h2 class="entity-title">' + esc(entity.name) + '</h2>' +
+          (entity.key && entity.key !== entity.name
+            ? '<div class="entity-key">归并键：<span class="mono">' + esc(entity.key) + '</span></div>'
+            : '') +
+        '</div>' +
+        '<div class="entity-badges">' + groupsHtml + orgsHtml + '</div>' +
+      '</div>' +
+      '<div class="entity-stats">' +
+        '<span class="entity-stat"><b>' + entity.source_count + '</b> 来源' +
+          '<span class="entity-stat-sub">有日期 ' + entity.dated_source_count + ' · 未注明日期 ' + entity.undated_source_count + '</span></span>' +
+        '<span class="entity-stat"><b>' + entity.claim_count + '</b> 主张</span>' +
+        '<span class="entity-stat"><b>' + (entity.method_ids || []).length + '</b> 方法</span>' +
+        '<span class="entity-stat">日期范围 ' + rangeHtml + '</span>' +
+      '</div>' +
+      (methodChips
+        ? '<div class="entity-methods"><span class="entity-methods-label">覆盖方法</span><div class="mchips">' + methodChips + '</div></div>'
+        : '') +
+    '</header>';
+    var datedHtml = dated.length
+      ? dated.map(entitySourceCardHtml).join('')
+      : '<div class="empty-state empty-state--small entity-no-dated">该来源主体没有有日期来源。</div>';
+    var undatedHtml = undated.length
+      ? undated.map(entitySourceCardHtml).join('')
+      : '<div class="empty-state empty-state--small">该来源主体没有未注明日期的来源。</div>';
+    return header +
+      '<section class="entity-section entity-dated-section">' +
+        '<div class="entity-section-head"><h3>有日期来源</h3><span>' + dated.length + ' 个 · 按时间顺序</span></div>' +
+        '<div class="entity-dated-list">' + datedHtml + '</div>' +
+      '</section>' +
+      '<section class="entity-section entity-undated-bucket">' +
+        '<div class="entity-section-head"><h3>未注明日期</h3><span>' + undated.length + ' 个</span></div>' +
+        '<p class="entity-bucket-note">这些来源的 published 字段缺失，只列在这里，不按推测日期排序。</p>' +
+        '<div class="entity-undated-list">' + undatedHtml + '</div>' +
+      '</section>';
+  }
+
+  function renderEntityMode() {
+    var view = entityView();
+    ensureEntitySelection(view.visible, view.query);
+    if (!els.entityApp) return view;
+    if (!entities.length) {
+      els.entityApp.innerHTML = '<div class="empty-state entity-empty">数据中还没有来源主体。</div>';
+      return view;
+    }
+    var selected = state.selectedEntity ? entityById[state.selectedEntity] : null;
+    var mainHtml;
+    if (!view.visible.length) {
+      mainHtml = '<div class="empty-state entity-empty" data-entity-main-empty>没有匹配“' + esc(view.query) +
+        '”的来源主体。<div class="empty-actions"><button type="button" class="btn" data-entity-clear-search>清除搜索</button></div></div>';
+    } else if (!selected) {
+      mainHtml = '<div class="empty-state entity-empty" data-entity-main-empty>' +
+        (state.entityInvalid ? '未找到该来源主体。' : '请从左侧选择一个来源主体。') + '</div>';
+    } else if (view.query && !view.visible.some(function (entity) { return entity.id === selected.id; })) {
+      mainHtml = '<div class="empty-state entity-empty" data-entity-main-empty>请从左侧选择一个匹配的来源主体。</div>';
+    } else {
+      mainHtml = entityDetailHtml(selected);
+    }
+    els.entityApp.innerHTML = '<div class="entity-layout">' + entitySideHtml(view) +
+      '<section class="entity-main card" aria-label="来源主体时间轴">' + mainHtml + '</section></div>';
+    return view;
+  }
+
+  function renderDimSwitch() {
+    if (!els || !els.dimensionSwitch) return;
+    if (els.pageTitle) {
+      els.pageTitle.textContent = state.dim === 'entity' ? '时间轴 · 按来源主体' : '时间轴 · 按问题场景';
+    }
+    var buttons = els.dimensionSwitch.querySelectorAll('button[data-dim]');
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].dataset.dim === state.dim;
+      buttons[i].classList.toggle('active', on);
+      buttons[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if (els.summarySection) els.summarySection.hidden = state.dim === 'entity';
+    if (els.timelineApp) els.timelineApp.hidden = state.dim === 'entity';
+    if (els.entityApp) els.entityApp.hidden = state.dim !== 'entity';
+    if (els.dimensionNote) {
+      els.dimensionNote.textContent = state.dim === 'entity'
+        ? (data.meta.entity_rule_note || '')
+        : '按问题场景：每个来源类别一张阶段卡片；累计曲线只统计可定位到季度的有日期来源。';
+    }
+  }
+
+  function syncUrl() {
+    if (!window.history || !window.history.replaceState) return;
+    var url = new URL(location.href);
+    if (state.dim === 'entity') {
+      url.searchParams.set('dim', 'entity');
+      if (state.selectedEntity) url.searchParams.set('entity', state.selectedEntity);
+      else if (!state.entityInvalid) url.searchParams.delete('entity');
+    } else {
+      url.searchParams.delete('dim');
+      url.searchParams.delete('entity');
+    }
+    history.replaceState(null, '', url.pathname + (url.search || '') + (url.hash || ''));
+  }
+
+  function initRoute() {
+    var params = new URLSearchParams(location.search);
+    state.dim = params.get('dim') === 'entity' ? 'entity' : 'question';
+    if (state.dim === 'entity') {
+      var requested = params.get('entity');
+      if (requested) {
+        if (entityById[requested]) {
+          state.selectedEntity = requested;
+          state.entityInvalid = false;
+        } else {
+          state.selectedEntity = null;
+          state.entityInvalid = true;
+        }
+      } else if (entities.length) {
+        state.selectedEntity = entities[0].id;
+      }
+    }
+  }
+
+  function toggleEntitySource(sourceId) {
+    if (state.openEntitySources.has(sourceId)) state.openEntitySources.delete(sourceId);
+    else state.openEntitySources.add(sourceId);
+    render();
+    restoreFocus(function (el) {
+      return el.classList && el.classList.contains('expand-toggle') && el.closest &&
+        el.closest('.entity-source-card') && el.closest('.entity-source-card').dataset.sourceId === sourceId;
+    });
+  }
+
+  function onDimClick(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button[data-dim]') : null;
+    if (!btn) return;
+    var next = btn.dataset.dim;
+    if (next !== 'question' && next !== 'entity') return;
+    if (next === state.dim) return;
+    state.dim = next;
+    if (next === 'entity') {
+      state.entityInvalid = false;
+      if (!state.selectedEntity || !entityById[state.selectedEntity]) {
+        if (entities.length) selectEntity(entities[0].id);
+      }
+    }
+    render();
+    restoreFocus(function (el) { return el.dataset && el.dataset.dim === next; });
+  }
+
+  function onEntityClick(e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+    if (target.closest('a')) return;
+    var clear = target.closest('[data-entity-clear-search]');
+    if (clear) {
+      state.entityQuery = '';
+      render();
+      restoreFocus(function (el) { return el && el.id === 'entity-search'; });
+      return;
+    }
+    var item = target.closest('.entity-item');
+    if (item) {
+      var id = item.dataset.entityId;
+      if (selectEntity(id)) {
+        render();
+        restoreFocus(function (el) {
+          return el.classList && el.classList.contains('entity-item') && el.dataset.entityId === id;
+        });
+      }
+      return;
+    }
+    var toggle = target.closest('.expand-toggle');
+    var head = target.closest('.entity-source-head');
+    if (toggle || head) {
+      var card = (toggle || head).closest('.entity-source-card');
+      if (card) toggleEntitySource(card.dataset.sourceId);
+    }
+  }
+
+  function onEntityInput(e) {
+    if (!e.target || e.target.id !== 'entity-search') return;
+    var pos = typeof e.target.selectionStart === 'number' ? e.target.selectionStart : e.target.value.length;
+    state.entityQuery = e.target.value;
+    render();
+    var input = document.getElementById('entity-search');
+    if (input) {
+      input.focus();
+      try { input.setSelectionRange(pos, pos); } catch (err) { /* ignore */ }
+    }
+  }
+
+  function onEntityKeydown(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var head = target.closest('.entity-source-head');
+    if (!head) return;
+    if (target.closest('a') || target.closest('button')) return;
+    e.preventDefault();
+    var card = head.closest('.entity-source-card');
+    if (card) toggleEntitySource(card.dataset.sourceId);
+  }
+
+  function onDocumentKeydown(e) {
+    if (e.key !== 'Escape') return;
+    if (state.dim === 'entity' && state.entityQuery) {
+      state.entityQuery = '';
+      render();
+      var input = document.getElementById('entity-search');
+      if (input) input.focus();
+    }
+  }
+
   /* ---------- state sync, events, boot ---------- */
 
   function syncState(view) {
     window.__timelineState = {
+      dim: state.dim,
       groups: state.groups,
       methods: state.methods,
       evidence: state.evidence,
@@ -740,17 +1133,32 @@
       openStage: state.openStage,
       openUndated: state.openUndated,
       openYearOnly: state.openYearOnly,
-      visibleMethodIds: view ? view.visibleMethodIds.slice() : [],
+      entityQuery: state.entityQuery,
+      selectedEntity: state.selectedEntity,
+      entityInvalid: state.entityInvalid,
+      visibleEntityIds: state.dim === 'entity' && view && view.visible
+        ? view.visible.map(function (entity) { return entity.id; })
+        : [],
+      openEntitySources: state.openEntitySources,
+      visibleMethodIds: state.dim === 'question' && view ? view.visibleMethodIds.slice() : [],
       quarters: data.quarters.map(function (q) { return q.key; })
     };
   }
 
   function render() {
-    var view = buildView();
-    renderFilters(view);
-    renderStages(view);
-    renderLists(view);
+    renderDimSwitch();
+    var view = null;
+    if (state.dim === 'entity') {
+      view = renderEntityMode();
+    } else {
+      var questionView = buildView();
+      renderFilters(questionView);
+      renderStages(questionView);
+      renderLists(questionView);
+      view = questionView;
+    }
     syncState(view);
+    syncUrl();
   }
 
   function restoreFocus(predicate) {
@@ -861,9 +1269,19 @@
 
   function attachEvents() {
     var rootEl = document.getElementById('timelineApp');
-    if (!rootEl) return;
-    rootEl.addEventListener('click', onClick);
-    rootEl.addEventListener('keydown', onKeydown);
+    if (rootEl) {
+      rootEl.addEventListener('click', onClick);
+      rootEl.addEventListener('keydown', onKeydown);
+    }
+    if (els.dimensionSwitch) {
+      els.dimensionSwitch.addEventListener('click', onDimClick);
+    }
+    if (els.entityApp) {
+      els.entityApp.addEventListener('click', onEntityClick);
+      els.entityApp.addEventListener('input', onEntityInput);
+      els.entityApp.addEventListener('keydown', onEntityKeydown);
+    }
+    document.addEventListener('keydown', onDocumentKeydown);
   }
 
   function boot(viewData) {
@@ -875,8 +1293,16 @@
       filters: document.getElementById('filters'),
       stages: document.getElementById('stagesRoot'),
       lists: document.getElementById('listsRoot'),
-      footer: document.getElementById('pageFooter')
+      footer: document.getElementById('pageFooter'),
+      summarySection: document.getElementById('summarySection'),
+      timelineApp: document.getElementById('timelineApp'),
+      entityApp: document.getElementById('entityApp'),
+      dimensionSwitch: document.getElementById('dimensionSwitch'),
+      dimensionNote: document.getElementById('dimensionNote'),
+      pageTitle: document.getElementById('pageTitle')
     };
+    entities = (data.entities || []).slice();
+    entities.forEach(function (entity) { entityById[entity.id] = entity; });
     groupItems = (data.dimensions && data.dimensions.group && data.dimensions.group.items) || [];
     evidenceItems = (data.dimensions && data.dimensions.evidence && data.dimensions.evidence.items) || [];
     groupOrder = groupItems.length
@@ -895,6 +1321,7 @@
     });
     scale = computeScale(data.methods);
     attachEvents();
+    initRoute();
     renderTotals();
     renderSummary();
     renderFooter();

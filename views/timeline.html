@@ -13,7 +13,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-kicker">AI 实践矩阵</div>
-        <h1>时间轴 · 累积演进阶段</h1>
+        <h1 id="pageTitle">时间轴 · 按问题场景</h1>
       </div>
       <nav class="topnav" aria-label="视图导航">
         <a class="nav-link active" href="/timeline" aria-current="page">时间轴</a>
@@ -27,7 +27,16 @@
   <main class="page">
     <div class="meta-row" id="metaRow"></div>
 
-    <section class="summary" aria-label="方法覆盖与演进摘要">
+    <div class="dimension-bar card" id="dimensionBar">
+      <span class="dimension-label">查看维度</span>
+      <div class="dimension-switch" id="dimensionSwitch" role="tablist" aria-label="时间轴查看维度">
+        <button type="button" role="tab" data-dim="question" aria-selected="true" class="active">按问题场景</button>
+        <button type="button" role="tab" data-dim="entity" aria-selected="false">按来源主体</button>
+      </div>
+      <span class="dimension-note" id="dimensionNote"></span>
+    </div>
+
+    <section class="summary" id="summarySection" aria-label="方法覆盖与演进摘要">
       <div class="section-head">
         <h2>方法覆盖 / 演进</h2>
         <p>按来源类别覆盖数、来源数排序（与 MATRIX.md 一致）。每张卡片显示来源数、主张数、类别数、首现来源与各来源类别首个有日期来源的到达季度；虚线标签表示该类别只有未注明日期的来源。</p>
@@ -48,6 +57,7 @@
 
       <div id="listsRoot"></div>
     </div>
+    <div id="entityApp" hidden></div>
 
     <footer class="page-footer" id="pageFooter"></footer>
     <noscript><div class="empty-state">需要启用 JavaScript 才能加载视图数据。</div></noscript>
