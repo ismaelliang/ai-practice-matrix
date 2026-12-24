@@ -1,0 +1,469 @@
+- id: google-gemini-code-assist-plan-approval
+  source_id: google-gemini-code-assist
+  method_id: align-goal-before-building
+  quote: >-
+    The agent analyzes your request, proposes a multi-step plan for your approval
+    and then executes it.
+  quote_kind: direct
+  translation: 代理会分析你的请求，提出一份多步计划供你批准，然后再执行。
+  locator: "正文功能列表 / Agent Mode with Auto Approve 条目"
+  meaning: 动手前先给出可审阅的步骤计划，经人批准后再执行。
+  applies_when: 任务跨多个文件或步骤，需要先确认方案再改动时。
+  limits: 产品功能说明，没有团队使用效果数据；同一条目提供 Auto Approve 跳过逐步人工确认，说明计划审阅也可被关闭。
+
+- id: google-gemini-code-assist-inline-diff
+  source_id: google-gemini-code-assist
+  method_id: human-owns-direction
+  quote: >-
+    You can now edit AI-generated changes directly in the integrated diff view,
+    giving you precise, on-the-fly control to accept, reject, or modify every line.
+  quote_kind: direct
+  translation: 现在你可以直接在集成的 diff 视图中编辑 AI 生成的改动，逐行精确地接受、拒绝或修改。
+  locator: "正文功能列表 / Inline Diff Views 条目"
+  meaning: 人保留对每处改动的接受、拒绝和修改权，在审查环节把握方向。
+  applies_when: AI 生成跨文件或多行改动，需要人工审阅并决定保留哪些内容时。
+  limits: 产品能力描述，不证明团队实际审查流程；逐行确认会增加人工审阅时间。
+
+- id: google-gemini-code-assist-custom-commands
+  source_id: google-gemini-code-assist
+  method_id: provide-project-context
+  quote: >-
+    This is about encoding your personal and team-specific knowledge into the tool itself.
+  quote_kind: direct
+  translation: 这是把你的个人知识和团队专属知识编码进工具本身。
+  locator: "正文功能列表 / Create Custom Commands 条目"
+  meaning: 把团队约定和常用做法写成可复用命令或提示，让工具按项目规范工作。
+  applies_when: 团队有稳定的代码风格、模板或重复任务，需要 AI 保持一致输出时。
+  limits: 产品功能说明，效果取决于团队是否维护这些命令；规范变化后命令也会过期。
+
+- id: google-gemini-code-assist-context-drawer
+  source_id: google-gemini-code-assist
+  method_id: provide-project-context
+  quote: >-
+    For example, if you're working on a bug that only involves three files in a
+    massive project, you can limit the context to just those files.
+  quote_kind: direct
+  translation: 例如，如果你要修的 bug 只涉及一个大型项目中的三个文件，你可以把上下文限制在这几个文件。
+  locator: "正文功能列表 / Manage Files and Folders in the Context Drawer 条目"
+  meaning: 按当前任务临时挑选相关文件，给代理够用而不臃肿的上下文。
+  applies_when: 大型代码库中只处理局部问题、上下文容易被无关文件淹没时。
+  limits: 产品功能说明；需要人判断哪些文件相关，漏掉依赖文件会让回答不完整。
+
+- id: google-cloud-code-samples-specific-prompts
+  source_id: google-cloud-code-samples
+  method_id: align-goal-before-building
+  quote: >-
+    Be specific in your prompts, and make the implicit explicit.
+  quote_kind: direct
+  translation: 提示要具体，把隐含要求明确说出来。
+  locator: "Takeaway 3: Be specific in your prompts / 第 1 段"
+  meaning: 动手前把意图、规则和边界写清楚，减少模型自由发挥。
+  applies_when: 输出需要严格符合既定规范、风格或教学标准时。
+  limits: 团队为样例达成了一百多项设计决定的共识；规则繁多的场景前期编写成本高。
+
+- id: google-cloud-code-samples-decompose
+  source_id: google-cloud-code-samples
+  method_id: align-goal-before-building
+  quote: >-
+    It was clear that we have to break down the problem into smaller subproblems.
+    We had to decompose. For us, this meant breaking down the sample file into
+    multiple parts.
+  quote_kind: direct
+  translation: 很明显，我们必须把问题拆成更小的子问题，也就是做分解。对我们来说，这意味着把样例文件拆成多个部分。
+  locator: "Takeaway 1: Decompose / 第 3 段"
+  meaning: 大任务先拆成边界更清楚的子问题，再分别生成。
+  applies_when: 单个提示要求生成整份文件或完整功能、偏差较多时。
+  limits: 文中按样例文件结构（snippet 与 CLI 逻辑）拆分；拆法依赖任务结构，拆得过细会增加拼接和一致性成本。
+
+- id: google-cloud-code-samples-validation-loop
+  source_id: google-cloud-code-samples
+  method_id: verify-inside-loop
+  quote: >-
+    Generated code is evaluated by the validation subsystem using a mix of
+    "LLM-as-a-judge" and deterministic tools (like linters) to score the code on
+    categories like cloud style and language-specific best practices. The
+    resulting feedback is then sent back to the generation system to refine the
+    sample.
+  quote_kind: direct
+  translation: 生成的代码由校验子系统评估：混合使用“模型作为评审”和确定性工具（如 linter），按云端风格、语言最佳实践等类别打分。评估反馈随后送回生成系统，用于改进样例。
+  locator: "Samples Generation Architecture / Validation 条目"
+  meaning: 生成后立刻用确定性工具和模型评审打分，把反馈送回生成环节继续修正。
+  applies_when: 产出有可检查的规则（lint、风格、最佳实践）时。
+  limits: 评估器本身也要验证（Takeaway 4）；团队称人工审阅和端到端测试使单份样例尾声耗时约 5–15 分钟（自报）。
+
+- id: google-cloud-code-samples-e2e-test
+  source_id: google-cloud-code-samples
+  method_id: verify-inside-loop
+  quote: >-
+    Since day 1, our handwritten samples have been end-to-end tested before being
+    published — either manually or programmatically.
+  quote_kind: direct
+  translation: 从第一天起，我们的手写样例在发布前都经过端到端测试，无论手工还是程序化执行。
+  locator: "Takeaway 6: End-to-end test the final output / 第 3 段"
+  meaning: 交付前运行最终产出，确认它真的能用，而不只看代码是否生成。
+  applies_when: 产出要交给用户直接运行，且正确性可以观察或测试时。
+  limits: 团队称人工审阅加端到端测试成为发布瓶颈（Takeaway 5）；该做法依赖可稳定运行的测试环境。
+
+- id: google-cloud-code-samples-automation-goal
+  source_id: google-cloud-code-samples
+  method_id: measure-outcomes-not-usage
+  quote: >-
+    It was sometimes easy to forget the broader goal — to adopt automation, not
+    necessarily to adopt LLMs.
+  quote_kind: direct
+  translation: 有时我们容易忘记更大的目标——采用自动化，而不一定是采用大模型。
+  locator: "Takeaway 2: Embrace determinism / 第 2 段"
+  meaning: 目标是结果和自动化，不应把是否使用模型本身当成目标。
+  applies_when: 已有确定性工具能可靠解决问题，或团队在比较模型方案与脚本方案时。
+  limits: 作者同时指出样例正文仍需模型生成；属于团队自述经验，没有对照数据。
+
+- id: google-cloud-code-samples-human-consensus
+  source_id: google-cloud-code-samples
+  method_id: human-owns-direction
+  quote: >-
+    We arrived at a consensus on more than a hundred different design decisions
+    about our samples.
+  quote_kind: direct
+  translation: 我们就样例的一百多项不同设计决定达成了共识。
+  locator: "Takeaway 3: Be specific in your prompts / \"Being specific in our prompts also meant\" 列表第 2 项"
+  meaning: 人先定下判断标准和取舍，再把它们变成可执行规则。
+  applies_when: 团队输出需要统一风格、但此前没有成文标准时。
+  limits: 前期需要领域专家投入；团队自述涉及一百多项决定，没有说明耗时。
+
+- id: meta-tribal-knowledge-context-files
+  source_id: meta-tribal-knowledge
+  method_id: provide-project-context
+  quote: >-
+    We fixed this by building a pre-compute engine: a swarm of 50+ specialized AI
+    agents that systematically read every file and produced 59 concise context
+    files encoding tribal knowledge that previously lived only in engineers’ heads.
+  quote_kind: direct
+  translation: 我们通过构建一个预计算引擎解决了问题：50 多个专门的 AI 代理系统性地读取每个文件，生成 59 份简洁的上下文文件，把过去只存在于工程师脑中的隐性知识写下来。
+  locator: "引言 / \"We fixed this by building a pre-compute engine\" 段"
+  meaning: 把口口相传的项目约定和依赖预先整理成上下文文件，供后续代理直接使用。
+  applies_when: 代码库庞大、专有约定多，模型仅靠训练知识无法理解时。
+  limits: 团队自报初步测试中每任务工具调用减少约 40%，未独立验证；用 50 多个代理建库本身有成本，且面向专有代码库。
+
+- id: meta-tribal-knowledge-compass-rule
+  source_id: meta-tribal-knowledge
+  method_id: provide-project-context
+  quote: >-
+    Three design decisions help us avoid the pitfalls the research identified:
+    files are concise (~1,000 tokens, not encyclopedic summaries), opt-in (loaded
+    only when relevant, not always-on), and quality-gated (multi-round critic
+    review plus automated self-upgrade).
+  quote_kind: direct
+  translation: 三项设计决定帮助我们避开研究指出的陷阱：文件简洁（约 1,000 token，不是百科全书式摘要）、按需加载（只在相关时载入，并非常驻）、质量把关（多轮评审代理审查加自动升级）。
+  locator: "Challenging the Conventional Wisdom on AI Context Files / \"Our codebase is the opposite\" 段"
+  meaning: 上下文文件要短、按需提供并经审查，避免把过期或无关信息塞给模型。
+  applies_when: 为代码库生成或维护 AI 上下文文件时。
+  limits: 作者引用学术研究称 AI 生成上下文文件在模型熟悉的开源仓库反而降低成功率；该做法对专有代码库更适用，且需要持续刷新。
+
+- id: meta-tribal-knowledge-context-decay
+  source_id: meta-tribal-knowledge
+  method_id: provide-project-context
+  quote: >-
+    Context that decays is worse than no context at all.
+  quote_kind: direct
+  translation: 会过期的上下文比没有上下文更糟。
+  locator: "What We Built: A Compass, Not An Encyclopedia / \"The system self-refreshes\" 段"
+  meaning: 上下文必须定期校验和更新，否则过期信息会误导代理。
+  applies_when: 长期维护项目上下文文件或文档时。
+  limits: 作者的系统每几周自动刷新一次；文章没有给出刷新成本或失效判定标准。
+
+- id: meta-tribal-knowledge-orchestrated-agents
+  source_id: meta-tribal-knowledge
+  method_id: parallelize-after-boundaries
+  quote: >-
+    We used a large-context-window model and task orchestration to structure the
+    work in phases: Two explorer agents mapped the codebase, 11 module analysts
+    read every file and answered five key questions, Two writers generated context
+    files, and 10+ critic passes ran three rounds of independent quality review,
+    Four fixers applied corrections, Eight upgraders refined the routing layer,
+    Three prompt testers validated 55+ queries across five personas, Four
+    gap-fillers covered remaining directories, and Three final critics ran
+    integration tests – 50+ specialized tasks orchestrated in a single session.
+  quote_kind: direct
+  translation: 我们使用大上下文窗口模型和任务编排，把工作按阶段组织起来：两个探索代理绘制代码库地图，11 个模块分析师读取每个文件并回答五个关键问题，两个写作者生成上下文文件，10 多个评审代理完成三轮独立质量审查，四名修复者应用修正，八名升级者改进路由层，三名提示测试者验证跨五类角色的 55 个以上查询，四名补缺者覆盖剩余目录，三名最终评审者运行集成测试——50 多个专门任务在一个会话中编排完成。
+  locator: "The Approach: Teach the Agents Before They Explore / 第 1 段及阶段列表"
+  meaning: 把大任务按角色拆给多个专门代理，并用独立评审轮次检查结果。
+  applies_when: 需要批量梳理大量模块或文档，任务可拆成角色且结果可检查时。
+  limits: 团队描述的是单会话批量建库的任务编排，没有证明并发带来的吞吐提升；文中报告的是工具调用减少与评审分数提高（团队自报），不是并行加速数据。
+
+- id: meta-tribal-knowledge-quality-gates
+  source_id: meta-tribal-knowledge
+  method_id: verify-inside-loop
+  quote: >-
+    Build quality gates. Use independent critic agents to score and improve
+    generated context. Don’t trust unreviewed AI output.
+  quote_kind: direct
+  translation: 建立质量门槛。用独立评审代理给生成的上下文打分并推动改进。不要信任未经审查的 AI 输出。
+  locator: "How to Apply This to Your Codebase / 第 4 个要点"
+  meaning: 让独立检查代理评价并推动修正 AI 产出，不直接采信未审查结果。
+  applies_when: 用 AI 批量生成文档、上下文或代码，需要质量门槛时。
+  limits: 这里检查的是上下文文件而非可执行代码；评审代理仍可能漏错，文中称三轮评审把评分从 3.65 提到 4.20（5 分制，团队自报）。
+
+- id: meta-forum-ai-native-outcomes
+  source_id: meta-forum-ai-native
+  method_id: measure-outcomes-not-usage
+  quote: >-
+    That experiment needed a definition of success, and ours wasn’t code volume.
+    We measured verified, production-ready outcomes — changes that build, pass
+    tests, and survive review.
+  quote_kind: direct
+  translation: 这项实验需要定义成功，而我们的成功标准不是代码量。我们衡量的是经过验证、可上线的结果——能构建、能通过测试并通过评审的改动。
+  locator: "引言 / \"That experiment needed a definition of success\" 段"
+  meaning: 用经过验证的可交付结果衡量成效，而不是代码生成量。
+  applies_when: 评估 AI 辅助开发是否有效，或制定团队指标时。
+  limits: 文章另称八周达到 Facebook Groups 核心功能对齐、内存占用约减半，均为公司自报，未独立验证。
+
+- id: meta-forum-ai-native-planning-spec
+  source_id: meta-forum-ai-native
+  method_id: align-goal-before-building
+  quote: >-
+    Planning as technical specification: Agentic execution requires extreme
+    precision. Ambiguity that an engineer might resolve through intuition results
+    in agent failure. We invested in rigorous upstream decomposition and
+    machine-readable context, which tightened the engineering loop for engineers
+    and agents alike.
+  quote_kind: direct
+  translation: 把计划当作技术规格：代理执行需要极高的精确度。人类工程师可以靠直觉消解的二义性，会导致代理失败。我们投入做严格的上游分解和机器可读的上下文，让工程师和代理的循环都更紧凑。
+  locator: "From Human-In-The-Loop to Human-On-The-Loop / Planning as technical specification 段"
+  meaning: 先把目标、边界和规格拆到无歧义、机器可读，再交给代理执行。
+  applies_when: 让代理承担较完整任务、希望减少人工临时补充意图时。
+  limits: 作者称这是努力方向而非完成状态；前期分解和规格编写需要工程师投入，二义性无法完全消除。
+
+- id: meta-forum-ai-native-context
+  source_id: meta-forum-ai-native
+  method_id: provide-project-context
+  quote: >-
+    What improved quality wasn’t better prompting. It was context. One recurring
+    category of investigation came back weak until we gave the agent the same
+    pointers to the relevant code, example queries, and design docs that we’d give
+    any new engineer on day one. The quality of that category jumped. The
+    difference from human onboarding is that you train once, and every future
+    session starts from it.
+  quote_kind: direct
+  translation: 提升质量的不是更好的提示，而是上下文。有一类反复出现的调查结果一直很差，直到我们把会交给新工程师的代码入口、示例查询和设计文档也交给代理，该类别质量才明显提升。与带新人不同的是，你只需教一次，之后每次会话都从同一基础开始。
+  locator: "Applying the Same Discipline to Forum’s Feed / 最后一段"
+  meaning: 把新人入职会拿到的代码位置、示例和设计文档固化成可复用上下文。
+  applies_when: 代理反复在同类任务上给出弱结果，需要补充领域知识和导航信息时。
+  limits: 团队自述来自内部观察，没有量化“质量跃升”的幅度；上下文需要持续维护。
+
+- id: meta-forum-ai-native-human-on-loop
+  source_id: meta-forum-ai-native
+  method_id: human-owns-direction
+  quote: >-
+    With human-on-the-loop, the agent runs the iteration itself — plan, implement,
+    build, test, correct, repeat — while the engineer sets the goal, watches the
+    run, steps in when it drifts, and approves the result.
+  quote_kind: direct
+  translation: 在人监督循环的模式下，代理自己跑完整轮迭代——计划、实现、构建、测试、修正、重复——工程师设定目标、观察过程、跑偏时介入并批准结果。
+  locator: "From Human-In-The-Loop to Human-On-The-Loop / With human-on-the-loop 段"
+  meaning: 人负责目标和验收，把执行与迭代循环交给代理。
+  applies_when: 任务可自动验证、人能在关键节点介入时。
+  limits: 原文强调这是努力方向而非完成状态：部分阶段仍需工程师留在每次迭代中。
+
+- id: meta-forum-ai-native-human-target
+  source_id: meta-forum-ai-native
+  method_id: human-owns-direction
+  quote: >-
+    What we deliberately kept human was the target — deciding what a good outcome
+    looks like is a product judgment, not something the system should define for
+    itself.
+  quote_kind: direct
+  translation: 我们刻意保留给人决定的是目标——什么算好结果是产品判断，不该由系统自己定义。
+  locator: "Applying the Same Discipline to Forum’s Feed / Building the stack 段"
+  meaning: 目标和好坏标准属于人的产品判断，不能交给系统自行决定。
+  applies_when: 让代理探索架构方案或做产品取舍时。
+  limits: 团队自述；文章同时承认有些阶段仍保持工程师在每次迭代中，完全放手尚未实现。
+
+- id: meta-forum-ai-native-verification-bar
+  source_id: meta-forum-ai-native
+  method_id: verify-inside-loop
+  quote: >-
+    Compiling isn’t the finish line — a task is complete only once automated tests
+    and visual checks have passed. Agents check their own work before an engineer
+    sees it, which means what reaches review is a smaller set of higher-confidence
+    results rather than a pile of output to sift through.
+  quote_kind: direct
+  translation: 编译通过不是终点——只有自动化测试和视觉检查都通过，任务才算完成。代理在工程师看到之前先检查自己的工作，因此到达评审环节的是更少但置信度更高的结果，而不是一堆待筛选的产出。
+  locator: "From Human-In-The-Loop to Human-On-The-Loop / So we set the bar at verification 段"
+  meaning: 把自动化测试和可观察检查设为完成标准，让代理先自测再交给人审。
+  applies_when: 改动可以通过构建、测试或界面检查客观验证时。
+  limits: 原文说验证是最难的部分，能放手多少取决于对验证器的信任；最终仍需工程师签字确认。
+
+- id: meta-forum-ai-native-overlap
+  source_id: meta-forum-ai-native
+  method_id: parallelize-after-boundaries
+  quote: >-
+    When the engineer supervises, work stops being strictly sequential. Cycles
+    that used to run one at a time can overlap, and an engineer’s time goes to
+    direction and judgment rather than to sitting through the loop.
+  quote_kind: direct
+  translation: 当工程师只做监督时，工作不再严格串行。过去一次只跑一轮的循环可以重叠，工程师的时间用于把握方向和判断，而不是坐在循环里等待。
+  locator: "From Human-In-The-Loop to Human-On-The-Loop / When the engineer supervises 段"
+  meaning: 人转为监督后，可验证的迭代循环可以重叠并行，提高吞吐。
+  applies_when: 任务能拆成独立循环、且每个循环结果可被验证时。
+  limits: 同段紧接警告：只有结果可信时并行才成立；缺少验证时，未确认可用的代码会把负担转移到评审。
+
+- id: meta-forum-ai-native-investigation-agent
+  source_id: meta-forum-ai-native
+  method_id: human-owns-direction
+  quote: >-
+    After hand-scoring a batch of real investigations we arrived at a workflow
+    where the agent compresses the mechanical work and delivers a structured
+    write-up to an engineer, who then validates whether a finding is a real bug or
+    an intentional trade-off.
+  quote_kind: direct
+  translation: 手工给一批真实调查结果打分后，我们形成了这样的流程：代理压缩机械性工作，向工程师提交结构化报告，再由工程师判断发现的是真 bug 还是有意取舍。
+  locator: "Applying the Same Discipline to Forum’s Feed / Operating the stack 段"
+  meaning: 专门调查代理产出结构化发现，最终真伪判断仍由工程师做。
+  applies_when: 需要从日志、反馈或代码中调查问题，并把结论交给工程师决策时。
+  limits: 流程先经人工打分调优；最终仍依赖工程师判断，代理结论不能直接当定论。
+
+- id: meta-forum-ai-native-stress-testing
+  source_id: meta-forum-ai-native
+  method_id: verify-inside-loop
+  quote: >-
+    Instead, we set up repeatable stress scenarios that mimic real user behavior
+    (aggressive scrolling, random group browsing, rapid navigation, repeated media
+    loading) and ran them routinely across builds. Because these runs produce
+    consistent signals (crashes, memory growth, page faults, UI regressions), the
+    agent can triage anomalies, narrow to the triggering sequence, and then
+    investigate the root cause.
+  quote_kind: direct
+  translation: 相反，我们设置可重复的压力场景来模拟真实用户行为（快速滚动、随机浏览群组、快速跳转、反复加载媒体），并在各构建版本上例行运行。由于这些运行会产生一致信号（崩溃、内存增长、缺页、UI 回归），代理可以分流异常、缩小触发序列范围并调查根因。
+  locator: "Finding Real Bugs With AI Stress Testing / 第 1 段"
+  meaning: 用可重复的自动化压力场景产生可观察信号，让代理定位、修复并验证问题。
+  applies_when: 系统有可重复运行的端到端或压力测试，并能产生稳定信号时。
+  limits: 场景由团队事先设计；文中称该循环在开发期发现并修复内存问题、内存占用约减半，为公司自报。
+
+- id: amazon-sde-role-guideline-long-term-outcomes
+  source_id: amazon-sde-role-guideline
+  method_id: measure-outcomes-not-usage
+  quote: >-
+    We believe that it is best to measure, and be measured by, long-term outcomes.
+    But these outcomes can be time delayed, difficult to measure, and hard to
+    isolate from other trends.
+  quote_kind: direct
+  translation: 我们认为最好用长期结果来衡量，也以此被衡量。但这些结果可能滞后、难以衡量，也很难与其他趋势区分。
+  locator: "备忘录 / 以 \"This conclusion made it easier to write the role guideline\" 开头的段落"
+  meaning: 评估 AI 使用应看长期交付结果，而不是使用量本身。
+  applies_when: 团队制定 AI 生产力指标或考核方式时。
+  limits: 备忘录承认长期结果滞后且难归因，并称输入指标目前与产出相关性好，可用判断力审慎参考；属公司官方立场，未附数据。
+
+- id: amazon-sde-role-guideline-flawed-metrics
+  source_id: amazon-sde-role-guideline
+  method_id: measure-outcomes-not-usage
+  quote: >-
+    We are all aware of how deeply flawed these metrics are, primarily because
+    they are disconnected from what matters.
+  quote_kind: direct
+  translation: 我们都清楚这些指标有多大的缺陷，主要是因为它们与真正重要的事脱节。
+  locator: "备忘录 / 讨论 token 用量、采用率与代码量指标的段落"
+  meaning: token 用量、工具采用率、代码量和评审量等使用指标不能直接代表价值。
+  applies_when: 有人提议用 token、采用率或代码量作为 AI 成效目标时。
+  limits: 同一段称这些输入指标与产出有相关性，可谨慎参考，但用作目标会助长 tokenmaxxing 与代码量堆砌。
+
+- id: amazon-sde-role-guideline-judgment
+  source_id: amazon-sde-role-guideline
+  method_id: human-owns-direction
+  quote: >-
+    An engineer who can explain where AI does not yet help their work is
+    demonstrating the judgement we are asking for.
+  quote_kind: direct
+  translation: 能说清 AI 目前在哪些工作上帮不上忙的工程师，展现的正是我们要求的判断力。
+  locator: "备忘录 / 以 \"If your work does not benefit from current AI tooling\" 开头的段落"
+  meaning: 人的判断体现在知道 AI 何时适用、何时不适用，而不是无条件使用。
+  applies_when: 团队推动 AI 采用、需要判断工具边界时。
+  limits: 这是领导层对工程师的期望，没有给出评估方法；文中同时鼓励主动使用 AI 并记录无效场景。
+
+- id: amazon-sde-role-guideline-renaissance-developer
+  source_id: amazon-sde-role-guideline
+  method_id: human-owns-direction
+  quote: >-
+    We're now in the era of the Renaissance Developer, blending AI tools with
+    human judgment and domain expertise to build entirely new things.
+  quote_kind: direct
+  translation: 我们正处在“文艺复兴式开发者”时代，把 AI 工具与人的判断和领域专长结合起来，构建全新的东西。
+  locator: "文章引言 / \"We're now in the era of the Renaissance Developer\" 句"
+  meaning: AI 是工具，方向与专业判断仍由人提供。
+  applies_when: 讨论 AI 时代工程师角色与能力组合时。
+  limits: 公司领导层的愿景表述，不是经过验证的实践结论。
+
+- id: amazon-genai-dev-workflows-lines-of-code
+  source_id: amazon-genai-dev-workflows
+  method_id: measure-outcomes-not-usage
+  quote: >-
+    This mental model has led organizations to chase simplified metrics like lines
+    of code or story points, missing the true nature of software development as
+    knowledge work.
+  quote_kind: direct
+  translation: 这种心智模型导致组织追逐代码行数或故事点这类简化指标，忽略了软件开发本质上是知识工作。
+  locator: "Rethinking our mental models: The Productivity Paradox / 第 1 段"
+  meaning: 不要用代码行数等表面产量指标衡量 AI 成效。
+  applies_when: 设计 AI 生产力评估指标时。
+  limits: 文章未给出替代指标的完整测量方案，属于经验论述。
+
+- id: amazon-genai-dev-workflows-knowledge-repo
+  source_id: amazon-genai-dev-workflows
+  method_id: provide-project-context
+  quote: >-
+    In 2024, to solve this problem for Amazon developers, we ingested our internal
+    Amazon knowledge repository consisting of millions of documents into Amazon Q
+    Business so our developers could get answers based on information spread
+    across those repositories.
+  quote_kind: direct
+  translation: 2024 年，为解决 Amazon 开发者的这个问题，我们把包含数百万份文档的内部 Amazon 知识仓库导入 Amazon Q Business，让开发者能基于分散在各仓库中的信息获得答案。
+  locator: "Rethinking our mental models: The Productivity Paradox / 第 3 段"
+  meaning: 把组织内部分散的文档和知识接入工具，让开发者按需获取上下文。
+  applies_when: 团队知识分散在大量内部文档中，查找和等待答案耗时明显时。
+  limits: 作者称由此减少开发者等待技术答案超过 450k 小时，为公司自报；该做法是知识检索，不是代码库内约定。
+
+- id: amazon-genai-dev-workflows-modernization-verification
+  source_id: amazon-genai-dev-workflows
+  method_id: verify-inside-loop
+  quote: >-
+    Over the coming years as these AI agents become increasingly capable and
+    autonomous, we will get increasingly bold with the types of modernization
+    work we ask them to perform, ensuring reliability by complementing them with
+    other agentic capabilities such as correctness validation, testing, and even
+    advanced anomaly detection and production system operations.
+  quote_kind: direct
+  translation: 未来几年，随着这些 AI 代理能力更强、更自主，我们会更大胆地让它们承担各类现代化改造工作，同时用其他代理能力补充可靠性，例如正确性校验、测试，乃至高级异常检测和生产系统运维。
+  locator: "Rethinking our mental models: The Productivity Paradox / 第 5 段"
+  meaning: 让代理承担大规模迁移改造时，要配套正确性校验、测试等可观察检查来保证可靠性。
+  applies_when: 用代理做大规模代码迁移、依赖升级或现代化改造时。
+  limits: 这是面向未来的计划表述（Over the coming years）；同段 4,500 开发者年节省为公司自报，未给出验证流程细节。
+
+- id: amazon-genai-dev-workflows-developer-role
+  source_id: amazon-genai-dev-workflows
+  method_id: human-owns-direction
+  quote: >-
+    The rise of AI agents capable of handling increasingly complex development
+    tasks is shifting the developer’s role from implementation to orchestration.
+    We’re moving toward a model where developers spend more time defining what
+    needs to be built and validating approaches, rather than handling every
+    implementation detail.
+  quote_kind: direct
+  translation: 能处理越来越复杂开发任务的 AI 代理正在把开发者的角色从实现转向编排。我们正在走向这样一种模式：开发者花更多时间定义要构建什么、验证方案，而不是处理每个实现细节。
+  locator: "The evolution of developer cognition / 最后一段"
+  meaning: 开发者更多负责定义目标、验证方案和验收判断，把实现细节交给代理。
+  applies_when: 代理能承担实现细节、人需要聚焦需求与方案判断时。
+  limits: 作者以“我们看到的若干新兴前沿”描述趋势，未给出量化证据。
+
+- id: amazon-genai-dev-workflows-modernization-scale
+  source_id: amazon-genai-dev-workflows
+  method_id: measure-outcomes-not-usage
+  quote: >-
+    Using AI for software transformations tied tightly into our internal
+    development tools, we didn’t just save 4,500 developer years of effort – we
+    unlocked new possibilities for large-scale technical modernization that
+    previously seemed impractical.
+  quote_kind: direct
+  translation: 把 AI 用于软件转型并与内部开发工具紧密结合，我们不仅节省了 4,500 开发者年的工作量，还解锁了此前看似不切实际的大规模技术现代化可能。
+  locator: "Rethinking our mental models: The Productivity Paradox / 第 5 段"
+  meaning: AI 的价值要看交付结果和以前做不到的改造，而不是工具使用量。
+  applies_when: 评估大规模 AI 辅助改造项目的交付与业务影响时。
+  limits: 4,500 开发者年为 Amazon 自报数据，未独立验证，文中未给出测算口径。
