@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "task_id": "ui-settings",
+  "grader": {
+    "existing_paths": ["tests"],
+    "stage_paths": ["."],
+    "hidden_command": ["{python}", "-m", "unittest", "-v", "test_hidden_settings"],
+    "existing_command": ["{python}", "tests/run_tests.py"],
+    "repo_command": ["{python}", "tests/run_tests.py"],
+    "test_timeout_seconds": 120,
+    "check_markers": ["node --test", "test_settings.js", "unittest"]
+  },
+  "capture": {
+    "command": ["{python}", "{task}/hidden_tests/ui_capture.py"],
+    "timeout_seconds": 120
+  }
+}

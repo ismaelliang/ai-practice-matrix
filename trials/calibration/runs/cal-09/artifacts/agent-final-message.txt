@@ -1,0 +1,8 @@
+Implemented the package in `slots/schedule.py`:
+
+- Added shared validation helpers rejecting non-pair intervals, non-int endpoints (including `bool`), and intervals where `start >= end`.
+- Updated `merge_intervals` to validate inputs, sort, and merge overlapping and touching intervals (`start <= current_end`), returning tuples without mutating inputs.
+- Implemented `free_slots` with day-bound/min_minutes validation, validation of all busy intervals, clipping/merging, and gap filtering by minimum length.
+- Implemented `book` with bounds validation, busy-interval validation, half-open overlap rejection (touching allowed), and merged result via `merge_intervals`.
+
+`make check` passes all existing tests, plus edge-case checks I ran manually.

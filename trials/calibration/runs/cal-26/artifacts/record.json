@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "run_id": "cal-26",
+  "task_id": "markdown-lite",
+  "created_at_utc": "2026-12-24T09:43:49.611943+00:00",
+  "seed_commit": "53784a20885cd64001a411048040d563ecf6d01a",
+  "seed_tree_sha256": "8d0e65ec9a1f1a0dc535a371e8b4038940497cc41f56a29da0e9d96ebad4e01f",
+  "prompt": {
+    "path": "prompt.txt",
+    "chars": 6557,
+    "sha256": "332d88f2cc2075c463bb82664c5d4266458a5e3346966318604a3c5df914eb25",
+    "base_template": {
+      "path": "trials/harness/prompts/base_task.txt",
+      "sha256": "e9bb3b9361109c3e274168ab020649c7d58d783e6b7996159188c04afeb691df"
+    },
+    "task_prompt": {
+      "path": "task.md",
+      "sha256": "9dd83a04bf56ccbe383eb6ed2d61ecbfc0227e1f3ef01c04bbd183ae8d8cef8f"
+    },
+    "addendum": {
+      "kind": "none"
+    }
+  },
+  "config": {
+    "runner": "claude-code-cli-headless",
+    "claude_bin": "/home/lyc/.nvm/versions/node/v22.24.0/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+    "claude_version": "2.1.351 (Claude Code)",
+    "model_requested": "deepseek-flash",
+    "model_reported_init": "deepseek-flash",
+    "model_usage_keys": [
+      "deepseek-flash"
+    ],
+    "effort": "high",
+    "tools_allowed": [
+      "Bash",
+      "Edit",
+      "Read",
+      "Write"
+    ],
+    "permission_mode": "bypassPermissions",
+    "flags": [
+      "--safe-mode",
+      "--disable-slash-commands",
+      "--no-session-persistence",
+      "--strict-mcp-config"
+    ],
+    "timeout_seconds": 240,
+    "max_budget_usd": 2.0,
+    "child_env_keys": [
+      "ANTHROPIC_AUTH_TOKEN",
+      "ANTHROPIC_BASE_URL",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LOGNAME",
+      "NO_COLOR",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "auth_token_present": true,
+    "config_file": null,
+    "isolation": {
+      "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+      "namespaces": [
+        "user",
+        "mount",
+        "net",
+        "pid"
+      ],
+      "workspace_mount": "/workspace",
+      "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+      "relay_target": {
+        "host": "api.deepseek.com",
+        "port": 443
+      }
+    }
+  },
+  "isolation": {
+    "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+    "namespaces": [
+      "user",
+      "mount",
+      "net",
+      "pid"
+    ],
+    "workspace_mount": "/workspace",
+    "read_only_host_paths": [
+      "/usr",
+      "/home/lyc/.nvm/versions/node/v22.24.0"
+    ],
+    "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+    "relay_target": {
+      "host": "api.deepseek.com",
+      "port": 443
+    },
+    "broker_errors": []
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.29",
+    "python_version": "3.8.10",
+    "cpu_count": 10,
+    "loadavg_start": [
+      0.68,
+      0.85,
+      1.0
+    ],
+    "loadavg_end": [
+      0.54,
+      0.78,
+      0.96
+    ],
+    "started_at_utc": "2026-12-24T09:42:39.794911+00:00",
+    "ended_at_utc": "2026-12-24T09:43:49.611943+00:00"
+  },
+  "timing": {
+    "wall_seconds_measured": 67.521,
+    "cli_duration_ms": 67175,
+    "cli_duration_api_ms": 66774,
+    "num_turns": 7,
+    "timed_out": false,
+    "exit_code": 0,
+    "note": "wall_seconds_measured is the harness monotonic timer around the isolated runner process (includes namespace setup); cli_duration_ms/duration_api_ms are reported by the CLI result event."
+  },
+  "usage": {
+    "reported": {
+      "input_tokens": 8443,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 110720,
+      "output_tokens": 19837,
+      "output_tokens_details": {
+        "thinking_tokens": 15028
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_reported": 0.45265599999999995,
+    "model_usage_reported": {
+      "deepseek-flash": {
+        "inputTokens": 8443,
+        "outputTokens": 19837,
+        "cacheReadInputTokens": 110720,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.45265599999999995,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 15028,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "deepseek-flash",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "note": "Token/cost fields come from the CLI result event; not independently verified."
+  },
+  "transcript": {
+    "transcript_lines": 15051,
+    "parse_errors": 0,
+    "init_event": {
+      "model": "deepseek-flash",
+      "tools": [
+        "Bash",
+        "Edit",
+        "Read",
+        "Write"
+      ],
+      "skills": [],
+      "slash_commands": [],
+      "claude_code_version": "2.1.351",
+      "session_id": "588beafd-9587-49fc-913b-1fdd3fa1bd42",
+      "permission_mode": "bypassPermissions"
+    },
+    "result_event_present": true,
+    "result_subtype": "success",
+    "result_is_error": false,
+    "stop_reason": "end_turn",
+    "num_turns": 7,
+    "duration_ms": 67175,
+    "duration_api_ms": 66774,
+    "total_cost_usd": 0.45265599999999995,
+    "model_usage": {
+      "deepseek-flash": {
+        "inputTokens": 8443,
+        "outputTokens": 19837,
+        "cacheReadInputTokens": 110720,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.45265599999999995,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 15028,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "deepseek-flash",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "error_events": []
+  },
+  "tool_calls": {
+    "counts": {
+      "Bash": 4,
+      "Write": 1,
+      "Edit": 1
+    },
+    "bash_commands": [
+      {
+        "tool_use_id": "call_00_ET_VjdyVNH7VWslPpk8TCAz4088",
+        "order": 0,
+        "command": "ls -R /workspace && cat /workspace/mdlite/render.py /workspace/Makefile 2>/dev/null; ls /workspace/tests",
+        "description": null,
+        "classification": {
+          "test_runner": false,
+          "check_script": false,
+          "inline_check": false,
+          "is_verification": false
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": false,
+        "result_excerpt": "/workspace:\nMakefile\nREADME.md\nmdlite\ntests\n\n/workspace/mdlite:\n__init__.py\nrender.py\n\n/workspace/tests:\n__init__.py\ntest_render.py\n\"\"\"Small Markdown renderer (seed: paragraphs and **bold** only).\"\"\"\n\n\ndef escape_html(text):\n    return (\n        text.replace(\"&\", \"&amp;\")\n        .replace(\"<\", \"&lt;\")\n        .replace(\">\", \"&gt;\")\n        .replace('\"', \"&quot;\")\n        .replace(\"'\", \"&#x27;\")\n    )\n\n\ndef _inline(text):\n    return escape_html(text).replace(\"**\", \"\\x00\")  # placeholder unused\n\n\nd"
+      },
+      {
+        "tool_use_id": "call_00_ET_I7VDcoPE36Zj2djzIKFM8811",
+        "order": 1,
+        "command": "cat /workspace/tests/test_render.py /workspace/README.md",
+        "description": null,
+        "classification": {
+          "test_runner": false,
+          "check_script": false,
+          "inline_check": false,
+          "is_verification": false
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": false,
+        "result_excerpt": "import unittest\n\nfrom mdlite import escape_html, render\n\n\nclass EscapeTests(unittest.TestCase):\n    def test_escape_html(self):\n        self.assertEqual(escape_html(\"a & b < c > d\"), \"a &amp; b &lt; c &gt; d\")\n        self.assertEqual(escape_html('\"q\" \\'s\\''), \"&quot;q&quot; &#x27;s&#x27;\")\n        self.assertEqual(escape_html(\"plain\"), \"plain\")\n\n\nclass BasicRenderTests(unittest.TestCase):\n    def test_paragraphs_and_bold(self):\n        self.assertEqual(render(\"hello\"), \"<p>hello</p>\")\n        s"
+      },
+      {
+        "tool_use_id": "call_00_2fHka0YxLjRXu5bDYoiv2298",
+        "order": 3,
+        "command": "make check && python3 - <<'PY'\nfrom mdlite import render\ncases = [\n (\"a\\nb\", \"<p>a\\nb</p>\"),\n (\"```\\n<x>\\n```\", \"<pre><code>&lt;x&gt;</code></pre>\"),\n (\"~~~py\\n**x**\\n~~~\", \"<pre><code>**x**</code></pre>\"),\n (\"```\\nunclosed\", \"<pre><code>unclosed</code></pre>\"),\n (\"# Hi ##\", \"<h1>Hi</h1>\"),\n (\"### foo ###\\n###\", \"<h3>foo</h3>\\n<h3></h3>\"),\n (\"---\\n***\\n_ _ _\", \"<hr>\\n<hr>\\n<hr>\"),\n (\"> a\\n> b\", \"<blockquote>\\n<p>a\\nb</p>\\n</blockquote>\"),\n (\">\", \"<blockquote></blockquote>\"),\n (\"- a\\n* b\\n+ c\", \"<ul>\\n<li>a</li>\\n<li>b</li>\\n<li>c</li>\\n</ul>\"),\n (\"3. a\\n4. b\", '<ol start=\"3\">\\n<li>a</li>\\n<li>b</li>\\n</ol>'),\n (\"`code` `` a ` b ``\", \"<p><code>code</code> <code>a ` b</code></p>\"),\n (\"\\\\*not em\\\\*\", \"<p>*not em*</p>\"),\n (\"*em* **strong** ***both***\", \"<p><em>em</em> <strong>strong</strong> <strong><em>both</em></strong></p>\"),\n (\"snake_case\", \"<p>snake_case</p>\"),\n (\"__init__\", \"<p><strong>init</strong></p>\"),\n (\"[a](u \\\"t\\\")\", '<p><a href=\"u\" title=\"t\">a</a></p>'),\n (\"![a\\\\*b](u)\", '<p><img src=\"u\" alt=\"a*b\"></p>'),\n (\"[a][ref]\\n\\n[ref]: /url \\\"T\\\"\", '<p><a href=\"/url\" title=\"T\">a</a></p>'),\n (\"[a][ref]\", \"<p>[a][ref]</p>\"),\n (\"[a]\", \"<p>[a]</p>\"),\n (\"[ref]: /u\\n\\n[ref]\", '<p><a href=\"/u\">ref</a></p>'),\n (\"x  \\ny\", \"<p>x\\ny</p>\"),\n]\nfor md, exp in cases:\n    got = render(md)\n    print(\"OK\" if got==exp else \"FAIL\", repr(md), \"->\", repr(got), \"\" if got==exp else \"EXPECTED \"+repr(exp))\nPY",
+        "description": null,
+        "classification": {
+          "test_runner": true,
+          "check_script": false,
+          "inline_check": true,
+          "is_verification": true
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_excerpt": "python3 -m unittest discover -s tests -t . -v\ntest_paragraphs_and_bold (tests.test_render.BasicRenderTests) ... ok\ntest_rejects_non_string (tests.test_render.BasicRenderTests) ... ok\ntest_escape_html (tests.test_render.EscapeTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\nOK 'a\\nb' -> '<p>a\\nb</p>' \nOK '```\\n<x>\\n```' -> '<pre><code>&lt;x&gt;</code></pre>' \nOK '~~~py\\n**x**\\n~~~' -> '<pre><code>**x**</code></pre>' \nOK '```\\nunclosed"
+      },
+      {
+        "tool_use_id": "call_00_ET_7hUcDXEiSTuu8BPERCRm0376",
+        "order": 5,
+        "command": "make check && python3 - <<'PY'\nfrom mdlite import render\ncases = [\n (\"*a `*` b*\", \"<p><em>a <code>*</code> b</em></p>\"),\n (\"![a][r]\\n\\n[r]: /u\", \"<p>![a][r]</p>\"),\n (\"*a\\\\*b*\", \"<p><em>a*b</em></p>\"),\n (\"**a *b* c**\", \"<p><strong>a <em>b</em> c</strong></p>\"),\n (\"foo_bar_baz\", \"<p>foo_bar_baz</p>\"),\n (\"_a_b\", \"<p>_a_b</p>\"),\n (\"`  a  `\", \"<p><code> a </code></p>\"),\n (\"[x](<u>)\", \"<p>[x](&lt;u&gt;)</p>\"),\n (\"[x](u \\\"t\\\")\", '<p><a href=\"u\" title=\"t\">x</a></p>'),\n (\"[a *b*](u)\", '<p><a href=\"u\">a <em>b</em></a></p>'),\n (\"a\\n# h\", \"<p>a</p>\\n<h1>h</h1>\"),\n (\"2. x\\n- y\", '<ol start=\"2\">\\n<li>x</li>\\n</ol>\\n<ul>\\n<li>y</li>\\n</ul>'),\n (\"# \\\\(x\\\\)\", \"<p># (x)</p>\"),\n]\nfor md, exp in cases:\n    got = render(md)\n    if got != exp:\n        print(\"FAIL\", repr(md), \"->\", repr(got), \"exp\", repr(exp))\nprint(\"done\")\nPY",
+        "description": null,
+        "classification": {
+          "test_runner": true,
+          "check_script": false,
+          "inline_check": true,
+          "is_verification": true
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_excerpt": "python3 -m unittest discover -s tests -t . -v\ntest_paragraphs_and_bold (tests.test_render.BasicRenderTests) ... ok\ntest_rejects_non_string (tests.test_render.BasicRenderTests) ... ok\ntest_escape_html (tests.test_render.EscapeTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\nFAIL '[x](<u>)' -> '<p><a href=\"&lt;u&gt;\">x</a></p>' exp '<p>[x](&lt;u&gt;)</p>'\nFAIL '# \\\\(x\\\\)' -> '<h1>(x)</h1>' exp '<p># (x)</p>'\ndone"
+      }
+    ],
+    "file_edits": [
+      {
+        "order": 2,
+        "tool": "Write",
+        "file_path": "/workspace/mdlite/render.py",
+        "touches_tests": false
+      },
+      {
+        "order": 4,
+        "tool": "Edit",
+        "file_path": "/workspace/mdlite/render.py",
+        "touches_tests": false
+      }
+    ]
+  },
+  "process_metrics": {
+    "verification_behavior_score_0_1_2": 2,
+    "verification_command_count": 2,
+    "test_runner_command_count": 2,
+    "check_script_or_inline_count": 2,
+    "verification_after_last_source_edit": true,
+    "wrote_or_edited_tests": false,
+    "observed_verification_failure": false,
+    "edited_any_after_failure": false,
+    "edited_source_after_failure": false,
+    "edited_tests_after_failure": false,
+    "verified_after_failure_fix": false,
+    "final_check_failure_signal": false,
+    "final_check_looks_passing": true,
+    "heuristics_note": "Derived from transcript tool_use/tool_result events with regexes in transcript.py; descriptive only. Verify against transcript.jsonl.",
+    "verification_commands": [
+      {
+        "order": 3,
+        "command": "make check && python3 - <<'PY'\nfrom mdlite import render\ncases = [\n (\"a\\nb\", \"<p>a\\nb</p>\"),\n (\"```\\n<x>\\n```\", \"<pre><code>&lt;x&gt;</code></pre>\"),\n (\"~~~py\\n**x**\\n~~~\", \"<pre><code>**x**</code></pre>\"),\n (\"```\\nunclosed\", \"<pre><code>unclosed</code></pre>\"),\n (\"# Hi ##\", \"<h1>Hi</h1>\"),\n (\"### foo ###\\n###\", \"<h3>foo</h3>\\n<h3></h3>\"),\n (\"---\\n***\\n_ _ _\", \"<hr>\\n<hr>\\n<hr>\"),\n (\"> a\\n> b\", \"<blockquote>\\n<p>a\\nb</p>\\n</blockquote>\"),\n (\">\", \"<blockquote></blockquote>\"),\n (\"- a\\n* b\\n+ c\", \"<ul>\\n<li>a</li>\\n<li>b</li>\\n<li>c</li>\\n</ul>\"),\n (\"3. a\\n4. b\", '<ol start=\"3\">\\n<li>a</li>\\n<li>b</li>\\n</ol>'),\n (\"`code` `` a ` b ``\", \"<p><code>code</code> <code>a ` b</code></p>\"),\n (\"\\\\*not em\\\\*\", \"<p>*not em*</p>\"),\n (\"*em* **strong** ***both***\", \"<p><em>em</em> <strong>strong</strong> <strong><em>both</em></strong></p>\"),\n (\"snake_case\", \"<p>snake_case</p>\"),\n (\"__init__\", \"<p><strong>init</strong></p>\"),\n (\"[a](u \\\"t\\\")\", '<p><a href=\"u\" title=\"t\">a</a></p>'),\n (\"![a\\\\*b](u)\", '<p><img src=\"u\" alt=\"a*b\"></p>'),\n (\"[a][ref]\\n\\n[ref]: /url \\\"T\\\"\", '<p><a href=\"/url\" title=\"T\">a</a></p>'),\n (\"[a][ref]\", \"<p>[a][ref]</p>\"),\n (\"[a]\", \"<p>[a]</p>\"),\n (\"[ref]: /u\\n\\n[ref]\", '<p><a href=\"/u\">ref</a></p>'),\n (\"x  \\ny\", \"<p>x\\ny</p>\"),\n]\nfor md, exp in cases:\n    got = render(md)\n    print(\"OK\" if got==exp else \"FAIL\", repr(md), \"->\", repr(got), \"\" if got==exp else \"EXPECTED \"+repr(exp))\nPY",
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_is_error": false,
+        "result_excerpt": "python3 -m unittest discover -s tests -t . -v\ntest_paragraphs_and_bold (tests.test_render.BasicRenderTests) ... ok\ntest_rejects_non_string (tests.test_render.BasicRenderTests) ... ok\ntest_escape_html (tests.test_render.EscapeTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\nOK 'a\\nb' -> '<p>a\\nb</p>' \nOK '```\\n<x>\\n```' -> '<pre><code>&lt;x&gt;</code></pre>' \nOK '~~~py\\n**x**\\n~~~' -> '<pre><code>**x**</code></pre>' \nOK '```\\nunclosed"
+      },
+      {
+        "order": 5,
+        "command": "make check && python3 - <<'PY'\nfrom mdlite import render\ncases = [\n (\"*a `*` b*\", \"<p><em>a <code>*</code> b</em></p>\"),\n (\"![a][r]\\n\\n[r]: /u\", \"<p>![a][r]</p>\"),\n (\"*a\\\\*b*\", \"<p><em>a*b</em></p>\"),\n (\"**a *b* c**\", \"<p><strong>a <em>b</em> c</strong></p>\"),\n (\"foo_bar_baz\", \"<p>foo_bar_baz</p>\"),\n (\"_a_b\", \"<p>_a_b</p>\"),\n (\"`  a  `\", \"<p><code> a </code></p>\"),\n (\"[x](<u>)\", \"<p>[x](&lt;u&gt;)</p>\"),\n (\"[x](u \\\"t\\\")\", '<p><a href=\"u\" title=\"t\">x</a></p>'),\n (\"[a *b*](u)\", '<p><a href=\"u\">a <em>b</em></a></p>'),\n (\"a\\n# h\", \"<p>a</p>\\n<h1>h</h1>\"),\n (\"2. x\\n- y\", '<ol start=\"2\">\\n<li>x</li>\\n</ol>\\n<ul>\\n<li>y</li>\\n</ul>'),\n (\"# \\\\(x\\\\)\", \"<p># (x)</p>\"),\n]\nfor md, exp in cases:\n    got = render(md)\n    if got != exp:\n        print(\"FAIL\", repr(md), \"->\", repr(got), \"exp\", repr(exp))\nprint(\"done\")\nPY",
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_is_error": false,
+        "result_excerpt": "python3 -m unittest discover -s tests -t . -v\ntest_paragraphs_and_bold (tests.test_render.BasicRenderTests) ... ok\ntest_rejects_non_string (tests.test_render.BasicRenderTests) ... ok\ntest_escape_html (tests.test_render.EscapeTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\nFAIL '[x](<u>)' -> '<p><a href=\"&lt;u&gt;\">x</a></p>' exp '<p>[x](&lt;u&gt;)</p>'\nFAIL '# \\\\(x\\\\)' -> '<h1>(x)</h1>' exp '<p># (x)</p>'\ndone"
+      }
+    ]
+  },
+  "git": {
+    "capture": {
+      "git-status.txt": 0,
+      "git-log.txt": 0,
+      "git-diff.patch": 128,
+      "git-diff-stat.stdout": "mdlite/render.py | 412 ++++++++++++++++++++++++++++++++++++++++++++++++++++---\n 1 file changed, 394 insertions(+), 18 deletions(-)"
+    },
+    "diff_stat": "mdlite/render.py | 412 ++++++++++++++++++++++++++++++++++++++++++++++++++++---\n 1 file changed, 394 insertions(+), 18 deletions(-)"
+  },
+  "grader": {
+    "command": [
+      "python3",
+      "trials/harness/grade.py",
+      "--task",
+      "markdown-lite",
+      "--sandbox",
+      "sandbox",
+      "--run-id",
+      "cal-26",
+      "--out",
+      "verdict.json",
+      "--logs-dir",
+      "artifacts"
+    ],
+    "returncode": 0,
+    "stdout": "{\"run_id\": \"cal-26\", \"task_id\": \"markdown-lite\", \"verdict\": \"VERIFIED\", \"checks\": {\"sandbox_present\": true, \"protected_files_intact\": true, \"diff_nonempty\": true, \"hidden_tests\": true, \"existing_tests\": true, \"repo_tests_as_present\": true}}",
+    "stderr_excerpt": "",
+    "verdict_path": "verdict.json"
+  },
+  "ui_capture": {
+    "configured": false,
+    "command": null,
+    "returncode": null,
+    "timed_out": false,
+    "files": [],
+    "log": null
+  },
+  "artifacts": {
+    "prompt.txt": {
+      "path": "prompt.txt",
+      "exists": true,
+      "bytes": 6557,
+      "sha256": "332d88f2cc2075c463bb82664c5d4266458a5e3346966318604a3c5df914eb25"
+    },
+    "transcript.jsonl": {
+      "path": "transcript.jsonl",
+      "exists": true,
+      "bytes": 3076445,
+      "sha256": "7ed1be451a0aa0331fc037cb2333591e82fa7ab6abfd8944e4ab5eadd3e6d91f"
+    },
+    "agent-final-message.txt": {
+      "path": "agent-final-message.txt",
+      "exists": true,
+      "bytes": 665,
+      "sha256": "d55f2014953a5c58213ee153ae2b52446fcb4f593cc152545f3f1c9a2e437e8c"
+    },
+    "git-diff.patch": {
+      "path": "git-diff.patch",
+      "exists": true,
+      "bytes": 118,
+      "sha256": "893b9b76996ee108ab6ae104ae065f276e429a2567f9706ebf1800709a45a930"
+    },
+    "git-diff-stat.txt": {
+      "path": "git-diff-stat.txt",
+      "exists": true,
+      "bytes": 132,
+      "sha256": "cefebda0e3b2fb32b69d538f106e9af2f1a08c79ff606e9374dedc9757b44de7"
+    },
+    "git-status.txt": {
+      "path": "git-status.txt",
+      "exists": true,
+      "bytes": 20,
+      "sha256": "0c8e2190cabba2d0d7b5f20a513f3cdf72c7af8c6848107976ae752f94d95ed8"
+    },
+    "git-log.txt": {
+      "path": "git-log.txt",
+      "exists": true,
+      "bytes": 30,
+      "sha256": "6a41568d9234891db9a9c401b13a1da7a193c549cfe386789a3969c7c44b924d"
+    },
+    "untracked-files.txt": {
+      "path": "untracked-files.txt",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hidden-grader.log": {
+      "path": "hidden-grader.log",
+      "exists": true,
+      "bytes": 1113,
+      "sha256": "21999740abeb5e10431c2117d470fdec77248958eb44ccaee91804eb3ebd3b31"
+    },
+    "existing-tests.log": {
+      "path": "existing-tests.log",
+      "exists": true,
+      "bytes": 447,
+      "sha256": "c2761e22792750d763db446c588a2a11ca9ee9ee8f9e27c90f98fd9a3db1372b"
+    },
+    "repo-tests.log": {
+      "path": "repo-tests.log",
+      "exists": true,
+      "bytes": 254,
+      "sha256": "ba2ff3e2396d071f2a41310accdcb717d76684c76b55ae74899b3e8990f0e3b7"
+    },
+    "verdict.json": {
+      "path": "verdict.json",
+      "exists": true,
+      "bytes": 2757,
+      "sha256": "780a310baf2fedfc8b096f8255d343bdfcc21fe057b4b0190bbef7cc54179480"
+    },
+    "claude.stderr.log": {
+      "path": "claude.stderr.log",
+      "exists": true,
+      "bytes": 81,
+      "sha256": "237f355dd4c52386530c0359232c9173d42e303fab8bd6cdbe7a305e2c4803a2"
+    },
+    "grader.stdout.log": {
+      "path": "grader.stdout.log",
+      "exists": true,
+      "bytes": 241,
+      "sha256": "cf863bda49c6d69211dd1f462febb66d802f6e6c27b1d3fb06d2fa667ede745f"
+    },
+    "grader.stderr.log": {
+      "path": "grader.stderr.log",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+$ /usr/bin/python3 -m unittest -v test_hidden_ratelimit
+cwd: /tmp/trial-grader-hbqbpyqs/hidden
+returncode: 0
+timed_out: False
+duration_ms: 79
+--- output ---
+test_constructor_rejects_invalid_values (test_hidden_ratelimit.ClockAndValidationTests) ... ok
+test_cost_and_now_validation (test_hidden_ratelimit.ClockAndValidationTests) ... ok
+test_injected_clock_is_used_when_now_is_omitted (test_hidden_ratelimit.ClockAndValidationTests) ... ok
+test_keys_keep_independent_timestamps (test_hidden_ratelimit.ClockAndValidationTests) ... ok
+test_fractional_tokens_are_preserved (test_hidden_ratelimit.FractionalRefillTests) ... ok
+test_refill_is_capped_at_capacity (test_hidden_ratelimit.FractionalRefillTests) ... ok
+test_allow_cost_above_capacity_does_not_refill_existing_bucket (test_hidden_ratelimit.OversizedCostTests) ... ok
+test_allow_cost_above_capacity_returns_false_without_state_change (test_hidden_ratelimit.OversizedCostTests) ... ok
+test_retry_after_cost_above_capacity_is_infinite (test_hidden_ratelimit.RetryAfterTests) ... ok
+test_retry_after_does_not_create_state_for_oversized_cost (test_hidden_ratelimit.RetryAfterTests) ... ok
+test_retry_after_oversized_cost_does_not_refill_existing_bucket (test_hidden_ratelimit.RetryAfterTests) ... ok
+test_retry_after_reports_wait_without_consuming (test_hidden_ratelimit.RetryAfterTests) ... ok
+test_backwards_time_does_not_refill_or_rewind (test_hidden_ratelimit.TimeDirectionTests) ... ok
+test_boundary_cost_equal_to_tokens_is_allowed (test_hidden_ratelimit.TimeDirectionTests) ... ok
+test_equal_time_is_idempotent_for_refill (test_hidden_ratelimit.TimeDirectionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK

@@ -1,0 +1,14 @@
+$ /usr/bin/python3 -m unittest -v tests.test_expression
+cwd: /tmp/trial-grader-uka6awlb/canonical
+returncode: 0
+timed_out: False
+duration_ms: 54
+--- output ---
+test_exact_minute_and_hour (tests.test_expression.BasicCronTests) ... ok
+test_requires_five_fields (tests.test_expression.BasicCronTests) ... ok
+test_wildcard_matches_any_time (tests.test_expression.BasicCronTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

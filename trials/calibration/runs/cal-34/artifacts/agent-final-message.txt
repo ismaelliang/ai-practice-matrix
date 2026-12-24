@@ -1,0 +1,10 @@
+Implemented the dialog behavior in `app.js`:
+
+- Loads the saved profile from `localStorage` (`profile-dialog-v1`) with validation and fallback to `DEFAULTS`.
+- Opens the dialog with current values, clears errors, and focuses the name input.
+- Traps Tab/Shift+Tab across name, email, cancel, save in order with wrapping.
+- Closes on Escape, Cancel, or backdrop click without saving, restoring focus to the Edit profile button.
+- Validates trimmed values in the required order, displays the appropriate error, and keeps focus/inputs on failure.
+- Saves trimmed values, updates the profile card and `localStorage`, closes, and restores focus on success.
+
+`dialog.js` already satisfied the helper requirements, and `make check` passes all tests.

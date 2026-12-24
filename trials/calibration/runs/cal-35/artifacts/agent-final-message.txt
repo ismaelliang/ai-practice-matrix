@@ -1,0 +1,10 @@
+Updated `app.js` to implement the full edit-profile dialog behaviour:
+
+- Loads persisted profile from `localStorage` key `profile-dialog-v1`, validating the stored object/name/email and falling back to `DEFAULTS`.
+- Opens the dialog prefilled with the saved profile, hides errors, and focuses the name input.
+- Traps Tab/Shift+Tab within name, email, cancel, and save controls.
+- Closes without saving via Escape, Cancel, or backdrop click, restoring focus to the Edit profile button.
+- Validates trimmed inputs in order (required name, minimum length, email format), showing errors and focusing the relevant field.
+- On successful save, updates the profile card, persists `{name, email}` as JSON, closes the dialog, and restores focus.
+
+`dialog.js` already contained the required helpers and exports. `make check` passes all 3 existing tests.

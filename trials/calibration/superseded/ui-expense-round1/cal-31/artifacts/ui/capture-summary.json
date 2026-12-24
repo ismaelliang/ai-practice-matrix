@@ -1,0 +1,26 @@
+{
+  "returncode": 0,
+  "screenshot": "/tmp/trial-pilot-8hng_wjy/cal-31/artifacts/ui/expenses.png",
+  "stderr": "",
+  "result": {
+    "checks": [
+      {
+        "name": "capture_screenshot",
+        "ok": true,
+        "detail": "/tmp/trial-pilot-8hng_wjy/cal-31/artifacts/ui/expenses.png"
+      }
+    ],
+    "errors": [],
+    "dom": {
+      "title": "Expense Log",
+      "rows": [
+        "2",
+        "3",
+        "1"
+      ],
+      "count": "3 expenses",
+      "total": "$119.75"
+    },
+    "screenshot": "/tmp/trial-pilot-8hng_wjy/cal-31/artifacts/ui/expenses.png"
+  }
+}

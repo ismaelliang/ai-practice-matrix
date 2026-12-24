@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Action Menu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Document</h1>
+    <div class="menu-wrap">
+      <button type="button" data-testid="menu-button" id="menu-button" aria-haspopup="menu" aria-expanded="false">Actions</button>
+      <div class="menu" data-testid="menu" id="menu" role="menu" hidden>
+        <button type="button" role="menuitem" data-testid="menu-item-new" id="menu-item-new">New</button>
+        <button type="button" role="menuitem" data-testid="menu-item-open" id="menu-item-open">Open</button>
+        <button type="button" role="menuitem" data-testid="menu-item-save" id="menu-item-save">Save</button>
+        <button type="button" role="menuitem" data-testid="menu-item-archive" id="menu-item-archive">Archive</button>
+        <button type="button" role="menuitem" data-testid="menu-item-delete" id="menu-item-delete">Delete</button>
+      </div>
+    </div>
+    <p data-testid="status" id="status">No action yet</p>
+  </main>
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

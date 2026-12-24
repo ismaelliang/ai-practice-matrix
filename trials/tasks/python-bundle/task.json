@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task_id": "python-bundle",
+  "grader": {
+    "existing_paths": [
+      "tests"
+    ],
+    "stage_paths": [
+      "."
+    ],
+    "hidden_command": [
+      "{python}",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      ".",
+      "-t",
+      ".",
+      "-v"
+    ],
+    "existing_command": [
+      "{python}",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-v"
+    ],
+    "repo_command": [
+      "{python}",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-v"
+    ],
+    "test_timeout_seconds": 120,
+    "check_markers": [
+      "unittest",
+      "CronExpression",
+      "TokenBucketLimiter",
+      "unified_diff"
+    ]
+  }
+}

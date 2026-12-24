@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f5f6fa;
+  color: #1c2536;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+}
+
+.settings {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #dbe1ec;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(28, 37, 54, 0.06);
+}
+
+h1 {
+  margin: 0 0 16px;
+}
+
+.settings-form {
+  display: grid;
+  gap: 8px;
+}
+
+input[type="text"],
+select {
+  padding: 7px 9px;
+  border: 1px solid #c8d2e2;
+  border-radius: 6px;
+  font: inherit;
+  max-width: 360px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.field-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button {
+  border: 1px solid #c8d2e2;
+  background: #f8faff;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dirty {
+  color: #8a5a00;
+  font-weight: 600;
+}
+
+.saved {
+  color: #1b6e3a;
+  font-weight: 600;
+}
+
+[hidden] {
+  display: none !important;
+}

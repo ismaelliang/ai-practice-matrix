@@ -1,0 +1,11 @@
+Implemented the accessible menu behavior in `app.js`:
+
+- Applies `disabled` and `aria-disabled="true"` to `Archive`, leaving enabled items enabled.
+- Keeps `aria-expanded` and `hidden` in sync when opening/closing.
+- Opens on button click (focusing first enabled item); toggles closed with focus returned to the button.
+- Handles ArrowDown/ArrowUp on the focused closed button to open at first/last enabled item.
+- Adds menu keyboard handling: wrapped Arrow navigation skipping disabled items, Home/End, Escape, Enter/Space activation, and cyclic letter/digit typeahead.
+- Handles item clicks (no-op for disabled `Archive`), clicks inside the menu, and outside-click dismissal.
+- Updates status via `actionStatus` only on activation.
+
+`make check` passes all existing tests.

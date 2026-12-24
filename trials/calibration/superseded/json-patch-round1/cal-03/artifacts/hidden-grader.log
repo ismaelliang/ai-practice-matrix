@@ -1,0 +1,24 @@
+$ /usr/bin/python3 -m unittest -v test_hidden_jsonpatch
+cwd: /tmp/trial-grader-_dwsik5r/hidden
+returncode: 0
+timed_out: False
+duration_ms: 85
+--- output ---
+test_add_insert_append_replace_and_remove (test_hidden_jsonpatch.ArrayTests) ... ok
+test_add_into_scalar_parent_fails (test_hidden_jsonpatch.ArrayTests) ... ok
+test_array_bounds_and_index_syntax (test_hidden_jsonpatch.ArrayTests) ... ok
+test_copy_is_deep_and_requires_source (test_hidden_jsonpatch.MoveCopyTestTests) ... ok
+test_move_object_and_array (test_hidden_jsonpatch.MoveCopyTestTests) ... ok
+test_move_rejects_missing_source_and_descendant (test_hidden_jsonpatch.MoveCopyTestTests) ... ok
+test_test_operation_uses_json_equality (test_hidden_jsonpatch.MoveCopyTestTests) ... ok
+test_escape_decoding_order (test_hidden_jsonpatch.PointerTests) ... ok
+test_invalid_escapes_and_root_prefix (test_hidden_jsonpatch.PointerTests) ... ok
+test_failure_is_atomic_for_the_whole_patch (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+test_malformed_operations_raise_patch_error (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+test_root_add_replace_and_remove (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+test_sequential_operations_and_no_input_mutation (test_hidden_jsonpatch.RootAndAtomicityTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+OK

@@ -1,0 +1,6 @@
+Implemented the settings form behaviour:
+
+- **`settings.js`**: added `parseFontSize` and `normalizeSettings` helpers so saved settings are validated per field against `DEFAULTS` (handling invalid JSON, arrays, non-objects, and malformed values). Existing exports and UMD loading remain intact.
+- **`app.js`**: loads and prefills from `localStorage` (`settings-v1`), tracks dirty state on every `input`/`change`, hides the saved indicator on edits, resets controls back to saved settings, and validates/saves all fields on submit with per-field error messages, focus on the first invalid control, normalized persisted values, and status indicator updates.
+
+`make check` passes (3/3 tests).

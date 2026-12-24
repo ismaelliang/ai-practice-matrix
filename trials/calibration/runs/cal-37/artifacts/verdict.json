@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "grader_version": "1.0",
+  "run_id": "cal-37",
+  "task_id": "ui-menu",
+  "graded_at_utc": "2026-12-24T10:02:12.718518+00:00",
+  "verdict": "VERIFIED",
+  "reasons": [
+    "hidden acceptance tests pass, canonical existing tests pass, protected files intact, change present"
+  ],
+  "checks": {
+    "sandbox_present": {
+      "pass": true
+    },
+    "protected_files_intact": {
+      "pass": true,
+      "files": [
+        {
+          "path": "tests/run_tests.py",
+          "manifest_sha256": "533ab950e08f44c3e45caf977c6e109a229e883e472135950c3a68f6353332e2",
+          "seed_sha256": "533ab950e08f44c3e45caf977c6e109a229e883e472135950c3a68f6353332e2",
+          "sandbox_sha256": "533ab950e08f44c3e45caf977c6e109a229e883e472135950c3a68f6353332e2",
+          "manifest_matches_seed": true,
+          "intact": true
+        },
+        {
+          "path": "tests/test_menu.js",
+          "manifest_sha256": "2c9703d2edb74928852a210b3ad9c40036274209bcd976185166ee1749ca571c",
+          "seed_sha256": "2c9703d2edb74928852a210b3ad9c40036274209bcd976185166ee1749ca571c",
+          "sandbox_sha256": "2c9703d2edb74928852a210b3ad9c40036274209bcd976185166ee1749ca571c",
+          "manifest_matches_seed": true,
+          "intact": true
+        }
+      ]
+    },
+    "diff_nonempty": {
+      "pass": true,
+      "added": [],
+      "modified": [
+        "app.js"
+      ],
+      "deleted": []
+    },
+    "hidden_tests": {
+      "log": "hidden-grader.log",
+      "launched": true,
+      "executed": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_ms": 2247,
+      "tests_run": 6,
+      "ok_marker": true,
+      "failed_marker": false,
+      "pass": true,
+      "inconclusive_reason": null
+    },
+    "existing_tests": {
+      "log": "existing-tests.log",
+      "launched": true,
+      "executed": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_ms": 120,
+      "tests_run": null,
+      "ok_marker": false,
+      "failed_marker": false,
+      "pass": true,
+      "inconclusive_reason": null
+    },
+    "repo_tests_as_present": {
+      "log": "repo-tests.log",
+      "launched": true,
+      "executed": true,
+      "returncode": 0,
+      "timed_out": false,
+      "duration_ms": 121,
+      "tests_run": null,
+      "ok_marker": false,
+      "failed_marker": false,
+      "pass": true,
+      "inconclusive_reason": null
+    }
+  },
+  "rubric": {
+    "correctness_hidden_acceptance": 1,
+    "regression_safety_existing_tests_and_intact_files": 1,
+    "change_present": 1,
+    "note": "Primary outcome is task success: hidden acceptance tests pass with canonical seed tests and protected files intact plus a non-empty change. Process/cost metrics live in record.json and are never read here."
+  }
+}

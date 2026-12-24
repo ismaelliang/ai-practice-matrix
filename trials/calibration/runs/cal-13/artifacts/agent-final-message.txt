@@ -1,0 +1,8 @@
+Implemented the inventory UI in `inventory.js` and `app.js`:
+
+- Added search (trimmed, case-insensitive across name/SKU), category filtering, and sorting with SKU-ascending tie-breaking (including descending sorts).
+- Added summary counts across all matching items and low-stock calculation.
+- Added pagination (5 per page) with prev/next disabled states and `Page X of Y` info.
+- Added low-stock row highlighting and badges, empty state visibility, and `aria-sort` updates.
+- Wired synchronous rendering to input, change, and click events, resetting to page 1 on filter/sort changes.
+- Preserved Node/browser module compatibility and kept existing unit tests passing (`make check`: 4/4).

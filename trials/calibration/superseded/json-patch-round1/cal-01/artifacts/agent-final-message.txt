@@ -1,0 +1,9 @@
+Implemented the extended JSON Patch subset in `jsonpatch/patch.py`:
+
+- Fixed JSON Pointer parsing with strict escape validation and single-pass `~0`/`~1` decoding.
+- Added strict array index handling (`0`, positive integers without leading zeroes, `-` only for `add`), bounds checking, and deep traversal validation.
+- Implemented `add`, `remove`, `replace`, `move`, `copy`, and `test` with root handling, deep copies, descendant checks, and array shifting semantics.
+- Added JSON equality for `test` distinguishing booleans from numbers and comparing numbers numerically.
+- Ensured documents and operations are never mutated, including on errors.
+
+All existing tests pass with `make check`, along with additional edge-case checks.

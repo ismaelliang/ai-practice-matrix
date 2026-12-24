@@ -1,0 +1,35 @@
+$ /usr/bin/python3 -m unittest discover -s tests -t . -v
+cwd: /tmp/trial-grader-l4ypvyn7/repo
+returncode: 0
+timed_out: False
+duration_ms: 94
+--- output ---
+test_exact_minute_and_hour (tests.test_expression.BasicCronTests) ... ok
+test_requires_five_fields (tests.test_expression.BasicCronTests) ... ok
+test_wildcard_matches_any_time (tests.test_expression.BasicCronTests) ... ok
+test_consumes_full_capacity (tests.test_limiter.BasicBehaviourTests) ... ok
+test_integer_refill_after_wait (tests.test_limiter.BasicBehaviourTests) ... ok
+test_keys_are_independent (tests.test_limiter.BasicBehaviourTests) ... ok
+test_rejects_non_positive_configuration (tests.test_limiter.BasicBehaviourTests) ... ok
+test_remaining_starts_full_and_does_not_consume (tests.test_limiter.BasicBehaviourTests) ... ok
+test_basename_globs_match_nested_paths (tests.test_matcher.BasicMatcherTests) ... ok
+test_directory_name_matches_directory (tests.test_matcher.BasicMatcherTests) ... ok
+test_skips_comments_and_blank_lines (tests.test_matcher.BasicMatcherTests) ... ok
+test_add_and_replace_members (tests.test_patch.ObjectOperationTests) ... ok
+test_missing_targets_raise (tests.test_patch.ObjectOperationTests) ... ok
+test_pointer_escapes_basic (tests.test_patch.ObjectOperationTests) ... ok
+test_remove_member (tests.test_patch.ObjectOperationTests) ... ok
+test_root_replace (tests.test_patch.ObjectOperationTests) ... ok
+test_empty_input (tests.test_schedule.MergeTests) ... ok
+test_merges_overlapping_intervals_without_mutating_input (tests.test_schedule.MergeTests) ... ok
+test_format_time (tests.test_schedule.TimeFormattingTests) ... ok
+test_parse_rejects_invalid_times (tests.test_schedule.TimeFormattingTests) ... ok
+test_parse_valid_times (tests.test_schedule.TimeFormattingTests) ... ok
+test_identical_returns_empty (tests.test_unified.BasicDiffTests) ... ok
+test_whole_file_replacement (tests.test_unified.BasicDiffTests) ... ok
+test_split_lines (tests.test_unified.SplitLinesTests) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.002s
+
+OK

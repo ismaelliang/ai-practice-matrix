@@ -1,0 +1,7 @@
+Implemented the full Markdown renderer in `mdlite/render.py`:
+
+- Document preprocessing: newline normalization, trailing-space stripping, and reference link definition extraction (first definition wins) with label normalization.
+- Block parsing: fenced code blocks, ATX headings with closing-hash removal, horizontal rules, recursive blockquotes, flat ordered/unordered lists (including `start` attribute), and paragraphs.
+- Inline parsing: HTML escaping, backslash escapes, code spans, inline/reference links, images with resolved alt text, and `*`/`_` emphasis with length/side rules and underscore word-boundary handling.
+
+`make check` passes all existing tests.

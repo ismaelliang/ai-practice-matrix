@@ -1,0 +1,1 @@
+Implemented the task board behaviour in `board.js` and `app.js`: form validation (required, length, duplicate), priorities/labels, toggle/delete/clear-completed, filtering, sorting, counters, empty states, `localStorage` persistence with validation, and ID generation. `make check` passes.

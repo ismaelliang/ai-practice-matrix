@@ -1,0 +1,18 @@
+$ /usr/bin/python3 -m unittest -v test_hidden_inventory
+cwd: /tmp/trial-grader-0cpnpfn3/hidden
+returncode: 0
+timed_out: False
+duration_ms: 2628
+--- output ---
+test_category_and_combined_filter (test_hidden_inventory.HiddenInventoryUiTests) ... ok
+test_initial_render (test_hidden_inventory.HiddenInventoryUiTests) ... ok
+test_pagination (test_hidden_inventory.HiddenInventoryUiTests) ... ok
+test_screenshot_artifact (test_hidden_inventory.HiddenInventoryUiTests) ... ok
+test_search_and_reset (test_hidden_inventory.HiddenInventoryUiTests) ... ok
+test_sort_resets_page (test_hidden_inventory.HiddenInventoryUiTests) ... ok
+test_sort_toggles_and_ties (test_hidden_inventory.HiddenInventoryUiTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.549s
+
+OK

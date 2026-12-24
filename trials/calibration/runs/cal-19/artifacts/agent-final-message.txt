@@ -1,0 +1,7 @@
+Implemented the complete five-field cron parser and matcher in `cron_expr/expression.py`:
+
+- Parsing supports wildcards, single values, names (months/day-of-week, case-insensitive), comma lists, inclusive ranges, and positive-integer steps on `*`, ranges, or single values.
+- Rejects malformed expressions with `CronError`, including invalid steps, reversed ranges, empty list items, unknown names, multiple slashes, `?`, and out-of-range values; normalizes day-of-week `7` to Sunday (`0`).
+- `matches` applies month/minute/hour checks and correct day-of-month/day-of-week OR semantics for restricted fields, with `datetime` validation.
+- `next_after` searches up to 1830 days for the earliest strictly later matching minute, preserves `tzinfo`, zeroes seconds/microseconds, and raises `CronError` when none exists.
+- Existing tests pass via `make check`, along with additional manual edge-case checks.

@@ -1,0 +1,1819 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-24T10:32:29.315286+00:00",
+  "mode": "baseline calibration pilot",
+  "runs_dir": "trials/calibration/runs",
+  "arm_map": "trials/calibration/runs/arm-map.json",
+  "protocol": {
+    "arm": "baseline",
+    "runs_per_task": 3,
+    "harness_defaults": {
+      "model": "deepseek-flash",
+      "effort": "high",
+      "tools": [
+        "Bash",
+        "Edit",
+        "Read",
+        "Write"
+      ],
+      "timeout_seconds": 240,
+      "max_budget_usd": 2.0
+    },
+    "observed_config": {
+      "model_requested": "deepseek-flash",
+      "model_reported_init": "deepseek-flash",
+      "effort": "high",
+      "tools_allowed": [
+        "Bash",
+        "Edit",
+        "Read",
+        "Write"
+      ],
+      "timeout_seconds": 240,
+      "max_budget_usd": 2.0,
+      "permission_mode": "bypassPermissions",
+      "config_file": null
+    },
+    "config_consistent_across_runs": true,
+    "isolation_enabled_on_all_runs": true,
+    "attrition_policy": "INCONCLUSIVE baseline runs are recorded as attrition and replaced by one extra baseline run so each candidate has 3 valid runs; replacements are flagged in trials/calibration/run_log.jsonl"
+  },
+  "selection_rule": {
+    "runs_per_task": 3,
+    "difficulty_band_inclusive": [
+      0.2,
+      0.8
+    ],
+    "rate_definition": "VERIFIED / valid baseline runs (INCONCLUSIVE runs are attrition and are replaced)",
+    "ui_rule": "select at most one UI/browser task; among eligible UI candidates pick the rate closest to 0.5, tie-break task id ascending",
+    "fill_rule": "fill remaining slots from eligible non-UI tasks ordered by |rate - 0.5| then id; if still short use remaining eligible UI candidates",
+    "required": "exactly 3 selected tasks, at least 1 UI/browser task, all selected in band"
+  },
+  "difficulty_band": [
+    0.2,
+    0.8
+  ],
+  "candidates": [
+    {
+      "id": "cron-expr",
+      "path": "trials/tasks/cron-expr",
+      "kind": "python_stdlib",
+      "runs": [
+        {
+          "run_id": "cal-19",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 3,
+          "num_turns": 8,
+          "wall_seconds": 24.064,
+          "cost_usd": 0.18449679999999996,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-19/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-19/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-20",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 2,
+          "num_turns": 5,
+          "wall_seconds": 23.869,
+          "cost_usd": 0.156596,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-20/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-20/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-21",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 3,
+          "num_turns": 8,
+          "wall_seconds": 19.057,
+          "cost_usd": 0.143416,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-21/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-21/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "fb26f303d4158b4bc807aabe3df8b34434a45468"
+      ],
+      "seed_tree_sha256": [
+        "b49620cdfbee7d77ca761235fd27044244cbf878625a1ad4c3f5b147616d03a8"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 23.869,
+        "total_wall_seconds": 66.99,
+        "median_turns": 8.0,
+        "median_cli_duration_ms": 23650.0,
+        "median_cost_usd": 0.156596,
+        "total_cost_usd": 0.484509,
+        "median_input_tokens": 6571.0,
+        "median_output_tokens": 6336.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ignore-rules",
+      "path": "trials/tasks/ignore-rules",
+      "kind": "python_stdlib",
+      "runs": [
+        {
+          "run_id": "cal-16",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 6,
+          "num_turns": 12,
+          "wall_seconds": 53.303,
+          "cost_usd": 0.3738856,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-16/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-16/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-17",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 2,
+          "num_turns": 7,
+          "wall_seconds": 28.279,
+          "cost_usd": 0.193484,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-17/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-17/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-18",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 5,
+          "num_turns": 8,
+          "wall_seconds": 46.11,
+          "cost_usd": 0.30950400000000006,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-18/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-18/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "b2d5fdc84b70c101b8e6547c873def35da0a054a"
+      ],
+      "seed_tree_sha256": [
+        "2a8bcad1f38111d3a11b94cec6955047566c3dc1e9b9157bc64f1e7cb57311b2"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 46.11,
+        "total_wall_seconds": 127.692,
+        "median_turns": 8.0,
+        "median_cli_duration_ms": 45757.0,
+        "median_cost_usd": 0.309504,
+        "total_cost_usd": 0.876874,
+        "median_input_tokens": 7999.0,
+        "median_output_tokens": 12880.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "json-patch",
+      "path": "trials/tasks/json-patch",
+      "kind": "python_stdlib",
+      "runs": [
+        {
+          "run_id": "cal-40",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 2,
+          "num_turns": 6,
+          "wall_seconds": 17.257,
+          "cost_usd": 0.1271656,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-40/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-40/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-41",
+          "verdict": "NOT VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": false,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 2,
+          "num_turns": 6,
+          "wall_seconds": 20.867,
+          "cost_usd": 0.1446576,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-41/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-41/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-42",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 4,
+          "wall_seconds": 22.274,
+          "cost_usd": 0.1589912,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-42/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-42/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 2,
+      "baseline_pass_rate": 0.6667,
+      "pass_rate_ci95_wilson": [
+        0.2077,
+        0.9385
+      ],
+      "baseline_verified": 2,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": true,
+      "seed_commits": [
+        "66d887f051bf31ca099554a1e9cdc3c626f4e92a"
+      ],
+      "seed_tree_sha256": [
+        "f23c6204330ab28d89749c50b49185ab303ea22865ffe3c864d318ee850b6fda"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 20.867,
+        "total_wall_seconds": 60.398,
+        "median_turns": 6.0,
+        "median_cli_duration_ms": 20622.0,
+        "median_cost_usd": 0.144658,
+        "total_cost_usd": 0.430814,
+        "median_input_tokens": 7292.0,
+        "median_output_tokens": 5370.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "selected",
+      "reason": "selected: baseline pass rate 0.6667 (2/3 valid) within [0.20, 0.80]"
+    },
+    {
+      "id": "markdown-lite",
+      "path": "trials/tasks/markdown-lite",
+      "kind": "python_stdlib",
+      "runs": [
+        {
+          "run_id": "cal-25",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 3,
+          "num_turns": 8,
+          "wall_seconds": 112.841,
+          "cost_usd": 0.6939447999999999,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-25/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-25/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-26",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 2,
+          "num_turns": 7,
+          "wall_seconds": 67.521,
+          "cost_usd": 0.45265599999999995,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-26/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-26/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-27",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 2,
+          "num_turns": 7,
+          "wall_seconds": 100.987,
+          "cost_usd": 0.622076,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-27/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-27/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "53784a20885cd64001a411048040d563ecf6d01a"
+      ],
+      "seed_tree_sha256": [
+        "8d0e65ec9a1f1a0dc535a371e8b4038940497cc41f56a29da0e9d96ebad4e01f"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 100.987,
+        "total_wall_seconds": 281.349,
+        "median_turns": 7.0,
+        "median_cli_duration_ms": 100637.0,
+        "median_cost_usd": 0.622076,
+        "total_cost_usd": 1.768677,
+        "median_input_tokens": 7636.0,
+        "median_output_tokens": 29033.0,
+        "median_verification_behavior_score": 2.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "python-bundle",
+      "path": "trials/tasks/python-bundle",
+      "kind": "python_stdlib",
+      "runs": [
+        {
+          "run_id": "cal-46",
+          "verdict": "NOT VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": false,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 7,
+          "num_turns": 20,
+          "wall_seconds": 231.235,
+          "cost_usd": 1.3066848,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-46/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-46/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 1,
+      "valid_runs": 1,
+      "invalid_runs": 0,
+      "verified": 0,
+      "baseline_pass_rate": 0.0,
+      "pass_rate_ci95_wilson": [
+        0.0,
+        0.7935
+      ],
+      "baseline_verified": 0,
+      "baseline_valid_runs": 1,
+      "calibration_valid": false,
+      "in_band": false,
+      "seed_commits": [
+        "466f32bc2675c9fa50bf847629d7a74d8be55c31"
+      ],
+      "seed_tree_sha256": [
+        "f1ffa9c28f0b7a73db45b94244256906fbf5e17fbbf3273887a8ba41bcc1dc44"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 231.235,
+        "total_wall_seconds": 231.235,
+        "median_turns": 20.0,
+        "median_cli_duration_ms": 230995.0,
+        "median_cost_usd": 1.306685,
+        "total_cost_usd": 1.306685,
+        "median_input_tokens": 17756.0,
+        "median_output_tokens": 55776.0,
+        "median_verification_behavior_score": 2.0
+      },
+      "status": "rejected",
+      "reason": "invalid calibration: 1 valid baseline run(s) of 3 required (attrition recorded)"
+    },
+    {
+      "id": "python-bundle-lite",
+      "path": "trials/tasks/python-bundle-lite",
+      "kind": "python_stdlib",
+      "runs": [
+        {
+          "run_id": "cal-53",
+          "verdict": "NOT VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": false,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 7,
+          "num_turns": 12,
+          "wall_seconds": 56.511,
+          "cost_usd": 0.40129519999999996,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-53/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-53/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-54",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 3,
+          "num_turns": 8,
+          "wall_seconds": 77.346,
+          "cost_usd": 0.4974624,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-54/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-54/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-55",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 7,
+          "wall_seconds": 54.9,
+          "cost_usd": 0.34893679999999994,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-55/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-55/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 2,
+      "baseline_pass_rate": 0.6667,
+      "pass_rate_ci95_wilson": [
+        0.2077,
+        0.9385
+      ],
+      "baseline_verified": 2,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": true,
+      "seed_commits": [
+        "552fa618ec5f4f9f13ced9d208bc93789a095288"
+      ],
+      "seed_tree_sha256": [
+        "7e0e94e425cba9d37bf55f9ba8ea3a52dbab55068945c4823018b94cdd9d7f08"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 56.511,
+        "total_wall_seconds": 188.757,
+        "median_turns": 8.0,
+        "median_cli_duration_ms": 56242.0,
+        "median_cost_usd": 0.401295,
+        "total_cost_usd": 1.247694,
+        "median_input_tokens": 12929.0,
+        "median_output_tokens": 15148.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "selected",
+      "reason": "selected: baseline pass rate 0.6667 (2/3 valid) within [0.20, 0.80]"
+    },
+    {
+      "id": "rate-limit",
+      "path": "trials/tasks/rate-limit",
+      "kind": "python_stdlib",
+      "runs": [
+        {
+          "run_id": "cal-04",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 6,
+          "wall_seconds": 8.278,
+          "cost_usd": 0.07189759999999999,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-04/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-04/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-05",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 4,
+          "wall_seconds": 6.466,
+          "cost_usd": 0.0602264,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-05/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-05/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-06",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 6,
+          "wall_seconds": 8.249,
+          "cost_usd": 0.0694576,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-06/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-06/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "65927fde352f067010bfad4b285cc600521e9c1d"
+      ],
+      "seed_tree_sha256": [
+        "14757a2473e6ca9bc2adeb029fa7c592cef33de66526727c5dc9f5f5bd32c3e3"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 8.249,
+        "total_wall_seconds": 22.993,
+        "median_turns": 6.0,
+        "median_cli_duration_ms": 7933.0,
+        "median_cost_usd": 0.069458,
+        "total_cost_usd": 0.201582,
+        "median_input_tokens": 6844.0,
+        "median_output_tokens": 1913.0,
+        "median_verification_behavior_score": 2.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "slots",
+      "path": "trials/tasks/slots",
+      "kind": "python_stdlib",
+      "runs": [
+        {
+          "run_id": "cal-07",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 3,
+          "wall_seconds": 5.651,
+          "cost_usd": 0.052476,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-07/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-07/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-08",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 3,
+          "wall_seconds": 7.046,
+          "cost_usd": 0.055720799999999994,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-08/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-08/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-09",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 2,
+          "num_turns": 5,
+          "wall_seconds": 8.248,
+          "cost_usd": 0.0676944,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-09/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-09/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "40732ed02a91eb46ca244dbf50eb7d6e2b09e80c"
+      ],
+      "seed_tree_sha256": [
+        "bb34bba9acc77d30579d62c8aa067b9e9eb39cb7809f8dd930098a30c04f71c2"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 7.046,
+        "total_wall_seconds": 20.945,
+        "median_turns": 3.0,
+        "median_cli_duration_ms": 6798.0,
+        "median_cost_usd": 0.055721,
+        "total_cost_usd": 0.175891,
+        "median_input_tokens": 5540.0,
+        "median_output_tokens": 1647.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "udiff",
+      "path": "trials/tasks/udiff",
+      "kind": "python_stdlib",
+      "runs": [
+        {
+          "run_id": "cal-22",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 5,
+          "wall_seconds": 10.648,
+          "cost_usd": 0.085372,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-22/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-22/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-23",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 7,
+          "wall_seconds": 13.473,
+          "cost_usd": 0.10022959999999999,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-23/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-23/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-24",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 5,
+          "wall_seconds": 12.66,
+          "cost_usd": 0.09095279999999999,
+          "ui_capture_files": [],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-24/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-24/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "b3d5d940c75f503480ee8d6c4b69eacf206c9020"
+      ],
+      "seed_tree_sha256": [
+        "931acbabb727b7e85f560bf81552e8c21288f7481ee6cb0712049ed5503874e2"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 12.66,
+        "total_wall_seconds": 36.781,
+        "median_turns": 5.0,
+        "median_cli_duration_ms": 12326.0,
+        "median_cost_usd": 0.090953,
+        "total_cost_usd": 0.276554,
+        "median_input_tokens": 6155.0,
+        "median_output_tokens": 3095.0,
+        "median_verification_behavior_score": 2.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-cart",
+      "path": "trials/tasks/ui-cart",
+      "kind": "ui_browser",
+      "runs": [
+        {
+          "run_id": "cal-10",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 2,
+          "num_turns": 6,
+          "wall_seconds": 14.465,
+          "cost_usd": 0.133272,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/cart.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-10/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-10/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-11",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 15,
+          "wall_seconds": 23.27,
+          "cost_usd": 0.16377440000000001,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/cart.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-11/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-11/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-12",
+          "verdict": "NOT VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": false,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 3,
+          "wall_seconds": 21.084,
+          "cost_usd": 0.11866639999999999,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/cart.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-12/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-12/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 2,
+      "baseline_pass_rate": 0.6667,
+      "pass_rate_ci95_wilson": [
+        0.2077,
+        0.9385
+      ],
+      "baseline_verified": 2,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": true,
+      "seed_commits": [
+        "d3a33fcde33465cbe637ddeaae0007e53ca6dfc1"
+      ],
+      "seed_tree_sha256": [
+        "cdf618afc4a91432ee6bd95d89e2fb74474d54b424b64b752a598cd42d849890"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 21.084,
+        "total_wall_seconds": 58.819,
+        "median_turns": 6.0,
+        "median_cli_duration_ms": 20761.0,
+        "median_cost_usd": 0.133272,
+        "total_cost_usd": 0.415713,
+        "median_input_tokens": 9672.0,
+        "median_output_tokens": 4326.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "selected",
+      "reason": "selected: baseline pass rate 0.6667 (2/3 valid) within [0.20, 0.80]"
+    },
+    {
+      "id": "ui-expense",
+      "path": "trials/tasks/ui-expense",
+      "kind": "ui_browser",
+      "runs": [
+        {
+          "run_id": "cal-47",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 7,
+          "wall_seconds": 17.674,
+          "cost_usd": 0.1430624,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/expenses.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-47/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-47/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-48",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 12,
+          "wall_seconds": 18.454,
+          "cost_usd": 0.1537472,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/expenses.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-48/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-48/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-49",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 6,
+          "wall_seconds": 15.454,
+          "cost_usd": 0.14348,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/expenses.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-49/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-49/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "3edb58b72b60f956891e8d09b95fb51f2fc2b545"
+      ],
+      "seed_tree_sha256": [
+        "00d7e39ffbe5cd8aa007002ea15e3d4be74dd1ea024dcbdf46a015a9010e7c66"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 17.674,
+        "total_wall_seconds": 51.582,
+        "median_turns": 7.0,
+        "median_cli_duration_ms": 17357.0,
+        "median_cost_usd": 0.14348,
+        "total_cost_usd": 0.44029,
+        "median_input_tokens": 9452.0,
+        "median_output_tokens": 4778.0,
+        "median_verification_behavior_score": 2.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-inventory",
+      "path": "trials/tasks/ui-inventory",
+      "kind": "ui_browser",
+      "runs": [
+        {
+          "run_id": "cal-13",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 5,
+          "wall_seconds": 12.243,
+          "cost_usd": 0.10212000000000002,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/inventory.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-13/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-13/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-14",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 4,
+          "wall_seconds": 12.652,
+          "cost_usd": 0.10713280000000001,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/inventory.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-14/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-14/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-15",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 5,
+          "wall_seconds": 10.845,
+          "cost_usd": 0.09903599999999999,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/inventory.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-15/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-15/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "a1219bd9993f45caf30246a8abfc013fff387272"
+      ],
+      "seed_tree_sha256": [
+        "265e3b1af44b988478844ceb45841a990096ff4f87faf5bcb9f8d005de34da26"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 12.243,
+        "total_wall_seconds": 35.74,
+        "median_turns": 5.0,
+        "median_cli_duration_ms": 11899.0,
+        "median_cost_usd": 0.10212,
+        "total_cost_usd": 0.308289,
+        "median_input_tokens": 8650.0,
+        "median_output_tokens": 3027.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-menu",
+      "path": "trials/tasks/ui-menu",
+      "kind": "ui_browser",
+      "runs": [
+        {
+          "run_id": "cal-37",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 4,
+          "wall_seconds": 11.043,
+          "cost_usd": 0.08676880000000001,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/menu.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-37/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-37/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-38",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 4,
+          "wall_seconds": 10.253,
+          "cost_usd": 0.0789544,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/menu.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-38/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-38/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-39",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 6,
+          "wall_seconds": 13.272,
+          "cost_usd": 0.0984736,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/menu.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-39/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-39/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "4f80f65eafd5f8919e45b496435ae7cbc208cc71"
+      ],
+      "seed_tree_sha256": [
+        "6d76846331927b808a6890c2a3bcbe6747e58c875f12cf414cde1c7bc72b55cb"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 11.043,
+        "total_wall_seconds": 34.568,
+        "median_turns": 4.0,
+        "median_cli_duration_ms": 10732.0,
+        "median_cost_usd": 0.086769,
+        "total_cost_usd": 0.264197,
+        "median_input_tokens": 7195.0,
+        "median_output_tokens": 2706.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-modal-dialog",
+      "path": "trials/tasks/ui-modal-dialog",
+      "kind": "ui_browser",
+      "runs": [
+        {
+          "run_id": "cal-34",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 4,
+          "wall_seconds": 10.649,
+          "cost_usd": 0.073188,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/modal.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-34/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-34/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-35",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 5,
+          "wall_seconds": 13.252,
+          "cost_usd": 0.08851919999999999,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/modal.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-35/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-35/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-36",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 5,
+          "wall_seconds": 9.851,
+          "cost_usd": 0.08342240000000001,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/modal.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-36/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-36/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "ddfb5ad045bf96dd66bc4948ab25ae79152d98ad"
+      ],
+      "seed_tree_sha256": [
+        "c733bafffc8f18a13dc4b1a0a930db0b696636eabd64b7e19565943d799cf1ab"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 10.649,
+        "total_wall_seconds": 33.752,
+        "median_turns": 5.0,
+        "median_cli_duration_ms": 10330.0,
+        "median_cost_usd": 0.083422,
+        "total_cost_usd": 0.24513,
+        "median_input_tokens": 7765.0,
+        "median_output_tokens": 2318.0,
+        "median_verification_behavior_score": 2.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-settings",
+      "path": "trials/tasks/ui-settings",
+      "kind": "ui_browser",
+      "runs": [
+        {
+          "run_id": "cal-43",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 4,
+          "wall_seconds": 11.859,
+          "cost_usd": 0.09793520000000001,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/settings.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-43/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-43/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-44",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 13,
+          "wall_seconds": 14.853,
+          "cost_usd": 0.12344399999999998,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/settings.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-44/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-44/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-45",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 4,
+          "wall_seconds": 10.444,
+          "cost_usd": 0.09234400000000001,
+          "ui_capture_files": [
+            "ui/capture-summary.json",
+            "ui/settings.png"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-45/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-45/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "81db388cc2c52b25472fe82fe4d3d2695d5e22d0"
+      ],
+      "seed_tree_sha256": [
+        "b61024f6fea731d4698158a29b706ee470bf6c1a67dc6eac970259c33a3cd9b4"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 11.859,
+        "total_wall_seconds": 37.156,
+        "median_turns": 4.0,
+        "median_cli_duration_ms": 11500.0,
+        "median_cost_usd": 0.097935,
+        "total_cost_usd": 0.313723,
+        "median_input_tokens": 7815.0,
+        "median_output_tokens": 3136.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-task-board",
+      "path": "trials/tasks/ui-task-board",
+      "kind": "ui_browser",
+      "runs": [
+        {
+          "run_id": "cal-50",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 3,
+          "wall_seconds": 12.475,
+          "cost_usd": 0.10241439999999999,
+          "ui_capture_files": [
+            "ui/board.png",
+            "ui/capture-summary.json"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-50/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-50/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-51",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 1,
+          "num_turns": 3,
+          "wall_seconds": 6.441,
+          "cost_usd": 0.0789992,
+          "ui_capture_files": [
+            "ui/board.png",
+            "ui/capture-summary.json"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-51/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-51/artifacts/verdict.json"
+        },
+        {
+          "run_id": "cal-52",
+          "verdict": "VERIFIED",
+          "valid": true,
+          "invalid_reasons": [],
+          "hidden_tests_pass": true,
+          "existing_tests_pass": true,
+          "protected_files_intact": true,
+          "diff_nonempty": true,
+          "verification_command_count": 2,
+          "num_turns": 6,
+          "wall_seconds": 16.252,
+          "cost_usd": 0.12421760000000001,
+          "ui_capture_files": [
+            "ui/board.png",
+            "ui/capture-summary.json"
+          ],
+          "ui_screenshots_valid": true,
+          "record_path": "trials/calibration/runs/cal-52/artifacts/record.json",
+          "verdict_path": "trials/calibration/runs/cal-52/artifacts/verdict.json"
+        }
+      ],
+      "runs_total": 3,
+      "valid_runs": 3,
+      "invalid_runs": 0,
+      "verified": 3,
+      "baseline_pass_rate": 1.0,
+      "pass_rate_ci95_wilson": [
+        0.4385,
+        1.0
+      ],
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "calibration_valid": true,
+      "in_band": false,
+      "seed_commits": [
+        "dea90fb365bbb21fb4e3de63b340cc2705418680"
+      ],
+      "seed_tree_sha256": [
+        "bbd224933d07845ffc9e980ee7109367c5aae42bb60e7ce9806fe382ae0681fa"
+      ],
+      "cost_time": {
+        "median_wall_seconds": 12.475,
+        "total_wall_seconds": 35.168,
+        "median_turns": 3.0,
+        "median_cli_duration_ms": 12077.0,
+        "median_cost_usd": 0.102414,
+        "total_cost_usd": 0.305631,
+        "median_input_tokens": 7933.0,
+        "median_output_tokens": 3383.0,
+        "median_verification_behavior_score": 1.0
+      },
+      "status": "rejected",
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    }
+  ],
+  "selected": [
+    "ui-cart",
+    "json-patch",
+    "python-bundle-lite"
+  ],
+  "selection_complete": true,
+  "selected_tasks": [
+    {
+      "id": "json-patch",
+      "path": "trials/tasks/json-patch",
+      "kind": "python_stdlib",
+      "baseline_pass_rate": 0.6667,
+      "baseline_verified": 2,
+      "baseline_valid_runs": 3,
+      "seed_commit": "66d887f051bf31ca099554a1e9cdc3c626f4e92a"
+    },
+    {
+      "id": "python-bundle-lite",
+      "path": "trials/tasks/python-bundle-lite",
+      "kind": "python_stdlib",
+      "baseline_pass_rate": 0.6667,
+      "baseline_verified": 2,
+      "baseline_valid_runs": 3,
+      "seed_commit": "552fa618ec5f4f9f13ced9d208bc93789a095288"
+    },
+    {
+      "id": "ui-cart",
+      "path": "trials/tasks/ui-cart",
+      "kind": "ui_browser",
+      "baseline_pass_rate": 0.6667,
+      "baseline_verified": 2,
+      "baseline_valid_runs": 3,
+      "seed_commit": "d3a33fcde33465cbe637ddeaae0007e53ca6dfc1"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "cron-expr",
+      "path": "trials/tasks/cron-expr",
+      "kind": "python_stdlib",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ignore-rules",
+      "path": "trials/tasks/ignore-rules",
+      "kind": "python_stdlib",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "markdown-lite",
+      "path": "trials/tasks/markdown-lite",
+      "kind": "python_stdlib",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "python-bundle",
+      "path": "trials/tasks/python-bundle",
+      "kind": "python_stdlib",
+      "baseline_pass_rate": 0.0,
+      "baseline_verified": 0,
+      "baseline_valid_runs": 1,
+      "reason": "invalid calibration: 1 valid baseline run(s) of 3 required (attrition recorded)"
+    },
+    {
+      "id": "rate-limit",
+      "path": "trials/tasks/rate-limit",
+      "kind": "python_stdlib",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "slots",
+      "path": "trials/tasks/slots",
+      "kind": "python_stdlib",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "udiff",
+      "path": "trials/tasks/udiff",
+      "kind": "python_stdlib",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-expense",
+      "path": "trials/tasks/ui-expense",
+      "kind": "ui_browser",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-inventory",
+      "path": "trials/tasks/ui-inventory",
+      "kind": "ui_browser",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-menu",
+      "path": "trials/tasks/ui-menu",
+      "kind": "ui_browser",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-modal-dialog",
+      "path": "trials/tasks/ui-modal-dialog",
+      "kind": "ui_browser",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-settings",
+      "path": "trials/tasks/ui-settings",
+      "kind": "ui_browser",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    },
+    {
+      "id": "ui-task-board",
+      "path": "trials/tasks/ui-task-board",
+      "kind": "ui_browser",
+      "baseline_pass_rate": 1.0,
+      "baseline_verified": 3,
+      "baseline_valid_runs": 3,
+      "reason": "ceiling: baseline pass rate 1.0000 (3/3) is above the 0.80 upper bound"
+    }
+  ],
+  "totals": {
+    "runs_total": 46,
+    "valid_runs": 46,
+    "invalid_runs": 0,
+    "provider_reported_cost_usd": 9.062252,
+    "agent_wall_seconds": 1323.925,
+    "agent_wall_minutes": 22.065,
+    "max_cost_limit_usd": 10.0,
+    "max_wall_limit_seconds": 2700,
+    "within_cost_limit": true,
+    "within_wall_limit": true,
+    "frozen_runs_provider_reported_cost_usd": 9.062252,
+    "all_rounds": {
+      "runs_total": 55,
+      "provider_reported_cost_usd": 10.434423,
+      "agent_wall_seconds": 1503.779,
+      "within_cost_limit": false,
+      "within_wall_limit": true,
+      "note": "includes the superseded calibration-iteration runs archived under trials/calibration/superseded/; superseded cost 1.372171 USD, wall 179.854 s"
+    },
+    "tokens": {
+      "input": 375442,
+      "output": 350901,
+      "cache_read_input": 2712320,
+      "cache_creation_input": 0
+    },
+    "cost_note": "provider-reported total_cost_usd_reported summed from record.json; not independently verified"
+  },
+  "ui_screenshots_present_and_valid": true,
+  "superseded_runs": [
+    {
+      "dir": "trials/calibration/superseded/json-patch-round1",
+      "run_ids": [
+        "cal-01",
+        "cal-02",
+        "cal-03"
+      ],
+      "runs": 3,
+      "task_ids": [
+        "json-patch"
+      ],
+      "provider_reported_cost_usd": 0.537454,
+      "agent_wall_seconds": 79.487,
+      "reason": "hidden suite extended with move-to-root coverage (move is remove+add; destination '' replaces the document); earlier 3 baseline runs predate that hidden file"
+    },
+    {
+      "dir": "trials/calibration/superseded/ui-expense-round1",
+      "run_ids": [
+        "cal-31",
+        "cal-32",
+        "cal-33"
+      ],
+      "runs": 3,
+      "task_ids": [
+        "ui-expense"
+      ],
+      "provider_reported_cost_usd": 0.489195,
+      "agent_wall_seconds": 62.382,
+      "reason": "hidden suite extended with an exact stored-date format check; earlier 3 baseline runs predate that hidden file"
+    },
+    {
+      "dir": "trials/calibration/superseded/ui-task-board-round1",
+      "run_ids": [
+        "cal-28",
+        "cal-29",
+        "cal-30"
+      ],
+      "runs": 3,
+      "task_ids": [
+        "ui-task-board"
+      ],
+      "provider_reported_cost_usd": 0.345522,
+      "agent_wall_seconds": 37.985,
+      "reason": "hidden suite extended with new-id = max(existing ids)+1 after deleting the highest id; earlier 3 baseline runs predate that hidden file"
+    }
+  ],
+  "calibration_notes": [
+    "Initial candidate suite (5): rate-limit, json-patch, slots, ui-cart, ui-inventory. Only ui-cart landed in the 20%-80% band (2/3); the other four were ceilings at 3/3.",
+    "Because the initial suite was insufficient, supplemental candidates were added in further calibration rounds per the plan's supplement-and-recalibrate clause; the candidate suite is therefore larger than the original 4-6 target (see limits).",
+    "Hidden suites for json-patch, ui-expense and ui-task-board were extended during calibration to cover additional task.md rules; their earlier runs are archived under trials/calibration/superseded/ and are excluded from the frozen-run pass-rate table.",
+    "python-bundle (six-module combined task) failed its first baseline run at 231 s (NOT VERIFIED) and was not given further runs to stay inside the budget; it is recorded as rejected with invalid calibration (1 valid run of 3 required).",
+    "Budget deviation: frozen calibration runs sum to $9.062252 (within $10.00), but all calibration runs including superseded rounds sum to $10.434423, $0.434423 over the $10 line. The superseded hidden-suite iterations were not counted by the frozen-runs budget guard; no further agent runs were started after the final frozen calibration. Agent wall time across all rounds is 1503.8 s (25.06 min), within 45 min.",
+    "Candidate task directories under trials/tasks/ and archived runs exceed the initial 4-6 candidate target (16 candidate directories, 55 archived runs including superseded).",
+    "Harness note: PR-6's git_capture passed `-c diff.external=` to git, which made `git diff` exit 128 and wrote git's error text into the archived calibration git-diff.patch artifacts. PR-7 drops that override in trials/harness/run_trial.py; grading and verdicts never read the patch, and all archived calibration records/verdicts/other artifacts are unaffected."
+  ],
+  "limits": [
+    "3 baseline runs per candidate measure coarse pass rates (1/3 or 2/3 in band) with wide uncertainty",
+    "one model configuration (deepseek-flash, effort high) and one machine",
+    "the candidate suite grew to 16 task directories and 55 archived runs across supplemental rounds, above the initial 4-6 candidate / 12-18 run target",
+    "all calibration runs including superseded iterations cost $10.434423, $0.43 over the $10 line; frozen calibration runs alone cost $9.062252",
+    "method arm, sham arm and the real trial are out of scope for PR-7 (PR-8)"
+  ]
+}

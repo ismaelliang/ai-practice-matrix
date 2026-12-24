@@ -1,0 +1,2 @@
+ ignore_rules/matcher.py | 269 +++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 254 insertions(+), 15 deletions(-)

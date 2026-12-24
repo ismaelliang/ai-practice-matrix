@@ -1,0 +1,11 @@
+$ /usr/bin/python3 -m unittest discover -s tests -t .
+cwd: /tmp/trial-grader-4ycxn6z0/repo
+returncode: 0
+timed_out: False
+duration_ms: 65
+--- output ---
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

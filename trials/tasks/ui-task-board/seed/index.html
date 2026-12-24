@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Board</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="board">
+    <h1>Task Board</h1>
+    <form class="task-form" data-testid="task-form" id="task-form">
+      <label for="task-title">Title</label>
+      <input id="task-title" data-testid="task-title" type="text" autocomplete="off">
+      <label for="task-priority">Priority</label>
+      <select id="task-priority" data-testid="priority-select">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit" data-testid="add-task">Add task</button>
+      <p class="form-error" data-testid="form-error" role="alert" hidden></p>
+    </form>
+    <div class="controls">
+      <label for="filter-select">Filter</label>
+      <select id="filter-select" data-testid="filter-select">
+        <option value="all">All</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+      </select>
+      <label for="sort-select">Sort</label>
+      <select id="sort-select" data-testid="sort-select">
+        <option value="priority">Priority</option>
+        <option value="title">Title</option>
+        <option value="created">Created</option>
+      </select>
+      <span data-testid="active-count" id="active-count">0 active</span>
+      <span data-testid="completed-count" id="completed-count">0 completed</span>
+      <button type="button" data-testid="clear-completed" id="clear-completed" disabled>Clear completed</button>
+    </div>
+    <ul class="task-list" data-testid="task-list" id="task-list"></ul>
+    <p data-testid="empty-state" id="empty-state">No tasks yet</p>
+  </main>
+  <script src="board.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

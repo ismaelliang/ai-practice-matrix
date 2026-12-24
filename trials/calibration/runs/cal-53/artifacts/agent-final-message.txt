@@ -1,0 +1,13 @@
+Implemented both modules:
+
+**`ignore_rules/matcher.py`**
+- Full rule parsing: line-ending/trailing-space handling with escape awareness, comments, negation, escapes, directory-only and anchored rules, empty-segment removal.
+- Path validation raising `ValueError` for invalid paths.
+- Segment-based glob matching with `*`, `?`, `[...]` classes (`!` negation, ranges, unclosed `[` as literal), and `**` globstar, plus ancestor-directory matching and last-match-wins evaluation.
+
+**`jsonpatch/patch.py`**
+- Correct single-pass JSON Pointer decoding (`~0`, `~1`, validation errors).
+- Array index handling including `"-"` append, strict zero/non-negative rules and bounds checks.
+- Full support for `add`, `remove`, `replace`, `move`, `copy`, and `test`, including root handling, descendant checks, array insertion/removal shifting, deep-copy semantics, JSON equality (strict booleans vs numbers), and non-mutating failure behavior.
+
+`make check` passes all 8 existing regression tests, plus additional edge-case checks I ran.

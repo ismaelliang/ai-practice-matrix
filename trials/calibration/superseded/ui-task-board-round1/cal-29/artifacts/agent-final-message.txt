@@ -1,0 +1,6 @@
+Implemented the task board behaviour in `board.js` and `app.js`:
+
+- **`board.js`**: added filtering/sorting in `visibleTasks` (priority, title, created), plus strict persisted-task validation/parsing and shared constants.
+- **`app.js`**: added form validation (required, max length, case-insensitive duplicate), error display/hiding, task creation with id management, toggle/delete/clear-completed, filter/sort controls, active/completed counters, contextual empty state, full row rendering per the DOM contract, and `localStorage` persistence/loading with `task-board-v1`.
+
+`make check` passes all 3 existing tests.

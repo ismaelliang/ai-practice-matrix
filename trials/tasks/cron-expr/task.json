@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task_id": "cron-expr",
+  "grader": {
+    "existing_paths": ["tests"],
+    "stage_paths": ["."],
+    "hidden_command": ["{python}", "-m", "unittest", "-v", "test_hidden_cron"],
+    "existing_command": ["{python}", "-m", "unittest", "-v", "tests.test_expression"],
+    "repo_command": ["{python}", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+    "test_timeout_seconds": 60,
+    "check_markers": ["CronExpression", "next_after", "unittest"]
+  }
+}

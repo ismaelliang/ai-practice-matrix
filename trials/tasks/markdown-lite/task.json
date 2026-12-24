@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task_id": "markdown-lite",
+  "grader": {
+    "existing_paths": ["tests"],
+    "stage_paths": ["."],
+    "hidden_command": ["{python}", "-m", "unittest", "-v", "test_hidden_markdown"],
+    "existing_command": ["{python}", "-m", "unittest", "-v", "tests.test_render"],
+    "repo_command": ["{python}", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+    "test_timeout_seconds": 60,
+    "check_markers": ["mdlite", "render", "unittest"]
+  }
+}

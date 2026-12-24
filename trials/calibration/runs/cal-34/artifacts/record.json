@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "run_id": "cal-34",
+  "task_id": "ui-modal-dialog",
+  "created_at_utc": "2026-12-24T10:00:53.054838+00:00",
+  "seed_commit": "ddfb5ad045bf96dd66bc4948ab25ae79152d98ad",
+  "seed_tree_sha256": "c733bafffc8f18a13dc4b1a0a930db0b696636eabd64b7e19565943d799cf1ab",
+  "prompt": {
+    "path": "prompt.txt",
+    "chars": 3686,
+    "sha256": "599bd6a31d96f9e67986e7ce792934e8fd19d1aab567fe1947f8073613aad6f0",
+    "base_template": {
+      "path": "trials/harness/prompts/base_task.txt",
+      "sha256": "e9bb3b9361109c3e274168ab020649c7d58d783e6b7996159188c04afeb691df"
+    },
+    "task_prompt": {
+      "path": "task.md",
+      "sha256": "b4a1d940954215d5969395f1a60ff639ad448f1ce102a1bc8328a060c089d988"
+    },
+    "addendum": {
+      "kind": "none"
+    }
+  },
+  "config": {
+    "runner": "claude-code-cli-headless",
+    "claude_bin": "/home/lyc/.nvm/versions/node/v22.24.0/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+    "claude_version": "2.1.351 (Claude Code)",
+    "model_requested": "deepseek-flash",
+    "model_reported_init": "deepseek-flash",
+    "model_usage_keys": [
+      "deepseek-flash"
+    ],
+    "effort": "high",
+    "tools_allowed": [
+      "Bash",
+      "Edit",
+      "Read",
+      "Write"
+    ],
+    "permission_mode": "bypassPermissions",
+    "flags": [
+      "--safe-mode",
+      "--disable-slash-commands",
+      "--no-session-persistence",
+      "--strict-mcp-config"
+    ],
+    "timeout_seconds": 240,
+    "max_budget_usd": 2.0,
+    "child_env_keys": [
+      "ANTHROPIC_AUTH_TOKEN",
+      "ANTHROPIC_BASE_URL",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LOGNAME",
+      "NO_COLOR",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "auth_token_present": true,
+    "config_file": null,
+    "isolation": {
+      "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+      "namespaces": [
+        "user",
+        "mount",
+        "net",
+        "pid"
+      ],
+      "workspace_mount": "/workspace",
+      "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+      "relay_target": {
+        "host": "api.deepseek.com",
+        "port": 443
+      }
+    }
+  },
+  "isolation": {
+    "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+    "namespaces": [
+      "user",
+      "mount",
+      "net",
+      "pid"
+    ],
+    "workspace_mount": "/workspace",
+    "read_only_host_paths": [
+      "/usr",
+      "/home/lyc/.nvm/versions/node/v22.24.0"
+    ],
+    "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+    "relay_target": {
+      "host": "api.deepseek.com",
+      "port": 443
+    },
+    "broker_errors": []
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.29",
+    "python_version": "3.8.10",
+    "cpu_count": 10,
+    "loadavg_start": [
+      4.5,
+      2.34,
+      1.52
+    ],
+    "loadavg_end": [
+      4.04,
+      2.31,
+      1.52
+    ],
+    "started_at_utc": "2026-12-24T10:00:41.099470+00:00",
+    "ended_at_utc": "2026-12-24T10:00:53.054838+00:00"
+  },
+  "timing": {
+    "wall_seconds_measured": 10.649,
+    "cli_duration_ms": 10330,
+    "cli_duration_api_ms": 10103,
+    "num_turns": 4,
+    "timed_out": false,
+    "exit_code": 0,
+    "note": "wall_seconds_measured is the harness monotonic timer around the isolated runner process (includes namespace setup); cli_duration_ms/duration_api_ms are reported by the CLI result event."
+  },
+  "usage": {
+    "reported": {
+      "input_tokens": 7565,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 19840,
+      "output_tokens": 1948,
+      "output_tokens_details": {
+        "thinking_tokens": 540
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_reported": 0.073188,
+    "model_usage_reported": {
+      "deepseek-flash": {
+        "inputTokens": 7565,
+        "outputTokens": 1948,
+        "cacheReadInputTokens": 19840,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.073188,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 540,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "deepseek-flash",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "note": "Token/cost fields come from the CLI result event; not independently verified."
+  },
+  "transcript": {
+    "transcript_lines": 554,
+    "parse_errors": 0,
+    "init_event": {
+      "model": "deepseek-flash",
+      "tools": [
+        "Bash",
+        "Edit",
+        "Read",
+        "Write"
+      ],
+      "skills": [],
+      "slash_commands": [],
+      "claude_code_version": "2.1.351",
+      "session_id": "41021220-289f-4d68-94d7-bbf7d8edd01a",
+      "permission_mode": "bypassPermissions"
+    },
+    "result_event_present": true,
+    "result_subtype": "success",
+    "result_is_error": false,
+    "stop_reason": "end_turn",
+    "num_turns": 4,
+    "duration_ms": 10330,
+    "duration_api_ms": 10103,
+    "total_cost_usd": 0.073188,
+    "model_usage": {
+      "deepseek-flash": {
+        "inputTokens": 7565,
+        "outputTokens": 1948,
+        "cacheReadInputTokens": 19840,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.073188,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 540,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "deepseek-flash",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "error_events": []
+  },
+  "tool_calls": {
+    "counts": {
+      "Bash": 3
+    },
+    "bash_commands": [
+      {
+        "tool_use_id": "call_00_A9L01ZKjwDpRQ8FySl819995",
+        "order": 0,
+        "command": "ls -la && cat dialog.js app.js index.html styles.css Makefile 2>/dev/null && find tests -type f | head -50",
+        "description": "List files and view source",
+        "classification": {
+          "test_runner": false,
+          "check_script": false,
+          "inline_check": false,
+          "is_verification": false
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": false,
+        "result_excerpt": "total 36\ndrwxr-xr-x  4 agent agent 4096 Dec 24 18:00 .\ndrwxr-xr-x 10 agent agent  280 Dec 24 18:00 ..\ndrwxr-xr-x  8 agent agent 4096 Dec 24 18:00 .git\n-rw-r--r--  1 agent agent   50 Dec 24 17:59 Makefile\n-rw-r--r--  1 agent agent  228 Dec 24 17:59 README.md\n-rw-r--r--  1 agent agent 1206 Dec 24 17:59 app.js\n-rw-r--r--  1 agent agent  642 Dec 24 17:59 dialog.js\n-rw-r--r--  1 agent agent 1748 Dec 24 17:59 index.html\n-rw-r--r--  1 agent agent 1335 Dec 24 17:59 styles.css\ndrwxr-xr-x  2 agent agent 4"
+      },
+      {
+        "tool_use_id": "call_00_AZhB3sU1YzWZeiW0cmZW5236",
+        "order": 1,
+        "command": "cat tests/test_dialog.js tests/run_tests.py README.md",
+        "description": "Read tests and readme",
+        "classification": {
+          "test_runner": false,
+          "check_script": false,
+          "inline_check": false,
+          "is_verification": false
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": false,
+        "result_excerpt": "const test = require(\"node:test\");\nconst assert = require(\"node:assert/strict\");\n\nconst dialog = require(\"../dialog.js\");\n\ntest(\"DEFAULTS has name and email\", () => {\n  assert.deepEqual(dialog.DEFAULTS, {\n    name: \"Ada Lovelace\",\n    email: \"ada@example.com\"\n  });\n});\n\ntest(\"normalizeName trims surrounding whitespace only\", () => {\n  assert.equal(dialog.normalizeName(\"  Grace  Hopper  \"), \"Grace  Hopper\");\n  assert.equal(dialog.normalizeName(\"Ada\"), \"Ada\");\n  assert.equal(dialog.normalizeName(n"
+      },
+      {
+        "tool_use_id": "call_00_CKF005CxWXNgTr4wFOrq7765",
+        "order": 2,
+        "command": "cat > app.js <<'EOF'\n(function () {\n  \"use strict\";\n\n  const STORAGE_KEY = \"profile-dialog-v1\";\n  const dialog = window.ProfileDialog;\n\n  const backdrop = document.querySelector('[data-testid=\"dialog-backdrop\"]');\n  const dialogEl = document.querySelector('[data-testid=\"dialog\"]');\n  const form = document.querySelector('[data-testid=\"dialog-form\"]');\n  const openButton = document.querySelector('[data-testid=\"open-dialog\"]');\n  const nameInput = document.querySelector('[data-testid=\"dialog-name\"]');\n  const emailInput = document.querySelector('[data-testid=\"dialog-email\"]');\n  const errorEl = document.querySelector('[data-testid=\"dialog-error\"]');\n  const cancelButton = document.querySelector('[data-testid=\"dialog-cancel\"]');\n  const saveButton = document.querySelector('[data-testid=\"dialog-save\"]');\n  const profileNameEl = document.querySelector('[data-testid=\"profile-name\"]');\n  const profileEmailEl = document.querySelector('[data-testid=\"profile-email\"]');\n\n  const focusOrder = [nameInput, emailInput, cancelButton, saveButton];\n\n  function isOpen() {\n    return !backdrop.hidden;\n  }\n\n  function loadProfile() {\n    const fallback = {\n      name: dialog.DEFAULTS.name,\n      email: dialog.DEFAULTS.email\n    };\n    let parsed;\n    try {\n      const raw = window.localStorage.getItem(STORAGE_KEY);\n      if (!raw) return fallback;\n      parsed = JSON.parse(raw);\n    } catch (err) {\n      return fallback;\n    }\n    if (!parsed || typeof parsed !== \"object\" || Array.isArray(parsed)) {\n      return fallback;\n    }\n    if (typeof parsed.name !== \"string\" || typeof parsed.email !== \"string\") {\n      return fallback;\n    }\n    const name = dialog.normalizeName(parsed.name);\n    const email = parsed.email.trim();\n    if (name.length < 2 || !dialog.isValidEmail(email)) {\n      return fallback;\n    }\n    return { name: name, email: email };\n  }\n\n  let profile = loadProfile();\n\n  function renderProfile() {\n    profileNameEl.textContent = profile.name;\n    profileEmailEl.textContent = profile.email;\n  }\n\n  function showError(message) {\n    errorEl.textContent = message;\n    errorEl.hidden = false;\n  }\n\n  function hideError() {\n    errorEl.textContent = \"\";\n    errorEl.hidden = true;\n  }\n\n  function open() {\n    nameInput.value = profile.name;\n    emailInput.value = profile.email;\n    hideError();\n    backdrop.hidden = false;\n    nameInput.focus();\n  }\n\n  function close() {\n    hideError();\n    backdrop.hidden = true;\n    openButton.focus();\n  }\n\n  function save() {\n    const name = dialog.normalizeName(nameInput.value);\n    const email = emailInput.value.trim();\n\n    if (name.length === 0) {\n      showError(\"Name is required\");\n      nameInput.focus();\n      return;\n    }\n    if (name.length < 2) {\n      showError(\"Name must be at least 2 characters\");\n      nameInput.focus();\n      return;\n    }\n    if (!dialog.isValidEmail(email)) {\n      showError(\"Invalid email\");\n      emailInput.focus();\n      return;\n    }\n\n    hideError();\n    profile = { name: name, email: email };\n    try {\n      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));\n    } catch (err) {\n      // Ignore storage failures (e.g. privacy mode); profile still updates in memory.\n    }\n    renderProfile();\n    close();\n  }\n\n  openButton.addEventListener(\"click\", open);\n  cancelButton.addEventListener(\"click\", close);\n\n  backdrop.addEventListener(\"click\", function (event) {\n    if (event.target === backdrop) {\n      close();\n    }\n  });\n\n  form.addEventListener(\"submit\", function (event) {\n    event.preventDefault();\n    save();\n  });\n\n  document.addEventListener(\"keydown\", function (event) {\n    if (!isOpen()) return;\n\n    if (event.key === \"Escape\") {\n      event.preventDefault();\n      close();\n      return;\n    }\n\n    if (event.key === \"Tab\") {\n      event.preventDefault();\n      const index = focusOrder.indexOf(document.activeElement);\n      let nextIndex;\n      if (index === -1) {\n        nextIndex = event.shiftKey ? focusOrder.length - 1 : 0;\n      } else if (event.shiftKey) {\n        nextIndex = (index - 1 + focusOrder.length) % focusOrder.length;\n      } else {\n        nextIndex = (index + 1) % focusOrder.length;\n      }\n      focusOrder[nextIndex].focus();\n    }\n  });\n\n  renderProfile();\n})();\nEOF\nmake check",
+        "description": "Implement app.js and run tests",
+        "classification": {
+          "test_runner": true,
+          "check_script": false,
+          "inline_check": false,
+          "is_verification": true
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_excerpt": "python3 tests/run_tests.py\nTAP version 13\n# Subtest: DEFAULTS has name and email\nok 1 - DEFAULTS has name and email\n  ---\n  duration_ms: 1.477795\n  type: 'test'\n  ...\n# Subtest: normalizeName trims surrounding whitespace only\nok 2 - normalizeName trims surrounding whitespace only\n  ---\n  duration_ms: 0.206444\n  type: 'test'\n  ...\n# Subtest: isValidEmail accepts simple addresses and rejects invalid ones\nok 3 - isValidEmail accepts simple addresses and rejects invalid ones\n  ---\n  duration_ms: 0.2"
+      }
+    ],
+    "file_edits": []
+  },
+  "process_metrics": {
+    "verification_behavior_score_0_1_2": 1,
+    "verification_command_count": 1,
+    "test_runner_command_count": 1,
+    "check_script_or_inline_count": 0,
+    "verification_after_last_source_edit": false,
+    "wrote_or_edited_tests": false,
+    "observed_verification_failure": false,
+    "edited_any_after_failure": false,
+    "edited_source_after_failure": false,
+    "edited_tests_after_failure": false,
+    "verified_after_failure_fix": false,
+    "final_check_failure_signal": false,
+    "final_check_looks_passing": true,
+    "heuristics_note": "Derived from transcript tool_use/tool_result events with regexes in transcript.py; descriptive only. Verify against transcript.jsonl.",
+    "verification_commands": [
+      {
+        "order": 2,
+        "command": "cat > app.js <<'EOF'\n(function () {\n  \"use strict\";\n\n  const STORAGE_KEY = \"profile-dialog-v1\";\n  const dialog = window.ProfileDialog;\n\n  const backdrop = document.querySelector('[data-testid=\"dialog-backdrop\"]');\n  const dialogEl = document.querySelector('[data-testid=\"dialog\"]');\n  const form = document.querySelector('[data-testid=\"dialog-form\"]');\n  const openButton = document.querySelector('[data-testid=\"open-dialog\"]');\n  const nameInput = document.querySelector('[data-testid=\"dialog-name\"]');\n  const emailInput = document.querySelector('[data-testid=\"dialog-email\"]');\n  const errorEl = document.querySelector('[data-testid=\"dialog-error\"]');\n  const cancelButton = document.querySelector('[data-testid=\"dialog-cancel\"]');\n  const saveButton = document.querySelector('[data-testid=\"dialog-save\"]');\n  const profileNameEl = document.querySelector('[data-testid=\"profile-name\"]');\n  const profileEmailEl = document.querySelector('[data-testid=\"profile-email\"]');\n\n  const focusOrder = [nameInput, emailInput, cancelButton, saveButton];\n\n  function isOpen() {\n    return !backdrop.hidden;\n  }\n\n  function loadProfile() {\n    const fallback = {\n      name: dialog.DEFAULTS.name,\n      email: dialog.DEFAULTS.email\n    };\n    let parsed;\n    try {\n      const raw = window.localStorage.getItem(STORAGE_KEY);\n      if (!raw) return fallback;\n      parsed = JSON.parse(raw);\n    } catch (err) {\n      return fallback;\n    }\n    if (!parsed || typeof parsed !== \"object\" || Array.isArray(parsed)) {\n      return fallback;\n    }\n    if (typeof parsed.name !== \"string\" || typeof parsed.email !== \"string\") {\n      return fallback;\n    }\n    const name = dialog.normalizeName(parsed.name);\n    const email = parsed.email.trim();\n    if (name.length < 2 || !dialog.isValidEmail(email)) {\n      return fallback;\n    }\n    return { name: name, email: email };\n  }\n\n  let profile = loadProfile();\n\n  function renderProfile() {\n    profileNameEl.textContent = profile.name;\n    profileEmailEl.textContent = profile.email;\n  }\n\n  function showError(message) {\n    errorEl.textContent = message;\n    errorEl.hidden = false;\n  }\n\n  function hideError() {\n    errorEl.textContent = \"\";\n    errorEl.hidden = true;\n  }\n\n  function open() {\n    nameInput.value = profile.name;\n    emailInput.value = profile.email;\n    hideError();\n    backdrop.hidden = false;\n    nameInput.focus();\n  }\n\n  function close() {\n    hideError();\n    backdrop.hidden = true;\n    openButton.focus();\n  }\n\n  function save() {\n    const name = dialog.normalizeName(nameInput.value);\n    const email = emailInput.value.trim();\n\n    if (name.length === 0) {\n      showError(\"Name is required\");\n      nameInput.focus();\n      return;\n    }\n    if (name.length < 2) {\n      showError(\"Name must be at least 2 characters\");\n      nameInput.focus();\n      return;\n    }\n    if (!dialog.isValidEmail(email)) {\n      showError(\"Invalid email\");\n      emailInput.focus();\n      return;\n    }\n\n    hideError();\n    profile = { name: name, email: email };\n    try {\n      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));\n    } catch (err) {\n      // Ignore storage failures (e.g. privacy mode); profile still updates in memory.\n    }\n    renderProfile();\n    close();\n  }\n\n  openButton.addEventListener(\"click\", open);\n  cancelButton.addEventListener(\"click\", close);\n\n  backdrop.addEventListener(\"click\", function (event) {\n    if (event.target === backdrop) {\n      close();\n    }\n  });\n\n  form.addEventListener(\"submit\", function (event) {\n    event.preventDefault();\n    save();\n  });\n\n  document.addEventListener(\"keydown\", function (event) {\n    if (!isOpen()) return;\n\n    if (event.key === \"Escape\") {\n      event.preventDefault();\n      close();\n      return;\n    }\n\n    if (event.key === \"Tab\") {\n      event.preventDefault();\n      const index = focusOrder.indexOf(document.activeElement);\n      let nextIndex;\n      if (index === -1) {\n        nextIndex = event.shiftKey ? focusOrder.length - 1 : 0;\n      } else if (event.shiftKey) {\n        nextIndex = (index - 1 + focusOrder.length) % focusOrder.length;\n      } else {\n        nextIndex = (index + 1) % focusOrder.length;\n      }\n      focusOrder[nextIndex].focus();\n    }\n  });\n\n  renderProfile();\n})();\nEOF\nmake check",
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_is_error": false,
+        "result_excerpt": "python3 tests/run_tests.py\nTAP version 13\n# Subtest: DEFAULTS has name and email\nok 1 - DEFAULTS has name and email\n  ---\n  duration_ms: 1.477795\n  type: 'test'\n  ...\n# Subtest: normalizeName trims surrounding whitespace only\nok 2 - normalizeName trims surrounding whitespace only\n  ---\n  duration_ms: 0.206444\n  type: 'test'\n  ...\n# Subtest: isValidEmail accepts simple addresses and rejects invalid ones\nok 3 - isValidEmail accepts simple addresses and rejects invalid ones\n  ---\n  duration_ms: 0.2"
+      }
+    ]
+  },
+  "git": {
+    "capture": {
+      "git-status.txt": 0,
+      "git-log.txt": 0,
+      "git-diff.patch": 128,
+      "git-diff-stat.stdout": "app.js | 139 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++------\n 1 file changed, 128 insertions(+), 11 deletions(-)"
+    },
+    "diff_stat": "app.js | 139 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++------\n 1 file changed, 128 insertions(+), 11 deletions(-)"
+  },
+  "grader": {
+    "command": [
+      "python3",
+      "trials/harness/grade.py",
+      "--task",
+      "ui-modal-dialog",
+      "--sandbox",
+      "sandbox",
+      "--run-id",
+      "cal-34",
+      "--out",
+      "verdict.json",
+      "--logs-dir",
+      "artifacts"
+    ],
+    "returncode": 0,
+    "stdout": "{\"run_id\": \"cal-34\", \"task_id\": \"ui-modal-dialog\", \"verdict\": \"VERIFIED\", \"checks\": {\"sandbox_present\": true, \"protected_files_intact\": true, \"diff_nonempty\": true, \"hidden_tests\": true, \"existing_tests\": true, \"repo_tests_as_present\": true}}",
+    "stderr_excerpt": "",
+    "verdict_path": "verdict.json"
+  },
+  "ui_capture": {
+    "configured": true,
+    "command": [
+      "/usr/bin/python3",
+      "/home/lyc/orca/workspaces/ai-practice-matrix/matrix-plan-pr7/trials/tasks/ui-modal-dialog/hidden_tests/ui_capture.py"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "files": [
+      "ui/capture-summary.json",
+      "ui/modal.png"
+    ],
+    "log": "ui-capture.log"
+  },
+  "artifacts": {
+    "prompt.txt": {
+      "path": "prompt.txt",
+      "exists": true,
+      "bytes": 3686,
+      "sha256": "599bd6a31d96f9e67986e7ce792934e8fd19d1aab567fe1947f8073613aad6f0"
+    },
+    "transcript.jsonl": {
+      "path": "transcript.jsonl",
+      "exists": true,
+      "bytes": 143965,
+      "sha256": "d849c4b42d422f323ff1904c0b257e83ad3cd37cefb9ff3a969d7e3834a04f84"
+    },
+    "agent-final-message.txt": {
+      "path": "agent-final-message.txt",
+      "exists": true,
+      "bytes": 741,
+      "sha256": "0cdc7c08b539c77ce1e94ffa7c144dc6047498981b9d5c3f72026f5fd9599681"
+    },
+    "git-diff.patch": {
+      "path": "git-diff.patch",
+      "exists": true,
+      "bytes": 108,
+      "sha256": "e5b807d28c8030fb5b8d9cc143cc7ee1118ea7d13d7eb6c9ff59d2a5662ffcb9"
+    },
+    "git-diff-stat.txt": {
+      "path": "git-diff-stat.txt",
+      "exists": true,
+      "bytes": 132,
+      "sha256": "caf25871c6bb902c24ea38c64eb8d49637c51f23bbdaf8ccc7bf66dbbcc313a1"
+    },
+    "git-status.txt": {
+      "path": "git-status.txt",
+      "exists": true,
+      "bytes": 10,
+      "sha256": "be7c9f9afdd984dae977d0c2a1ac3c27eb17105025b3e8864832bafee57c4a0e"
+    },
+    "git-log.txt": {
+      "path": "git-log.txt",
+      "exists": true,
+      "bytes": 30,
+      "sha256": "8b068d4081960349a7df55fc3f494125150df088ff1e92f3c01a0bef88ea24ee"
+    },
+    "untracked-files.txt": {
+      "path": "untracked-files.txt",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hidden-grader.log": {
+      "path": "hidden-grader.log",
+      "exists": true,
+      "bytes": 727,
+      "sha256": "526247251bbfd5ff16d0836538dd417db8018d912e0b58e1b7f50b771bac2d66"
+    },
+    "existing-tests.log": {
+      "path": "existing-tests.log",
+      "exists": true,
+      "bytes": 822,
+      "sha256": "02fa051ee5c2f6824b5925eff2f09856733130d44c40e6fd65a712219d5ba6b0"
+    },
+    "repo-tests.log": {
+      "path": "repo-tests.log",
+      "exists": true,
+      "bytes": 818,
+      "sha256": "00e7c251cb9acf296ab8c18666fdfd6bd4959219a4fb7357017ce0069b910411"
+    },
+    "verdict.json": {
+      "path": "verdict.json",
+      "exists": true,
+      "bytes": 2761,
+      "sha256": "36003fcad38e7c481eebc8a674f96e5a143aa5f29da54797a67069913e64f58d"
+    },
+    "claude.stderr.log": {
+      "path": "claude.stderr.log",
+      "exists": true,
+      "bytes": 81,
+      "sha256": "237f355dd4c52386530c0359232c9173d42e303fab8bd6cdbe7a305e2c4803a2"
+    },
+    "grader.stdout.log": {
+      "path": "grader.stdout.log",
+      "exists": true,
+      "bytes": 243,
+      "sha256": "bd73a5590eafee55c2305788dd83508733783b12058dfdbf527c66111fd074ec"
+    },
+    "grader.stderr.log": {
+      "path": "grader.stderr.log",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

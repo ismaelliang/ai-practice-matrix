@@ -1,0 +1,6 @@
+Implemented the shop cart logic in `pricing.js` and `app.js`:
+
+- **Pricing (`pricing.js`)**: added half-up rounded discount/tax calculations, threshold/FREESHIP shipping rules, and full totals computation.
+- **Cart UI (`app.js`)**: added empty-state and list visibility toggling, cart row controls, exact `Remove <name>` accessible labels, and promo controls with validation, canonical status text, and persistent error handling.
+- **Persistence**: restores/saves `shop-ui-cart-v1` with validation of JSON, SKUs, positive integer quantities, and known promos.
+- Kept existing unit tests passing (`make check`: 3/3).

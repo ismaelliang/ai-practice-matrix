@@ -1,0 +1,16 @@
+$ /usr/bin/python3 -m unittest -v test_hidden_settings
+cwd: /tmp/trial-grader-qxwbk0s3/hidden
+returncode: 0
+timed_out: False
+duration_ms: 3097
+--- output ---
+test_dirty_and_reset (test_hidden_settings.HiddenSettingsUiTests) ... ok
+test_initial (test_hidden_settings.HiddenSettingsUiTests) ... ok
+test_persistence (test_hidden_settings.HiddenSettingsUiTests) ... ok
+test_screenshot_artifact (test_hidden_settings.HiddenSettingsUiTests) ... ok
+test_validation_and_save (test_hidden_settings.HiddenSettingsUiTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.017s
+
+OK

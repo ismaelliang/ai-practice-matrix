@@ -1,15 +1,37 @@
 # Trial harness
 
 Reusable, isolated trial tooling for testing an actionable method card against
-a plain task prompt. This directory currently contains only the harness
-(PR-6): no trial tasks, no calibration pilot, no trial results. Task suites,
-calibration runs and trial reports land in later PRs (`trials/tasks/`,
-`trials/manifest.yaml`, `trials/results/`).
+a plain task prompt. PR-6 added the harness; PR-7 adds the calibrated candidate
+task suite (`trials/tasks/`), frozen manifest (`trials/manifest.yaml`) and
+baseline calibration pilot (`trials/calibration/`). The real 3-arm trial is
+PR-8 and its results live under `trials/results/`.
 
 ## Layout
 
 ```
 trials/
+  manifest.yaml           frozen 3 selected tasks + all 16 candidates with status/reasons
+  tasks/
+    <task-id>/
+      task.md             task prompt body
+      seed/               pristine seed repository (deterministic seed commit)
+      hidden_tests/       hidden acceptance tests (never mounted in the sandbox)
+      protected.sha256    protected seed test files (sha256)
+      task.json           grader/capture overrides
+      reference/          reference solution files (grader self-tests only)
+      README.md           task notes, seed commit/tree hash, self-test command
+  calibration/
+    run_pilot.py          baseline calibration pilot via the real isolated harness
+    build_report.py       recompute pass rates, apply selection rule, write report/manifest
+    selftest_tasks.py     three-state grader self-test for every task
+    freeze.py             pin/check task suite, prompts and grader hashes
+    runs/                 frozen calibration runs: artifacts + sealed arm-map.json
+    superseded/           earlier calibration-iteration runs for revised hidden suites
+    run_log.jsonl         per-run command, timing, cost, verdict, replacement flags
+    isolation_probe.json  negative isolation probe result before the pilot
+    summary.json          machine-readable calibration report
+    calibration.md        human-readable calibration report
+    frozen.json           pinned SHA-256 map of the calibrated suite
   harness/
     run_trial.py          run one arm on one task sandbox, collect artifacts, grade
     grade.py              blind deterministic grader (never reads transcript/arm)
@@ -111,16 +133,29 @@ also receive `TRIAL_STAGE_DIR`, `TRIAL_HIDDEN_DIR`, `TRIAL_SANDBOX_DIR`,
 `record.json` (for UI screenshots or a `script` terminal recording); it is
 evidence only and does not change the verdict.
 
-A multi-task manifest (`trials/manifest.yaml`, created with the tasks in
-PR-7) is validated by:
+A multi-task manifest (`trials/manifest.yaml`) is validated by:
 
 ```yaml
 schema_version: 1
 tasks:
-  - id: semver-01
-    path: trials/tasks/semver-01
+  - id: rate-limit
+    path: trials/tasks/rate-limit
     notes: optional
+candidates:
+  - id: rate-limit
+    path: trials/tasks/rate-limit
+    status: selected        # selected | rejected
+    kind: python_stdlib     # python_stdlib | ui_browser
+    baseline_pass_rate: 0.3333
+    baseline_verified: 1
+    baseline_runs: 3
+    reason: selected: baseline pass rate 0.3333 (1/3 valid) within [0.20, 0.80]
 ```
+
+`tasks` lists the frozen selected tasks the runner uses. `candidates` (optional)
+records every calibrated candidate with its status and reason; when present,
+its `selected` ids must exactly match `tasks`. Paths must load as valid task
+directories with matching `task_id`.
 
 ```sh
 python3 trials/harness/manifest.py check --manifest trials/manifest.yaml
@@ -313,11 +348,84 @@ First baseline recorded 2026-12-24 (10 cores, load average 0.89):
 Stored in `trials/harness/perf_baseline.json`; later PRs run
 `python3 trials/harness/perf_probe.py --compare`.
 
+## Calibrated task suite and baseline pilot (PR-7)
+
+Sixteen candidate tasks are in `trials/tasks/` (7 UI/browser and 9 Python; see
+`trials/manifest.yaml` and `trials/calibration/calibration.md`). The frozen
+selected three are `ui-cart` (UI/browser), `json-patch` and
+`python-bundle-lite` (Python), each with a 2/3 baseline pass rate. Each task
+has a `task.md`, seed repo, hidden tests, protected test hashes, `task.json`,
+`reference/` solution and README with its deterministic seed commit. The seed
+commit is the one `prepare_sandbox` creates from the seed tree with fixed
+author/date; `seed/` itself contains no `.git`.
+
+The baseline pilot runs 3 baseline runs per candidate through the real harness
+(defaults: deepseek-flash, effort high, Bash/Edit/Read/Write, 240 s timeout,
+$2/run budget, namespace isolation) and archives every run's artifacts under
+`trials/calibration/runs/<run-id>/artifacts/` (plus the sealed `arm-map.json`
+and `run_log.jsonl`; sandbox copies are scratch and are not archived). The
+initial 4-6 candidate suite produced only one in-band task (the Python and
+first UI candidates mostly hit the 3/3 ceiling), so supplemental candidates
+were added in later calibration rounds per the plan's supplement clause,
+bringing the suite to 16 candidates and 55 archived runs (46 frozen-calibration
+runs + 9 superseded runs). Hidden suites for `json-patch`, `ui-expense` and
+`ui-task-board` were extended mid-calibration to cover additional `task.md`
+rules; their earlier runs are kept under `trials/calibration/superseded/` and
+excluded from the frozen-run pass rates. `python-bundle` failed its single
+pilot run at 231 s and is recorded as rejected for invalid calibration rather
+than given more runs. The frozen calibration runs sum to $9.062 provider
+cost / 1323.9 s agent wall time (within the $10 / 45 min lines); **all rounds
+including superseded runs sum to $10.434, $0.434 over the $10 line** (wall
+1503.8 s, within 45 min). This budget overrun and the expanded candidate count
+are recorded in `summary.json`, `calibration.md` and the PR. Sandbox copies are
+scratch and are not archived.
+
+```sh
+python3 trials/calibration/run_pilot.py
+python3 trials/calibration/build_report.py --write-manifest --freeze
+python3 trials/calibration/selftest_tasks.py
+python3 trials/calibration/freeze.py --check
+```
+
+Selection is fixed in `build_report.py`: a candidate is eligible when it has 3
+valid baseline runs and its pass rate is in [0.20, 0.80]. At most one
+UI/browser task is selected (rate closest to 0.5, then id); remaining slots go
+to eligible non-UI tasks by |rate - 0.5| then id. Inconclusive runs are
+attrition and are replaced by extra runs (flagged in `run_log.jsonl`).
+Ceiling/floor candidates are rejected with recorded reasons in
+`summary.json`, `calibration.md` and the manifest `candidates` list. If fewer
+than 3 candidates are eligible, the report exits 1 and the manifest is not
+written; add candidate tasks and re-calibrate.
+
+### UI task check surface and limitation
+
+The UI tasks are pure static pages checked with Playwright/Chromium from the
+host grader (`hidden_tests/ui_checks.mjs`, launched by each UI task's
+`test_hidden_*.py`). The driver resolves Node >= 18, the Playwright
+module and a Chromium binary from environment overrides
+(`TRIAL_NODE_BIN`, `TRIAL_PLAYWRIGHT_MODULE`, `TRIAL_CHROMIUM_BIN`,
+`TRIAL_CHROMIUM_LIBS`) or the host's existing installs, serves the staged files
+on a loopback HTTP server, asserts DOM behaviour and writes a screenshot that
+the hidden test checks. The capture hook (`hidden_tests/ui_capture.py` in each
+UI task) runs after every agent run and stores `artifacts/ui/<name>.png` plus
+`capture-summary.json`.
+
+Inside the isolated sandbox the agent can run the existing Node logic tests
+(`make check`): the harness mounts the runner's Node install directory
+read-only, so Node 22 is on the sandbox PATH. It cannot run a browser: Chromium
+and the Playwright module are not mounted, and no host-check script is added to
+the sandbox. The method arm (verify-inside-loop) can therefore verify UI tasks
+at the logic/static layer (Node unit tests, local reasoning, HTML/JS inspection)
+but cannot execute the hidden browser assertions inside its loop. This is a
+real method-arm limitation for UI tasks and is reported with trial results;
+the host grader remains blind and deterministic.
+
 ## What is not covered here
 
-No trial tasks, calibration, baseline pilot or real trial results are in this
-PR. The harness does not validate task fairness or hidden-test coverage; the
-self-test proves satisfiability and discrimination on one fixture only. Real
-trials still need the pre-registered design in the plan (3 calibrated tasks,
-5 runs/arm, interleaved order, sham arm, cost/time probe, owner review of
-results).
+No method trial, sham arm or trial results are in PR-7; PR-8 runs the
+pre-registered 3-task × 5-run × 3-arm trial on the frozen tasks. The harness
+does not validate task fairness or hidden-test coverage; calibration only
+measures coarse baseline pass rates (3 runs per candidate) on one model and
+machine. UI hidden checks depend on the host's Node/Playwright/Chromium setup
+listed above; graders without that setup cannot run the UI task's hidden
+suite.

@@ -1,0 +1,14 @@
+$ /usr/bin/python3 -m unittest -v tests.test_unified
+cwd: /tmp/trial-grader-61v48ily/canonical
+returncode: 0
+timed_out: False
+duration_ms: 69
+--- output ---
+test_identical_returns_empty (tests.test_unified.BasicDiffTests) ... ok
+test_whole_file_replacement (tests.test_unified.BasicDiffTests) ... ok
+test_split_lines (tests.test_unified.SplitLinesTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

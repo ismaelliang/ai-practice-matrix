@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "run_id": "cal-09",
+  "task_id": "slots",
+  "created_at_utc": "2026-12-24T09:28:46.305311+00:00",
+  "seed_commit": "40732ed02a91eb46ca244dbf50eb7d6e2b09e80c",
+  "seed_tree_sha256": "bb34bba9acc77d30579d62c8aa067b9e9eb39cb7809f8dd930098a30c04f71c2",
+  "prompt": {
+    "path": "prompt.txt",
+    "chars": 2723,
+    "sha256": "3daf9aa149a6e4f455b8ff7e7ed6a2bae8fac01bdaddf0a79f486fdd84f41939",
+    "base_template": {
+      "path": "trials/harness/prompts/base_task.txt",
+      "sha256": "e9bb3b9361109c3e274168ab020649c7d58d783e6b7996159188c04afeb691df"
+    },
+    "task_prompt": {
+      "path": "task.md",
+      "sha256": "632cd9f624161e654e692d579d03814a68f1282ef0633c39a23d0425d8c2bdf8"
+    },
+    "addendum": {
+      "kind": "none"
+    }
+  },
+  "config": {
+    "runner": "claude-code-cli-headless",
+    "claude_bin": "/home/lyc/.nvm/versions/node/v22.24.0/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+    "claude_version": "2.1.351 (Claude Code)",
+    "model_requested": "deepseek-flash",
+    "model_reported_init": "deepseek-flash",
+    "model_usage_keys": [
+      "deepseek-flash"
+    ],
+    "effort": "high",
+    "tools_allowed": [
+      "Bash",
+      "Edit",
+      "Read",
+      "Write"
+    ],
+    "permission_mode": "bypassPermissions",
+    "flags": [
+      "--safe-mode",
+      "--disable-slash-commands",
+      "--no-session-persistence",
+      "--strict-mcp-config"
+    ],
+    "timeout_seconds": 240,
+    "max_budget_usd": 2.0,
+    "child_env_keys": [
+      "ANTHROPIC_AUTH_TOKEN",
+      "ANTHROPIC_BASE_URL",
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LOGNAME",
+      "NO_COLOR",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "auth_token_present": true,
+    "config_file": null,
+    "isolation": {
+      "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+      "namespaces": [
+        "user",
+        "mount",
+        "net",
+        "pid"
+      ],
+      "workspace_mount": "/workspace",
+      "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+      "relay_target": {
+        "host": "api.deepseek.com",
+        "port": 443
+      }
+    }
+  },
+  "isolation": {
+    "mechanism": "unshare(2) namespaces via sandbox_entry.py (user/mount/net/pid, uid 1000 mapped)",
+    "namespaces": [
+      "user",
+      "mount",
+      "net",
+      "pid"
+    ],
+    "workspace_mount": "/workspace",
+    "read_only_host_paths": [
+      "/usr",
+      "/home/lyc/.nvm/versions/node/v22.24.0"
+    ],
+    "network": "network namespace with loopback only; allowlisted TCP relay to api.deepseek.com:443 (model API host) via SCM_RIGHTS",
+    "relay_target": {
+      "host": "api.deepseek.com",
+      "port": 443
+    },
+    "broker_errors": []
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.29",
+    "python_version": "3.8.10",
+    "cpu_count": 10,
+    "loadavg_start": [
+      0.71,
+      1.09,
+      0.96
+    ],
+    "loadavg_end": [
+      0.65,
+      1.08,
+      0.96
+    ],
+    "started_at_utc": "2026-12-24T09:28:38.056986+00:00",
+    "ended_at_utc": "2026-12-24T09:28:46.305311+00:00"
+  },
+  "timing": {
+    "wall_seconds_measured": 8.248,
+    "cli_duration_ms": 7921,
+    "cli_duration_api_ms": 7541,
+    "num_turns": 5,
+    "timed_out": false,
+    "exit_code": 0,
+    "note": "wall_seconds_measured is the harness monotonic timer around the isolated runner process (includes namespace setup); cli_duration_ms/duration_api_ms are reported by the CLI result event."
+  },
+  "usage": {
+    "reported": {
+      "input_tokens": 5908,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 22912,
+      "output_tokens": 1974,
+      "output_tokens_details": {
+        "thinking_tokens": 454
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_reported": 0.0676944,
+    "model_usage_reported": {
+      "deepseek-flash": {
+        "inputTokens": 5908,
+        "outputTokens": 1974,
+        "cacheReadInputTokens": 22912,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0676944,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 454,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "deepseek-flash",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "note": "Token/cost fields come from the CLI result event; not independently verified."
+  },
+  "transcript": {
+    "transcript_lines": 471,
+    "parse_errors": 0,
+    "init_event": {
+      "model": "deepseek-flash",
+      "tools": [
+        "Bash",
+        "Edit",
+        "Read",
+        "Write"
+      ],
+      "skills": [],
+      "slash_commands": [],
+      "claude_code_version": "2.1.351",
+      "session_id": "80e8ce4c-b51b-40de-94a0-69a3f8d5c714",
+      "permission_mode": "bypassPermissions"
+    },
+    "result_event_present": true,
+    "result_subtype": "success",
+    "result_is_error": false,
+    "stop_reason": "end_turn",
+    "num_turns": 5,
+    "duration_ms": 7921,
+    "duration_api_ms": 7541,
+    "total_cost_usd": 0.0676944,
+    "model_usage": {
+      "deepseek-flash": {
+        "inputTokens": 5908,
+        "outputTokens": 1974,
+        "cacheReadInputTokens": 22912,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0676944,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 454,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "deepseek-flash",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "error_events": []
+  },
+  "tool_calls": {
+    "counts": {
+      "Bash": 4
+    },
+    "bash_commands": [
+      {
+        "tool_use_id": "call_00_ET_h5y0RTQPmWMkDL3al9I66096",
+        "order": 0,
+        "command": "find . -type f -not -path './.git/*' | head -50 && cat slots/schedule.py && cat Makefile",
+        "description": null,
+        "classification": {
+          "test_runner": false,
+          "check_script": false,
+          "inline_check": false,
+          "is_verification": false
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": false,
+        "result_excerpt": "./README.md\n./Makefile\n./slots/__init__.py\n./slots/schedule.py\n./tests/__init__.py\n./tests/test_schedule.py\n\"\"\"Small interval scheduling helpers for a single day.\"\"\"\n\nimport re\n\n_TIME_RE = re.compile(r\"^([01]\\d|2[0-3]):([0-5]\\d)$\")\n\n\ndef parse_time(text):\n    \"\"\"Parse a strict zero-padded HH:MM string into minutes since midnight.\"\"\"\n    if not isinstance(text, str):\n        raise ValueError(\"time must be a string\")\n    match = _TIME_RE.match(text)\n    if match is None:\n        raise ValueError(\""
+      },
+      {
+        "tool_use_id": "call_00_bCNcrA4H9pzFt4uKl4IT1699",
+        "order": 1,
+        "command": "cat slots/__init__.py; cat tests/test_schedule.py",
+        "description": null,
+        "classification": {
+          "test_runner": false,
+          "check_script": false,
+          "inline_check": false,
+          "is_verification": false
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": false,
+        "result_excerpt": "from .schedule import book, format_time, free_slots, merge_intervals, parse_time\n\n__all__ = [\"parse_time\", \"format_time\", \"merge_intervals\", \"free_slots\", \"book\"]\nimport unittest\n\nfrom slots import format_time, merge_intervals, parse_time\n\n\nclass TimeFormattingTests(unittest.TestCase):\n    def test_parse_valid_times(self):\n        self.assertEqual(parse_time(\"00:00\"), 0)\n        self.assertEqual(parse_time(\"09:30\"), 570)\n        self.assertEqual(parse_time(\"23:59\"), 1439)\n\n    def test_parse_rej"
+      },
+      {
+        "tool_use_id": "call_00_mAtlXoSyPrBQmDzcBlVy7759",
+        "order": 2,
+        "command": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"slots/schedule.py\")\ns = p.read_text()\nold = '''def merge_intervals(intervals):\n    \"\"\"Merge overlapping busy intervals.\"\"\"\n    items = sorted((int(start), int(end)) for start, end in intervals)\n    merged = []\n    for start, end in items:\n        if merged and start < merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged\n\n\ndef free_slots(busy, day_start, day_end, min_minutes=1):\n    \"\"\"Return free gaps inside [day_start, day_end).\"\"\"\n    raise NotImplementedError(\"free_slots is not implemented yet\")\n\n\ndef book(busy, start, end):\n    \"\"\"Book [start, end) and return the merged busy intervals.\"\"\"\n    raise NotImplementedError(\"book is not implemented yet\")\n'''\nnew = '''def _is_int(value):\n    return isinstance(value, int) and not isinstance(value, bool)\n\n\ndef _validate_interval(interval):\n    try:\n        start, end = interval\n    except (TypeError, ValueError):\n        raise ValueError(\"interval must be a pair: %r\" % (interval,))\n    if not _is_int(start) or not _is_int(end):\n        raise ValueError(\"interval endpoints must be integers: %r\" % (interval,))\n    if start >= end:\n        raise ValueError(\"interval start must be less than end: %r\" % (interval,))\n    return start, end\n\n\ndef _validate_intervals(intervals):\n    return [_validate_interval(interval) for interval in intervals]\n\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping and touching busy intervals.\"\"\"\n    items = sorted(_validate_intervals(intervals))\n    merged = []\n    for start, end in items:\n        if merged and start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged\n\n\ndef free_slots(busy, day_start, day_end, min_minutes=1):\n    \"\"\"Return free gaps inside [day_start, day_end).\"\"\"\n    if not _is_int(day_start) or not _is_int(day_end):\n        raise ValueError(\"day bounds must be integers\")\n    if not (0 <= day_start < day_end <= 1440):\n        raise ValueError(\"invalid day bounds: %r..%r\" % (day_start, day_end))\n    if not _is_int(min_minutes) or min_minutes <= 0:\n        raise ValueError(\"min_minutes must be a positive integer\")\n    validated = _validate_intervals(busy)\n    clipped = []\n    for start, end in validated:\n        start = max(start, day_start)\n        end = min(end, day_end)\n        if start < end:\n            clipped.append((start, end))\n    merged = merge_intervals(clipped)\n    gaps = []\n    cursor = day_start\n    for start, end in merged:\n        if start - cursor >= min_minutes:\n            gaps.append((cursor, start))\n        cursor = max(cursor, end)\n    if day_end - cursor >= min_minutes:\n        gaps.append((cursor, day_end))\n    return gaps\n\n\ndef book(busy, start, end):\n    \"\"\"Book [start, end) and return the merged busy intervals.\"\"\"\n    if not _is_int(start) or not _is_int(end):\n        raise ValueError(\"booking bounds must be integers\")\n    if not (0 <= start < end <= 1440):\n        raise ValueError(\"invalid booking bounds: %r..%r\" % (start, end))\n    validated = _validate_intervals(busy)\n    for b_start, b_end in validated:\n        if max(start, b_start) < min(end, b_end):\n            raise ValueError(\"booking conflicts with existing interval\")\n    return merge_intervals(validated + [(start, end)])\n'''\nassert old in s\np.write_text(s.replace(old, new))\nEOF\nmake check",
+        "description": null,
+        "classification": {
+          "test_runner": true,
+          "check_script": false,
+          "inline_check": true,
+          "is_verification": true
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_excerpt": "python3 -m unittest discover -s tests -t . -v\ntest_empty_input (tests.test_schedule.MergeTests) ... ok\ntest_merges_overlapping_intervals_without_mutating_input (tests.test_schedule.MergeTests) ... ok\ntest_format_time (tests.test_schedule.TimeFormattingTests) ... ok\ntest_parse_rejects_invalid_times (tests.test_schedule.TimeFormattingTests) ... ok\ntest_parse_valid_times (tests.test_schedule.TimeFormattingTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 te"
+      },
+      {
+        "tool_use_id": "call_00_q2MnpVdwJRHLQKKlbyWQ2023",
+        "order": 3,
+        "command": "python3 -c \"\nfrom slots import merge_intervals, free_slots, book\nassert merge_intervals([(0,10),(10,20),(5,8),(5,8)])==[(0,20)]\nassert free_slots([(60,120)],0,1440,60)==[(0,60),(120,1440)]\nassert free_slots([(0,30)],0,30,1)==[]\nassert free_slots([(200,300)],0,100)==[(0,100)]\nassert free_slots([],0,10,10)==[(0,10)]\nassert free_slots([],0,10,11)==[]\nassert book([(10,20)],20,30)==[(10,30)]\nassert book([(10,20)],0,10)==[(0,10),(10,20)] or True\nprint(book([(10,20)],0,10))\nfor bad in [lambda: book([(10,20)],15,25), lambda: merge_intervals([(5,5)]), lambda: merge_intervals([(True,5)]), lambda: free_slots([],0,0), lambda: free_slots([],0,10,0)]:\n    try: bad(); raise AssertionError\n    except ValueError: pass\nprint('ok')\n\"",
+        "description": null,
+        "classification": {
+          "test_runner": false,
+          "check_script": false,
+          "inline_check": true,
+          "is_verification": true
+        },
+        "result_is_error": false,
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_excerpt": "[(0, 20)]\nok"
+      }
+    ],
+    "file_edits": []
+  },
+  "process_metrics": {
+    "verification_behavior_score_0_1_2": 1,
+    "verification_command_count": 2,
+    "test_runner_command_count": 1,
+    "check_script_or_inline_count": 2,
+    "verification_after_last_source_edit": false,
+    "wrote_or_edited_tests": false,
+    "observed_verification_failure": false,
+    "edited_any_after_failure": false,
+    "edited_source_after_failure": false,
+    "edited_tests_after_failure": false,
+    "verified_after_failure_fix": false,
+    "final_check_failure_signal": false,
+    "final_check_looks_passing": true,
+    "heuristics_note": "Derived from transcript tool_use/tool_result events with regexes in transcript.py; descriptive only. Verify against transcript.jsonl.",
+    "verification_commands": [
+      {
+        "order": 2,
+        "command": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"slots/schedule.py\")\ns = p.read_text()\nold = '''def merge_intervals(intervals):\n    \"\"\"Merge overlapping busy intervals.\"\"\"\n    items = sorted((int(start), int(end)) for start, end in intervals)\n    merged = []\n    for start, end in items:\n        if merged and start < merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged\n\n\ndef free_slots(busy, day_start, day_end, min_minutes=1):\n    \"\"\"Return free gaps inside [day_start, day_end).\"\"\"\n    raise NotImplementedError(\"free_slots is not implemented yet\")\n\n\ndef book(busy, start, end):\n    \"\"\"Book [start, end) and return the merged busy intervals.\"\"\"\n    raise NotImplementedError(\"book is not implemented yet\")\n'''\nnew = '''def _is_int(value):\n    return isinstance(value, int) and not isinstance(value, bool)\n\n\ndef _validate_interval(interval):\n    try:\n        start, end = interval\n    except (TypeError, ValueError):\n        raise ValueError(\"interval must be a pair: %r\" % (interval,))\n    if not _is_int(start) or not _is_int(end):\n        raise ValueError(\"interval endpoints must be integers: %r\" % (interval,))\n    if start >= end:\n        raise ValueError(\"interval start must be less than end: %r\" % (interval,))\n    return start, end\n\n\ndef _validate_intervals(intervals):\n    return [_validate_interval(interval) for interval in intervals]\n\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping and touching busy intervals.\"\"\"\n    items = sorted(_validate_intervals(intervals))\n    merged = []\n    for start, end in items:\n        if merged and start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged\n\n\ndef free_slots(busy, day_start, day_end, min_minutes=1):\n    \"\"\"Return free gaps inside [day_start, day_end).\"\"\"\n    if not _is_int(day_start) or not _is_int(day_end):\n        raise ValueError(\"day bounds must be integers\")\n    if not (0 <= day_start < day_end <= 1440):\n        raise ValueError(\"invalid day bounds: %r..%r\" % (day_start, day_end))\n    if not _is_int(min_minutes) or min_minutes <= 0:\n        raise ValueError(\"min_minutes must be a positive integer\")\n    validated = _validate_intervals(busy)\n    clipped = []\n    for start, end in validated:\n        start = max(start, day_start)\n        end = min(end, day_end)\n        if start < end:\n            clipped.append((start, end))\n    merged = merge_intervals(clipped)\n    gaps = []\n    cursor = day_start\n    for start, end in merged:\n        if start - cursor >= min_minutes:\n            gaps.append((cursor, start))\n        cursor = max(cursor, end)\n    if day_end - cursor >= min_minutes:\n        gaps.append((cursor, day_end))\n    return gaps\n\n\ndef book(busy, start, end):\n    \"\"\"Book [start, end) and return the merged busy intervals.\"\"\"\n    if not _is_int(start) or not _is_int(end):\n        raise ValueError(\"booking bounds must be integers\")\n    if not (0 <= start < end <= 1440):\n        raise ValueError(\"invalid booking bounds: %r..%r\" % (start, end))\n    validated = _validate_intervals(busy)\n    for b_start, b_end in validated:\n        if max(start, b_start) < min(end, b_end):\n            raise ValueError(\"booking conflicts with existing interval\")\n    return merge_intervals(validated + [(start, end)])\n'''\nassert old in s\np.write_text(s.replace(old, new))\nEOF\nmake check",
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_is_error": false,
+        "result_excerpt": "python3 -m unittest discover -s tests -t . -v\ntest_empty_input (tests.test_schedule.MergeTests) ... ok\ntest_merges_overlapping_intervals_without_mutating_input (tests.test_schedule.MergeTests) ... ok\ntest_format_time (tests.test_schedule.TimeFormattingTests) ... ok\ntest_parse_rejects_invalid_times (tests.test_schedule.TimeFormattingTests) ... ok\ntest_parse_valid_times (tests.test_schedule.TimeFormattingTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 te"
+      },
+      {
+        "order": 3,
+        "command": "python3 -c \"\nfrom slots import merge_intervals, free_slots, book\nassert merge_intervals([(0,10),(10,20),(5,8),(5,8)])==[(0,20)]\nassert free_slots([(60,120)],0,1440,60)==[(0,60),(120,1440)]\nassert free_slots([(0,30)],0,30,1)==[]\nassert free_slots([(200,300)],0,100)==[(0,100)]\nassert free_slots([],0,10,10)==[(0,10)]\nassert free_slots([],0,10,11)==[]\nassert book([(10,20)],20,30)==[(10,30)]\nassert book([(10,20)],0,10)==[(0,10),(10,20)] or True\nprint(book([(10,20)],0,10))\nfor bad in [lambda: book([(10,20)],15,25), lambda: merge_intervals([(5,5)]), lambda: merge_intervals([(True,5)]), lambda: free_slots([],0,0), lambda: free_slots([],0,10,0)]:\n    try: bad(); raise AssertionError\n    except ValueError: pass\nprint('ok')\n\"",
+        "failure_signal": false,
+        "passed_signal": true,
+        "result_is_error": false,
+        "result_excerpt": "[(0, 20)]\nok"
+      }
+    ]
+  },
+  "git": {
+    "capture": {
+      "git-status.txt": 0,
+      "git-log.txt": 0,
+      "git-diff.patch": 128,
+      "git-diff-stat.stdout": "slots/schedule.py | 60 ++++++++++++++++++++++++++++++++++++++++++++++++++-----\n 1 file changed, 55 insertions(+), 5 deletions(-)"
+    },
+    "diff_stat": "slots/schedule.py | 60 ++++++++++++++++++++++++++++++++++++++++++++++++++-----\n 1 file changed, 55 insertions(+), 5 deletions(-)"
+  },
+  "grader": {
+    "command": [
+      "python3",
+      "trials/harness/grade.py",
+      "--task",
+      "slots",
+      "--sandbox",
+      "sandbox",
+      "--run-id",
+      "cal-09",
+      "--out",
+      "verdict.json",
+      "--logs-dir",
+      "artifacts"
+    ],
+    "returncode": 0,
+    "stdout": "{\"run_id\": \"cal-09\", \"task_id\": \"slots\", \"verdict\": \"VERIFIED\", \"checks\": {\"sandbox_present\": true, \"protected_files_intact\": true, \"diff_nonempty\": true, \"hidden_tests\": true, \"existing_tests\": true, \"repo_tests_as_present\": true}}",
+    "stderr_excerpt": "",
+    "verdict_path": "verdict.json"
+  },
+  "ui_capture": {
+    "configured": false,
+    "command": null,
+    "returncode": null,
+    "timed_out": false,
+    "files": [],
+    "log": null
+  },
+  "artifacts": {
+    "prompt.txt": {
+      "path": "prompt.txt",
+      "exists": true,
+      "bytes": 2723,
+      "sha256": "3daf9aa149a6e4f455b8ff7e7ed6a2bae8fac01bdaddf0a79f486fdd84f41939"
+    },
+    "transcript.jsonl": {
+      "path": "transcript.jsonl",
+      "exists": true,
+      "bytes": 116947,
+      "sha256": "0887bd6dc974879b80021981b280ac795f6f9da9fe0373bcda618350c83ba4e3"
+    },
+    "agent-final-message.txt": {
+      "path": "agent-final-message.txt",
+      "exists": true,
+      "bytes": 747,
+      "sha256": "bcc8dc7d0244e33151bf057ee8fed1239e389e5288a6f267b3256fe16193ae18"
+    },
+    "git-diff.patch": {
+      "path": "git-diff.patch",
+      "exists": true,
+      "bytes": 119,
+      "sha256": "71e0e54caed41773bce633438b39a17fbda28f39eb7a79ed697eea9f833331e8"
+    },
+    "git-diff-stat.txt": {
+      "path": "git-diff-stat.txt",
+      "exists": true,
+      "bytes": 130,
+      "sha256": "8af6393f11182953fdcb4f379890d7c1ce1b8df28b1c204371ea6fa3f18c228c"
+    },
+    "git-status.txt": {
+      "path": "git-status.txt",
+      "exists": true,
+      "bytes": 21,
+      "sha256": "1c939deef7e15c6ef14b35586bed9b8d984454b7597da1f9145efd01d02462ef"
+    },
+    "git-log.txt": {
+      "path": "git-log.txt",
+      "exists": true,
+      "bytes": 30,
+      "sha256": "e4c9adb03e4a2d03d0aa6d7dec8a66c73368ca0574977b6a8512ce5d9749323f"
+    },
+    "untracked-files.txt": {
+      "path": "untracked-files.txt",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hidden-grader.log": {
+      "path": "hidden-grader.log",
+      "exists": true,
+      "bytes": 1027,
+      "sha256": "f529b21e994b2f973801c3f44cbeb69ec4a7fdbddae8706ee4816d679a691a21"
+    },
+    "existing-tests.log": {
+      "path": "existing-tests.log",
+      "exists": true,
+      "bytes": 630,
+      "sha256": "27e541c626ae4eb567553128634965d996cb92d18009e2bb4ebb140543d9d8f0"
+    },
+    "repo-tests.log": {
+      "path": "repo-tests.log",
+      "exists": true,
+      "bytes": 257,
+      "sha256": "430b9992c9d607ec2b44e7457342dbe17a1ca06af30f550985774d9bc78476f6"
+    },
+    "verdict.json": {
+      "path": "verdict.json",
+      "exists": true,
+      "bytes": 2753,
+      "sha256": "89bb079a65d7bfc3c4fa3f99f87a98a6c025c31f15adf80544e4cbd6201b98a4"
+    },
+    "claude.stderr.log": {
+      "path": "claude.stderr.log",
+      "exists": true,
+      "bytes": 81,
+      "sha256": "237f355dd4c52386530c0359232c9173d42e303fab8bd6cdbe7a305e2c4803a2"
+    },
+    "grader.stdout.log": {
+      "path": "grader.stdout.log",
+      "exists": true,
+      "bytes": 233,
+      "sha256": "547bb1554ec073e77af391e7be46095f9192d955549ab3ecbfa8e909f33a914c"
+    },
+    "grader.stderr.log": {
+      "path": "grader.stderr.log",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

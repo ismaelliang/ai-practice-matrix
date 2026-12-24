@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="inventory">
+    <h1>Inventory</h1>
+    <div class="controls">
+      <label for="search-input">Search</label>
+      <input id="search-input" data-testid="search-input" type="search" placeholder="Search name or SKU">
+      <label for="category-select">Category</label>
+      <select id="category-select" data-testid="category-select">
+        <option value="All">All</option>
+        <option value="Audio">Audio</option>
+        <option value="Desk">Desk</option>
+        <option value="Storage">Storage</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+      <span data-testid="summary" id="summary"></span>
+    </div>
+    <table data-testid="inventory-table" id="inventory-table">
+      <thead>
+        <tr>
+          <th data-testid="header-name" aria-sort="none"><button type="button" data-testid="sort-name">Name</button></th>
+          <th data-testid="header-sku" aria-sort="none"><button type="button" data-testid="sort-sku">SKU</button></th>
+          <th data-testid="header-price" aria-sort="none"><button type="button" data-testid="sort-price">Price</button></th>
+          <th data-testid="header-qty" aria-sort="none"><button type="button" data-testid="sort-qty">Qty</button></th>
+        </tr>
+      </thead>
+      <tbody data-testid="inventory-body" id="inventory-body"></tbody>
+    </table>
+    <p data-testid="empty-state" id="empty-state" hidden>No items found</p>
+    <div class="pagination">
+      <button type="button" data-testid="page-prev" id="page-prev">Previous</button>
+      <span data-testid="page-info" id="page-info">Page 1 of 1</span>
+      <button type="button" data-testid="page-next" id="page-next">Next</button>
+    </div>
+  </main>
+  <script src="inventory.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Implemented the full expense tracker behaviour:
+
+- **`expense.js`**: added Gregorian date validation (`isValidDate`), strict amount parsing to integer cents (`parseAmountCents`), and filtering/sorting in `visibleExpenses` with id tie-breaking.
+- **`app.js`**: implemented form validation and exact error messages, duplicate detection, add/delete/clear-all, category filtering, sorting, summary count/total, empty states, accessible delete buttons, and `localStorage` persistence with defensive loading/validation and normalized notes.
+
+`make check` passes all existing tests.
