@@ -1,0 +1,6 @@
+- id: dup-method
+  problem: 问题一。
+  method: 方法一。
+- id: dup-method
+  problem: 问题二。
+  method: 方法二。

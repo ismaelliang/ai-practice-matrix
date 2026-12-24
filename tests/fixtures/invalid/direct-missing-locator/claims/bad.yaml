@@ -1,0 +1,8 @@
+- id: claim-missing-locator
+  source_id: source-one
+  method_id: method-one
+  quote: 一段原话。
+  quote_kind: direct
+  meaning: 含义。
+  applies_when: 条件。
+  limits: 代价。

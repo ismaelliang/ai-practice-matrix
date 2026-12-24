@@ -1,0 +1,9 @@
+- id: example-claim
+  source_id: example-source
+  method_id: align-goal-before-building
+  quote: 先写清验收条件，再让 Agent 动手。
+  quote_kind: direct
+  locator: 第 1 节
+  meaning: 动手前先定义可验收的目标。
+  applies_when: 任务目标模糊、容易写偏时。
+  limits: 目标本身不清楚时，先与需求方对齐。

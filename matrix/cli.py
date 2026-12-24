@@ -1,0 +1,78 @@
+import argparse
+import sys
+
+from .loader import DatasetError, load_dataset
+from .model import QuoteKind
+
+
+def _validate(data_dir):
+    try:
+        dataset = load_dataset(data_dir)
+    except DatasetError as error:
+        for entry in error.errors:
+            print(entry, file=sys.stderr)
+        return 1
+    print(f"OK: {len(dataset.sources)} sources, {len(dataset.claims)} claims, {len(dataset.methods)} methods")
+    return 0
+
+
+def _show(method_id, data_dir):
+    try:
+        dataset = load_dataset(data_dir)
+    except DatasetError as error:
+        for entry in error.errors:
+            print(entry, file=sys.stderr)
+        return 1
+    method = None
+    for candidate in dataset.methods:
+        if candidate.id == method_id:
+            method = candidate
+            break
+    if method is None:
+        print(f"错误: 未找到方法 {method_id}", file=sys.stderr)
+        return 1
+    sources = {source.id: source for source in dataset.sources}
+    claims = [claim for claim in dataset.claims if claim.method_id == method.id]
+    print(f"方法 id: {method.id}")
+    print(f"共同问题: {method.problem}")
+    print(f"方法: {method.method}")
+    if not claims:
+        print("暂无来源主张。")
+        return 0
+    print(f"主张数: {len(claims)}")
+    for number, claim in enumerate(claims, 1):
+        source = sources[claim.source_id]
+        kind = "直接引语" if claim.quote_kind is QuoteKind.DIRECT else "转述"
+        print()
+        print(f"[{number}] 来源: {source.title}")
+        print(f"    链接: {source.url}")
+        print(f"    类别: {source.group.value}")
+        print(f"    组织: {source.org}")
+        print(f"    证据分级: {source.evidence.value}")
+        print(f"    引文: {claim.quote}")
+        print(f"    引用方式: {kind}")
+        print(f"    定位: {claim.locator or '未提供'}")
+        if claim.translation is not None:
+            print(f"    译文: {claim.translation}")
+        print(f"    含义: {claim.meaning}")
+        print(f"    适用条件: {claim.applies_when}")
+        print(f"    代价: {claim.limits}")
+    return 0
+
+
+def _build_parser():
+    parser = argparse.ArgumentParser(prog="matrix", description="AI 实践矩阵：数据校验与查看")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    validate = subparsers.add_parser("validate", help="校验数据目录")
+    validate.add_argument("--data", default="data", help="数据目录，默认 data")
+    show = subparsers.add_parser("show", help="查看一个方法及其主张")
+    show.add_argument("method_id", help="方法 id")
+    show.add_argument("--data", default="data", help="数据目录，默认 data")
+    return parser
+
+
+def main(argv=None):
+    args = _build_parser().parse_args(argv)
+    if args.command == "validate":
+        return _validate(args.data)
+    return _show(args.method_id, args.data)
