@@ -462,6 +462,17 @@ def test_zero_dated_sources_has_no_quarters_or_range():
     assert view["meta"]["counts"]["undated_claims"] == 1
 
 
+def test_zero_sources_dataset_has_no_entities():
+    dataset = Dataset(methods=(make_method("m-only"),), sources=(), claims=())
+    view = build_view_data(dataset)
+    assert view["meta"]["counts"]["entities"] == 0
+    assert view["entities"] == []
+    assert view["meta"]["counts"]["sources"] == 0
+    assert view["methods"][0]["first_dated"] is None
+    assert view["methods"][0]["group_arrivals"] == []
+    assert view["methods"][0]["source_ids"] == []
+
+
 def test_export_view_data_raises_on_invalid_dir():
     from matrix.loader import DatasetError
 
