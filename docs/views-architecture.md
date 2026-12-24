@@ -63,7 +63,7 @@
 - **来源标签**：概览（fit）隐藏全部来源标签。选中的来源始终显示标签（带白描边）；放大到 `k ≥ 1.35` 时按屏幕投影贪心显示标签：先处理选中来源，再按来源点到画布中心的距离排序，只显示完整落在画布内且不与已显示标签或可见方法 pill 重叠的标签，因此选中的标签优先胜出。相机、选择、搜索、过滤变化都会重算。
 - **浮层**：默认不打开任何浮层。搜索在画布顶部打开面板并聚焦原输入框，实时列出匹配的方法与来源，复用 `computeMatches`；点结果后选中、把相机居中到详情面板上方的可见区域、打开详情并关闭搜索面板，搜索高亮与淡出保留。筛选把原有着色维度、来源分组与临时场景控件作为卡片浮层，行为与桌面一致（分组多选、场景单选、交集、各行「全部」只清本行、清除筛选、空状态、Escape）；筛选横幅浮在画布顶部不压缩画布。图例卡片包含当前维度颜色与计数、连线粗细、节点大小说明、临时场景提示以及默认详情里的「怎么读」要点，点按钮或点外面关闭。详情变为底部面板（约 46dvh，上限 380 px），未选中时隐藏；面板有可滚动内容、44 px 关闭按钮和把手，点空白或关闭按钮清除选择，面板行内选择其它节点仍生效；选中节点会自动平移到面板上方可见区域（尊重 `prefers-reduced-motion`）。浮层打开时详情面板暂时让位，关闭后恢复。
 - **状态**：`window.__graphState` 保留原有 `dim`、`query`、`selected`、`filter`、`groups`、`hovered`、`matchCount` 字段，并补充 `camera`、`fitK`、`mode`、`overlay`、`labelsShown` 供验证读取；`window.__graphLayoutFor` 保持向后兼容。
-- **验证**：`tools/verify_views.py` 在桌面检查之后用 CDP `Emulation.setDeviceMetricsOverride`（412×783、dpr 2.625、mobile）与 `Input.dispatchTouchEvent` 验证画布尺寸、可见性、字号、无重叠、标签显隐、点击/拖拽/捏合/全览、搜索/筛选/图例/详情流程、相机保持、横竖屏与断点切换，并把截图保存为 `docs/verification/graph-mobile*.png`。
+- **验证**：`tools/verify_views.py` 在桌面检查之后用 CDP `Emulation.setDeviceMetricsOverride`（412×783、dpr 2.625、mobile）与 `Input.dispatchTouchEvent` 验证画布尺寸、可见性、字号、无重叠、标签显隐、点击/拖拽/捏合/全览、搜索/筛选/图例/详情流程、相机保持、横竖屏与断点切换，并把截图保存为 `docs/verification/graph-mobile*.png`。Android 模拟器（Pixel 7，1080×2400，420 dpi）上的实机截图保存为 `docs/verification/graph-mobile-emulator-*.png`，录屏不进入仓库。
 
 ## 服务端
 
