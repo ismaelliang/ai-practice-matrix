@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 实践矩阵 · 知识图谱</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/graph.css">
+</head>
+<body class="graph-page">
+<div id="app-error" hidden></div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>AI 实践矩阵 · 知识图谱</h1>
+      <div class="sub" id="countSub"></div>
+    </div>
+    <nav class="nav" aria-label="视图导航">
+      <a href="/timeline">时间轴</a>
+      <a href="/graph" class="active" aria-current="page">知识图谱</a>
+    </nav>
+  </header>
+  <section class="controls" aria-label="图谱控制">
+    <div class="controls-line">
+      <div class="control-group">
+        <span class="control-label">着色维度</span>
+        <div class="seg" id="dimSeg" role="group" aria-label="着色维度">
+          <button type="button" data-dim="group"></button>
+          <button type="button" data-dim="evidence"></button>
+          <button type="button" data-dim="scenario"></button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <span id="searchCount" role="status" aria-live="polite"></span>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <input id="search" type="text" placeholder="搜索名称、作者、机构或场景……" autocomplete="off" spellcheck="false" aria-label="搜索图谱节点">
+          <button type="button" class="search-clear" id="searchClear" aria-label="清除搜索">×</button>
+        </div>
+      </div>
+    </div>
+    <div class="scenario-line" id="scenarioFilterBar" role="group" aria-label="临时场景筛选"></div>
+  </section>
+  <div class="legend-bar" id="legendBar"></div>
+  <main class="layout">
+    <section class="graph-panel" aria-label="知识图谱画布">
+      <div class="filter-banner" id="filterBanner" hidden></div>
+      <div class="graph-wrap" id="graphWrap">
+        <svg id="graph" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="方法枢纽与来源节点的知识图谱"></svg>
+        <div class="graph-empty" id="graphEmpty" hidden>
+          <div class="empty-title" id="emptyTitle"></div>
+          <div class="empty-sub" id="emptySub"></div>
+          <button type="button" class="btn" id="emptyClear"></button>
+        </div>
+      </div>
+    </section>
+    <aside class="detail-panel" id="detail" aria-label="节点详情"></aside>
+  </main>
+</div>
+<div id="tooltip" role="tooltip"></div>
+<script src="/assets/common.js"></script>
+<script src="/assets/graph.js"></script>
+</body>
+</html>

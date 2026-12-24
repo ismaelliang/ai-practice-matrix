@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 实践矩阵 · 视图</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/theme.css">
+<style>
+  .wrap { max-width: 960px; margin: 0 auto; padding: 56px 24px 64px; }
+  .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); }
+  h1 { margin: 4px 0 8px; font-size: 30px; line-height: 1.2; }
+  .lead { margin: 0 0 28px; color: var(--ink-soft); font-size: 14px; max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .entry { display: flex; flex-direction: column; gap: 8px; padding: 20px; text-decoration: none; color: inherit; }
+  .entry:hover { border-color: var(--accent); box-shadow: var(--shadow-strong); }
+  .entry h2 { margin: 0; font-size: 18px; color: var(--accent-strong); }
+  .entry p { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.6; }
+  .entry .go { margin-top: auto; font-size: 12px; font-weight: 700; color: var(--accent-strong); }
+  .note { margin-top: 24px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="kicker">AI 实践矩阵</div>
+    <h1>从数据出发的两种视图</h1>
+    <p class="lead">两个页面都从 <span class="mono">/api/matrix.json</span> 读取同一份视图数据。服务端每次请求都从 <span class="mono">data/</span> 重新生成，修改数据后刷新页面即可看到变化。</p>
+    <div class="grid">
+      <a class="card entry" href="/timeline">
+        <h2>时间轴 · 累积演进阶段</h2>
+        <p>按方法查看有日期来源的累计曲线、每季新增来源、来源类别首次到达季度与阶段卡片；未注明日期的来源单独列出。</p>
+        <span class="go">打开时间轴 →</span>
+      </a>
+      <a class="card entry" href="/graph">
+        <h2>知识图谱 · 星群网络</h2>
+        <p>方法枢纽在内圈，来源节点在外圈，连线粗细表示主张数；支持悬停高亮、点击查看全部主张、搜索、着色维度切换和临时场景筛选。</p>
+        <span class="go">打开知识图谱 →</span>
+      </a>
+    </div>
+    <div class="caveat note"><b>关于临时场景：</b>场景维度不是 <span class="mono">data/</span> 中的字段，而是由每条主张的 <span class="mono">applies_when</span> 按关键词规则生成的临时分类，待负责人确认。</div>
+  </main>
+</body>
+</html>
