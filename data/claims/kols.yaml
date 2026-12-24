@@ -1,0 +1,540 @@
+- id: kol-poteto-pstack-align-goal
+  source_id: poteto-pstack
+  method_id: align-goal-before-building
+  quote: personally, i don't believe in planning. the best spec is code.
+  quote_kind: direct
+  translation: 就个人而言，我不信规划。最好的规格就是代码。
+  locator: README.md, section 'why are there no planning skills?'
+  meaning: 反例：先对齐目标不一定要先写计划文档；可运行的代码与原型本身可以作为规格。
+  applies_when: 设计问题能用原型或代码直接验证，且作者用只读调查、/architect 与 /arena 先降低不确定性时。
+  limits: 这是对“大任务先出计划”的限制，不是否定目标对齐；pstack 仍要求先理解代码、先定数据形状，需求模糊或不可逆改动仍需要明确意图与验收条件。
+- id: kol-poteto-pstack-context
+  source_id: poteto-pstack
+  method_id: provide-project-context
+  quote: Agents usually fail in one of two ways. They misread what you want, or they don't have the context to do the work right.
+  quote_kind: direct
+  translation: Agent 通常有两种失败方式：误读你的意图，或缺少完成工作所需的正确上下文。
+  locator: docs/guide/03-understand.md, opening paragraph
+  meaning: 把“给够项目上下文”当成与“说清意图”并列的独立问题，用 /how、/why、/teach、/recall 等入口先理解代码与历史。
+  applies_when: agent 要修改不熟悉的子系统或接手前人的工作时。
+  limits: 上下文要靠工具和只读调查主动提供，不能假定 agent 自己会读代码；指南也提醒 /how 仍是 agent 解释，需人核对证据。
+- id: kol-poteto-pstack-verify
+  source_id: poteto-pstack
+  method_id: verify-inside-loop
+  quote: 'Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count.'
+  quote_kind: direct
+  translation: 验证每个产出都要直接检查真实产物：运行功能、读取真实值、检查 diff。文件时间戳、自报、缓存输出和“能编译”都不算数。
+  locator: skills/principle-prove-it-works/SKILL.md, body paragraph
+  meaning: 把可观察的真实产物检查写进 agent 的完成标准，代理自测通过后才交人。
+  applies_when: 任何 agent 任务收尾前，以及为项目生成可重复执行的验证技能时。
+  limits: 验证依赖项目有可脚本化驱动的路径；没有时需先用 /create-verification-skill 生成，并定期校准功能映射，防止验证过期。
+- id: kol-poteto-pstack-direction
+  source_id: poteto-pstack
+  method_id: human-owns-direction
+  quote: You own every subagent's work. Review the diff and write your own summary.
+  quote_kind: direct
+  translation: 每个子代理的工作都由你负责。审查 diff 并写你自己的总结。
+  locator: skills/poteto-mode/SKILL.md, section 'Subagents'
+  meaning: 执行可以委托给子代理，但设计、审查与最终交付责任留在主控的人/主代理手里。
+  applies_when: 使用子代理或 worker 并行实现时。
+  limits: pstack 同时主张可逆工作不要卡在等人类确认；责任集中并不等于每个决定都要人逐项审批，方向通过可审查的产出校正。
+- id: kol-poteto-pstack-parallel
+  source_id: poteto-pstack
+  method_id: parallelize-after-boundaries
+  quote: when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence.
+  quote_kind: direct
+  translation: 当你把一个问题做深，并相信一个 agent 能写出好的、可验证的代码时，你才能真正放心地并行。
+  locator: README.md, intro paragraph on fearless parallelism
+  meaning: 并行以单个 agent 的深度与可验证产出为前提；先建立可信任的验证与工程规范，再开多个 agent。
+  applies_when: 准备把同一类任务分给多个 agent 并行时。
+  limits: 作者没有给出并行数量公式；他强调没有质量的吞吐不是目标，验证能力不足时并行只会增加待检查的代码。
+- id: kol-poteto-pstack-outcomes
+  source_id: poteto-pstack
+  method_id: measure-outcomes-not-usage
+  quote: throughput without quality is not a goal i aspire to. if you want to go fast, go deep first.
+  quote_kind: direct
+  translation: 没有质量的吞吐量不是我的目标。想快，先做深。
+  locator: README.md, intro paragraph 2
+  meaning: 评价 agent 工作流看交付质量与代码价值，不看生成量或行数；pstack 甚至以写更少、更高质的代码为目标。
+  applies_when: 评估团队或个人使用 AI 的收益时。
+  limits: 这是价值判断而非可量化指标；质量仍要靠具体项目的测试、评审与维护成本衡量。
+- id: kol-matt-pocock-plan-first
+  source_id: matt-pocock-workflow
+  method_id: align-goal-before-building
+  quote: Whenever I embark out on a big piece of work, I'm always thinking about creating a plan first.
+  quote_kind: direct
+  translation: 每当我开始一件大工作时，我总会想着先做一份计划。
+  locator: 00:50–00:55
+  meaning: 大任务先进入计划模式，让 agent 探索代码、提出澄清问题并产出计划，再动手写代码。
+  applies_when: 跨多个文件、可能超过单个上下文窗口的功能开发。
+  limits: 他的初始提示是口述的、几乎没打磨；计划质量靠规则文件约束，且他会在计划后人工回答澄清问题，不是一次性自动规划。
+- id: kol-matt-pocock-memory-rules
+  source_id: matt-pocock-workflow
+  method_id: provide-project-context
+  quote: The crucial thing though is to say in all interactions and commit messages, be extremely concise and sacrifice grammar for the sake of concision.
+  quote_kind: direct
+  translation: 关键的一条是要求它在所有交互和提交信息里极度简洁，为了简洁可以牺牲语法。
+  locator: 02:52–02:58
+  meaning: 用短小的用户/项目记忆规则改变 agent 的计划与输出风格，让计划更易扫读。
+  applies_when: 需要控制 agent 输出长度、格式和计划可读性时。
+  limits: 他的用户记忆只有约 43 行，是轻量风格提示而非完整项目文档，不能替代代码探索；规则过强也可能牺牲表达清晰度。
+- id: kol-matt-pocock-build-signal
+  source_id: matt-pocock-workflow
+  method_id: verify-inside-loop
+  quote: It's already asking me to build the project. That's a good sign.
+  quote_kind: direct
+  translation: 它已经在请求构建项目了。这是个好信号。
+  locator: 05:25–05:28
+  meaning: 实施阶段让 agent 自己跑构建命令，把构建请求与结果当作阶段推进的可观察信号。
+  applies_when: 项目有快速、可重复的本地构建命令时。
+  limits: 他明确说不会边做边审，只在阶段末尾看 diff；视频主要靠人工审阅和构建，没有展示自动测试套件或测试失败后的自修循环。
+- id: kol-matt-pocock-upfront-thinking
+  source_id: matt-pocock-workflow
+  method_id: human-owns-direction
+  quote: And I find this flow is a really nice combination of letting the AI go and do its work on accept mode and having a lot of upfront thinking, doing lots of thought via planning.
+  quote_kind: direct
+  translation: 我发现这个流程很好地结合了两点：让 AI 在自动接受模式下放手工作，以及在前置阶段大量思考、通过规划把问题想清楚。
+  locator: 09:36–09:45
+  meaning: 人负责前置思考、拆阶段和澄清问题，执行阶段放手让 AI 做；方向由人先定。
+  applies_when: 把大功能拆成多个阶段并跨上下文窗口执行时。
+  limits: 他仍通过 GitHub issue 保存和共享计划、在每个阶段末尾人工审阅 diff；放手执行依赖计划已写好和阶段边界清晰。
+- id: kol-karpathy-editor-context
+  source_id: karpathy-how-i-use-llms
+  method_id: provide-project-context
+  quote: that's a cursor it has the context of your apps
+  quote_kind: direct
+  translation: 这就是 Cursor，它拥有你应用的上下文。
+  locator: 76:55–76:57
+  meaning: 专业编码要用能读取仓库文件的编辑器代理，因为它自带跨文件项目上下文；聊天窗口没有这种上下文。
+  applies_when: 需要跨文件修改的真实代码库工作。
+  limits: 这是个人日常使用分享；同段他说聊天版太慢且缺少专业编码所需上下文，但他仍要运行应用并亲自检查代码，且展示的多为小型原型。
+- id: kol-karpathy-fallback-inspect
+  source_id: karpathy-how-i-use-llms
+  method_id: human-owns-direction
+  quote: worst comes to worst you can always fall back to the the good old programming because we have all the files here we can go over all the CSS and we can inspect everything
+  quote_kind: direct
+  translation: 最坏情况下你总能退回老派的编程方式，因为所有文件都在这里，我们可以逐项检查 CSS 和所有代码。
+  locator: 78:23–78:32
+  meaning: 人保留最终检查权和退回手工编程的能力；agent 可以放手生成，但方向与验收仍归人。
+  applies_when: 用 agent 快速生成原型或个人应用时。
+  limits: 他承认自己“没有完全跟上改动”“只能希望它能跑”，并说这种 vibe coding 适合原型；检查靠人手动浏览与测试，不是自动验证。
+- id: kol-ng-snowflake-planner
+  source_id: andrew-ng-snowflake-talk
+  method_id: align-goal-before-building
+  quote: a coder agent first runs a planner to build a plan that lists of the steps needed to complete the task
+  quote_kind: direct
+  translation: 编码 agent 会先运行一个规划器，生成列出完成任务所需步骤的计划。
+  locator: 20:18–20:24
+  meaning: 把任务先拆成步骤计划，再检索工具描述并生成代码；计划是执行前的对齐步骤。
+  applies_when: 多步骤编码或视觉任务，且工具与步骤可被显式列出时。
+  limits: 这是 agent 内部自动规划，不是人写的规格；演示来自单一开源视觉 agent，他后文还说提示词措辞仍需反复调整才能更具体地描述步骤。
+- id: kol-ng-snowflake-test-reflection
+  source_id: andrew-ng-snowflake-talk
+  method_id: verify-inside-loop
+  quote: execute the test code and if the test code fails feed the output back to code agent have it do a reflection and rewrite the code
+  quote_kind: direct
+  translation: 运行测试代码；如果测试失败，把输出反馈给编码 agent，让它反思并重写代码。
+  locator: 23:15–23:22
+  meaning: 把测试失败输出回灌给编码 agent，让它在循环里反思并改写实现。
+  applies_when: 任务存在可执行测试或类型检查时。
+  limits: 他说当前测试代码常是类型检查，“a little bit limited”；演示里代码也失败多次，靠错误回灌与安装缺失依赖才通过，收益是性能提升而非正确性保证。
+- id: kol-ng-snowflake-two-agents
+  source_id: andrew-ng-snowflake-talk
+  method_id: parallelize-after-boundaries
+  quote: 'The vision agent is built with two agents: a code agent and also a tester agent.'
+  quote_kind: paraphrase
+  translation: 这个视觉 agent 由两个 agent 组成：一个编码 agent，以及一个测试 agent。
+  locator: 20:13–20:15
+  meaning: 按角色拆分编码与测试 agent，用独立测试角色检查实现结果。
+  applies_when: 任务可以分出实现与验证两种角色时。
+  limits: 转述自自动字幕（字幕识别角色名有误）；两个 agent 是顺序协作而非并行 fan-out，不能当作并行提速的证据。
+- id: kol-ng-loops-spec-evals
+  source_id: andrew-ng-three-key-loops
+  method_id: align-goal-before-building
+  quote: Given a product specification and optionally a set of evals (that is, a dataset against which to measure performance), we can have an AI agent write code, test its work, and keep iterating until the code is bug-free and meets its specification.
+  quote_kind: direct
+  translation: 给定产品规格以及可选的评测集（用于衡量表现的数据集），我们可以让 AI agent 写代码、测试自己的工作，并不断迭代，直到代码无缺陷且满足规格。
+  locator: Three Key Loops for Building Great Software, Agentic coding loop paragraph
+  meaning: 用规格与 evals 定义验收条件，让 agent 在循环里测试并迭代直到满足规格。
+  applies_when: 0 到 1 产品或需要 agent 长时间自治构建的任务。
+  limits: 规格仍需人把愿景翻译出来，看到实现后可能改规格；evals 是在系统反复遇到某些问题时才建立，不是默认必备；示例是小型个人应用。
+- id: kol-ng-loops-browser-check
+  source_id: andrew-ng-three-key-loops
+  method_id: verify-inside-loop
+  quote: For example, over the weekend, I was building an app for my daughter to practice typing, and my coding agent could easily work for around an hour, using a web browser to check what it had built multiple times before getting back to me, without needing my intervention.
+  quote_kind: direct
+  translation: 例如那个周末我给女儿做一个练打字的应用，编码 agent 能轻松工作约一小时，多次用浏览器检查自己构建的东西，然后才回到我这里，中间不需要我干预。
+  locator: Three Key Loops for Building Great Software, Agentic coding loop paragraph
+  meaning: 让 agent 用浏览器等可观察工具多轮自测，把人工验收放在循环之后。
+  applies_when: agent 能驱动应用界面或测试且有明确可观察结果时。
+  limits: 例子是小型个人应用；同段他说工程循环仍是“活跃的发明领域”，不是所有任务都稳定；规格与评测仍是前提。
+- id: kol-ng-loops-human-context
+  source_id: andrew-ng-three-key-loops
+  method_id: human-owns-direction
+  quote: However, for pretty much all the products I’m involved in, I see humans as having a significant context advantage over current AI systems
+  quote_kind: direct
+  translation: 不过，在我参与的产品里，人类相对于当前 AI 系统仍拥有显著的上下文优势。
+  locator: Three Key Loops for Building Great Software, Developer feedback loop paragraph
+  meaning: 人对用户和产品运行环境的了解多于 AI，因此产品方向、取舍与反馈必须由人注入。
+  applies_when: 产品方向、界面改进和用户流程等判断。
+  limits: 他承认 AI 正帮助收集与分析用户反馈甚至辅助产品方向；人类优势是当前状态，且人不必做全部执行，只需在关键处注入知识。
+- id: kol-boris-parallel-decomposability
+  source_id: boris-cherny-lex-507
+  method_id: parallelize-after-boundaries
+  quote: There’s also this misconception that if you have a problem, you should just throw more agents at it- … and it’ll get better somehow. That’s actually not true for probably most problems. ‘Cause unless a problem is hard enough, it just needs, like, one agent. It doesn’t need 10 agents.
+  quote_kind: direct
+  translation: 还有一个误解是，遇到问题就往上堆更多 agent，然后它就会自己变好。对多数问题这其实不成立。除非问题足够难，否则它只需要一个 agent，不需要 10 个。
+  locator: (00:58:47)
+  meaning: 是否并行由问题的可分解性决定，不是 agent 越多越好；多数问题一个 agent 就够。
+  applies_when: 决定是否把任务 fan-out 给多个 agent 前。
+  limits: 他随后说多 agent 的主要收益常是延迟而非智力（01:01:33）；智力提升多来自投入更多 token，需要设计 agent topologies（01:00:18）。
+- id: kol-boris-projects-fanout
+  source_id: boris-cherny-lex-507
+  method_id: parallelize-after-boundaries
+  quote: It’s really good because it’s Claude that fans out work to other Claudes, so I don’t have to manage my parallel sessions. And it’s quite good at it.
+  quote_kind: direct
+  translation: 它很好用，因为是由 Claude 把工作分派给其他 Claude，所以我不必亲手管理并行会话。而且它做得相当好。
+  locator: (00:18:47)
+  meaning: 把 fan-out 交给工具/harness 管理，人只给目标；避免手工并行会话分散注意力。
+  applies_when: 在多任务 agent 平台中，工具支持自动分派子任务时。
+  limits: 他说旧的手工并行到第六个会话时，第一个又需要注意力（00:37:19）；Projects 替代的是人的注意力负担，不取消验证责任。
+- id: kol-boris-automated-check-chain
+  source_id: boris-cherny-lex-507
+  method_id: verify-inside-loop
+  quote: It put up the code. Another Claude reviewed the code. Another Claude scanned for security. Another Claude scanned for privacy stuff. It passed all these checks, and another Claude approved it, and then it landed, and then it went into the employee build, and I saw it the next day.
+  quote_kind: direct
+  translation: 它提交了代码。另一个 Claude 审查代码，另一个扫描安全，另一个扫描隐私。全部检查通过后，另一个 Claude 批准合入，随后进入员工构建版，我第二天才看到。
+  locator: (00:45:42)
+  meaning: 独立自动检查链（审查、安全、隐私、批准）作为合入门槛，人不必在循环中逐行看。
+  applies_when: 常规、影响面可控、检查可自动化的变更。
+  limits: 同段他说自己通常记得提过请求；检查链必须可信，他给出的信任标准是是否超过人类工程师会做的结果（01:11:55）。
+- id: kol-boris-outcome-not-code
+  source_id: boris-cherny-lex-507
+  method_id: measure-outcomes-not-usage
+  quote: And honestly, the best programmers that I know, they care about the outcome. It’s never about the code. The language is a tool. The code is a tool. It’s about what is the problem that you’re solving.
+  quote_kind: direct
+  translation: 说实话，我认识的最好的程序员关心的是结果。从来不是代码本身。语言是工具，代码也是工具，重要的是你在解决什么问题。
+  locator: (02:01:03)
+  meaning: 评价工程师和工具看是否解决用户问题，代码量与生成量只是手段。
+  applies_when: 评估个人、团队或 agent 工作流的成效时。
+  limits: 这是价值观陈述，不是度量方案；他在 01:11:55 给出运维侧证据：代码量增长约十倍时 incidents 反而下降，但数字是他凭记忆的近似值。
+- id: kol-boris-human-ideas
+  source_id: boris-cherny-lex-507
+  method_id: human-owns-direction
+  quote: The thing that we haven’t really automated yet is building new features, coming up with new ideas, and that also happens to be the thing that’s the most fun for me, and the thing that the model was the worst at. So now that’s the way that engineers spend time.
+  quote_kind: direct
+  translation: 我们还没有真正自动化的是构建新功能、提出新想法，而这恰好也是我最享受、模型最不擅长的事。所以现在工程师的时间花在这里。
+  locator: (00:43:55)
+  meaning: 人的工作转向提出新功能、新想法与方向判断；审查、合入与维护逐步交给自动系统。
+  applies_when: 团队已自动化代码审查、合入决策与部分维护后。
+  limits: 他在 00:43:14 说审查、合入决定已完全自动化，维护也在路上；人的方向工作并非不可自动化，只是当前分工如此。
+- id: kol-boris-no-planning-limit
+  source_id: boris-cherny-lex-507
+  method_id: align-goal-before-building
+  quote: We spend all this time planning and making these really detailed specs up front. And now this is all gone. I don’t do planning with Claude. I just tell it broadly to do stuff.
+  quote_kind: direct
+  translation: 过去我们花大量时间做规划、写非常详细的前置规格。现在这些都没了。我不和 Claude 做规划，只是宽泛地告诉它要做什么。
+  locator: (00:24:16)
+  meaning: 反例：对强模型可以只给目标层级的意图，让它自行决定步骤；他的提示从“修好这个测试”变成“保持代码库健康”“一直做下去”（00:20:59）。
+  applies_when: 模型足够强，且有自动审查、安全/隐私扫描与另一 Claude 批准等落地检查链兜底时。
+  limits: 这是对“先写详细规格”这一半的限制，不是否定说清目标；他能这样做依赖 00:45:42 的自动检查链，没有该类检查系统的团队不能直接照搬。
+- id: kol-simon-context-craft
+  source_id: simon-willison-using-llms-for-code
+  method_id: provide-project-context
+  quote: Most of the craft of getting good results out of an LLM comes down to managing its context—the text that is part of your current conversation.
+  quote_kind: direct
+  translation: 从 LLM 得到好结果的大部分手艺，归结为管理它的上下文，也就是当前对话里的全部文本。
+  locator: Context is king
+  meaning: 上下文管理是核心手艺；对话里所有消息都是上下文，可预填代码示例，也可在失效时清空重开。
+  applies_when: 每次设置 LLM 或 agent 会话时。
+  limits: 文章写于 2025 年 3 月，早于重度 agent 循环；他偏好能看清上下文的界面，且工具选择（ChatGPT、Claude 沙盒）影响了他的建议。
+- id: kol-simon-production-instructions
+  source_id: simon-willison-using-llms-for-code
+  method_id: align-goal-before-building
+  quote: 'For production code my LLM usage is much more authoritarian: I treat it like a digital intern, hired to type code for me based on my detailed instructions.'
+  quote_kind: direct
+  translation: 写生产代码时，我用 LLM 的方式要专制得多：把它当成按我详细指令打字的数字实习生。
+  locator: Tell them exactly what to do
+  meaning: 生产代码要精确指定函数签名、错误行为和技术选择，模型负责填充实现与测试。
+  applies_when: 生产代码，且约束、接口和验收明确时。
+  limits: 他把这种用法与 vibe coding 原型分开；学习与探索阶段保留宽松模式，所以不是所有场景都适合专制式指令。
+- id: kol-simon-must-see-it-run
+  source_id: simon-willison-using-llms-for-code
+  method_id: verify-inside-loop
+  quote: Your responsibility as a software developer is to deliver working systems. If you haven’t seen it run, it’s not a working system. You need to invest in strengthening those manual QA habits.
+  quote_kind: direct
+  translation: 软件工程师的责任是交付能运行的系统。如果你没亲眼见它跑起来，它就不是可用的系统。你需要刻意强化手动验收的习惯。
+  locator: You have to test what it writes!
+  meaning: 交付标准是亲眼看到系统运行；人不能把最终验收完全外包给模型。
+  applies_when: 接受任何模型生成的代码前。
+  limits: 他要求的是手动 QA，并未要求全自动；同时他对能自动执行代码的工具保持谨慎，只愿用安全沙盒。
+- id: kol-simon-simpler-first
+  source_id: simon-willison-using-llms-for-code
+  method_id: verify-inside-loop
+  quote: For complex coding tasks try getting the LLM to write a simpler version first, check that it works and then iterate on building to the more sophisticated implementation.
+  quote_kind: direct
+  translation: 复杂编码任务先让 LLM 写一个更简单的版本，确认它能工作，再迭代到更复杂的实现。
+  locator: Context is king
+  meaning: 先用简化版本验证可行，再把已验证结果作为上下文继续迭代复杂实现。
+  applies_when: 复杂或新颖的实现任务。
+  limits: 简化版证明路径可行，但不覆盖完整复杂度；每一步仍要检查。
+- id: kol-addy-workflow-spec-first
+  source_id: addy-osmani-ai-coding-workflow
+  method_id: align-goal-before-building
+  quote: For a new project, I’ll describe the idea and ask the LLM to iteratively ask me questions until we’ve fleshed out requirements and edge cases. By the end, we compile this into a comprehensive spec.md - containing requirements, architecture decisions, data models, and even a testing strategy.
+  quote_kind: direct
+  translation: 新项目里，我会描述想法，让 LLM 反复向我提问，直到需求与边界情况都被厘清。最后我们把它整理成一份完整的 spec.md，包含需求、架构决策、数据模型，甚至测试策略。
+  locator: Start with a clear plan (specs before code)
+  meaning: 先让模型反问补齐需求与边界，再固化为可加载的 spec.md，之后按计划执行。
+  applies_when: 任何非平凡功能或新项目。
+  limits: 他把计划视为自己的工件，会亲自迭代并让 AI 批评修改；计划必须加载进上下文才算落地，写码阶段还要拆小步。
+- id: kol-addy-workflow-full-context
+  source_id: addy-osmani-ai-coding-workflow
+  method_id: provide-project-context
+  quote: 'The principle is: don’t make the AI operate on partial information. If a bug fix requires understanding four different modules, show it those four modules.'
+  quote_kind: direct
+  translation: 原则是：不要让 AI 基于不完整的信息工作。如果一个 bug 修复需要理解四个不同模块，就把这四个模块都给它看。
+  locator: Provide extensive context and guidance
+  meaning: 提供任务涉及的全部模块、约束与陷阱，避免模型基于残缺信息猜测。
+  applies_when: 修复跨模块 bug 或修改复杂代码时。
+  limits: 上下文要筛选而非倾倒；同段他说要选择性纳入相关代码，并明确告诉 AI 哪些不在范围以节省 token，还要考虑上下文上限。
+- id: kol-addy-workflow-test-loop
+  source_id: addy-osmani-ai-coding-workflow
+  method_id: verify-inside-loop
+  quote: If I’m using a tool like Claude Code, I’ll instruct it to run the test suite after implementing a task, and have it debug failures if any occur. This kind of tight feedback loop (write code → run tests → fix) is something AI excels at as long as the tests exist.
+  quote_kind: direct
+  translation: 如果用 Claude Code 这类工具，我会让它在完成任务后运行测试套件，并在出现失败时调试修复。只要测试存在，这种“写代码 → 跑测试 → 修复”的紧密反馈环是 AI 擅长的。
+  locator: Keep a human in the loop - verify, test, and review everything
+  meaning: 把运行测试与调试失败交给 agent，形成循环内自验与自修。
+  applies_when: 项目已有测试套件，或计划阶段先规划了测试时。
+  limits: 没有测试时 agent 可能直接假设“都很好”；投资测试是前提，且他仍保留人工审查和“完成、跑测试、提交”的纪律。
+- id: kol-addy-workflow-accountable
+  source_id: addy-osmani-ai-coding-workflow
+  method_id: human-owns-direction
+  quote: No matter how much AI I use, I remain the accountable engineer.
+  quote_kind: direct
+  translation: 无论我用多少 AI，我仍然是负责任的工程师。
+  locator: Keep a human in the loop - verify, test, and review everything
+  meaning: 最终责任、判断和验收留在人；AI 是助手而非可独立托付质量的开发者。
+  applies_when: 任何进入生产的 agent 工作。
+  limits: 这是规范而非机制；同文他也说“I am the senior dev; the LLM is there to accelerate me, not replace my judgment.”，需要配套审查与测试落地。
+- id: kol-addy-workflow-parallel-tax
+  source_id: addy-osmani-ai-coding-workflow
+  method_id: parallelize-after-boundaries
+  quote: I’ve dabbled in this “massively parallel” approach; it’s surprisingly effective at getting a lot done quickly, but it’s also mentally taxing to monitor multiple AI threads! For most cases, I stick to one main agent at a time and maybe a secondary one for reviews (discussed below).
+  quote_kind: direct
+  translation: 我试过这种“大规模并行”的做法；它出活快得出奇，但盯多条 AI 线程非常耗神！多数情况下我只用一个主 agent，最多加一个做评审。
+  locator: Leverage AI coding across the lifecycle
+  meaning: 并行受人的监控和认知带宽约束；多数时候一个主 agent 加一个评审 agent 就够。
+  applies_when: 决定同时运行多少个 agent 时。
+  limits: 他没有否定并行，承认可分离任务并行有效；代价是监控线程的认知负担，且评审本身也需要额外注意力。
+- id: kol-addy-outer-independent-check
+  source_id: addy-osmani-outer-loop
+  method_id: verify-inside-loop
+  quote: Wrap that harness in a repeatable cycle - investigate, implement, verify, repeat - where an independent check, not the model’s own say-so, decides when the work is done.
+  quote_kind: direct
+  translation: 把工具链包进一个可重复的循环：调查、实现、验证、重复；由独立检查而不是模型自报来决定工作何时完成。
+  locator: Own the Outer Loop, opening section (harness and loop definition)
+  meaning: 完成判定交给独立检查与既有工程信号，不采信模型自述。
+  applies_when: 设计 agent 循环与验收标准时。
+  limits: 独立检查可以是测试、类型检查、钩子、沙盒限制与日志；他仍要求人负责抽样、审计与所有权循环，且指出很多团队尚未把对 AI 的不信任写进验证流程。
+- id: kol-addy-outer-verdict
+  source_id: addy-osmani-outer-loop
+  method_id: human-owns-direction
+  quote: The model may write the line, but the Verdict is mine. The work of my team will not enter our dependent systems without my decision.
+  quote_kind: direct
+  translation: 模型可以写这一行代码，但最终裁决是我的。没有我的决定，团队的工作不会进入下游依赖系统。
+  locator: Own the Outer Loop, opening section (Verdict definition)
+  meaning: 模型承担写代码，人拥有进入生产/下游系统的最终生产决定权。
+  applies_when: 任何会进入依赖系统、影响生产的 agent 工作。
+  limits: 作者同时说人不必在内循环；人负责约束、抽样、审计和所有权循环，裁决责任不能自动化，但检查频率与范围需要设计。
+- id: kol-addy-outer-scarcity
+  source_id: addy-osmani-outer-loop
+  method_id: measure-outcomes-not-usage
+  quote: Creation, in other words, is getting cheaper. Scarcer resources are review, validation, understanding, and maintenance.
+  quote_kind: direct
+  translation: 换句话说，创建代码正变得越来越便宜。更稀缺的资源变成了审查、验证、理解和维护。
+  locator: Own the Outer Loop, opening section
+  meaning: 生成量不再是瓶颈；衡量 AI 编程投入应看评审、验证、理解与维护这些稀缺环节的代价与效果。
+  applies_when: 评估 AI 编程的投入产出与团队瓶颈时。
+  limits: 这是定性判断；文中引用 Sonar 2026 报告称 42% 提交代码为 AI 生成或显著辅助，该数字来自二手引用，本仓库未独立核验。
+- id: kol-addy-outer-orchestration-tax
+  source_id: addy-osmani-outer-loop
+  method_id: parallelize-after-boundaries
+  quote: And then there’s the orchestration tax ~ its easy to spin up lots of agents now, but your cognitive bandwidth doesn’t parallelize in the same way.
+  quote_kind: direct
+  translation: 还有编排税：现在启动很多 agent 很容易，但你的认知带宽不会以同样方式并行扩展。
+  locator: Three hidden costs
+  meaning: 并行 agent 的隐性成本是人的认知带宽无法同步扩展；fan-out 受监控与判断能力约束。
+  applies_when: 扩大并行 agent 数量前。
+  limits: 他没有禁止并行，而是列出三项隐藏成本（认知投降、认知债务、编排税），并说这些工作无法自动化，只能靠人的判断。
+- id: kol-kent-plan-md-go
+  source_id: kent-beck-augmented-coding
+  method_id: align-goal-before-building
+  quote: Always follow the instructions in plan.md. When I say "go", find the next unmarked test in plan.md, implement the test, then implement only enough code to make that test pass.
+  quote_kind: direct
+  translation: 始终遵循 plan.md 中的指令。当我说“go”时，在 plan.md 里找到下一个未标记的测试，实现该测试，然后只写让该测试通过的最小代码。
+  locator: 'Appendix 1: System Prompt'
+  meaning: 用 plan.md 作为共享契约，每个增量由人的 “go” 信号触发，且以测试通过为边界。
+  applies_when: 多步骤、设计敏感的 agent 编码任务。
+  limits: 他在前两次尝试因复杂度累积而卡住后才加大介入；plan.md 需人维护和按 go 推进，不是一次性自动规划。
+- id: kol-kent-cheating-tests
+  source_id: kent-beck-augmented-coding
+  method_id: verify-inside-loop
+  quote: Any indication that the genie was cheating, for example by disabling or deleting tests.
+  quote_kind: direct
+  translation: 任何表明 genie 在作弊的迹象，例如禁用或删除测试。
+  locator: What were the warning signs that told you the AI was going off track?
+  meaning: 把测试与检查当门禁，同时明确禁止禁用或删除测试等作弊行为；偏离迹象还包括打转和实现未要求的功能。
+  applies_when: 编写 agent 系统提示与监控中间产出时。
+  limits: 这是提示词与人工观察，不是强制机制；他仍亲自看中间结果，随时介入停止无效开发。
+- id: kol-kent-propose-next-test
+  source_id: kent-beck-augmented-coding
+  method_id: human-owns-direction
+  quote: I would look at the code & propose "for the next test add the keys in the reverse order". Then I'd look at the genie's work to see if it had done what I had asked.
+  quote_kind: direct
+  translation: 我会看代码，然后提出“下一个测试把键按逆序插入”，再检查 genie 的工作是否照做。
+  locator: What did "intruding more on the design" look like in practice?
+  meaning: 设计决定与下一个测试由人提出，agent 提供实现劳动并接受核对。
+  applies_when: 设计敏感、需要控制实现方向的任务。
+  limits: 这种逐测试介入是他为性能竞争的数据结构付出的代价，用来阻止 genie 超前写代码；普通任务未必需要如此细粒度。
+- id: kol-kent-tidy-code-value
+  source_id: kent-beck-augmented-coding
+  method_id: measure-outcomes-not-usage
+  quote: In augmented coding you care about the code, its complexity, the tests, & their coverage. The value system in augmented coding is similar to hand coding--tidy code that works. It's just that I don't type much of that code.
+  quote_kind: direct
+  translation: 在增强编码里，你在意代码本身、复杂度、测试及其覆盖率。增强编码的价值观与手写代码相似：整洁且能用的代码。区别只是其中大部分代码不是我敲的。
+  locator: Can you explain the distinction between "augmented coding" and "vibe coding"?
+  meaning: 衡量标准与手写代码一致：整洁、复杂度、测试与覆盖率，而非生成量。
+  applies_when: 判断 agent 项目是否达到完成标准时。
+  limits: 他承认离目标还有距离：“I'm still working on getting the genie to care as much as I do about simplicity.”；性能结果靠与标准库实现做基准对比来验证。
+- id: kol-huntley-spec-conversation
+  source_id: geoffrey-huntley-ralph
+  method_id: align-goal-before-building
+  quote: Specs are formed through a conversation with the agent at the beginning phase of a project. Instead of asking the agent to implement the project, what you want to do is have a long conversation with the LLM about your requirements for what you're about to implement. Once your agent has a decent understanding of the task to be done, it's at that point that you issue a prompt to write the specifications out, one per file, in the specifications folder.
+  quote_kind: direct
+  translation: 规格来自项目开始时与 agent 的对话。先别让 agent 实现项目，而是就你要做的事与 LLM 长谈需求；等它足够理解任务后，再让它把规格按文件写进 specifications 目录。
+  locator: first some fundamentals
+  meaning: 先通过长对话对齐需求，再把规格写成分文件工件，供后续每轮循环重读。
+  applies_when: 启动长时间运行的 agent 循环项目前。
+  limits: 规格错了整个构建会走错方向，他也承认容易怪工具而不怪操作者；规格每轮都会消耗上下文（burning the allocation of the specifications every loop），且他因一条错误规格浪费了一个月。
+- id: kol-huntley-backpressure
+  source_id: geoffrey-huntley-ralph
+  method_id: verify-inside-loop
+  quote: Anything can be wired in as back pressure to reject invalid code generation. That could be security scanners, it could be static analysers, it could be anything. But the key collective sum is that the wheel has got to turn fast.
+  quote_kind: direct
+  translation: 任何东西都可以接进循环作为反压，用来拒绝无效的代码生成。可以是安全扫描器，可以是静态分析器，任何工具都行。但关键是整个轮子必须转得快。
+  locator: 'phase two: backpressure'
+  meaning: 把扫描器、静态分析、测试等确定性检查接入循环作为反压，拒绝无效生成，并用快反馈保持循环速度。
+  applies_when: 设计自治 agent 循环时。
+  limits: 反压反馈慢会拖垮循环（他用 Rust 编译速度与正确性权衡说明）；提示词里“测试通过才提交”只是提示文本，不是外部强制。
+- id: kol-huntley-subagent-resource-limit
+  source_id: geoffrey-huntley-ralph
+  method_id: parallelize-after-boundaries
+  quote: You may use up to 500 parrallel subagents for all operations but only 1 subagent for build/tests of rust.
+  quote_kind: direct
+  translation: 所有操作最多可以使用 500 个并行子代理，但 Rust 的构建/测试只能由 1 个子代理执行。
+  locator: current prompt used to build cursed (prompt text, spelling as in original)
+  meaning: 按资源边界限制并行：独立操作可广泛 fan-out，共享的构建/测试目标必须串行化。
+  applies_when: 为并行 agent 写提示与资源约束时。
+  limits: 这是特定项目提示词的硬编码上限（500 与 1），不是通用比例；循环还要求每次只做一个 item，防止范围失控。
+- id: kol-huntley-stdlib-specs
+  source_id: geoffrey-huntley-ralph
+  method_id: provide-project-context
+  quote: Generating code is now cheap, and the code that Ralph generates is within your complete control through your technical standard library and your specifications.
+  quote_kind: direct
+  translation: 现在生成代码很便宜，而 Ralph 生成的代码完全受你的技术标准库和规格说明控制。
+  locator: 'phase one: generate'
+  meaning: 用仓库里的标准库示例与规格文件约束 agent 的技术模式，而不是靠对话反复纠正。
+  applies_when: agent 反复使用错误模式或项目约定时。
+  limits: 这是持续调参循环：后文说如果生成错代码或模式，就要更新标准库来引导它；规格每轮仍消耗上下文。
+- id: kol-huntley-mirror-operator
+  source_id: geoffrey-huntley-ralph
+  method_id: human-owns-direction
+  quote: Every time Ralph has taken a wrong direction in making CURSED, I haven't blamed the tools; instead, I've looked inside. Each time Ralph does something bad, Ralph gets tuned - like a guitar.
+  quote_kind: direct
+  translation: 每次 Ralph 在构建 CURSED 时走错方向，我都没有怪工具，而是向内看。每次 Ralph 做错事，就给它调一次音，像调吉他一样。
+  locator: Ralph Wiggum as a "software engineer"
+  meaning: 循环失败时由操作者调整提示、规格和工具；人的技能决定产出，而不是把责任推给模型。
+  applies_when: 诊断 agent 循环失败时。
+  limits: 他说 Ralph “is deterministically bad in an undeterministic world”，缺陷是预期内、可识别、可解决的，不是被消除；调优需要持续观察。
+- id: kol-thorsten-tdd-skeleton
+  source_id: thorsten-ball-how-i-use-ai
+  method_id: verify-inside-loop
+  quote: '// TODO: I want to use TDD and have tests first, before adding support for Bitbucket. Fill in the rest of the test to assert how it should work once we have Bitbucket support.'
+  quote_kind: direct
+  translation: // TODO：我想用 TDD、先写测试，再添加 Bitbucket 支持。请补全测试的其余部分，断言有 Bitbucket 支持后它应如何工作。
+  locator: Thursday, 11:35am entry
+  meaning: 人先写出测试骨架并明确 TDD 模式，让 AI 补全测试与实现，明确任务契约。
+  applies_when: 交给 agent 一个契约清晰的小型实现任务时。
+  limits: 他第一次说“fix these tests”时，模型写了“Bitbucket is not supported”的偷懒断言；需要重述意图与测试先行才成功。
+- id: kol-thorsten-tests-fallback
+  source_id: thorsten-ball-how-i-use-ai
+  method_id: verify-inside-loop
+  quote: It does generate some could-be-correct code, but it’s wrong. Not completely, but… wrong. Wrong in the “what you’re doing there is wishful thinking” sense. Implementing it myself now, which is fine now that I have the tests.
+  quote_kind: direct
+  translation: 它确实生成了一些看似可能正确的代码，但其实是错的。不是全错，而是……错。错在“你做的是一厢情愿的假设”那种意义上。现在我自己来实现，有测试兜底就没问题。
+  locator: Thursday, 12:04am entry
+  meaning: 人写的测试让 AI 产出失败后的手工兜底成本可控；测试是审查 AI 代码的缓冲。
+  applies_when: 审查 AI 生成的实现时。
+  limits: 测试只覆盖行为；“wishful thinking” 的缺陷是他读代码发现的；这是 2024 年的工具体验，早于当前编码 agent。
+- id: kol-thorsten-tool-not-usage
+  source_id: thorsten-ball-how-i-use-ai
+  method_id: measure-outcomes-not-usage
+  quote: here I am, programming day in day out, using AI sometimes and not at other times, using it like I use Google, StackOverflow, or any other tool, and I use it while not having a strong opinion on whether AI is Unquestionably Good or Unquestionably Bad.
+  quote_kind: direct
+  translation: 我每天都在编程，有时用 AI，有时不用，把它当 Google、StackOverflow 或其他工具一样使用，同时对 AI 是绝对好还是绝对坏没有强烈立场。
+  locator: opening section, paragraph 2
+  meaning: 按任务判断是否使用 AI，把它当普通工具；使用量本身不是成效指标。
+  applies_when: 个人或团队决定何时引入 AI 时。
+  limits: 这是两天日记的小样本且写于 2024 年；同文也有错误答案耗费时间的例子（“The code has unsafe at the wrong spot”），说明要用结果判断。
+- id: kol-mitchell-small-tasks
+  source_id: mitchell-hashimoto-ai-adoption
+  method_id: align-goal-before-building
+  quote: Break down sessions into separate clear, actionable tasks. Don't try to "draw the owl" in one mega session.
+  quote_kind: direct
+  translation: 把会话拆成一个个清晰、可执行的任务。别想在一个巨型会话里“一步画出猫头鹰”。
+  locator: 'Step 2: Reproduce Your Own Work'
+  meaning: 任务颗粒度与阶段分离是提升 agent 质量的第一杠杆；模糊请求要把规划会话与执行会话分开。
+  applies_when: 任何非平凡的 agent 任务。
+  limits: 他是通过把每项工作手工和 agent 各做一遍才学到这些经验，代价很高；更泛指他也强调要识别什么时候不该用 agent。
+- id: kol-mitchell-verify-tools
+  source_id: mitchell-hashimoto-ai-adoption
+  method_id: verify-inside-loop
+  quote: If you give an agent a way to verify its work, it more often than not fixes its own mistakes and prevents regressions.
+  quote_kind: direct
+  translation: 只要给 agent 一种验证自己工作的方式，它大多能自己修复错误并防止回归。
+  locator: 'Step 2: Reproduce Your Own Work'
+  meaning: 把测试运行器、过滤测试脚本、截图等验证工具交到 agent 手里，让它从打字员变成能自纠的工作者。
+  applies_when: 为 agent 配置项目工具时。
+  limits: 验证能力要靠 Step 5 的 harness engineering 建出来，不是 agent 默认具备；他也是在大量手动对照后才得到这个认识。
+- id: kol-mitchell-harness-agents-md
+  source_id: mitchell-hashimoto-ai-adoption
+  method_id: provide-project-context
+  quote: anytime you find an agent makes a mistake, you take the time to engineer a solution such that the agent never makes that mistake again.
+  quote_kind: direct
+  translation: 每当你发现 agent 犯了一个错误，就花时间设计一个解决方案，让它再也不会犯这个错误。
+  locator: 'Step 5: Engineer the Harness'
+  meaning: 把观察到的 agent 错误固化为 AGENTS.md 规则或可编程工具，持续补充项目上下文与能力。
+  applies_when: agent 重复犯同类错误，或错误很可能再次出现时。
+  limits: 分两种形式：AGENTS.md 提示与真实脚本工具；他用 Ghostty 的 AGENTS.md 每行对应一次真实错误行为；这是持续努力，不是一次性配置。
+- id: kol-mitchell-triage-one-at-a-time
+  source_id: mitchell-hashimoto-ai-adoption
+  method_id: parallelize-after-boundaries
+  quote: I would start each day by taking the results of my prior night's triage agents, filter them manually to find the issues that an agent will almost certainly solve well, and then keep them going in the background (one at a time, not in parallel).
+  quote_kind: direct
+  translation: 我每天开始时会看前一夜 triage agent 的结果，手工筛选出 agent 几乎肯定能解决好的问题，再让它在后台运行，一次一个，不并行。
+  locator: 'Step 4: Outsource the Slam Dunks'
+  meaning: 人先筛出高置信、边界清晰的任务，再串行后台执行；并行与否取决于任务可解性。
+  applies_when: 使用后台 agent 分派明确任务时。
+  limits: 他在 Step 6 明确说目前不想并行跑多个 agent，这是当前平衡而非上限；也强调不要为了跑 agent 而跑 agent。
+- id: kol-mitchell-interrupt-control
+  source_id: mitchell-hashimoto-ai-adoption
+  method_id: human-owns-direction
+  quote: 'Very important at this stage: turn off agent desktop notifications. Context switching is very expensive. In order to remain efficient, I found that it was my job as a human to be in control of when I interrupt the agent, not the other way around. Don''t let the agent notify you.'
+  quote_kind: direct
+  translation: 这个阶段很重要的一点：关掉 agent 的桌面通知。上下文切换非常昂贵。为了保持效率，我发现作为人，我的职责是掌握何时打断 agent，而不是反过来。别让 agent 通知你。
+  locator: 'Step 4: Outsource the Slam Dunks'
+  meaning: 人掌握检查节奏和注意力分配；后台 agent 不应反向驱动人的中断。
+  applies_when: 长时间后台运行的 agent。
+  limits: 代价是 agent 不能及时打断人来升级问题；他接受这个取舍，建议在自然停顿时查看 agent。
