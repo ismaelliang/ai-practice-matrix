@@ -1,0 +1,330 @@
+- id: openai-ask-mode-plan
+  source_id: openai-codex-usage
+  method_id: align-goal-before-building
+  quote: For large changes, start by prompting Codex for an implementation plan using Ask mode, which then becomes the input for follow-up prompts when you switch to Code Mode. This two-step flow keeps Codex grounded and helps avoid errors in its output.
+  quote_kind: direct
+  translation: 对于较大的改动，先在 Ask 模式里让 Codex 给出实施计划，这个计划再作为切换到 Code 模式后继续提问的输入。这个两步流程让 Codex 有据可依，帮助减少输出中的错误。
+  locator: Best practices — Start with Ask Mode
+  meaning: 大改动先让 Agent 出实施计划，再用计划驱动后续生成，减少直接开写导致的方向偏差。
+  applies_when: 改动范围较大、涉及多处调整，或 Agent 容易一开始就写偏时。
+  limits: 文章只建议先索取计划，没有要求人工正式审批；很小的改动直接执行可能更快。
+- id: openai-well-scoped-tasks
+  source_id: openai-codex-usage
+  method_id: align-goal-before-building
+  quote: Codex works best with well-scoped tasks that would take you or a teammate about an hour to complete or a few hundred lines of code to implement.
+  quote_kind: direct
+  translation: Codex 最适合范围清晰的任务：工作量大约相当于你或同事一小时能完成，或实现代码约几百行。
+  locator: Best practices — Start with Ask Mode
+  meaning: 把任务拆到范围清楚、能在约一小时或几百行内完成，Agent 输出更稳定。
+  applies_when: 大任务可以拆成范围明确的小步时。
+  limits: 文章也说明随着模型变强，Agent 能承担的任务规模会变大；固定按小时数切分可能很快过时。
+- id: openai-prompt-like-issue
+  source_id: openai-codex-usage
+  method_id: provide-project-context
+  quote: Codex responds better when prompts mirror how you’d describe a change in a PR or issue. That means including file paths, component names, diffs, and doc snippets when relevant. Prompting with patterns like “Implement this the same way it’s done in [module X]” improves results.
+  quote_kind: direct
+  translation: 当提示写得像你在 PR 或 issue 里描述一项改动时，Codex 表现更好。这意味着在相关时附上文件路径、组件名、diff 和文档片段；使用“按 [模块 X] 的做法实现”这类提示模式能改善结果。
+  locator: Best practices — Structure your prompt as if you are writing a Github Issue
+  meaning: 像写 issue 或 PR 说明那样，把文件、组件、差异和参考实现作为项目上下文交给 Agent。
+  applies_when: 改动依赖现有代码结构、约定或可参照的模块时。
+  limits: 文章只要求提供与当前改动相关的内容；没有给出上下文的维护方式，堆砌无关材料反而会干扰。
+- id: openai-agents-md
+  source_id: openai-codex-usage
+  method_id: provide-project-context
+  quote: Maintain an AGENTS.md file to help Codex operate more effectively in your repo across prompts. These files typically include naming conventions, business logic, known quirks, or dependencies Codex can’t infer from the code alone.
+  quote_kind: direct
+  translation: 维护一个 AGENTS.md 文件，让 Codex 在仓库中跨多次提示更有效地工作。这类文件通常包含命名约定、业务逻辑、已知怪癖，以及 Codex 无法仅从代码推断出来的依赖关系。
+  locator: Best practices — Use AGENTS.md to supply persistent context
+  meaning: 把代码里看不出来的约定、业务逻辑和依赖写进仓库内的持久上下文文件，跨提示复用。
+  applies_when: 项目存在隐性约定、业务规则或依赖关系，单靠读代码无法推断时。
+  limits: 文章没有说明由谁维护、多久更新或文件多大；内容过时会跨任务持续误导 Agent。
+- id: openai-human-reviews-pr
+  source_id: openai-codex-usage
+  method_id: human-owns-direction
+  quote: If I spot a drive‑by fix, I fire a Codex task instead of swapping branches and review its PR when I’m free.
+  quote_kind: direct
+  translation: “如果我看到一个顺手能修的问题，我会派一个 Codex 任务，而不是切换分支，等有空时再审查它的 PR。”
+  locator: 'Use case 6: Staying in flow — Anecdotes from our teams (Backend Engineer, ChatGPT API)'
+  meaning: Agent 异步产出可检查的 PR，人保留审查与是否采纳的判断。
+  applies_when: 任务可以异步执行并以 PR 交付，人能在自己方便的时间审查时。
+  limits: 这是工程师的个人证言，不是团队流程规范；文章没有说明审查标准，也没有说明 Agent 能否自行合并。
+- id: anthropic-intent-artifact
+  source_id: anthropic-sdlc-playbook
+  method_id: align-goal-before-building
+  quote: The originator brainstorms with Claude and writes the result down as intent.md, a proto-spec in the originator's own terms. The artifact contains what is wanted, why, and under which constraints.
+  quote_kind: direct
+  translation: 提出者与 Claude 一起头脑风暴，把结果写成 intent.md，一份用提出者自己的话写的准规格文档。这份文档包含想要什么、为什么，以及在哪些约束下完成。
+  locator: 'Stage 1: Plan — Capture as intent.md (AI-native), p. 11'
+  meaning: 动手前先把意图、原因和约束写成可读、可提交的文档，作为后续阶段的输入。
+  applies_when: 需求来自业务方或产品方，需要先澄清目标与边界再进入设计和实现时。
+  limits: 需要产品或提出者审阅确认；前置条件是模板、共享版本库和提交权限，前期搭建有一次性成本。
+- id: anthropic-plan-mode-default
+  source_id: anthropic-sdlc-playbook
+  method_id: align-goal-before-building
+  quote: 'Engineers start Claude Code sessions in plan mode, give Claude the approved spec.md from Stage 2: Design, and let it interview them, iterating on the plan until the engineer is happy with it.'
+  quote_kind: direct
+  translation: 工程师在 plan mode 下启动 Claude Code 会话，把 Stage 2 设计阶段批准的 spec.md 交给 Claude，让它向自己提问，并不断迭代计划，直到工程师满意。
+  locator: 'Stage 3: Build — Claude Code plan mode as the default starting point, p. 19'
+  meaning: 实现前先由 Agent 读取代码、反问并写出计划，人迭代到满意后再开始编码。
+  applies_when: 改动跨文件、需要明确实施顺序和验证方式时。
+  limits: 需要已有 intent.md 或 spec.md 及仓库访问权限；实现偏离计划时，手册要求同步更新 plan.md，否则计划与 diff 会脱节。
+- id: anthropic-claude-md-context
+  source_id: anthropic-sdlc-playbook
+  method_id: provide-project-context
+  quote: CLAUDE.md gives Claude the context a new joiner would need, covering conventions, commands, architecture, and the mistakes the team sees most often.
+  quote_kind: direct
+  translation: CLAUDE.md 给 Claude 提供一名新成员所需要的上下文，涵盖约定、命令、架构，以及团队最常看到的错误。
+  locator: 'Stage 3: Build — The CLAUDE.md, p. 23'
+  meaning: 把项目约定、命令、架构和常见错误写进 Agent 每次会话都会读取的文件。
+  applies_when: 团队有稳定的开发约定、构建测试命令和架构知识时。
+  limits: 手册建议控制在一页以内，因为 Claude 每次会话都全量读取，过时内容会占用上下文；需要随错误重复出现而持续更新并像代码一样评审。
+- id: anthropic-feedback-loop
+  source_id: anthropic-sdlc-playbook
+  method_id: verify-inside-loop
+  quote: Always give Claude a way to verify its own work, whether tests, a build, or a screenshot diff. A session checks its own work and fixes its own mistakes before an engineer sees them.
+  quote_kind: direct
+  translation: 始终给 Claude 一种验证自己工作的方式，不管是测试、构建还是截图对比。会话在工程师看到结果之前先检查并修正自己的错误。
+  locator: 'Stage 4: Test — Give Claude a feedback loop, p. 31'
+  meaning: 让 Agent 在交给人之前跑测试、构建或做视觉检查，并自行修正错误。
+  applies_when: 任务有能在本地运行的测试、构建，或有可观察的界面结果时。
+  limits: 需要测试套件和构建都能用单条命令在本地运行；界面工作还需要浏览器或截图工具，否则循环无法闭合。
+- id: anthropic-quantifiable-target
+  source_id: anthropic-sdlc-playbook
+  method_id: verify-inside-loop
+  quote: 'State a target and make it quantifiable so Claude can check the work without asking you, for example: "All tests in test_status.py pass," "the screenshot matches the attached mock," or "the endpoint returns 200 with the new field".'
+  quote_kind: direct
+  translation: 设定一个可量化的目标，让 Claude 不用问你就能检查工作，例如：“test_status.py 里的所有测试通过”“截图与附上的设计稿一致”或“端点返回 200 并包含新字段”。
+  locator: 'Stage 4: Test — How to execute it (step 3), p. 32'
+  meaning: 把验收条件写成可量化的可观察结果，Agent 才能不打断人地自检。
+  applies_when: 测试、构建或接口行为可以用程序或截图明确判定时。
+  limits: 量化目标只覆盖写下来的条件；视觉、体验等模糊质量仍可能需要人判断。
+- id: anthropic-human-accepts-spec
+  source_id: anthropic-sdlc-playbook
+  method_id: human-owns-direction
+  quote: 'A human team mate always makes this call, and accepting the spec is what starts the plan mode play in Stage 3: Build.'
+  quote_kind: direct
+  translation: 这个决定始终由人类同事做出；接受 spec 之后，才会启动 Stage 3 构建阶段的 plan mode 环节。
+  locator: 'Stage 2: Design — How to execute it (step 6), p. 16'
+  meaning: 是否从设计进入构建由人拍板，人的接受是 Agent 继续执行的闸门。
+  applies_when: 方案需要明确的负责人确认，或组织要求阶段审批时。
+  limits: 手册要求组织先划分风险等级并指定技术负责人；风险分级不清时，审批可能流于形式或成为瓶颈。
+- id: anthropic-human-reviews-intent-risk
+  source_id: anthropic-sdlc-playbook
+  method_id: human-owns-direction
+  quote: Human attention moves up a level, to whether the change does what the plan intended and whether the risk is acceptable.
+  quote_kind: direct
+  translation: 人的注意力上移一层，转向判断改动是否实现了计划的意图，以及风险是否可以接受。
+  locator: 'Stage 5: Deploy — AI in the PR review loop (AI-native), p. 37'
+  meaning: Agent 承担逐行检查和修改，人专注于意图、与计划的一致性和风险判断。
+  applies_when: Agent 已产出改动并有自动检查或审查结果，需要人做最终判断时。
+  limits: 仍需要分支保护和代码负责人审批；审查规则写在 REVIEW.md 并由技术负责人维护，规则本身也需要持续调优。
+- id: anthropic-engineer-corrects-plan
+  source_id: anthropic-sdlc-playbook
+  method_id: human-owns-direction
+  quote: The engineer corrects the plan before code is written, and the approved version is committed as plan.md for later stages to check against.
+  quote_kind: direct
+  translation: 工程师在写代码之前修正计划，批准后的版本提交为 plan.md，供后续阶段对照检查。
+  locator: 'Stage 3: Build — Claude Code plan mode as the default starting point (AI-native), p. 19'
+  meaning: 人修改并批准计划后才允许生成代码，批准的计划作为后续核对的依据。
+  applies_when: 团队希望设计评审发生在代码生成之前，并能追溯批准了什么时。
+  limits: 需要工程师投入时间审阅和迭代计划；手册建议用 hook 强制 plan.md 与实现同步，增加配置成本。
+- id: anthropic-parallel-worktrees
+  source_id: anthropic-sdlc-playbook
+  method_id: parallelize-after-boundaries
+  quote: 'The engineer splits the work into tasks that touch different files, using the plan from the plan mode play (Stage 3: Build) to see where the work is independent. Tasks that share files run in a single session, one after another.'
+  quote_kind: direct
+  translation: 工程师借助 plan mode 环节的计划，把工作拆成触及不同文件的任务，看清哪些工作相互独立。共享文件的任务放在同一个会话里依次执行。
+  locator: 'Stage 3: Build — Parallel sessions and subagents — How to execute it (step 1), p. 28'
+  meaning: 先按文件或模块边界拆出独立任务，再让多个会话分别在独立 worktree 中并行。
+  applies_when: 计划已把工作拆开，且并行任务不会修改同一批文件时。
+  limits: 共享文件的任务必须串行；需要 git 仓库和合适的权限配置，否则会话会卡在审批提示。手册建议从两三个会话起步，上限取决于一个人能认真审查多少条工作流。
+- id: anthropic-feedback-loop-before-parallel
+  source_id: anthropic-sdlc-playbook
+  method_id: parallelize-after-boundaries
+  quote: 'The feedback loop (Stage 4: Test) also helps here, because less supervision from the engineer is needed when a session can verify its own work.'
+  quote_kind: direct
+  translation: 反馈循环（Stage 4：测试）在这里也有帮助，因为当会话能自行验证工作时，工程师需要的监督就更少。
+  locator: 'Stage 3: Build — Parallel sessions and subagents — Getting started (Prerequisites), p. 28'
+  meaning: 并行前先让每个会话能验证自己的结果，减少人对每个会话的监督需求。
+  applies_when: 准备同时运行多个 Agent 会话，希望控制人的审查负担时。
+  limits: 反馈循环只覆盖可自动验证的结果；手册仍要求工程师统筹并审查所有并行会话。
+- id: anthropic-outcome-metrics
+  source_id: anthropic-sdlc-playbook
+  method_id: measure-outcomes-not-usage
+  quote: Defects and vulnerabilities caught before merge set against those escaping to production, from the PR history and the incident tracker.
+  quote_kind: direct
+  translation: 滞后指标：合并前发现并修复的缺陷与漏洞数量，对照逃逸到生产环境的缺陷与漏洞数量，数据来自 PR 历史和事故跟踪系统。
+  locator: 'Stage 5: Deploy — AI in the PR review loop — How to measure it, p. 39'
+  meaning: 用合并前拦截与逃逸到生产的缺陷、漏洞等质量结果判断 AI 审查是否有效。
+  applies_when: 评估某个 AI 编码或审查环节是否真正改善交付质量时。
+  limits: 依赖 PR 历史和事故跟踪数据；手册没有直接说不要统计 token 或调用次数等使用量，只是把衡量落在交付结果上。
+- id: anthropic-dora-outcomes
+  source_id: anthropic-sdlc-playbook
+  method_id: measure-outcomes-not-usage
+  quote: DevOps Research and Assessment (DORA) measures, which the CI system and deployment tooling already emit.
+  quote_kind: direct
+  translation: 滞后指标：DevOps 研究与评估（DORA）指标，CI 系统和部署工具本来就会产出这些数据。
+  locator: 'Stage 5: Deploy — CI/CD integration and deployment — How to measure it, p. 46'
+  meaning: 用已有的 DORA 交付指标衡量 AI 进入 CI/CD 后的效果，而不是另造使用量指标。
+  applies_when: 团队已有 CI 和部署工具，想评估端到端交付变化时。
+  limits: DORA 指标偏宏观，局部改进可能被其他因素掩盖；仍需要配合质量指标一起看。
+- id: cursor-plan-before-coding
+  source_id: cursor-agent-best-practices
+  method_id: align-goal-before-building
+  quote: The most impactful change you can make is planning before coding.
+  quote_kind: direct
+  translation: 你能做的最有影响的改变，是在编码之前先做计划。
+  locator: Start with plans
+  meaning: 先规划再让 Agent 写代码，是提升效果的关键一步。
+  applies_when: 任务不是简单到可以跳过计划，且希望减少返工时。
+  limits: 文章也说并非每个任务都需要详细计划，熟悉的小改动可以直接交给 Agent；如果 Agent 做出来不符合预期，文章建议回到计划重做，而不是继续补提示。
+- id: cursor-plan-mode-review
+  source_id: cursor-agent-best-practices
+  method_id: align-goal-before-building
+  quote: Plans open as Markdown files you can edit directly to remove unnecessary steps, adjust the approach, or add context the agent missed.
+  quote_kind: direct
+  translation: 计划会以 Markdown 文件打开，你可以直接编辑，删掉不必要的步骤、调整方案，或补充 Agent 漏掉的上下文。
+  locator: Start with plans — Using Plan Mode
+  meaning: 计划是可直接修改的文档，人可以在编码前调整目标、步骤和补充上下文。
+  applies_when: 使用 Plan Mode 处理需要评审和调整方案的任务时。
+  limits: 文章指出小任务可以不写详细计划；计划若不保存到工作区，团队复用和中断后续做都会受限。
+- id: cursor-specific-prompts
+  source_id: cursor-agent-best-practices
+  method_id: align-goal-before-building
+  quote: The agent's success rate improves significantly with specific instructions. Compare "add tests for auth.ts" with "Write a test case for auth.ts covering the logout edge case, using the patterns in __tests__/ and avoiding mocks."
+  quote_kind: direct
+  translation: 指令越具体，Agent 的成功率提升越显著。比较“给 auth.ts 加测试”和“参照 __tests__/ 里现有的写法、避免 mock，为 auth.ts 写一个覆盖登出边界场景的测试用例”。
+  locator: Developing your workflow — They write specific prompts
+  meaning: 把目标、边界条件和参照写法写具体，Agent 才能对准预期结果。
+  applies_when: 任务有明确场景、边界条件或可参照的既有写法时。
+  limits: 文章没有给出指令模板；对探索性任务，过早限定写法可能缩小可选方案。
+- id: cursor-context-per-agent
+  source_id: cursor-agent-best-practices
+  method_id: provide-project-context
+  quote: As you get more comfortable with agents writing code, your job becomes giving each agent the context it needs to complete its task.
+  quote_kind: direct
+  translation: 随着你越来越习惯 Agent 写代码，你的工作就变成给每个 Agent 提供完成其任务所需的上下文。
+  locator: Managing context
+  meaning: 人的职责转向为每个 Agent 提供完成当前任务所需的那部分上下文。
+  applies_when: Agent 处理带有特定项目背景或历史的任务时。
+  limits: 文章没有说明上下文如何在会话之间共享或更新；长对话会积累噪声，效果下降时需要开新会话。
+- id: cursor-context-on-demand
+  source_id: cursor-agent-best-practices
+  method_id: provide-project-context
+  quote: 'Keep it simple: if you know the exact file, tag it. If not, the agent will find it. Including irrelevant files can confuse the agent about what''s important.'
+  quote_kind: direct
+  translation: 保持简单：如果你知道确切文件就标出来；不知道的话，Agent 会自己找。把无关文件塞进来会让 Agent 搞不清什么才重要。
+  locator: Managing context — Let the agent find context
+  meaning: 上下文够用就好：需要时点名关键文件，其余交给 Agent 搜索，避免无关信息干扰。
+  applies_when: Agent 具备代码搜索工具，且任务涉及的文件范围不完全确定时。
+  limits: 依赖 Agent 的搜索能力；文章没有讨论仓库过大或搜索失败时的替代做法。
+- id: cursor-rules-always-on
+  source_id: cursor-agent-best-practices
+  method_id: provide-project-context
+  quote: Rules provide persistent instructions that shape how the agent works with your code. Think of them as always-on context that the agent sees at the start of every conversation.
+  quote_kind: direct
+  translation: Rules 提供持久指令，影响 Agent 如何与你的代码协作。可以把它们看成每次会话开始时 Agent 都会看到的常驻上下文。
+  locator: 'Extending the agent — Rules: Static context for your project'
+  meaning: 把每次会话都要遵守的项目约定写成常驻规则。
+  applies_when: 团队有稳定的命令、代码风格或工作流约束，希望每次都应用时。
+  limits: 文章建议规则只保留要点、引用文件而不是复制内容，防止过时；容易膨胀成完整风格指南。
+- id: cursor-skills-on-demand
+  source_id: cursor-agent-best-practices
+  method_id: provide-project-context
+  quote: Unlike Rules which are always included, Skills are loaded dynamically when the agent decides they're relevant. This keeps your context window clean while giving the agent access to specialized capabilities.
+  quote_kind: direct
+  translation: 与始终包含的 Rules 不同，Skills 在 Agent 判断相关时才动态加载。这样既保持上下文窗口干净，又让 Agent 能用上专门能力。
+  locator: 'Extending the agent — Skills: Dynamic capabilities and workflows'
+  meaning: 把领域知识按需加载，而不是全部常驻在提示里。
+  applies_when: 有较多专门知识或流程，但每次任务只会用到其中一部分时。
+  limits: 文章注明 Agent Skills 当时只在 nightly 发布通道可用；是否加载取决于 Agent 自己的判断。
+- id: cursor-iterate-tests
+  source_id: cursor-agent-best-practices
+  method_id: verify-inside-loop
+  quote: Agents perform best when they have a clear target to iterate against. Tests allow the agent to make changes, evaluate results, and incrementally improve until it succeeds.
+  quote_kind: direct
+  translation: 当 Agent 有清晰的目标可以反复对照时表现最好。测试让 Agent 能做出改动、评估结果，并逐步改进直到成功。
+  locator: Common workflows — Test-driven development
+  meaning: 用测试作为清晰目标，让 Agent 自己改、自己跑、直到通过。
+  applies_when: 任务有能自动运行的测试，且期望行为可以用输入输出或断言表达时。
+  limits: 文章提醒明确告知正在做 TDD，并要求 Agent 不要修改测试；需要先定义可信的测试与预期结果。
+- id: cursor-browser-verify
+  source_id: cursor-agent-best-practices
+  method_id: verify-inside-loop
+  quote: The agent can also control a browser to take its own screenshots, test applications, and verify visual changes.
+  quote_kind: direct
+  translation: Agent 还可以控制浏览器，自己截图、测试应用并验证视觉改动。
+  locator: Including images — Visual debugging
+  meaning: 给 Agent 浏览器或截图能力，让它对界面结果做可观察检查。
+  applies_when: 任务涉及界面或视觉改动，单靠测试难以判断时。
+  limits: 依赖浏览器工具或 MCP 集成；视觉是否符合设计意图仍可能需要人确认。
+- id: cursor-hook-until-tests-pass
+  source_id: cursor-agent-best-practices
+  method_id: verify-inside-loop
+  quote: One powerful pattern is using skills to create agents that run for extended periods, iterating until they achieve a goal. Here's how you might build a hook that keeps an agent working until all tests pass.
+  quote_kind: direct
+  translation: 一个强大的模式是用 Skills 创建运行时间较长的 Agent，持续迭代直到达成目标。下面展示如何构建一个 hook，让 Agent 一直工作到所有测试通过。
+  locator: 'Extending the agent — Skills: Dynamic capabilities and workflows — Example: Long-running agent loop'
+  meaning: 用 hook 维持循环，让 Agent 持续修正直到测试全部通过。
+  applies_when: 成功标准可自动验证（例如测试全部通过、界面匹配设计稿），且能接受多轮自动迭代时。
+  limits: 示例设置了最大迭代次数以防死循环；文章注明 Agent Skills 当时仅在 nightly 通道可用，循环也会消耗更多时间或额度。
+- id: cursor-verifiable-goals
+  source_id: cursor-agent-best-practices
+  method_id: verify-inside-loop
+  quote: Agents can't fix what they don't know about. Use typed languages, configure linters, and write tests. Give the agent clear signals for whether changes are correct.
+  quote_kind: direct
+  translation: Agent 无法修复它不知道的问题。使用带类型的语言、配置 linter、编写测试，给 Agent 清晰的信号来判断改动是否正确。
+  locator: Developing your workflow — They provide verifiable goals
+  meaning: 用类型、linter 和测试把“正确”变成 Agent 能观察到的信号。
+  applies_when: 项目能引入类型检查、静态检查或自动化测试作为反馈时。
+  limits: 信号只覆盖工具能检查到的部分；缺少工具或测试覆盖不足时，Agent 仍看不到错误。
+- id: cursor-stop-and-redirect
+  source_id: cursor-agent-best-practices
+  method_id: human-owns-direction
+  quote: Watch the agent work. The diff view shows changes as they happen. If you see the agent heading in the wrong direction, click Stop to cancel and redirect.
+  quote_kind: direct
+  translation: 观察 Agent 工作。diff 视图会实时显示改动。如果你看到 Agent 走偏，点击 Stop 取消并重新引导。
+  locator: Reviewing code — During generation
+  meaning: 人在生成过程中查看 diff，发现方向不对就停下并重新指路。
+  applies_when: Agent 正在执行任务，且人能实时查看改动时。
+  limits: 需要人持续盯着过程；长时间自动运行或云端任务不适合实时干预。
+- id: cursor-review-diffs
+  source_id: cursor-agent-best-practices
+  method_id: human-owns-direction
+  quote: AI-generated code can look right while being subtly wrong. Read the diffs and carefully review. The faster the agent works, the more important your review process becomes.
+  quote_kind: direct
+  translation: AI 生成的代码可能看起来正确，实则有细微错误。要阅读 diff 并仔细审查。Agent 工作得越快，你的审查流程就越重要。
+  locator: Developing your workflow — They review carefully
+  meaning: Agent 的输出最终要由人读懂 diff 并仔细审查，速度越快越不能省。
+  applies_when: Agent 产出的代码即将合入或交付时。
+  limits: 文章没有给出审查规模上限；面对大量 diff 需要借助 Agent Review、Bugbot 等工具辅助。
+- id: cursor-capable-collaborator
+  source_id: cursor-agent-best-practices
+  method_id: human-owns-direction
+  quote: Ask for plans. Request explanations. Push back on approaches you don't like.
+  quote_kind: direct
+  translation: 要求先给计划。要求解释理由。对你不喜欢的方案提出反对。
+  locator: Developing your workflow — They treat agents as capable collaborators
+  meaning: 人主动追问计划和理由、否决不合适的方案，而不是被动接受输出。
+  applies_when: Agent 提出方案或实现路径，存在取舍需要人判断时。
+  limits: 这是行为建议，没有给出判断方案好坏的标准；需要人具备评估方案的能力。
+- id: cursor-worktree-isolation
+  source_id: cursor-agent-best-practices
+  method_id: parallelize-after-boundaries
+  quote: Cursor automatically creates and manages git worktrees for parallel agents. Each agent runs in its own worktree with isolated files and changes, so agents can edit, build, and test code without stepping on each other.
+  quote_kind: direct
+  translation: Cursor 会为并行 Agent 自动创建和管理 git worktree。每个 Agent 在自己的 worktree 中运行，文件和改动相互隔离，因此可以各自编辑、构建和测试代码而不互相踩踏。
+  locator: Running agents in parallel — Native worktree support
+  meaning: 用独立 worktree 隔离并行 Agent 的文件改动，避免相互覆盖。
+  applies_when: 多个 Agent 同时处理彼此独立的改动，或需要并行尝试方案时。
+  limits: 隔离文件不等于隔离依赖或外部资源；改动合回主干时仍需处理冲突和审查，多 Agent 运行时需要配置通知。
+- id: cursor-cloud-agents
+  source_id: cursor-agent-best-practices
+  method_id: parallelize-after-boundaries
+  quote: 'Cloud agents work well for tasks you''d otherwise add to a todo list:'
+  quote_kind: direct
+  translation: 云端 Agent 很适合你原本会写进待办清单的任务：
+  locator: Delegating to cloud agents
+  meaning: 把与当前工作相互独立、适合排队的任务交给云端 Agent 处理。
+  applies_when: 有可以独立处理的顺手修复、近期重构、补测试或改文档等任务时。
+  limits: 文章给出的例子都是边界清楚的小任务；云端 Agent 完成后仍由人审查改动并决定合并。
