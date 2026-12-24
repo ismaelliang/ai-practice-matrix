@@ -16,3 +16,18 @@
 - id: measure-outcomes-not-usage
   problem: 团队把使用量误当成实际收益。
   method: 看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。
+- id: small-verifiable-increments
+  problem: 一次让 Agent 做太大一块，出错后难定位、难回退。
+  method: 把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。
+- id: encode-lessons-in-guardrails
+  problem: 同一类 Agent 错误反复出现，靠口头提醒改不掉。
+  method: 把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。
+- id: context-economy
+  problem: 上下文越长越杂，Agent 反而更容易跑偏。
+  method: 主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。
+- id: cross-model-review
+  problem: 只让写代码的模型自查，容易放过自己的盲区。
+  method: 让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。
+- id: sample-multiple-and-select
+  problem: 只生成一个方案时，质量不稳，也看不到其他解法。
+  method: 同一任务并行生成多个候选（可跨模型），按明确标准比较，选出最佳或合并各自强项。

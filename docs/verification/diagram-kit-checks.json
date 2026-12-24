@@ -1,0 +1,370 @@
+{
+  "ok": true,
+  "command": "python3 -m diagram_kit build/check diagram_specs.<module>",
+  "diagrams": {
+    "matrix-overview": {
+      "module": "diagram_specs.matrix_overview",
+      "html": "dist/diagrams/matrix-overview.html",
+      "html_bytes": 47364,
+      "png": "diagrams/matrix-overview.png",
+      "png_bytes": 891913,
+      "png_dimensions": {
+        "width": 3200,
+        "height": 4658
+      },
+      "check": {
+        "ok": true,
+        "passed": 17,
+        "total": 17,
+        "failures": [],
+        "checks": {
+          "canvas_width": true,
+          "horizontal_overflow": true,
+          "outer_padding": true,
+          "body_font_stack": true,
+          "font_stacks": true,
+          "palette": true,
+          "radii": true,
+          "border_widths": true,
+          "stroke_widths": true,
+          "font_sizes": true,
+          "spacing": true,
+          "clipped_text": true,
+          "text_bounds": true,
+          "overlap": true,
+          "label_overlap": true,
+          "content_overflow": true,
+          "content_bounds": true
+        },
+        "metrics": {
+          "canvas": {
+            "width": 1600,
+            "height": 2329,
+            "viewport_width": 1600
+          },
+          "elements": 309,
+          "svg_shapes": 21,
+          "text_boxes_checked": 144,
+          "content_box": {
+            "left": 80,
+            "right": 1520,
+            "top": 64,
+            "bottom": 2265.12
+          }
+        }
+      }
+    },
+    "verify-inside-loop": {
+      "module": "diagram_specs.verify_inside_loop",
+      "html": "dist/diagrams/verify-inside-loop.html",
+      "html_bytes": 45775,
+      "png": "diagrams/verify-inside-loop.png",
+      "png_bytes": 617337,
+      "png_dimensions": {
+        "width": 3200,
+        "height": 4084
+      },
+      "check": {
+        "ok": true,
+        "passed": 17,
+        "total": 17,
+        "failures": [],
+        "checks": {
+          "canvas_width": true,
+          "horizontal_overflow": true,
+          "outer_padding": true,
+          "body_font_stack": true,
+          "font_stacks": true,
+          "palette": true,
+          "radii": true,
+          "border_widths": true,
+          "stroke_widths": true,
+          "font_sizes": true,
+          "spacing": true,
+          "clipped_text": true,
+          "text_bounds": true,
+          "overlap": true,
+          "label_overlap": true,
+          "content_overflow": true,
+          "content_bounds": true
+        },
+        "metrics": {
+          "canvas": {
+            "width": 1600,
+            "height": 2042,
+            "viewport_width": 1600
+          },
+          "elements": 254,
+          "svg_shapes": 36,
+          "text_boxes_checked": 90,
+          "content_box": {
+            "left": 80,
+            "right": 1520,
+            "top": 64,
+            "bottom": 1977.94
+          }
+        }
+      }
+    },
+    "align-goal-before-building": {
+      "module": "diagram_specs.align_goal_before_building",
+      "html": "dist/diagrams/align-goal-before-building.html",
+      "html_bytes": 47208,
+      "png": "diagrams/align-goal-before-building.png",
+      "png_bytes": 713761,
+      "png_dimensions": {
+        "width": 3200,
+        "height": 4862
+      },
+      "check": {
+        "ok": true,
+        "passed": 17,
+        "total": 17,
+        "failures": [],
+        "checks": {
+          "canvas_width": true,
+          "horizontal_overflow": true,
+          "outer_padding": true,
+          "body_font_stack": true,
+          "font_stacks": true,
+          "palette": true,
+          "radii": true,
+          "border_widths": true,
+          "stroke_widths": true,
+          "font_sizes": true,
+          "spacing": true,
+          "clipped_text": true,
+          "text_bounds": true,
+          "overlap": true,
+          "label_overlap": true,
+          "content_overflow": true,
+          "content_bounds": true
+        },
+        "metrics": {
+          "canvas": {
+            "width": 1600,
+            "height": 2431,
+            "viewport_width": 1600
+          },
+          "elements": 282,
+          "svg_shapes": 38,
+          "text_boxes_checked": 103,
+          "content_box": {
+            "left": 80,
+            "right": 1520,
+            "top": 64,
+            "bottom": 2366.95
+          }
+        }
+      }
+    },
+    "human-owns-direction": {
+      "module": "diagram_specs.human_owns_direction",
+      "html": "dist/diagrams/human-owns-direction.html",
+      "html_bytes": 46965,
+      "png": "diagrams/human-owns-direction.png",
+      "png_bytes": 739474,
+      "png_dimensions": {
+        "width": 3200,
+        "height": 4388
+      },
+      "check": {
+        "ok": true,
+        "passed": 17,
+        "total": 17,
+        "failures": [],
+        "checks": {
+          "canvas_width": true,
+          "horizontal_overflow": true,
+          "outer_padding": true,
+          "body_font_stack": true,
+          "font_stacks": true,
+          "palette": true,
+          "radii": true,
+          "border_widths": true,
+          "stroke_widths": true,
+          "font_sizes": true,
+          "spacing": true,
+          "clipped_text": true,
+          "text_bounds": true,
+          "overlap": true,
+          "label_overlap": true,
+          "content_overflow": true,
+          "content_bounds": true
+        },
+        "metrics": {
+          "canvas": {
+            "width": 1600,
+            "height": 2194,
+            "viewport_width": 1600
+          },
+          "elements": 294,
+          "svg_shapes": 26,
+          "text_boxes_checked": 104,
+          "content_box": {
+            "left": 80,
+            "right": 1520,
+            "top": 64,
+            "bottom": 2129.64
+          }
+        }
+      }
+    },
+    "provide-project-context": {
+      "module": "diagram_specs.provide_project_context",
+      "html": "dist/diagrams/provide-project-context.html",
+      "html_bytes": 45807,
+      "png": "diagrams/provide-project-context.png",
+      "png_bytes": 698514,
+      "png_dimensions": {
+        "width": 3200,
+        "height": 3914
+      },
+      "check": {
+        "ok": true,
+        "passed": 17,
+        "total": 17,
+        "failures": [],
+        "checks": {
+          "canvas_width": true,
+          "horizontal_overflow": true,
+          "outer_padding": true,
+          "body_font_stack": true,
+          "font_stacks": true,
+          "palette": true,
+          "radii": true,
+          "border_widths": true,
+          "stroke_widths": true,
+          "font_sizes": true,
+          "spacing": true,
+          "clipped_text": true,
+          "text_bounds": true,
+          "overlap": true,
+          "label_overlap": true,
+          "content_overflow": true,
+          "content_bounds": true
+        },
+        "metrics": {
+          "canvas": {
+            "width": 1600,
+            "height": 1957,
+            "viewport_width": 1600
+          },
+          "elements": 254,
+          "svg_shapes": 27,
+          "text_boxes_checked": 94,
+          "content_box": {
+            "left": 80,
+            "right": 1520,
+            "top": 64,
+            "bottom": 1893.36
+          }
+        }
+      }
+    },
+    "measure-outcomes-not-usage": {
+      "module": "diagram_specs.measure_outcomes_not_usage",
+      "html": "dist/diagrams/measure-outcomes-not-usage.html",
+      "html_bytes": 47274,
+      "png": "diagrams/measure-outcomes-not-usage.png",
+      "png_bytes": 906647,
+      "png_dimensions": {
+        "width": 3200,
+        "height": 4642
+      },
+      "check": {
+        "ok": true,
+        "passed": 17,
+        "total": 17,
+        "failures": [],
+        "checks": {
+          "canvas_width": true,
+          "horizontal_overflow": true,
+          "outer_padding": true,
+          "body_font_stack": true,
+          "font_stacks": true,
+          "palette": true,
+          "radii": true,
+          "border_widths": true,
+          "stroke_widths": true,
+          "font_sizes": true,
+          "spacing": true,
+          "clipped_text": true,
+          "text_bounds": true,
+          "overlap": true,
+          "label_overlap": true,
+          "content_overflow": true,
+          "content_bounds": true
+        },
+        "metrics": {
+          "canvas": {
+            "width": 1600,
+            "height": 2321,
+            "viewport_width": 1600
+          },
+          "elements": 271,
+          "svg_shapes": 23,
+          "text_boxes_checked": 104,
+          "content_box": {
+            "left": 80,
+            "right": 1520,
+            "top": 64,
+            "bottom": 2256.94
+          }
+        }
+      }
+    },
+    "parallelize-after-boundaries": {
+      "module": "diagram_specs.parallelize_after_boundaries",
+      "html": "dist/diagrams/parallelize-after-boundaries.html",
+      "html_bytes": 46037,
+      "png": "diagrams/parallelize-after-boundaries.png",
+      "png_bytes": 706192,
+      "png_dimensions": {
+        "width": 3200,
+        "height": 4924
+      },
+      "check": {
+        "ok": true,
+        "passed": 17,
+        "total": 17,
+        "failures": [],
+        "checks": {
+          "canvas_width": true,
+          "horizontal_overflow": true,
+          "outer_padding": true,
+          "body_font_stack": true,
+          "font_stacks": true,
+          "palette": true,
+          "radii": true,
+          "border_widths": true,
+          "stroke_widths": true,
+          "font_sizes": true,
+          "spacing": true,
+          "clipped_text": true,
+          "text_bounds": true,
+          "overlap": true,
+          "label_overlap": true,
+          "content_overflow": true,
+          "content_bounds": true
+        },
+        "metrics": {
+          "canvas": {
+            "width": 1600,
+            "height": 2462,
+            "viewport_width": 1600
+          },
+          "elements": 250,
+          "svg_shapes": 31,
+          "text_boxes_checked": 92,
+          "content_box": {
+            "left": 80,
+            "right": 1520,
+            "top": 64,
+            "bottom": 2398.06
+          }
+        }
+      }
+    }
+  }
+}
