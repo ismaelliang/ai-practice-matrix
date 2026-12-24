@@ -19,6 +19,12 @@ Run with Windows Python next to Windows Chrome (WSL cannot reach Chrome's
 
 If Windows cannot reach one of the WSL localhost ports, pass the WSL IP
 (for example http://172.21.21.20:8790) instead of localhost.
+
+After the desktop checks, the base URL is re-run under mobile emulation
+(412x783 CSS px, dpr 2.625, touch enabled) with real CDP touch events for the
+compact graph shell: canvas size, fit camera, labels, tap/drag/pinch/全览,
+search/filter/legend/detail overlays, resize and breakpoint crossing. Mobile
+screenshots are written to the output directory as graph-mobile*.png.
 """
 import argparse
 import base64
@@ -1008,10 +1014,31 @@ GRAPH_SNAPSHOT_JS = r"""(function(){
 })()"""
 
 
+def graph_nodes(api):
+    """Merged source nodes rendered by the graph view (falls back to raw sources)."""
+    graph = api.get("graph") or {}
+    return graph.get("sources", api["sources"])
+
+
+def graph_node_map(api):
+    return {node["id"]: node for node in graph_nodes(api)}
+
+
+def graph_source_edges(api):
+    graph = api.get("graph") or {}
+    edges = (graph.get("edges") or {}).get("source_method")
+    return edges if edges is not None else api["edges"]["source_method"]
+
+
+def node_of_source(api, source_id):
+    graph = api.get("graph") or {}
+    return (graph.get("source_to_node") or {}).get(source_id, source_id)
+
+
 def expected_edges_for_scenario(api, scenario_id):
     tags_by_claim = {c["id"]: {t["id"] for t in c["scenarios"]} for c in api["claims"]}
     out = []
-    for edge in api["edges"]["source_method"]:
+    for edge in graph_source_edges(api):
         ids = [cid for cid in edge["claim_ids"] if scenario_id in tags_by_claim[cid]]
         if ids:
             out.append({"source": edge["source"], "method": edge["method"], "weight": len(ids)})
@@ -1035,7 +1062,7 @@ def filtered_claims(api, scenario_id=None, groups=None):
 def expected_edges_for_claims(api, claim_ids):
     wanted = set(claim_ids)
     out = []
-    for edge in api["edges"]["source_method"]:
+    for edge in graph_source_edges(api):
         ids = [cid for cid in edge["claim_ids"] if cid in wanted]
         if ids:
             out.append({"source": edge["source"], "method": edge["method"], "weight": len(ids)})
@@ -1045,35 +1072,40 @@ def expected_edges_for_claims(api, claim_ids):
 def verify_graph(cdp, chk, base, api, out_dir):
     methods = api["methods"]
     method_by_id = {m["id"]: m for m in methods}
-    sources = {s["id"]: s for s in api["sources"]}
+    raw_sources = {s["id"]: s for s in api["sources"]}
+    nodes = graph_node_map(api)
+    graph_edges_list = graph_source_edges(api)
     counts = api["meta"]["counts"]
     present_scenarios = [sc for sc in api["scenarios"] if sc["claim_count"] > 0]
+
+    def node_of(source_id):
+        return node_of_source(api, source_id)
 
     navigate(cdp, base + "/graph")
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     chk.check("graph: method nodes", s["methodCount"] == len(methods) and s["methodIds"] == [m["id"] for m in methods], (s["methodCount"], len(methods)))
-    chk.check("graph: source nodes", s["sourceCount"] == len(api["sources"]) and sorted(s["sourceIds"]) == sorted(sources.keys()), (s["sourceCount"], len(api["sources"])))
-    expected_edges = {(e["source"], e["method"]): e["weight"] for e in api["edges"]["source_method"]}
+    chk.check("graph: source nodes", s["sourceCount"] == len(nodes) and sorted(s["sourceIds"]) == sorted(nodes.keys()), (s["sourceCount"], len(nodes)))
+    expected_edges = {(e["source"], e["method"]): e["weight"] for e in graph_edges_list}
     actual_edges = {(e["source"], e["method"]): e["weight"] for e in s["edgeSummary"]}
     chk.check("graph: edges and weights match contract", actual_edges == expected_edges and s["edgeCount"] == len(expected_edges), (s["edgeCount"], len(expected_edges)))
     chk.check("graph: no horizontal overflow", s["overflowX"] <= 1, s["overflowX"])
     bad_res = resource_origin_ok(s["resources"], base)
     chk.check("graph: all requests stay on local server", not bad_res, bad_res[:5])
-    chk.check("graph: count subtitle from data", all(x in s["countSub"] for x in ["%d 个方法" % counts["methods"], "%d 个来源" % counts["sources"], "%d 条主张" % counts["claims"], "%d 个临时场景" % len(present_scenarios)]), s["countSub"])
+    chk.check("graph: count subtitle from data", all(x in s["countSub"] for x in ["%d 个方法" % counts["methods"], "%d 个作者/机构" % len(nodes), "%d 个来源" % counts["sources"], "%d 条主张" % counts["claims"], "%d 个临时场景" % len(present_scenarios)]), s["countSub"])
 
     dot_by_id = {d["id"]: d for d in s["dots"]}
-    chk.check("graph: source main labels use clean base_label", all(dot_by_id[sid]["label"] == src["base_label"] for sid, src in sources.items()), [sid for sid, src in sources.items() if dot_by_id[sid]["label"] != src["base_label"]][:5])
-    chk.check("graph: disambiguated sources show short title subtitle", all(dot_by_id[sid]["sub"] == (src["short_title"] if src["label_disambiguated"] else "") for sid, src in sources.items()) and all(dot_by_id[src["id"]]["sub"] for src in sources.values() if src["label_disambiguated"]), [sid for sid, src in sources.items() if dot_by_id[sid]["sub"] != (src["short_title"] if src["label_disambiguated"] else "")][:5])
-    chk.check("graph: source labels and aria labels unique", len({(d["label"], d["sub"]) for d in s["dots"]}) == len(s["dots"]) and len({d["ariaLabel"] for d in s["dots"]}) == len(s["dots"]) and all(src["label"] in dot_by_id[src["id"]]["ariaLabel"] for src in sources.values()), sorted([d["ariaLabel"] for d in s["dots"]])[:5])
+    chk.check("graph: source main labels use clean base_label", all(dot_by_id[nid]["label"] == node["base_label"] for nid, node in nodes.items()), [nid for nid, node in nodes.items() if dot_by_id[nid]["label"] != node["base_label"]][:5])
+    chk.check("graph: disambiguated sources show short title subtitle", all(dot_by_id[nid]["sub"] == (node["short_title"] if node["label_disambiguated"] else "") for nid, node in nodes.items()) and all(dot_by_id[node["id"]]["sub"] for node in nodes.values() if node["label_disambiguated"]), [nid for nid, node in nodes.items() if dot_by_id[nid]["sub"] != (node["short_title"] if node["label_disambiguated"] else "")][:5])
+    chk.check("graph: source labels and aria labels unique", len({(d["label"], d["sub"]) for d in s["dots"]}) == len(s["dots"]) and len({d["ariaLabel"] for d in s["dots"]}) == len(s["dots"]) and all(node["label"] in dot_by_id[nid]["ariaLabel"] for nid, node in nodes.items()), sorted([d["ariaLabel"] for d in s["dots"]])[:5])
     for id_prefix, clean_label in (("andrew-ng-", "吴恩达"), ("addy-osmani-", "Addy Osmani"), ("claude-dev-", "Claude")):
-        same_author = [src for src in sources.values() if src["id"].startswith(id_prefix)]
-        chk.check("graph: %s sources share clean main label" % id_prefix.rstrip("-"), bool(same_author) and all(dot_by_id[src["id"]]["label"] == clean_label and src["base_label"] == clean_label and "·" not in dot_by_id[src["id"]]["label"] and "2024" not in dot_by_id[src["id"]]["label"] and "2026" not in dot_by_id[src["id"]]["label"] for src in same_author), [(src["id"], dot_by_id[src["id"]]["label"]) for src in same_author][:4])
+        same_author = [node for node in nodes.values() if any(sid.startswith(id_prefix) for sid in node.get("source_ids", []))]
+        chk.check("graph: %s sources share clean main label" % id_prefix.rstrip("-"), bool(same_author) and all(node["base_label"] == clean_label and node["label"] == clean_label and "·" not in node["label"] and "2024" not in node["label"] and "2026" not in node["label"] for node in same_author), [(node["id"], node["label"]) for node in same_author][:4])
     labels_norm = {"".join(m["text"].split()): m["id"] for m in s["methodLabels"]}
     chk.check("graph: method hub labels match contract", all("".join(method_by_id[mid]["label"].split()) in labels_norm for mid in method_by_id), s["methodLabels"])
     radii = {d["id"]: d["r"] for d in s["dots"]}
-    max_src = max(api["sources"], key=lambda x: x["claim_count"])
-    min_src = min(api["sources"], key=lambda x: x["claim_count"])
-    chk.check("graph: node size follows claim count", radii[max_src["id"]] > radii[min_src["id"]] and radii[min_src["id"]] > 0, (radii[max_src["id"]], radii[min_src["id"]]))
+    max_node = max(nodes.values(), key=lambda x: x["claim_count"])
+    min_node = min(nodes.values(), key=lambda x: x["claim_count"])
+    chk.check("graph: node size follows claim count", radii[max_node["id"]] > radii[min_node["id"]] and radii[min_node["id"]] > 0, (radii[max_node["id"]], radii[min_node["id"]]))
     chk.check("graph: source labels do not overlap", s["labelOverlaps"] == 0, (s["labelOverlaps"], s["labelOverlapPairs"]))
     chk.check("graph: source dots do not overlap", s["dotOverlaps"] == 0, (s["dotOverlaps"], s["dotPairs"]))
     chk.check("graph: all source nodes inside viewBox", not s["outside"], s["outside"])
@@ -1108,8 +1140,9 @@ def verify_graph(cdp, chk, base, api, out_dir):
     hover_el(cdp, js_find(".node-method", "id", method_with_claims["id"]))
     time.sleep(0.2)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    connected_edges = sum(1 for e in api["edges"]["source_method"] if e["method"] == method_with_claims["id"])
-    chk.check("graph: hover method highlights neighborhood", s["state"]["hovered"] == {"type": "method", "id": method_with_claims["id"]} and s["hotMethods"] == 1 and s["hotSources"] == method_with_claims["source_count"] and s["hotEdges"] == connected_edges, (s["state"]["hovered"], s["hotMethods"], s["hotSources"], s["hotEdges"]))
+    connected_edges = sum(1 for e in graph_edges_list if e["method"] == method_with_claims["id"])
+    connected_sources = len({e["source"] for e in graph_edges_list if e["method"] == method_with_claims["id"]})
+    chk.check("graph: hover method highlights neighborhood", s["state"]["hovered"] == {"type": "method", "id": method_with_claims["id"]} and s["hotMethods"] == 1 and s["hotSources"] == connected_sources and s["hotEdges"] == connected_edges, (s["state"]["hovered"], s["hotMethods"], s["hotSources"], s["hotEdges"]))
     chk.check("graph: hover method shows tooltip", s["tooltipVisible"] and method_with_claims["label"] in s["tooltipText"], s["tooltipText"][:80])
     mouse_move(cdp, 5, 5)
     time.sleep(0.2)
@@ -1117,13 +1150,13 @@ def verify_graph(cdp, chk, base, api, out_dir):
     chk.check("graph: hover clears away", s["state"]["hovered"] is None and s["hotNodes"] == 0 and not s["tooltipVisible"], (s["state"]["hovered"], s["hotNodes"]))
 
     # Hover source
-    source_with_claims = next(src for src in api["sources"] if src["claim_count"] > 0 and len(src["method_counts"]) > 1)
+    source_with_claims = next(node for node in nodes.values() if node["claim_count"] > 0 and len(node["method_counts"]) > 1)
     hover_el(cdp, js_find(".node-source", "id", source_with_claims["id"]) + ".querySelector('.dot')")
     time.sleep(0.2)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     n_methods = len(source_with_claims["method_counts"])
     chk.check("graph: hover source highlights neighborhood", s["state"]["hovered"] == {"type": "source", "id": source_with_claims["id"]} and s["hotMethods"] == n_methods and s["hotEdges"] == n_methods and s["hotSources"] == 1, (s["state"]["hovered"], s["hotMethods"], s["hotEdges"], s["hotSources"]))
-    chk.check("graph: hover source tooltip", s["tooltipVisible"] and s["tooltipBold"] == source_with_claims["base_label"] and source_with_claims["base_label"] not in s["tooltipSub"] and source_with_claims["label"] not in s["tooltipText"], (s["tooltipBold"], s["tooltipSub"]))
+    chk.check("graph: hover source tooltip", s["tooltipVisible"] and s["tooltipBold"] == source_with_claims["base_label"] and s["tooltipText"].count(source_with_claims["base_label"]) == 1 and (not source_with_claims["label_disambiguated"] or source_with_claims["label"] not in s["tooltipText"]), (s["tooltipBold"], s["tooltipSub"]))
     mouse_move(cdp, 5, 5)
     time.sleep(0.15)
 
@@ -1143,17 +1176,20 @@ def verify_graph(cdp, chk, base, api, out_dir):
     chk.check("graph: method detail shows translation or fallback", (first_c["translation"] in s["detail"]["text"]) if first_c["translation"] else ("未提供" in s["detail"]["text"]), "")
     chk.check("graph: method detail links claim source", any(c["url"] in s["detail"]["links"] for c in api["sources"] if c["id"] == first_c["source_id"]), first_c["source_id"])
 
-    # Click source
-    dup_pick = next((src for src in api["sources"] if src["label_disambiguated"] and src["claim_count"] > 0), source_with_claims)
-    click_el(cdp, js_find(".node-source", "id", dup_pick["id"]) + ".querySelector('.dot')")
+    # Click source (prefer a merged node so multiple titles and member articles are covered)
+    pick_node = next((node for node in nodes.values() if node.get("source_count", 1) > 1 and node["claim_count"] > 0), source_with_claims)
+    click_el(cdp, js_find(".node-source", "id", pick_node["id"]) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("graph: click source selects", s["state"]["selected"] == {"type": "source", "id": dup_pick["id"]}, s["state"]["selected"])
-    chk.check("graph: source detail title uses clean base label", s["detail"]["title"] == dup_pick["base_label"], s["detail"]["title"])
-    chk.check("graph: source detail shows title, org, url", dup_pick["title"] in s["detail"]["text"] and dup_pick["org"] in s["detail"]["text"] and dup_pick["url"] in s["detail"]["text"], s["detail"]["text"][:100])
-    chk.check("graph: source detail claims count", len(s["detail"]["claims"]) == dup_pick["claim_count"], (len(s["detail"]["claims"]), dup_pick["claim_count"]))
-    s_claims = [c for c in api["claims"] if c["source_id"] == dup_pick["id"]]
-    sc = s_claims[0]
+    chk.check("graph: click source selects", s["state"]["selected"] == {"type": "source", "id": pick_node["id"]}, s["state"]["selected"])
+    chk.check("graph: source detail title uses clean base label", s["detail"]["title"] == pick_node["base_label"], s["detail"]["title"])
+    pick_orgs = pick_node.get("orgs") or ([pick_node["org"]] if pick_node.get("org") else [])
+    pick_members = [raw_sources[sid] for sid in pick_node.get("source_ids", []) if sid in raw_sources]
+    pick_titles = pick_node.get("titles") or []
+    chk.check("graph: source detail shows title, org, url", all(t in s["detail"]["text"] for t in pick_titles) and all(org in s["detail"]["text"] for org in pick_orgs) and all(member["url"] in s["detail"]["links"] for member in pick_members), s["detail"]["text"][:100])
+    chk.check("graph: source detail claims count", len(s["detail"]["claims"]) == pick_node["claim_count"], (len(s["detail"]["claims"]), pick_node["claim_count"]))
+    pick_claims = [c for c in api["claims"] if node_of(c["source_id"]) == pick_node["id"]]
+    sc = pick_claims[0]
     for field in ("quote", "meaning", "applies_when", "limits"):
         chk.check("graph: source detail shows %s" % field, sc[field] in s["detail"]["text"], sc[field][:50])
     click_el(cdp, js_find("[data-clear-selection]"))
@@ -1161,37 +1197,39 @@ def verify_graph(cdp, chk, base, api, out_dir):
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     chk.check("graph: clear selection restores overview", s["state"]["selected"] is None and s["detail"]["title"] == "从一个节点开始探索", s["detail"]["title"])
 
-    # Author labels stay clean; article short titles distinguish duplicate authors.
-    ng_sources = [src for src in api["sources"] if src["id"].startswith("andrew-ng-") and src["claim_count"] > 0]
-    chk.check("graph: andrew-ng clean source available", bool(ng_sources), len(ng_sources))
-    ng_source = ng_sources[0]
-    hover_el(cdp, js_find(".node-source", "id", ng_source["id"]) + ".querySelector('.dot')")
+    # Author labels stay clean; merged author nodes keep one label and list each article.
+    ng_raw_ids = [sid for sid in raw_sources if sid.startswith("andrew-ng-") and raw_sources[sid]["claim_count"] > 0]
+    ng_nodes = [node for node in nodes.values() if any(sid in ng_raw_ids for sid in node.get("source_ids", []))]
+    chk.check("graph: andrew-ng clean source available", len(ng_nodes) == 1 and ng_nodes[0]["claim_count"] > 0, [n["id"] for n in ng_nodes])
+    ng_node = ng_nodes[0]
+    hover_el(cdp, js_find(".node-source", "id", ng_node["id"]) + ".querySelector('.dot')")
     time.sleep(0.2)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("graph: andrew-ng tooltip shows clean author once", s["tooltipVisible"] and s["tooltipBold"] == "吴恩达" and s["tooltipSub"] == ng_source["org"] and s["tooltipText"].count("吴恩达") == 1 and s["tooltipText"].count("Snowflake") == 1, (s["tooltipBold"], s["tooltipSub"]))
+    chk.check("graph: andrew-ng tooltip shows clean author once", s["tooltipVisible"] and s["tooltipBold"] == "吴恩达" and "Snowflake" in s["tooltipSub"] and s["tooltipText"].count("吴恩达") == 1 and s["tooltipText"].count("Snowflake") == 1, (s["tooltipBold"], s["tooltipSub"]))
     mouse_move(cdp, 5, 5)
     time.sleep(0.15)
-    click_el(cdp, js_find(".node-source", "id", ng_source["id"]) + ".querySelector('.dot')")
+    click_el(cdp, js_find(".node-source", "id", ng_node["id"]) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     chk.check("graph: andrew-ng source detail title is clean author", s["detail"]["title"] == "吴恩达" and "2024" not in s["detail"]["title"] and "2026" not in s["detail"]["title"], s["detail"]["title"])
-    chk.check("graph: andrew-ng claim cards use clean source name", len(s["detail"]["claims"]) == ng_source["claim_count"] and all("吴恩达" in c and "2024-06" not in c and "2026-06" not in c for c in s["detail"]["claims"]), [c[:50] for c in s["detail"]["claims"][:2]])
+    chk.check("graph: andrew-ng claim cards use clean source name", len(s["detail"]["claims"]) == ng_node["claim_count"] and all("吴恩达" in c and "2024-06" not in c and "2026-06" not in c for c in s["detail"]["claims"]), [c[:50] for c in s["detail"]["claims"][:2]])
     click_el(cdp, js_find("[data-clear-selection]"))
     time.sleep(0.2)
     box = element_box(cdp, "document.getElementById('search')", scroll=False)
     click(cdp, box["x"], box["y"])
-    type_text(cdp, ng_source["base_label"])
+    type_text(cdp, ng_node["base_label"])
     time.sleep(0.25)
     hot_sources = cdp.evaluate("Array.from(document.querySelectorAll('.node-source:not(.faded)')).map(function(n){return n.dataset.id;})")
-    chk.check("graph: search matches clean base label", all(src["id"] in hot_sources for src in ng_sources) and ng_source["id"] in hot_sources, hot_sources[:5])
+    chk.check("graph: search matches clean base label", ng_node["id"] in hot_sources and all(node_of(sid) in hot_sources for sid in ng_raw_ids), hot_sources[:5])
     press_escape(cdp)
     time.sleep(0.2)
     box = element_box(cdp, "document.getElementById('search')", scroll=False)
     click(cdp, box["x"], box["y"])
-    type_text(cdp, ng_source["short_title"])
+    ng_title_fragment = " ".join(raw_sources[ng_node["source_ids"][0]]["title"].split()[:3])
+    type_text(cdp, ng_title_fragment)
     time.sleep(0.25)
     hot_sources = cdp.evaluate("Array.from(document.querySelectorAll('.node-source:not(.faded)')).map(function(n){return n.dataset.id;})")
-    chk.check("graph: search matches short title", ng_source["id"] in hot_sources, hot_sources[:5])
+    chk.check("graph: search matches merged article title", ng_node["id"] in hot_sources, (ng_title_fragment, hot_sources[:5]))
     press_escape(cdp)
     time.sleep(0.2)
 
@@ -1208,7 +1246,10 @@ def verify_graph(cdp, chk, base, api, out_dir):
         else:
             chk.check("graph[%s]: legend regenerated from data" % dim, api["dimensions"][dim]["label"] in s["legendText"] and all(it["label"] in s["legendText"] for it in api["dimensions"][dim]["items"]), s["legendText"][:120])
         fill_map = {d["id"]: d["fill"] for d in s["dots"]}
-        expected_fills = {sid: expected_color(dim, src["dominant_scenario"] if dim == "scenario" else src[dim]) for sid, src in sources.items()}
+        expected_fills = {
+            nid: expected_color(dim, node.get("dominant_scenario") if dim == "scenario" else node[dim])
+            for nid, node in nodes.items()
+        }
         chk.check("graph[%s]: node colors follow data palette" % dim, fill_map == expected_fills, [(sid, fill_map.get(sid), expected_fills[sid]) for sid in fill_map if fill_map.get(sid) != expected_fills[sid]][:5])
 
     # Search: empty state, clear, match, Escape
@@ -1225,11 +1266,11 @@ def verify_graph(cdp, chk, base, api, out_dir):
     chk.check("graph: clear empty state restores", not s["emptyVisible"] and s["state"]["query"] == "" and s["fadedNodes"] == 0 and s["searchValue"] == "", (s["emptyVisible"], s["state"]["query"], s["fadedNodes"]))
     box = element_box(cdp, "document.getElementById('search')", scroll=False)
     click(cdp, box["x"], box["y"])
-    type_text(cdp, dup_pick["id"])
+    type_text(cdp, pick_node["id"])
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     hot_sources = cdp.evaluate("Array.from(document.querySelectorAll('.node-source:not(.faded)')).map(function(n){return n.dataset.id;})")
-    chk.check("graph: search matches expected node", dup_pick["id"] in hot_sources and s["fadedNodes"] > 0 and s["searchCount"].startswith("匹配"), (hot_sources[:5], s["searchCount"]))
+    chk.check("graph: search matches expected node", pick_node["id"] in hot_sources and s["fadedNodes"] > 0 and s["searchCount"].startswith("匹配"), (hot_sources[:5], s["searchCount"]))
     press_escape(cdp)
     time.sleep(0.2)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
@@ -1278,7 +1319,7 @@ def verify_graph(cdp, chk, base, api, out_dir):
     )
     single_claims = filtered_claims(api, groups={single_group["value"]})
     single_edges = expected_edges_for_claims(api, [c["id"] for c in single_claims])
-    single_sources = {c["source_id"] for c in single_claims}
+    single_node_ids = {node_of(c["source_id"]) for c in single_claims}
     single_methods = {c["method_id"] for c in single_claims}
     click_el(cdp, js_find("[data-group-filter]", "groupFilter", single_group["value"]))
     time.sleep(0.3)
@@ -1287,11 +1328,12 @@ def verify_graph(cdp, chk, base, api, out_dir):
     matched = edge_map(single_edges)
     chk.check("graph: single group keeps matching edges and weights", actual == matched and s["edgeCount"] == len(single_edges), (s["edgeCount"], len(single_edges)))
     chk.check("graph: single group state and chip", s["state"]["groups"] == [single_group["value"]] and [c["id"] for c in s["groupChips"] if c["active"]] == [single_group["value"]] and all(c["pressed"] == "true" for c in s["groupChips"] if c["id"] == single_group["value"]), (s["state"]["groups"], [(c["id"], c["active"], c["pressed"]) for c in s["groupChips"]]))
-    expected_faded_sources = {sid for sid in sources if sid not in single_sources}
-    chk.check("graph: single group fades non-group sources", set(s["fadedSourceIds"]) == expected_faded_sources and all(sid not in s["fadedSourceIds"] for sid in single_sources) and not any(sid in s["fadedSourceIds"] for sid, src in sources.items() if src["group"] == single_group["value"] and src["claim_count"] > 0), (len(s["fadedSourceIds"]), len(expected_faded_sources)))
+    expected_faded_sources = {nid for nid in nodes if nid not in single_node_ids}
+    group_members = {nid for nid, node in nodes.items() if single_group["value"] in (node.get("groups") or [node.get("group")]) and node["claim_count"] > 0}
+    chk.check("graph: single group fades non-group sources", set(s["fadedSourceIds"]) == expected_faded_sources and all(nid not in s["fadedSourceIds"] for nid in single_node_ids) and not any(nid in s["fadedSourceIds"] for nid in group_members), (len(s["fadedSourceIds"]), len(expected_faded_sources)))
     expected_faded_methods = {m["id"] for m in methods if m["id"] not in single_methods}
     chk.check("graph: single group fades methods without matching claims", set(s["fadedMethodIds"]) == expected_faded_methods, (len(s["fadedMethodIds"]), len(expected_faded_methods)))
-    chk.check("graph: single group filter banner", s["filterBannerVisible"] and "来源分组" in s["filterBannerText"] and single_group["label"] in s["filterBannerText"] and str(len(single_edges)) in s["filterBannerText"] and ("%d 个来源" % len(single_sources)) in s["filterBannerText"] and ("%d 条主张" % len(single_claims)) in s["filterBannerText"], s["filterBannerText"][:140])
+    chk.check("graph: single group filter banner", s["filterBannerVisible"] and "来源分组" in s["filterBannerText"] and single_group["label"] in s["filterBannerText"] and str(len(single_edges)) in s["filterBannerText"] and ("%d 个来源" % len(single_node_ids)) in s["filterBannerText"] and ("%d 条主张" % len(single_claims)) in s["filterBannerText"], s["filterBannerText"][:140])
     hit_mid = next(mid for mid in single_methods)
     miss_mid = next((m["id"] for m in methods if m["id"] not in single_methods), None)
     hit_count = sum(1 for c in single_claims if c["method_id"] == hit_mid)
@@ -1303,11 +1345,11 @@ def verify_graph(cdp, chk, base, api, out_dir):
     chk.check("graph: filtered tooltip reports combined hits", s["tooltipVisible"] and ("筛选中：命中 %d 条" % hit_count) in s["tooltipText"], s["tooltipText"][:100])
     mouse_move(cdp, 5, 5)
     time.sleep(0.15)
-    outside_source = next(src for src in api["sources"] if src["group"] != single_group["value"] and src["claim_count"] > 0)
-    click_el(cdp, js_find(".node-source", "id", outside_source["id"]) + ".querySelector('.dot')")
+    outside_node = next(node for node in nodes.values() if single_group["value"] not in (node.get("groups") or [node.get("group")]) and node["claim_count"] > 0)
+    click_el(cdp, js_find(".node-source", "id", outside_node["id"]) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("graph: source outside group shows filtered empty message", s["detail"]["title"] == outside_source["base_label"] and len(s["detail"]["claims"]) == 0 and "当前筛选下暂无命中的主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
+    chk.check("graph: source outside group shows filtered empty message", s["detail"]["title"] == outside_node["base_label"] and len(s["detail"]["claims"]) == 0 and "当前筛选下暂无命中的主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
     click_el(cdp, js_find("[data-clear-selection]"))
     time.sleep(0.2)
     click_el(cdp, js_find("[data-group-filter]", "groupFilter", ""))
@@ -1422,9 +1464,911 @@ def verify_graph(cdp, chk, base, api, out_dir):
     return render
 
 
+MOBILE_SNAPSHOT_JS = r"""(function(){
+  var r = function(el){
+    if (!el) return null;
+    var b = el.getBoundingClientRect();
+    return {x: +b.left.toFixed(2), y: +b.top.toFixed(2), left: +b.left.toFixed(2), top: +b.top.toFixed(2), w: +b.width.toFixed(2), h: +b.height.toFixed(2), right: +b.right.toFixed(2), bottom: +b.bottom.toFixed(2)};
+  };
+  var svg = document.getElementById('graph');
+  var svgRect = svg.getBoundingClientRect();
+  var vb = (svg.getAttribute('viewBox') || '0 0 0 0').split(/\s+/).map(Number);
+  var scale = vb[2] > 0 ? svgRect.width / vb[2] : 0;
+  var rectOf = function(el){
+    var b = el.getBoundingClientRect();
+    return {x1: b.left, y1: b.top, x2: b.right, y2: b.bottom, cx: b.left + b.width / 2, cy: b.top + b.height / 2, w: b.width, h: b.height};
+  };
+  var viewport = {w: innerWidth, h: innerHeight};
+  var inViewport = function(b){ return b.x1 >= -0.5 && b.y1 >= -0.5 && b.x2 <= viewport.w + 0.5 && b.y2 <= viewport.h + 0.5; };
+  var inCanvas = function(b){ return b.x1 >= svgRect.left - 0.5 && b.y1 >= svgRect.top - 0.5 && b.x2 <= svgRect.right + 0.5 && b.y2 <= svgRect.bottom + 0.5; };
+  var methods = Array.from(document.querySelectorAll('.node-method')).map(function(n){
+    var pill = n.querySelector('.pill');
+    var title = n.querySelector('.b-m-title');
+    var box = rectOf(pill);
+    var font = title ? parseFloat(getComputedStyle(title).fontSize) : 0;
+    return {
+      id: n.dataset.id,
+      ariaLabel: n.getAttribute('aria-label') || '',
+      text: title ? title.textContent : '',
+      lines: title ? title.querySelectorAll('tspan').length : 0,
+      fontPx: font,
+      fontCss: +(font * scale).toFixed(2),
+      pill: box,
+      x: parseFloat(pill.getAttribute('x')),
+      y: parseFloat(pill.getAttribute('y')),
+      w: parseFloat(pill.getAttribute('width')),
+      h: parseFloat(pill.getAttribute('height')),
+      inViewport: inViewport(box),
+      inCanvas: inCanvas(box),
+      selected: n.classList.contains('selected'),
+      faded: n.classList.contains('faded'),
+      hot: n.classList.contains('hot')
+    };
+  });
+  var sources = Array.from(document.querySelectorAll('.node-source')).map(function(n){
+    var dot = n.querySelector('.dot');
+    var hit = n.querySelector('.hit');
+    var lbl = n.querySelector('.b-label');
+    var sub = n.querySelector('.b-sub');
+    var box = rectOf(dot);
+    var labelBoxes = [lbl, sub].filter(function(el){ return el && getComputedStyle(el).visibility === 'visible'; }).map(rectOf);
+    var labelBox = null;
+    if (labelBoxes.length) {
+      labelBox = {
+        x1: Math.min.apply(null, labelBoxes.map(function(b){ return b.x1; })),
+        y1: Math.min.apply(null, labelBoxes.map(function(b){ return b.y1; })),
+        x2: Math.max.apply(null, labelBoxes.map(function(b){ return b.x2; })),
+        y2: Math.max.apply(null, labelBoxes.map(function(b){ return b.y2; }))
+      };
+    }
+    return {
+      id: n.dataset.id,
+      cx: parseFloat(dot.getAttribute('cx')),
+      cy: parseFloat(dot.getAttribute('cy')),
+      r: parseFloat(dot.getAttribute('r')),
+      hitR: parseFloat(hit.getAttribute('r')),
+      fill: dot.getAttribute('fill'),
+      labelText: lbl ? lbl.textContent : '',
+      subText: sub ? sub.textContent : '',
+      dot: box,
+      inViewport: inViewport(box),
+      inCanvas: inCanvas(box),
+      labelShown: n.classList.contains('label-shown'),
+      labelVisible: !!(lbl && getComputedStyle(lbl).visibility === 'visible'),
+      labelBox: labelBox,
+      selected: n.classList.contains('selected'),
+      faded: n.classList.contains('faded'),
+      hot: n.classList.contains('hot')
+    };
+  });
+  var methodOverlaps = [];
+  for (var i = 0; i < methods.length; i++) {
+    for (var j = i + 1; j < methods.length; j++) {
+      var a = methods[i].pill, b = methods[j].pill;
+      if (a.x1 < b.x2 - 0.5 && a.x2 > b.x1 + 0.5 && a.y1 < b.y2 - 0.5 && a.y2 > b.y1 + 0.5) methodOverlaps.push([methods[i].id, methods[j].id]);
+    }
+  }
+  var dotOverlaps = [];
+  for (var di = 0; di < sources.length; di++) {
+    for (var dj = di + 1; dj < sources.length; dj++) {
+      var p = sources[di], q = sources[dj];
+      if (Math.hypot(p.dot.cx - q.dot.cx, p.dot.cy - q.dot.cy) < (p.dot.w + q.dot.w) / 2 - 0.5) dotOverlaps.push([p.id, q.id]);
+    }
+  }
+  var hubDotOverlaps = [];
+  for (var mi = 0; mi < methods.length; mi++) {
+    for (var sj = 0; sj < sources.length; sj++) {
+      var mp = methods[mi].pill, sb = sources[sj].dot;
+      var rad = sb.w / 2;
+      var nx = Math.max(mp.x1, Math.min(mp.x2, sb.cx));
+      var ny = Math.max(mp.y1, Math.min(mp.y2, sb.cy));
+      if (Math.hypot(sb.cx - nx, sb.cy - ny) < rad - 0.5) hubDotOverlaps.push([methods[mi].id, sources[sj].id]);
+    }
+  }
+  var labelled = sources.filter(function(s){ return s.labelBox; });
+  var labelOverlaps = [];
+  for (var li = 0; li < labelled.length; li++) {
+    for (var lj = li + 1; lj < labelled.length; lj++) {
+      var la = labelled[li].labelBox, lb = labelled[lj].labelBox;
+      if (la.x1 < lb.x2 - 0.5 && la.x2 > lb.x1 + 0.5 && la.y1 < lb.y2 - 0.5 && la.y2 > lb.y1 + 0.5) labelOverlaps.push([labelled[li].id, labelled[lj].id]);
+    }
+  }
+  var detail = document.getElementById('detail');
+  var st = window.__graphState || {};
+  var toolbarButtons = Array.from(document.querySelectorAll('.mobile-toolbar [data-toolbar]')).map(function(b){
+    return {key: b.dataset.toolbar, text: b.textContent.trim(), box: r(b), active: b.classList.contains('active'), expanded: b.getAttribute('aria-expanded'), label: b.getAttribute('aria-label')};
+  });
+  return {
+    viewport: viewport,
+    dpr: devicePixelRatio,
+    scrollH: document.documentElement.scrollHeight,
+    bodyH: document.body.scrollHeight,
+    scrollY: scrollY,
+    overflowX: document.documentElement.scrollWidth - innerWidth,
+    topbar: r(document.querySelector('.topbar')),
+    toolbar: r(document.getElementById('mobileToolbar')),
+    toolbarButtons: toolbarButtons,
+    layoutRect: r(document.querySelector('.layout')),
+    graphPanel: r(document.querySelector('.graph-panel')),
+    graphWrap: r(document.getElementById('graphWrap')),
+    svg: r(svg),
+    controls: r(document.getElementById('filterPanel')),
+    controlsDisplay: getComputedStyle(document.getElementById('filterPanel')).display,
+    legend: r(document.getElementById('legendBar')),
+    legendDisplay: getComputedStyle(document.getElementById('legendBar')).display,
+    searchPanel: r(document.getElementById('searchPanel')),
+    searchDisplay: getComputedStyle(document.getElementById('searchPanel')).display,
+    filterBanner: r(document.getElementById('filterBanner')),
+    filterBannerHidden: document.getElementById('filterBanner').hidden,
+    filterBannerText: document.getElementById('filterBanner').textContent,
+    detail: (function(){
+      var box = r(detail);
+      var close = detail.querySelector('#detailClose');
+      return {
+        open: detail.dataset.open || '',
+        visibility: getComputedStyle(detail).visibility,
+        rect: box,
+        title: (detail.querySelector('.d-title') || {}).textContent || '',
+        text: detail.textContent,
+        close: r(close),
+        closeVisible: !!(close && getComputedStyle(close).visibility === 'visible' && close.getBoundingClientRect().width > 0),
+        scrollH: detail.scrollHeight,
+        clientH: detail.clientHeight
+      };
+    })(),
+    searchFocused: document.activeElement && document.activeElement.id === 'search',
+    searchValue: document.getElementById('search').value,
+    searchHint: document.getElementById('searchHint').textContent,
+    searchResults: Array.from(document.querySelectorAll('#searchResults .search-result')).map(function(b){
+      return {type: b.dataset.resultType, id: b.dataset.resultId, text: b.textContent};
+    }),
+    badge: (function(){ var b = document.getElementById('filterBadge'); return {text: b.textContent, hidden: b.hidden}; })(),
+    emptyVisible: !document.getElementById('graphEmpty').hidden,
+    emptyTitle: document.getElementById('emptyTitle').textContent,
+    emptyButton: document.getElementById('emptyClear').textContent,
+    emptyAction: document.getElementById('graphEmpty').dataset.action || '',
+    overlayAttr: document.body.dataset.overlay || '',
+    viewBox: vb,
+    scale: +scale.toFixed(4),
+    viewBoxAspect: vb[3] > 0 ? vb[2] / vb[3] : 0,
+    canvasAspect: svgRect.height > 0 ? svgRect.width / svgRect.height : 0,
+    mode: st.mode || '',
+    camera: st.camera ? {k: st.camera.k, x: st.camera.x, y: st.camera.y} : null,
+    fitK: st.fitK,
+    overlay: st.overlay || null,
+    labelsShown: st.labelsShown || 0,
+    state: {dim: st.dim, query: st.query, selected: st.selected, filter: st.filter, groups: st.groups, hovered: st.hovered, matchCount: st.matchCount},
+    counts: {methods: methods.length, sources: sources.length, edges: document.querySelectorAll('.edge').length, faded: document.querySelectorAll('.node.faded').length, hot: document.querySelectorAll('.node.hot').length},
+    methods: methods,
+    sources: sources,
+    methodOverlaps: methodOverlaps,
+    dotOverlaps: dotOverlaps,
+    hubDotOverlaps: hubDotOverlaps,
+    labelOverlaps: labelOverlaps,
+    edges: Array.from(document.querySelectorAll('.edge')).map(function(e){ return {source: e.dataset.source, method: e.dataset.method, weight: parseInt(e.dataset.weight, 10)}; }),
+    legendText: document.getElementById('legendBar').textContent,
+    filterNoteText: document.getElementById('filterNote').textContent,
+    dimButtons: Array.from(document.querySelectorAll('#dimSeg button[data-dim]')).map(function(b){ return {dim: b.dataset.dim, active: b.classList.contains('active'), text: b.textContent}; }),
+    groupChips: Array.from(document.querySelectorAll('#groupFilterBar [data-group-filter]')).map(function(b){ return {id: b.dataset.groupFilter, active: b.classList.contains('active'), text: b.textContent}; }),
+    scenarioChips: Array.from(document.querySelectorAll('#scenarioFilterBar [data-scenario-filter]')).map(function(b){ return {id: b.dataset.scenarioFilter, active: b.classList.contains('active'), text: b.textContent}; }),
+    tooltipDisplay: getComputedStyle(document.getElementById('tooltip')).display,
+    resources: performance.getEntriesByType('resource').map(function(e){ return e.name; })
+  };
+})()"""
+
+
+def mobile_snapshot(cdp):
+    return cdp.evaluate(MOBILE_SNAPSHOT_JS)
+
+
+def touch_event(cdp, kind, points):
+    cdp.call("Input.dispatchTouchEvent", {
+        "type": kind,
+        "touchPoints": [
+            {"x": round(p[0], 2), "y": round(p[1], 2), "id": i, "radiusX": 6, "radiusY": 6, "force": 1}
+            for i, p in enumerate(points)
+        ],
+    })
+
+
+def touch_tap(cdp, x, y, hold=0.05, settle=0.14):
+    touch_event(cdp, "touchStart", [(x, y)])
+    time.sleep(hold)
+    touch_event(cdp, "touchEnd", [])
+    time.sleep(settle)
+
+
+def touch_drag(cdp, x0, y0, x1, y1, steps=6, settle=0.22):
+    touch_event(cdp, "touchStart", [(x0, y0)])
+    time.sleep(0.02)
+    for i in range(1, steps + 1):
+        t = i / steps
+        touch_event(cdp, "touchMove", [(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)])
+        time.sleep(0.02)
+    touch_event(cdp, "touchEnd", [])
+    time.sleep(settle)
+
+
+def touch_pinch(cdp, cx, cy, d0, d1, steps=6, settle=0.25):
+    touch_event(cdp, "touchStart", [(cx - d0, cy), (cx + d0, cy)])
+    time.sleep(0.03)
+    for i in range(1, steps + 1):
+        d = d0 + (d1 - d0) * (i / steps)
+        touch_event(cdp, "touchMove", [(cx - d, cy), (cx + d, cy)])
+        time.sleep(0.02)
+    touch_event(cdp, "touchEnd", [])
+    time.sleep(settle)
+
+
+def mobile_center(cdp, finder, scroll=False):
+    if scroll:
+        cdp.evaluate("(function(){var el=%s; if(el) el.scrollIntoView({block:'center', inline:'nearest'});})()" % finder)
+        time.sleep(0.12)
+    res = cdp.evaluate(
+        "(function(){var el=%s; if(!el) return null; var r=el.getBoundingClientRect();"
+        "return {x:r.left+r.width/2, y:r.top+r.height/2, left:r.left, top:r.top, right:r.right, bottom:r.bottom, width:r.width, height:r.height};})()"
+        % finder
+    )
+    if not res:
+        raise RuntimeError("mobile element not found: " + finder)
+    return res
+
+
+def mobile_empty_point(cdp, min_y=None, max_y=None, margin=30):
+    point = cdp.evaluate(
+        r"""(function(minY, maxY, margin){
+          var svg = document.getElementById('graph');
+          var sr = svg.getBoundingClientRect();
+          var top = minY == null ? sr.top + 8 : Math.max(sr.top + 8, minY);
+          var bottom = maxY == null ? sr.bottom - 8 : Math.min(sr.bottom - 8, maxY);
+          var dots = Array.from(document.querySelectorAll('.node-source .dot')).map(function(d){
+            var r = d.getBoundingClientRect();
+            return {x: r.left + r.width / 2, y: r.top + r.height / 2, r: Math.max(r.width, r.height) / 2};
+          });
+          var pills = Array.from(document.querySelectorAll('.node-method .pill')).map(function(d){
+            var r = d.getBoundingClientRect();
+            return {x1: r.left, y1: r.top, x2: r.right, y2: r.bottom};
+          });
+          for (var y = top + 6; y < bottom - 6; y += 6) {
+            for (var x = sr.left + 12; x < sr.right - 12; x += 6) {
+              var ok = true;
+              for (var i = 0; i < dots.length; i++) {
+                if (Math.hypot(dots[i].x - x, dots[i].y - y) < dots[i].r + margin) { ok = false; break; }
+              }
+              if (!ok) continue;
+              for (var j = 0; j < pills.length; j++) {
+                var p = pills[j];
+                if (x > p.x1 - margin && x < p.x2 + margin && y > p.y1 - margin && y < p.y2 + margin) { ok = false; break; }
+              }
+              if (ok) return {x: x, y: y};
+            }
+          }
+          return null;
+        })(%s, %s, %d)""" % ("null" if min_y is None else str(min_y), "null" if max_y is None else str(max_y), margin)
+    )
+    if not point:
+        raise RuntimeError("no empty canvas point found (y range %s..%s)" % (min_y, max_y))
+    return point
+
+
+def mobile_compact_layout(cdp, api):
+    mini = {
+        "methods": [
+            {key: m[key] for key in ("id", "label", "source_count", "claim_count") if key in m}
+            for m in api["methods"]
+        ],
+        "graph": {
+            "sources": [
+                {key: node[key] for key in ("id", "base_label", "label", "label_disambiguated", "short_title", "claim_count", "method_counts") if key in node}
+                for node in graph_nodes(api)
+            ]
+        },
+    }
+    return cdp.evaluate(
+        r"""(function(){
+          var data = %s;
+          var c = window.__graphLayoutFor(data, {compact: true});
+          var d = window.__graphLayoutFor(data);
+          var mboxes = c.methods.map(function(m){ return {id: m.id, x1: m.x - m.w / 2, x2: m.x + m.w / 2, y1: m.y - m.h / 2, y2: m.y + m.h / 2}; });
+          var sboxes = c.sources.map(function(s){ return {id: s.id, x1: s.x - s.r, x2: s.x + s.r, y1: s.y - s.r, y2: s.y + s.r, cx: s.x, cy: s.y, r: s.r}; });
+          var methodOverlaps = [];
+          for (var i = 0; i < mboxes.length; i++) {
+            for (var j = i + 1; j < mboxes.length; j++) {
+              var a = mboxes[i], b = mboxes[j];
+              if (a.x1 < b.x2 - 0.01 && a.x2 > b.x1 + 0.01 && a.y1 < b.y2 - 0.01 && a.y2 > b.y1 + 0.01) methodOverlaps.push([a.id, b.id]);
+            }
+          }
+          var dotOverlaps = [];
+          for (var i = 0; i < sboxes.length; i++) {
+            for (var j = i + 1; j < sboxes.length; j++) {
+              var p = sboxes[i], q = sboxes[j];
+              if (Math.hypot(p.cx - q.cx, p.cy - q.cy) < p.r + q.r - 0.3) dotOverlaps.push([p.id, q.id]);
+            }
+          }
+          var hubDotOverlaps = [];
+          for (var i = 0; i < mboxes.length; i++) {
+            for (var j = 0; j < sboxes.length; j++) {
+              var m = mboxes[i], s = sboxes[j];
+              var nx = Math.max(m.x1, Math.min(m.x2, s.cx));
+              var ny = Math.max(m.y1, Math.min(m.y2, s.cy));
+              if (Math.hypot(s.cx - nx, s.cy - ny) < s.r - 0.01) hubDotOverlaps.push([m.id, s.id]);
+            }
+          }
+          var outside = [];
+          mboxes.forEach(function(m){ if (m.x1 < 0 || m.y1 < 0 || m.x2 > c.width || m.y2 > c.height) outside.push(m.id); });
+          sboxes.forEach(function(s){ if (s.x1 < 0 || s.y1 < 0 || s.x2 > c.width || s.y2 > c.height) outside.push(s.id); });
+          var finite = c.methods.concat(c.sources).every(function(p){ return isFinite(p.x) && isFinite(p.y); }) && isFinite(c.width) && isFinite(c.height);
+          return {
+            finite: finite,
+            compact: !!c.compact,
+            desktopCompact: !!d.compact,
+            width: c.width,
+            height: c.height,
+            desktopWidth: d.width,
+            desktopHeight: d.height,
+            methodCount: c.methods.length,
+            sourceCount: c.sources.length,
+            methodOverlaps: methodOverlaps,
+            dotOverlaps: dotOverlaps,
+            hubDotOverlaps: hubDotOverlaps,
+            outside: outside,
+            methods: c.methods.map(function(m){ return {id: m.id, x: m.x, y: m.y, w: m.w, h: m.h, lines: m.lines.slice()}; }),
+            sources: c.sources.map(function(s){ return {id: s.id, x: s.x, y: s.y, r: s.r, lw: s.lw, lh: s.lh, lx: s.lx, anchor: s.anchor}; })
+          };
+        })()""" % json.dumps(mini)
+    )
+
+
+def projected_label_box(source, cam, cw, ch):
+    pad = 3
+    y1 = source["y"] - source["lh"] / 2 - 3
+    y2 = source["y"] + source["lh"] / 2 + 4
+    if source["anchor"] == "end":
+        x1 = source["lx"] - source["lw"] - pad
+        x2 = source["lx"] + 2
+    else:
+        x1 = source["lx"] - 2
+        x2 = source["lx"] + source["lw"] + pad
+    def sx(x):
+        return (x - cam["x"]) * cam["k"] + cw / 2
+    def sy(y):
+        return (y - cam["y"]) * cam["k"] + ch / 2
+    return (sx(x1), sy(y1), sx(x2), sy(y2))
+
+
+def expected_overview_label_ids(layout, cam, cw, ch):
+    cands = []
+    for index, source in enumerate(layout["sources"]):
+        box = projected_label_box(source, cam, cw, ch)
+        dist = math.hypot((source["x"] - cam["x"]) * cam["k"], (source["y"] - cam["y"]) * cam["k"])
+        cands.append((dist, index, source["id"], box))
+    cands.sort(key=lambda item: (item[0], item[1]))
+    def sx(x):
+        return (x - cam["x"]) * cam["k"] + cw / 2
+    def sy(y):
+        return (y - cam["y"]) * cam["k"] + ch / 2
+    occupied = [
+        (sx(m["x"] - m["w"] / 2 - 2), sy(m["y"] - m["h"] / 2 - 2), sx(m["x"] + m["w"] / 2 + 2), sy(m["y"] + m["h"] / 2 + 2))
+        for m in layout["methods"]
+    ]
+    shown = set()
+    for dist, index, source_id, box in cands:
+        x1, y1, x2, y2 = box
+        if x1 < 2 or y1 < 2 or x2 > cw - 2 or y2 > ch - 2:
+            continue
+        if any(x1 < ox2 and x2 > ox1 and y1 < oy2 and y2 > oy1 for (ox1, oy1, ox2, oy2) in occupied):
+            continue
+        occupied.append(box)
+        shown.add(source_id)
+    return shown
+
+
+def verify_mobile(cdp, chk, base, api, out_dir):
+    methods = api["methods"]
+    method_by_id = {m["id"]: m for m in methods}
+    nodes = graph_node_map(api)
+    node_list = list(nodes.values())
+    graph_edges_list = graph_source_edges(api)
+    graph_edges_map = {(e["source"], e["method"]): e["weight"] for e in graph_edges_list}
+    counts = api["meta"]["counts"]
+    present_scenarios = [sc for sc in api["scenarios"] if sc["claim_count"] > 0]
+    group_items = api["dimensions"]["group"]["items"]
+
+    def edge_map(edges):
+        return {(e["source"], e["method"]): e["weight"] for e in edges}
+
+    def snapshot_edges_map(snap):
+        return {(e["source"], e["method"]): e["weight"] for e in snap["edges"]}
+
+    def method_center(snap, method_id):
+        return next(m["pill"] for m in snap["methods"] if m["id"] == method_id)
+
+    def source_center(snap, source_id):
+        return next(s["dot"] for s in snap["sources"] if s["id"] == source_id)
+
+    cdp.call("Emulation.setDeviceMetricsOverride", {"width": 412, "height": 783, "deviceScaleFactor": 2.625, "mobile": True})
+    cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5})
+    navigate(cdp, base + "/graph")
+    time.sleep(0.35)
+    s = mobile_snapshot(cdp)
+    summary = {}
+
+    # 1. Compact app shell and fit camera.
+    chk.check("graph mobile: compact mode active", s["mode"] == "compact" and s["viewport"] == {"w": 412, "h": 783} and abs(s["dpr"] - 2.625) < 0.01, (s["mode"], s["viewport"], s["dpr"]))
+    chk.check("graph mobile: canvas height >= 620 and inside viewport", s["svg"]["h"] >= 620 and s["svg"]["top"] >= s["topbar"]["bottom"] - 0.5 and s["svg"]["bottom"] <= s["toolbar"]["top"] + 0.5 and s["svg"]["x"] >= -0.5 and s["svg"]["right"] <= s["viewport"]["w"] + 0.5, (s["svg"], s["topbar"], s["toolbar"]))
+    chk.check("graph mobile: no page scroll or horizontal overflow", s["scrollH"] <= 784 and s["bodyH"] <= 784 and s["scrollY"] == 0 and s["overflowX"] <= 1, (s["scrollH"], s["bodyH"], s["scrollY"], s["overflowX"]))
+    chk.check("graph mobile: compact topbar <= 56px", 0 < s["topbar"]["h"] <= 56.5, s["topbar"])
+    toolbar_keys = [b["key"] for b in s["toolbarButtons"]]
+    chk.check("graph mobile: bottom toolbar has four 44px+ targets", toolbar_keys == ["search", "filter", "legend", "fit"] and all(b["box"]["w"] >= 44 and b["box"]["h"] >= 44 for b in s["toolbarButtons"]) and s["toolbar"]["bottom"] <= s["viewport"]["h"] + 0.5, [(b["key"], b["box"]["w"], b["box"]["h"]) for b in s["toolbarButtons"]])
+    chk.check("graph mobile: toolbar labels are Chinese UI", all(x in " ".join(b["text"] for b in s["toolbarButtons"]) for x in ("搜索", "筛选", "图例", "全览")), [b["text"] for b in s["toolbarButtons"]])
+    chk.check("graph mobile: nothing open over canvas by default", s["controlsDisplay"] == "none" and s["legendDisplay"] == "none" and s["searchDisplay"] == "none" and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden" and s["overlay"] is None and s["overlayAttr"] == "" and not s["emptyVisible"] and s["tooltipDisplay"] == "none", (s["controlsDisplay"], s["legendDisplay"], s["searchDisplay"], s["detail"]["open"], s["detail"]["visibility"], s["overlay"]))
+
+    layout = mobile_compact_layout(cdp, api)
+    chk.check("graph mobile: compact layout box about 420x660", layout["compact"] and not layout["desktopCompact"] and layout["width"] == 420 and layout["height"] == 660 and layout["desktopWidth"] == 1462 and layout["desktopHeight"] == 1150, (layout["width"], layout["height"], layout["desktopWidth"], layout["desktopHeight"]))
+    chk.check("graph mobile: compact layout has 11 methods and 26 sources inside the box", layout["finite"] and layout["methodCount"] == len(methods) and layout["sourceCount"] == len(nodes) and not layout["outside"] and not layout["methodOverlaps"] and not layout["dotOverlaps"] and not layout["hubDotOverlaps"], (layout["methodCount"], layout["sourceCount"], layout["outside"], layout["methodOverlaps"], layout["dotOverlaps"], layout["hubDotOverlaps"]))
+    line_counts = [len(m["lines"]) for m in layout["methods"]]
+    chk.check("graph mobile: method labels wrap to 1-3 lines with meta", all(1 <= c <= 3 for c in line_counts) and all(m["h"] >= 34 for m in layout["methods"]) and all(sr["lw"] > 0 and sr["lh"] > 0 for sr in layout["sources"]), (line_counts, [(m["id"], m["w"], m["h"]) for m in layout["methods"]][:3]))
+    layout_methods = {m["id"]: m for m in layout["methods"]}
+    layout_sources = {sr["id"]: sr for sr in layout["sources"]}
+    dom_methods_match = all(
+        abs((m["x"] + m["w"] / 2) - layout_methods[m["id"]]["x"]) < 0.15 and abs((m["y"] + m["h"] / 2) - layout_methods[m["id"]]["y"]) < 0.15 and
+        abs(m["w"] - layout_methods[m["id"]]["w"]) < 0.15 and abs(m["h"] - layout_methods[m["id"]]["h"]) < 0.15
+        for m in s["methods"] if m["id"] in layout_methods
+    ) and len(s["methods"]) == len(layout_methods)
+    dom_sources_match = all(
+        abs(sr["cx"] - layout_sources[sr["id"]]["x"]) < 0.15 and abs(sr["cy"] - layout_sources[sr["id"]]["y"]) < 0.15 and
+        abs(sr["r"] - layout_sources[sr["id"]]["r"]) < 0.15
+        for sr in s["sources"] if sr["id"] in layout_sources
+    ) and len(s["sources"]) == len(layout_sources)
+    chk.check("graph mobile: rendered nodes match compact layout coordinates", dom_methods_match and dom_sources_match, (dom_methods_match, dom_sources_match))
+
+    chk.check("graph mobile: fit camera scale >= 0.85 and centered", s["camera"] is not None and abs(s["camera"]["k"] - s["fitK"]) < 0.001 and s["fitK"] >= 0.85 and abs(s["camera"]["x"] - 210) < 0.5 and abs(s["camera"]["y"] - 330) < 0.5, (s["camera"], s["fitK"]))
+    chk.check("graph mobile: viewBox aspect matches canvas and 1 unit = k css px", abs(s["viewBoxAspect"] - s["canvasAspect"]) < 0.01 and abs(s["scale"] - s["camera"]["k"]) < 0.01, (s["viewBox"], s["viewBoxAspect"], s["canvasAspect"], s["scale"]))
+    chk.check("graph mobile: 11 method and 26 source nodes inside first screen", s["counts"]["methods"] == len(methods) and s["counts"]["sources"] == len(nodes) and s["counts"]["edges"] == len(graph_edges_list) and all(m["inViewport"] and m["inCanvas"] for m in s["methods"]) and all(sr["inViewport"] and sr["inCanvas"] for sr in s["sources"]), (s["counts"], [m["id"] for m in s["methods"] if not m["inViewport"]], [sr["id"] for sr in s["sources"] if not sr["inViewport"]]))
+    chk.check("graph mobile: rendered method title >= 10 css px", all(m["fontCss"] >= 10 for m in s["methods"]), [(m["id"], m["fontCss"]) for m in s["methods"]])
+    chk.check("graph mobile: rendered nodes do not overlap", not s["methodOverlaps"] and not s["dotOverlaps"] and not s["hubDotOverlaps"] and not s["labelOverlaps"], (s["methodOverlaps"], s["dotOverlaps"], s["hubDotOverlaps"], s["labelOverlaps"]))
+    chk.check("graph mobile: source hit circle >= 18px at fit", all(sr["hitR"] * s["scale"] >= 18 for sr in s["sources"]), [(sr["id"], round(sr["hitR"] * s["scale"], 1)) for sr in s["sources"]][:5])
+    chk.check("graph mobile: source labels hidden at overview", s["labelsShown"] == 0 and not any(sr["labelShown"] or sr["labelVisible"] for sr in s["sources"]), (s["labelsShown"], [sr["id"] for sr in s["sources"] if sr["labelVisible"]][:5]))
+    chk.check("graph mobile: tooltip stays hidden", s["tooltipDisplay"] == "none" and s["state"]["hovered"] is None, (s["tooltipDisplay"], s["state"]["hovered"]))
+    chk.check("graph mobile: all requests stay local", not resource_origin_ok(s["resources"], base), resource_origin_ok(s["resources"], base)[:5])
+
+    summary["canvas_height"] = round(s["svg"]["h"], 1)
+    summary["fit_k"] = round(s["fitK"], 4)
+    summary["title_font_css_min"] = round(min(m["fontCss"] for m in s["methods"]), 2)
+    summary["methods_in_viewport"] = sum(1 for m in s["methods"] if m["inViewport"])
+    summary["sources_in_viewport"] = sum(1 for sr in s["sources"] if sr["inViewport"])
+
+    size = screenshot(cdp, os.path.join(out_dir, "graph-mobile.png"))
+    chk.check("graph mobile: overview screenshot saved", size > 20000, size)
+
+    # 2. Tap method -> selection + bottom sheet above the fold; close button clears.
+    method_tap = method_by_id.get("verify-inside-loop") or methods[0]
+    box = method_center(s, method_tap["id"])
+    touch_tap(cdp, box["cx"], box["cy"] - 0.0)
+    time.sleep(0.45)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: tap method selects node", s["state"]["selected"] == {"type": "method", "id": method_tap["id"]} and any(m["id"] == method_tap["id"] and m["selected"] for m in s["methods"]), (s["state"]["selected"], [m["id"] for m in s["methods"] if m["selected"]]))
+    chk.check("graph mobile: tap method opens detail sheet inside viewport", s["detail"]["open"] == "true" and s["detail"]["visibility"] == "visible" and s["detail"]["rect"]["top"] >= s["svg"]["top"] and s["detail"]["rect"]["bottom"] <= s["viewport"]["h"] + 0.5 and s["detail"]["title"] == method_tap["label"], (s["detail"]["open"], s["detail"]["visibility"], s["detail"]["rect"], s["detail"]["title"]))
+    chk.check("graph mobile: detail close button >= 44px and visible", s["detail"]["closeVisible"] and s["detail"]["close"]["w"] >= 44 and s["detail"]["close"]["h"] >= 44 and s["detail"]["close"]["top"] >= s["detail"]["rect"]["top"] - 0.5 and s["detail"]["close"]["bottom"] <= s["viewport"]["h"], s["detail"]["close"])
+    pill = method_center(s, method_tap["id"])
+    chk.check("graph mobile: selected method stays visible above sheet", pill["y1"] >= s["svg"]["top"] and pill["y2"] <= s["detail"]["rect"]["top"] - 2 and pill["x1"] >= 0 and pill["x2"] <= s["viewport"]["w"], (pill, s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: selection highlights ego network without tooltip", s["counts"]["hot"] > 0 and s["state"]["hovered"] is None and s["tooltipDisplay"] == "none", (s["counts"]["hot"], s["tooltipDisplay"]))
+    close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
+    touch_tap(cdp, close_box["x"], close_box["y"])
+    time.sleep(0.4)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: close button clears selection and sheet", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden" and not any(m["selected"] for m in s["methods"]), (s["state"]["selected"], s["detail"]["open"], s["detail"]["visibility"]))
+    chk.check("graph mobile: closing selection clears focus", s["counts"]["hot"] == 0 and s["counts"]["faded"] == 0, (s["counts"]["hot"], s["counts"]["faded"]))
+    fit_btn = mobile_center(cdp, "document.querySelector('[data-toolbar=\"fit\"]')")
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+
+    # 3. Tap source at fit -> selected label + sheet; empty tap closes.
+    pick_source = next(n for n in node_list if n["claim_count"] > 0 and n["id"] == "claude-f60dab43") if "claude-f60dab43" in nodes else next(n for n in node_list if n["claim_count"] > 0)
+    dot = source_center(s, pick_source["id"])
+    touch_tap(cdp, dot["cx"], dot["cy"])
+    time.sleep(0.45)
+    s = mobile_snapshot(cdp)
+    picked = next(sr for sr in s["sources"] if sr["id"] == pick_source["id"])
+    chk.check("graph mobile: tap source selects clean base label", s["state"]["selected"] == {"type": "source", "id": pick_source["id"]} and s["detail"]["open"] == "true" and s["detail"]["title"] == pick_source["base_label"], (s["state"]["selected"], s["detail"]["title"]))
+    chk.check("graph mobile: selected source label always shown", picked["selected"] and picked["labelShown"] and picked["labelVisible"] and picked["labelBox"] is not None and picked["labelText"] == pick_source["base_label"] and picked["labelBox"]["x1"] >= s["svg"]["x"] and picked["labelBox"]["x2"] <= s["svg"]["right"] and picked["labelBox"]["y1"] >= s["svg"]["y"] and picked["labelBox"]["y2"] <= s["detail"]["rect"]["top"] - 2, (picked["labelShown"], picked["labelVisible"], picked["labelText"], picked["labelBox"], s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: selected source visible above sheet", picked["dot"]["y2"] <= s["detail"]["rect"]["top"] - 2 and picked["dot"]["y1"] >= s["svg"]["top"], (picked["dot"], s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: source detail lists merged articles and claims", all(t in s["detail"]["text"] for t in (pick_source.get("titles") or [])) and len(s["detail"]["text"]) > 80, (len(pick_source.get("titles") or []), len(s["detail"]["text"])))
+    size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-detail.png"))
+    chk.check("graph mobile: detail screenshot saved", size > 20000, size)
+    empty = mobile_empty_point(cdp, max_y=s["detail"]["rect"]["top"] - 12)
+    touch_tap(cdp, empty["x"], empty["y"])
+    time.sleep(0.4)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: tapping empty canvas closes sheet", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden" and s["labelsShown"] == 0 and not any(sr["labelVisible"] for sr in s["sources"]), (s["state"]["selected"], s["detail"]["open"], s["detail"]["visibility"], s["labelsShown"]))
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+
+    # 4. Source hit radius: offset tap 16px from a small dot still selects it.
+    small_source = min((n for n in node_list if n["claim_count"] > 0), key=lambda n: n["claim_count"])
+    small_snap = next(sr for sr in s["sources"] if sr["id"] == small_source["id"])
+    offset_point = cdp.evaluate(
+        r"""(function(sourceId){
+          var dot = Array.from(document.querySelectorAll('.node-source')).find(function(n){ return n.dataset.id === sourceId; }).querySelector('.dot');
+          var r = dot.getBoundingClientRect();
+          var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          var others = Array.from(document.querySelectorAll('.node-source .dot')).filter(function(d){ return d !== dot; }).map(function(d){
+            var b = d.getBoundingClientRect();
+            return {x: b.left + b.width / 2, y: b.top + b.height / 2, r: Math.max(b.width, b.height) / 2};
+          });
+          var pills = Array.from(document.querySelectorAll('.node-method .pill')).map(function(p){
+            var b = p.getBoundingClientRect();
+            return {x1: b.left, y1: b.top, x2: b.right, y2: b.bottom};
+          });
+          var dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+          for (var k = 0; k < dirs.length; k++) {
+            var x = cx + dirs[k][0] * 16, y = cy + dirs[k][1] * 16;
+            var ok = x > 4 && x < innerWidth - 4 && y > 54 && y < innerHeight - 60;
+            for (var i = 0; ok && i < others.length; i++) {
+              if (Math.hypot(others[i].x - x, others[i].y - y) < others[i].r + 22) ok = false;
+            }
+            for (var j = 0; ok && j < pills.length; j++) {
+              var p = pills[j];
+              if (x > p.x1 - 8 && x < p.x2 + 8 && y > p.y1 - 8 && y < p.y2 + 8) ok = false;
+            }
+            if (ok) return {x: x, y: y, cx: cx, cy: cy};
+          }
+          return {x: cx + 16, y: cy, cx: cx, cy: cy};
+        })(%s)""" % json.dumps(small_source["id"])
+    )
+    chk.check("graph mobile: source hit radius >= 18px measured", small_snap["hitR"] * s["scale"] >= 18, round(small_snap["hitR"] * s["scale"], 1))
+    touch_tap(cdp, offset_point["x"], offset_point["y"])
+    time.sleep(0.45)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: enlarged hit radius taps source reliably", s["state"]["selected"] == {"type": "source", "id": small_source["id"]}, (offset_point, s["state"]["selected"]))
+    close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
+    touch_tap(cdp, close_box["x"], close_box["y"])
+    time.sleep(0.4)
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+
+    # 5. One-finger drag pans without selecting; dragging from a node never selects.
+    before_cam = s["camera"]
+    empty = mobile_empty_point(cdp)
+    touch_drag(cdp, empty["x"], empty["y"], empty["x"] - 55, empty["y"] - 35)
+    s = mobile_snapshot(cdp)
+    moved = abs(s["camera"]["x"] - before_cam["x"]) + abs(s["camera"]["y"] - before_cam["y"])
+    chk.check("graph mobile: one-finger drag pans camera", moved > 10 and s["camera"]["k"] == before_cam["k"], (before_cam, s["camera"]))
+    chk.check("graph mobile: drag never selects and leaves no tooltip", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["tooltipDisplay"] == "none" and s["state"]["hovered"] is None, (s["state"]["selected"], s["detail"]["open"], s["tooltipDisplay"]))
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+    drag_method = method_by_id.get("align-goal-before-building") or methods[0]
+    pill = method_center(s, drag_method["id"])
+    before_cam = s["camera"]
+    touch_drag(cdp, pill["cx"], pill["cy"], pill["cx"] - 60, pill["cy"] + 25)
+    s = mobile_snapshot(cdp)
+    moved = abs(s["camera"]["x"] - before_cam["x"]) + abs(s["camera"]["y"] - before_cam["y"])
+    chk.check("graph mobile: drag starting on a node pans instead of selecting", moved > 10 and s["state"]["selected"] is None and s["detail"]["open"] == "false", (before_cam, s["camera"], s["state"]["selected"]))
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+
+    # 6. Two-finger pinch zooms around the midpoint and clamps to [fitK, 2.2].
+    fit_k = s["fitK"]
+    svg = s["svg"]
+    cx = svg["x"] + svg["w"] / 2
+    cy = svg["y"] + svg["h"] / 2
+    # Off-centre pinch: the SVG point under the midpoint must stay fixed.
+    px, py = svg["x"] + svg["w"] * 0.72, svg["y"] + svg["h"] * 0.36
+    cam0 = s["camera"]
+    lx, ly = px - svg["x"], py - svg["y"]
+    anchor_before = (cam0["x"] + (lx - svg["w"] / 2) / cam0["k"], cam0["y"] + (ly - svg["h"] / 2) / cam0["k"])
+    touch_pinch(cdp, px, py, 40, 60)
+    s = mobile_snapshot(cdp)
+    cam1 = s["camera"]
+    anchor_after = (cam1["x"] + (lx - svg["w"] / 2) / cam1["k"], cam1["y"] + (ly - svg["h"] / 2) / cam1["k"])
+    anchor_err = math.hypot(anchor_before[0] - anchor_after[0], anchor_before[1] - anchor_after[1])
+    chk.check("graph mobile: two-finger pinch zooms around midpoint", cam1["k"] > fit_k + 0.05 and cam1["k"] <= 2.2 + 1e-6 and anchor_err < 1.5, (cam0, cam1, anchor_before, anchor_after, anchor_err))
+    touch_pinch(cdp, cx, cy, 30, 130)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: pinch zoom clamps at 2.2", abs(s["camera"]["k"] - 2.2) < 0.001, s["camera"])
+    touch_pinch(cdp, cx, cy, 160, 20)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: pinch out clamps at fit and recentres", abs(s["camera"]["k"] - s["fitK"]) < 0.001 and abs(s["camera"]["x"] - 210) < 0.5 and abs(s["camera"]["y"] - 330) < 0.5, (s["camera"], s["fitK"]))
+    chk.check("graph mobile: pinch never selects or shows tooltip", s["state"]["selected"] is None and s["tooltipDisplay"] == "none", (s["state"]["selected"], s["tooltipDisplay"]))
+
+    # 7. 全览 resets a zoomed/panned camera to fit.
+    touch_pinch(cdp, px, py, 40, 70)
+    empty = mobile_empty_point(cdp)
+    touch_drag(cdp, empty["x"], empty["y"], empty["x"] - 40, empty["y"] - 30)
+    zoomed = mobile_snapshot(cdp)
+    chk.check("graph mobile: camera moved before reset", zoomed["camera"]["k"] > fit_k + 0.05 or abs(zoomed["camera"]["x"] - 210) > 2 or abs(zoomed["camera"]["y"] - 330) > 2, zoomed["camera"])
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: 全览 resets camera to fit", abs(s["camera"]["k"] - s["fitK"]) < 0.001 and abs(s["camera"]["x"] - 210) < 0.5 and abs(s["camera"]["y"] - 330) < 0.5 and s["overlay"] is None and s["labelsShown"] == 0, (s["camera"], s["fitK"], s["labelsShown"]))
+
+    # 8. Search overlay: focus, live results, tap result -> centred + detail + closed panel + retained highlight.
+    search_btn = mobile_center(cdp, "document.querySelector('[data-toolbar=\"search\"]')")
+    touch_tap(cdp, search_btn["x"], search_btn["y"])
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: 搜索 opens top overlay with focused input", s["overlay"] == "search" and s["overlayAttr"] == "search" and s["searchDisplay"] == "flex" and s["searchFocused"] and s["searchPanel"]["top"] >= s["topbar"]["bottom"] - 0.5 and s["searchPanel"]["bottom"] <= s["svg"]["bottom"] and s["svg"]["h"] >= 620, (s["overlay"], s["searchDisplay"], s["searchFocused"], s["searchPanel"], s["svg"]["h"]))
+    chk.check("graph mobile: 搜索 toolbar button reports expanded", next(b for b in s["toolbarButtons"] if b["key"] == "search")["expanded"] == "true", [b for b in s["toolbarButtons"] if b["key"] == "search"])
+    type_text(cdp, "吴恩达")
+    time.sleep(0.3)
+    s = mobile_snapshot(cdp)
+    expected_ng = next(n for n in node_list if any(sid.startswith("andrew-ng-") for sid in n.get("source_ids", [])))
+    chk.check("graph mobile: live search lists matching source", s["searchValue"] == "吴恩达" and any(r["type"] == "source" and r["id"] == expected_ng["id"] for r in s["searchResults"]) and s["state"]["matchCount"] == len(s["searchResults"]) and "匹配" in s["searchHint"], (s["searchValue"], s["searchResults"], s["state"]["matchCount"], s["searchHint"]))
+    chk.check("graph mobile: search highlights and fades non-matches", s["counts"]["faded"] == s["counts"]["methods"] + s["counts"]["sources"] - s["state"]["matchCount"] and s["counts"]["faded"] > 0, (s["counts"]["faded"], s["state"]["matchCount"]))
+    size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-search.png"))
+    chk.check("graph mobile: search screenshot saved", size > 20000, size)
+    result_box = mobile_center(cdp, "document.querySelector('#searchResults [data-result-id=\"%s\"]')" % expected_ng["id"], scroll=True)
+    touch_tap(cdp, result_box["x"], result_box["y"])
+    time.sleep(0.5)
+    s = mobile_snapshot(cdp)
+    ng_snap = next(sr for sr in s["sources"] if sr["id"] == expected_ng["id"])
+    visible_center_y = (s["svg"]["y"] + s["detail"]["rect"]["top"]) / 2
+    chk.check("graph mobile: search result selects, opens detail and closes panel", s["state"]["selected"] == {"type": "source", "id": expected_ng["id"]} and s["overlay"] is None and s["searchDisplay"] == "none" and s["detail"]["open"] == "true" and s["detail"]["title"] == expected_ng["base_label"], (s["state"]["selected"], s["overlay"], s["searchDisplay"], s["detail"]["title"]))
+    chk.check("graph mobile: search result centres node above detail sheet", ng_snap["dot"]["y2"] <= s["detail"]["rect"]["top"] - 2 and abs(ng_snap["dot"]["cy"] - visible_center_y) <= 18 and abs(ng_snap["dot"]["cx"] - (s["svg"]["x"] + s["svg"]["w"] / 2)) <= 14 and ng_snap["labelShown"], (ng_snap["dot"], visible_center_y, s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: search query and fade persist after result tap", s["state"]["query"] == "吴恩达" and s["state"]["matchCount"] == 1 and s["counts"]["faded"] == s["counts"]["methods"] + s["counts"]["sources"] - 1, (s["state"]["query"], s["state"]["matchCount"], s["counts"]["faded"]))
+    press_escape(cdp)
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    ng_connected_methods = sum(1 for value in expected_ng["method_counts"].values() if value > 0)
+    ng_faded_focus = s["counts"]["methods"] + s["counts"]["sources"] - 1 - ng_connected_methods
+    chk.check("graph mobile: Escape clears search query before selection", s["state"]["query"] == "" and s["state"]["selected"] == {"type": "source", "id": expected_ng["id"]} and s["detail"]["open"] == "true" and s["counts"]["faded"] == ng_faded_focus, (s["state"]["query"], s["state"]["selected"], s["counts"]["faded"], ng_faded_focus))
+    press_escape(cdp)
+    time.sleep(0.4)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: second Escape closes selection and sheet", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden", (s["state"]["selected"], s["detail"]["open"]))
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+
+    # 9. Filter overlay: chips, multi-select, intersection, badge, banner, row clears, empty state, Escape.
+    filter_btn = mobile_center(cdp, "document.querySelector('[data-toolbar=\"filter\"]')")
+    touch_tap(cdp, filter_btn["x"], filter_btn["y"])
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: 筛选 opens overlay with existing controls", s["overlay"] == "filter" and s["controlsDisplay"] == "flex" and s["controls"]["top"] >= s["topbar"]["bottom"] - 0.5 and s["controls"]["bottom"] <= s["toolbar"]["top"] + 0.5 and [b["dim"] for b in s["dimButtons"]] == ["group", "evidence", "scenario"] and all(api["dimensions"][d]["label"] == s["dimButtons"][i]["text"] for i, d in enumerate(("group", "evidence", "scenario"))), (s["overlay"], s["controls"], s["dimButtons"]))
+    chk.check("graph mobile: filter overlay lists chips and provisional caveat", [c["id"] for c in s["groupChips"]] == [""] + [it["value"] for it in group_items] and [c["id"] for c in s["scenarioChips"]] == [""] + [sc["id"] for sc in present_scenarios] and api["meta"]["provisional_note"][:12] in s["filterNoteText"] and api["meta"]["scenario_rule_note"][:10] in s["filterNoteText"], ([c["id"] for c in s["groupChips"]], [c["id"] for c in s["scenarioChips"]], s["filterNoteText"][:40]))
+    chk.check("graph mobile: filter overlay keeps canvas height and hidden badge", abs(s["svg"]["h"] - summary["canvas_height"]) < 0.6 and s["badge"]["hidden"] and s["svg"]["h"] >= 620, (s["svg"]["h"], s["badge"]))
+    scenario_m = next(sc for sc in present_scenarios if 0 < sc["claim_count"] < counts["claims"])
+    combo_groups = None
+    scenario_only_claim_ids = {c["id"] for c in filtered_claims(api, scenario_id=scenario_m["id"])}
+    for i in range(len(group_items)):
+        for j in range(i + 1, len(group_items)):
+            inter = filtered_claims(api, scenario_id=scenario_m["id"], groups={group_items[i]["value"], group_items[j]["value"]})
+            if inter and len(inter) < len(scenario_only_claim_ids):
+                combo_groups = [group_items[i], group_items[j]]
+                break
+        if combo_groups:
+            break
+    if not combo_groups:
+        combo_groups = group_items[:2]
+    g1, g2 = combo_groups
+    g1_claims = filtered_claims(api, groups={g1["value"]})
+    g1_edges = expected_edges_for_claims(api, [c["id"] for c in g1_claims])
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-group-filter]", "groupFilter", g1["value"]), scroll=True))))
+    time.sleep(0.35)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: group chip filters edges and updates badge", s["state"]["groups"] == [g1["value"]] and s["badge"]["text"] == "1" and not s["badge"]["hidden"] and snapshot_edges_map(s) == edge_map(g1_edges) and s["filterBannerHidden"] is False and "来源分组" in s["filterBannerText"] and g1["label"] in s["filterBannerText"], (s["state"]["groups"], s["badge"], len(s["edges"]), len(g1_edges), s["filterBannerText"][:60]))
+    groups_only_claims = filtered_claims(api, groups={g1["value"], g2["value"]})
+    groups_only_edges = expected_edges_for_claims(api, [c["id"] for c in groups_only_claims])
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-group-filter]", "groupFilter", g2["value"]), scroll=True))))
+    time.sleep(0.35)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: multi-select groups keep dimension order", s["state"]["groups"] == [g1["value"], g2["value"]] and s["badge"]["text"] == "2" and snapshot_edges_map(s) == edge_map(groups_only_edges) and s["overlay"] == "filter", (s["state"]["groups"], s["badge"], len(s["edges"]), len(groups_only_edges)))
+    combo_claims = filtered_claims(api, scenario_id=scenario_m["id"], groups={g1["value"], g2["value"]})
+    combo_edges = expected_edges_for_claims(api, [c["id"] for c in combo_claims])
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-scenario-filter]", "scenarioFilter", scenario_m["id"]), scroll=True))))
+    time.sleep(0.4)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: scenario chip intersects with groups", s["state"]["filter"] == scenario_m["id"] and s["state"]["groups"] == [g1["value"], g2["value"]] and s["badge"]["text"] == "3" and snapshot_edges_map(s) == edge_map(combo_edges) and len(combo_edges) > 0 and scenario_m["label"] in s["filterBannerText"] and g1["label"] in s["filterBannerText"], (s["state"]["filter"], s["state"]["groups"], s["badge"], len(s["edges"]), len(combo_edges), s["filterBannerText"][:80]))
+    size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-filter.png"))
+    chk.check("graph mobile: filter screenshot saved", size > 20000, size)
+    close_filter = mobile_center(cdp, "document.querySelector('#filterPanel .panel-close')")
+    touch_tap(cdp, close_filter["x"], close_filter["y"])
+    time.sleep(0.3)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: closing filter overlay keeps state and badge", s["overlay"] is None and s["controlsDisplay"] == "none" and s["state"]["filter"] == scenario_m["id"] and s["state"]["groups"] == [g1["value"], g2["value"]] and s["badge"]["text"] == "3" and not s["filterBannerHidden"] and s["filterBanner"]["top"] >= s["svg"]["y"] and s["filterBanner"]["bottom"] <= s["svg"]["y"] + 140 and abs(s["svg"]["h"] - summary["canvas_height"]) < 0.6, (s["overlay"], s["state"], s["badge"], s["filterBanner"], s["svg"]["h"]))
+    if s["detail"]["open"] == "true" and s["detail"]["closeVisible"]:
+        close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
+        touch_tap(cdp, close_box["x"], close_box["y"])
+        time.sleep(0.4)
+        s = mobile_snapshot(cdp)
+    chk.check("graph mobile: filter banner stays over canvas without shrinking it", not s["filterBannerHidden"] and abs(s["svg"]["h"] - summary["canvas_height"]) < 0.6 and s["svg"]["h"] >= 620, (s["filterBanner"], s["svg"]["h"]))
+    touch_tap(cdp, filter_btn["x"], filter_btn["y"])
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-group-filter]", "groupFilter", ""), scroll=True))))
+    time.sleep(0.35)
+    s = mobile_snapshot(cdp)
+    scenario_only_edges = expected_edges_for_claims(api, [c["id"] for c in filtered_claims(api, scenario_id=scenario_m["id"])])
+    chk.check("graph mobile: group 全部 clears only the group row", s["state"]["groups"] == [] and s["state"]["filter"] == scenario_m["id"] and s["badge"]["text"] == "1" and snapshot_edges_map(s) == edge_map(scenario_only_edges), (s["state"]["groups"], s["state"]["filter"], s["badge"], len(s["edges"]), len(scenario_only_edges)))
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-scenario-filter]", "scenarioFilter", ""), scroll=True))))
+    time.sleep(0.35)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: scenario 全部 clears only the scenario row", s["state"]["filter"] is None and s["state"]["groups"] == [] and s["badge"]["hidden"] and s["filterBannerHidden"] and snapshot_edges_map(s) == graph_edges_map, (s["state"]["filter"], s["state"]["groups"], s["badge"], len(s["edges"])))
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-group-filter]", "groupFilter", g1["value"]), scroll=True))))
+    time.sleep(0.3)
+    close_filter = mobile_center(cdp, "document.querySelector('#filterPanel .panel-close')")
+    touch_tap(cdp, close_filter["x"], close_filter["y"])
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    banner_clear = mobile_center(cdp, "document.querySelector('#filterBanner [data-clear-filter]')", scroll=True)
+    touch_tap(cdp, banner_clear["x"], banner_clear["y"])
+    time.sleep(0.35)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: banner clear resets filters and badge", s["state"]["groups"] == [] and s["state"]["filter"] is None and s["badge"]["hidden"] and s["filterBannerHidden"] and snapshot_edges_map(s) == graph_edges_map, (s["state"], s["badge"], s["filterBannerHidden"]))
+    zero_pair = None
+    for sc in present_scenarios:
+        for it in group_items:
+            if not filtered_claims(api, scenario_id=sc["id"], groups={it["value"]}):
+                zero_pair = (sc, it)
+                break
+        if zero_pair:
+            break
+    chk.check("graph mobile: zero-overlap pair available", zero_pair is not None, "no zero-overlap pair")
+    zero_sc, zero_group = zero_pair
+    touch_tap(cdp, filter_btn["x"], filter_btn["y"])
+    time.sleep(0.25)
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-scenario-filter]", "scenarioFilter", zero_sc["id"]), scroll=True))))
+    time.sleep(0.3)
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-group-filter]", "groupFilter", zero_group["value"]), scroll=True))))
+    time.sleep(0.35)
+    close_filter = mobile_center(cdp, "document.querySelector('#filterPanel .panel-close')")
+    touch_tap(cdp, close_filter["x"], close_filter["y"])
+    time.sleep(0.3)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: zero matches show empty state over sheet", s["emptyVisible"] and s["emptyAction"] == "filter" and s["emptyButton"] == "清除筛选" and "当前筛选下没有命中的节点" in s["emptyTitle"] and s["counts"]["edges"] == 0 and s["badge"]["text"] == "2" and s["filterBannerHidden"] is False, (s["emptyVisible"], s["emptyTitle"], s["counts"]["edges"], s["badge"], s["filterBannerText"][:80]))
+    empty_clear = mobile_center(cdp, "document.getElementById('emptyClear')")
+    touch_tap(cdp, empty_clear["x"], empty_clear["y"])
+    time.sleep(0.4)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: empty state clear restores full graph", not s["emptyVisible"] and s["state"]["filter"] is None and s["state"]["groups"] == [] and s["badge"]["hidden"] and s["filterBannerHidden"] and snapshot_edges_map(s) == graph_edges_map and s["detail"]["open"] == "false", (s["emptyVisible"], s["state"], s["badge"], s["detail"]["open"]))
+    touch_tap(cdp, filter_btn["x"], filter_btn["y"])
+    time.sleep(0.25)
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-group-filter]", "groupFilter", g1["value"]), scroll=True))))
+    time.sleep(0.3)
+    press_escape(cdp)
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: Escape closes filter overlay and keeps filter", s["overlay"] is None and s["controlsDisplay"] == "none" and s["state"]["groups"] == [g1["value"]] and s["badge"]["text"] == "1", (s["overlay"], s["state"]["groups"], s["badge"]))
+    press_escape(cdp)
+    time.sleep(0.3)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: Escape then clears filters", s["state"]["groups"] == [] and s["state"]["filter"] is None and s["badge"]["hidden"] and snapshot_edges_map(s) == graph_edges_map, (s["state"], s["badge"]))
+
+    # 10. Legend overlay: content, help bullets, close by button and tap outside.
+    legend_btn = mobile_center(cdp, "document.querySelector('[data-toolbar=\"legend\"]')")
+    touch_tap(cdp, legend_btn["x"], legend_btn["y"])
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    dim_now = s["state"]["dim"]
+    dim_labels = list(api["dimensions"][dim_now]["items"])
+    chk.check("graph mobile: 图例 opens legend overlay card", s["overlay"] == "legend" and s["legendDisplay"] == "flex" and s["legend"]["top"] >= s["topbar"]["bottom"] - 0.5 and s["legend"]["bottom"] <= s["toolbar"]["top"] + 0.5 and abs(s["svg"]["h"] - summary["canvas_height"]) < 0.6, (s["overlay"], s["legendDisplay"], s["legend"], s["svg"]["h"]))
+    chk.check("graph mobile: legend carries colors, edge widths, node size, caveat and help", api["dimensions"][dim_now]["label"] in s["legendText"] and all(it["label"] in s["legendText"] for it in dim_labels) and "≥3 条" in s["legendText"] and "节点大小" in s["legendText"] and "待负责人确认" in s["legendText"] and api["meta"]["provisional_note"][:12] in s["legendText"] and all(x in s["legendText"] for x in ("怎么读", "悬停节点", "搜索", "来源分组筛选", "场景筛选")), s["legendText"][:160])
+    size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-legend.png"))
+    chk.check("graph mobile: legend screenshot saved", size > 20000, size)
+    legend_close = mobile_center(cdp, "document.querySelector('#legendBar .panel-close')")
+    touch_tap(cdp, legend_close["x"], legend_close["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: legend close button closes overlay", s["overlay"] is None and s["legendDisplay"] == "none", (s["overlay"], s["legendDisplay"]))
+    touch_tap(cdp, legend_btn["x"], legend_btn["y"])
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    outside = mobile_empty_point(cdp, min_y=s["legend"]["bottom"] + 12)
+    touch_tap(cdp, outside["x"], outside["y"])
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: tapping outside closes legend without selecting", s["overlay"] is None and s["legendDisplay"] == "none" and s["state"]["selected"] is None and s["detail"]["open"] == "false", (s["overlay"], s["legendDisplay"], s["state"]["selected"]))
+
+    # 11. Zoomed source labels: greedy collision hiding, selected label wins, hidden at fit.
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+    anchor_source = next(sr for sr in s["sources"] if sr["id"] == next(n["id"] for n in node_list if n["claim_count"] >= 4))
+    dot = anchor_source["dot"]
+    touch_pinch(cdp, dot["cx"], dot["cy"], 30, 60)
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    zoom_k = s["camera"]["k"]
+    shown_ids = {sr["id"] for sr in s["sources"] if sr["labelShown"]}
+    expected_ids = expected_overview_label_ids(layout, s["camera"], s["svg"]["w"], s["svg"]["h"])
+    in_bounds_candidates = sum(
+        1 for src in layout["sources"]
+        if (lambda b: b[0] >= 2 and b[1] >= 2 and b[2] <= s["svg"]["w"] - 2 and b[3] <= s["svg"]["h"] - 2)(projected_label_box(src, s["camera"], s["svg"]["w"], s["svg"]["h"]))
+    )
+    chk.check("graph mobile: zoom past threshold reveals source labels", zoom_k >= 1.35 and s["labelsShown"] > 0 and len(shown_ids) > 0 and all(sr["labelVisible"] for sr in s["sources"] if sr["labelShown"]), (zoom_k, s["labelsShown"], sorted(shown_ids)))
+    chk.check("graph mobile: revealed source labels do not overlap and stay in canvas", not s["labelOverlaps"] and all(sr["labelBox"]["x1"] >= s["svg"]["x"] - 1 and sr["labelBox"]["x2"] <= s["svg"]["right"] + 1 and sr["labelBox"]["y1"] >= s["svg"]["y"] - 1 and sr["labelBox"]["y2"] <= s["svg"]["bottom"] + 1 for sr in s["sources"] if sr["labelShown"]), (s["labelOverlaps"], [sr["id"] for sr in s["sources"] if sr["labelShown"]]))
+    chk.check("graph mobile: greedy collision hiding matches projected layout boxes", shown_ids == expected_ids and len(shown_ids) < in_bounds_candidates, (sorted(shown_ids), sorted(expected_ids), in_bounds_candidates))
+    size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-zoom.png"))
+    chk.check("graph mobile: zoom screenshot saved", size > 20000, size)
+    anchor_now = next(sr for sr in s["sources"] if sr["id"] == anchor_source["id"])
+    touch_tap(cdp, anchor_now["dot"]["cx"], anchor_now["dot"]["cy"])
+    time.sleep(0.45)
+    s = mobile_snapshot(cdp)
+    selected_snap = next((sr for sr in s["sources"] if s["state"]["selected"] and sr["id"] == s["state"]["selected"]["id"]), None)
+    chk.check("graph mobile: selected source label wins collisions when zoomed", s["state"]["selected"] == {"type": "source", "id": anchor_source["id"]} and selected_snap is not None and selected_snap["labelShown"] and selected_snap["labelVisible"] and not s["labelOverlaps"] and s["detail"]["open"] == "true", (s["state"]["selected"], selected_snap and selected_snap["labelShown"], s["labelOverlaps"]))
+    close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
+    touch_tap(cdp, close_box["x"], close_box["y"])
+    time.sleep(0.4)
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.25)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: source labels hide again after 全览", s["labelsShown"] == 0 and not any(sr["labelVisible"] for sr in s["sources"]), (s["labelsShown"], [sr["id"] for sr in s["sources"] if sr["labelVisible"]][:4]))
+
+    # 12. Camera survives re-renders (dimension switch and filter changes).
+    touch_pinch(cdp, dot["cx"], dot["cy"], 30, 55)
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+    cam_keep = s["camera"]
+    touch_tap(cdp, filter_btn["x"], filter_btn["y"])
+    time.sleep(0.25)
+    cdp.evaluate("(function(){var el=document.querySelector('#dimSeg button[data-dim=\"evidence\"]'); if(el) el.scrollIntoView({block:'center'});})()")
+    time.sleep(0.1)
+    dim_btn = mobile_center(cdp, "document.querySelector('#dimSeg button[data-dim=\"evidence\"]')")
+    touch_tap(cdp, dim_btn["x"], dim_btn["y"])
+    time.sleep(0.35)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: dimension switch keeps camera", s["state"]["dim"] == "evidence" and abs(s["camera"]["k"] - cam_keep["k"]) < 0.002 and abs(s["camera"]["x"] - cam_keep["x"]) < 0.6 and abs(s["camera"]["y"] - cam_keep["y"]) < 0.6 and any(b["dim"] == "evidence" and b["active"] for b in s["dimButtons"]), (s["state"]["dim"], cam_keep, s["camera"]))
+    touch_tap(cdp, *((lambda b: (b["x"], b["y"]))(mobile_center(cdp, js_find("[data-group-filter]", "groupFilter", g1["value"]), scroll=True))))
+    time.sleep(0.35)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: filter change keeps camera", s["state"]["groups"] == [g1["value"]] and abs(s["camera"]["k"] - cam_keep["k"]) < 0.002 and abs(s["camera"]["x"] - cam_keep["x"]) < 0.6 and abs(s["camera"]["y"] - cam_keep["y"]) < 0.6, (s["state"]["groups"], cam_keep, s["camera"]))
+    close_filter = mobile_center(cdp, "document.querySelector('#filterPanel .panel-close')")
+    touch_tap(cdp, close_filter["x"], close_filter["y"])
+    time.sleep(0.25)
+    press_escape(cdp)
+    time.sleep(0.25)
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+
+    # 13. Resize, orientation and breakpoint crossing.
+    cdp.call("Emulation.setDeviceMetricsOverride", {"width": 783, "height": 412, "deviceScaleFactor": 2.625, "mobile": True})
+    time.sleep(0.6)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: landscape orientation keeps shell fitted", s["mode"] == "compact" and s["scrollH"] <= 413 and s["overflowX"] <= 1 and abs(s["viewBoxAspect"] - s["canvasAspect"]) < 0.01 and s["svg"]["bottom"] <= s["toolbar"]["top"] + 0.5 and s["svg"]["top"] >= s["topbar"]["bottom"] - 0.5, (s["mode"], s["scrollH"], s["overflowX"], s["viewBox"], s["svg"], s["toolbar"]))
+    cdp.call("Emulation.setDeviceMetricsOverride", {"width": 412, "height": 783, "deviceScaleFactor": 2.625, "mobile": True})
+    time.sleep(0.6)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: returning to portrait refits", s["mode"] == "compact" and s["fitK"] >= 0.85 and abs(s["camera"]["k"] - s["fitK"]) < 0.001 and abs(s["camera"]["x"] - 210) < 0.5 and abs(s["camera"]["y"] - 330) < 0.5 and s["svg"]["h"] >= 620 and s["scrollH"] <= 784, (s["camera"], s["fitK"], s["svg"]["h"], s["scrollH"]))
+    cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": False, "maxTouchPoints": 1})
+    cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1200, "height": 800, "deviceScaleFactor": 1, "mobile": False})
+    time.sleep(0.7)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: crossing above 980px restores desktop layout", s["mode"] == "desktop" and [round(v, 2) for v in s["viewBox"]] == [0, 0, layout["desktopWidth"], layout["desktopHeight"]] and s["toolbar"]["h"] == 0 and s["controlsDisplay"] == "flex" and s["detail"]["visibility"] == "visible" and s["detail"]["open"] == "" and s["overlayAttr"] == "" and all(sr["labelVisible"] for sr in s["sources"]), (s["mode"], s["viewBox"], s["toolbar"], s["controlsDisplay"], s["detail"]["visibility"], s["detail"]["open"]))
+    cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5})
+    cdp.call("Emulation.setDeviceMetricsOverride", {"width": 412, "height": 783, "deviceScaleFactor": 2.625, "mobile": True})
+    time.sleep(0.7)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: crossing back below 980px restores compact shell and fit", s["mode"] == "compact" and s["fitK"] >= 0.85 and abs(s["camera"]["k"] - s["fitK"]) < 0.001 and abs(s["camera"]["x"] - 210) < 0.5 and abs(s["camera"]["y"] - 330) < 0.5 and s["svg"]["h"] >= 620 and s["toolbar"]["h"] >= 56 and s["detail"]["visibility"] == "hidden" and s["labelsShown"] == 0, (s["mode"], s["camera"], s["fitK"], s["svg"]["h"], s["toolbar"], s["detail"]["visibility"]))
+    tap_method = method_center(s, method_tap["id"])
+    touch_tap(cdp, tap_method["cx"], tap_method["cy"])
+    time.sleep(0.4)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: touch still selects after breakpoint crossing", s["state"]["selected"] == {"type": "method", "id": method_tap["id"]} and s["detail"]["open"] == "true", s["state"]["selected"])
+    close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
+    touch_tap(cdp, close_box["x"], close_box["y"])
+    time.sleep(0.35)
+
+    summary["zoom_k"] = round(zoom_k, 3)
+    summary["zoom_labels_shown"] = len(shown_ids)
+    summary["zoom_label_overlaps"] = len(s["labelOverlaps"])
+    summary["checks_prefix"] = "graph mobile:"
+    # Restore the desktop emulation used by the rest of the verification suite.
+    cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": False, "maxTouchPoints": 1})
+    cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1100, "deviceScaleFactor": 1, "mobile": False})
+    time.sleep(0.2)
+    return summary
+
+
 def verify_extra(cdp, chk, extra_base, api, out_dir):
     methods = api["methods"]
-    sources = {s["id"]: s for s in api["sources"]}
+    nodes = graph_node_map(api)
     extra_method = methods[-1] if methods else None
     chk.check("extra: api has additional method", len(methods) >= 7 and extra_method is not None, len(methods))
     navigate(cdp, extra_base + "/timeline")
@@ -1467,12 +2411,12 @@ def verify_extra(cdp, chk, extra_base, api, out_dir):
 
     navigate(cdp, extra_base + "/graph")
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("extra graph: renders all method and source nodes", s["methodCount"] == len(methods) and s["sourceCount"] == len(sources), (s["methodCount"], s["sourceCount"]))
+    chk.check("extra graph: renders all method and source nodes", s["methodCount"] == len(methods) and s["sourceCount"] == len(nodes) and sorted(s["sourceIds"]) == sorted(nodes.keys()), (s["methodCount"], s["sourceCount"], len(nodes)))
     chk.check("extra graph: new method node present", extra_method["id"] in s["methodIds"], s["methodIds"])
     labels_norm = {"".join(m["text"].split()): m["id"] for m in s["methodLabels"]}
     chk.check("extra graph: new method label rendered", "".join(extra_method["label"].split()) in labels_norm, s["methodLabels"])
-    extra_source_ids = [sid for sid in sources if sid.startswith("extra-verification")]
-    chk.check("extra graph: new source node present", all(sid in s["sourceIds"] for sid in extra_source_ids), (extra_source_ids, s["sourceIds"][:5]))
+    extra_node_ids = [nid for nid, node in nodes.items() if any(sid.startswith("extra-verification") for sid in node.get("source_ids", []))]
+    chk.check("extra graph: new source node present", bool(extra_node_ids) and all(nid in s["sourceIds"] for nid in extra_node_ids), (extra_node_ids, s["sourceIds"][:5]))
     click_el(cdp, js_find(".node-method", "id", extra_method["id"]))
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
@@ -1489,11 +2433,13 @@ def verify_extra(cdp, chk, extra_base, api, out_dir):
 def verify_edge(cdp, chk, edge_base, api, out_dir):
     methods = api["methods"]
     sources = {s["id"]: s for s in api["sources"]}
+    nodes = graph_node_map(api)
     counts = api["meta"]["counts"]
     present_scenarios = [sc for sc in api["scenarios"] if sc["claim_count"] > 0]
     absent_scenarios = [sc for sc in api["scenarios"] if sc["claim_count"] == 0]
     zero_method = next(m for m in methods if m["claim_count"] == 0)
     zero_source = next(s for s in sources.values() if s["claim_count"] == 0)
+    zero_node_id = node_of_source(api, zero_source["id"])
     year_sources = [s for s in api["sources"] if s["date_precision"] == "year"]
     undated_sources = [s for s in api["sources"] if s["published"] is None]
 
@@ -1537,18 +2483,21 @@ def verify_edge(cdp, chk, edge_base, api, out_dir):
     navigate(cdp, edge_base + "/graph")
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     dot_by_id = {d["id"]: d for d in s["dots"]}
-    expected_edges = {(e["source"], e["method"]): e["weight"] for e in api["edges"]["source_method"]}
+    expected_edges = {(e["source"], e["method"]): e["weight"] for e in graph_source_edges(api)}
     actual_edges = {(e["source"], e["method"]): e["weight"] for e in s["edgeSummary"]}
-    chk.check("edge graph: node and edge counts", s["methodCount"] == len(methods) and s["sourceCount"] == len(sources) and actual_edges == expected_edges, (s["methodCount"], s["sourceCount"], s["edgeCount"]))
+    chk.check("edge graph: node and edge counts", s["methodCount"] == len(methods) and s["sourceCount"] == len(nodes) and actual_edges == expected_edges, (s["methodCount"], s["sourceCount"], s["edgeCount"]))
     chk.check("edge graph: zero-claim nodes marked", cdp.evaluate(
         "(function(){var m=Array.from(document.querySelectorAll('.node-method')).find(function(n){return n.dataset.id===%s;});"
         "var src=Array.from(document.querySelectorAll('.node-source')).find(function(n){return n.dataset.id===%s;});"
         "return !!(m && m.classList.contains('zero-claim') && src && src.classList.contains('zero-claim'));})()"
-        % (json.dumps(zero_method["id"]), json.dumps(zero_source["id"]))
+        % (json.dumps(zero_method["id"]), json.dumps(zero_node_id))
     ), zero_method["id"])
-    chk.check("edge graph: zero-claim node smaller than claimed", dot_by_id[zero_source["id"]]["r"] < min(d["r"] for sid, d in dot_by_id.items() if sid != zero_source["id"]), (dot_by_id[zero_source["id"]]["r"], [d["r"] for d in s["dots"]]))
-    edge_dupes = [src for src in api["sources"] if src["label_disambiguated"]]
-    chk.check("edge graph: duplicate names disambiguated with short title", bool(edge_dupes) and len({dot_by_id[src["id"]]["label"] for src in edge_dupes}) == 1 and len({dot_by_id[src["id"]]["sub"] for src in edge_dupes}) == len(edge_dupes) and all(dot_by_id[src["id"]]["label"] == src["base_label"] and dot_by_id[src["id"]]["sub"] == src["short_title"] and src["label"] == f"{src['base_label']} · {src['short_title']}" for src in edge_dupes) and len({(d["label"], d["sub"]) for d in s["dots"]}) == len(s["dots"]) and len({d["ariaLabel"] for d in s["dots"]}) == len(s["dots"]), [(d["label"], d["sub"]) for d in s["dots"]])
+    chk.check("edge graph: zero-claim node smaller than claimed", dot_by_id[zero_node_id]["r"] < min(d["r"] for sid, d in dot_by_id.items() if sid != zero_node_id), (dot_by_id[zero_node_id]["r"], [d["r"] for d in s["dots"]]))
+    edge_raw_dupes = [src for src in api["sources"] if src["label_disambiguated"]]
+    dup_raw_ids = {src["id"] for src in edge_raw_dupes}
+    dup_nodes = [node for node in nodes.values() if any(sid in dup_raw_ids for sid in node.get("source_ids", []))]
+    labels_match = all(dot_by_id[nid]["label"] == node["base_label"] and dot_by_id[nid]["sub"] == (node["short_title"] if node["label_disambiguated"] else "") for nid, node in nodes.items())
+    chk.check("edge graph: duplicate names merge into one clean label", bool(edge_raw_dupes) and len(dup_nodes) == 1 and dup_nodes[0]["base_label"] == edge_raw_dupes[0]["base_label"] and dup_nodes[0]["source_count"] == len(edge_raw_dupes) and labels_match and len({(d["label"], d["sub"]) for d in s["dots"]}) == len(s["dots"]) and len({d["ariaLabel"] for d in s["dots"]}) == len(s["dots"]), [(d["label"], d["sub"]) for d in s["dots"]])
     chk.check("edge graph: no label or dot overlap", s["labelOverlaps"] == 0 and s["dotOverlaps"] == 0, (s["labelOverlaps"], s["labelOverlapPairs"], s["dotOverlaps"]))
     chk.check("edge graph: scenario chips omit absent scenarios", [c["id"] for c in s["scenarioChips"]] == [""] + [sc["id"] for sc in present_scenarios] and all(sc["id"] not in [c["id"] for c in s["scenarioChips"]] for sc in absent_scenarios), [c["id"] for c in s["scenarioChips"]])
     chk.check("edge graph: header counts present scenarios from data", "%d 个临时场景" % len(present_scenarios) in s["countSub"], s["countSub"])
@@ -1566,23 +2515,24 @@ def verify_edge(cdp, chk, edge_base, api, out_dir):
         idx = next(i for i, sc in enumerate(api["scenarios"]) if sc["id"] == value)
         return palette["palette"][idx % len(palette["palette"])]
     fills = {d["id"]: d["fill"] for d in s["dots"]}
-    expected_fills = {sid: exp_scenario(src["dominant_scenario"]) for sid, src in sources.items()}
-    chk.check("edge graph[scenario]: untagged and zero-claim sources use neutral color", fills == expected_fills and fills[zero_source["id"]] == palette["neutral"], fills)
+    expected_fills = {nid: exp_scenario(node.get("dominant_scenario")) for nid, node in nodes.items()}
+    chk.check("edge graph[scenario]: untagged and zero-claim sources use neutral color", fills == expected_fills and fills[zero_node_id] == palette["neutral"], fills)
 
-    # Click zero-claim method, zero-claim source, untagged source
+    # Click zero-claim method, zero-claim source, untagged claim node
     click_el(cdp, js_find(".node-method", "id", zero_method["id"]))
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
     chk.check("edge graph: zero-claim method detail", s["detail"]["title"] == zero_method["label"] and len(s["detail"]["claims"]) == 0 and "暂无主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
-    click_el(cdp, js_find(".node-source", "id", zero_source["id"]) + ".querySelector('.dot')")
+    click_el(cdp, js_find(".node-source", "id", zero_node_id) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("edge graph: zero-claim source detail", s["detail"]["title"] == zero_source["base_label"] and len(s["detail"]["claims"]) == 0 and "暂无主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
-    untagged_source = next(src for src in api["sources"] if src["dominant_scenario"] is None and src["claim_count"] > 0)
-    click_el(cdp, js_find(".node-source", "id", untagged_source["id"]) + ".querySelector('.dot')")
+    chk.check("edge graph: zero-claim source detail", s["detail"]["title"] == nodes[zero_node_id]["base_label"] and len(s["detail"]["claims"]) == 0 and "暂无主张" in s["detail"]["text"], (s["detail"]["title"], len(s["detail"]["claims"])))
+    claims_by_id = {c["id"]: c for c in api["claims"]}
+    untagged_node = next(node for node in nodes.values() if any(not claims_by_id[cid]["scenarios"] for cid in node.get("claim_ids", []) if cid in claims_by_id))
+    click_el(cdp, js_find(".node-source", "id", untagged_node["id"]) + ".querySelector('.dot')")
     time.sleep(0.25)
     s = cdp.evaluate(GRAPH_SNAPSHOT_JS)
-    chk.check("edge graph: untagged claim shows 未标记场景 chip", s["detail"]["title"] == untagged_source["base_label"] and len(s["detail"]["claims"]) == 1 and "未标记场景" in s["detail"]["text"], s["detail"]["text"][:100])
+    chk.check("edge graph: untagged claim shows 未标记场景 chip", s["detail"]["title"] == untagged_node["base_label"] and len(s["detail"]["claims"]) == untagged_node["claim_count"] and "未标记场景" in s["detail"]["text"], s["detail"]["text"][:100])
     press_escape(cdp)
     time.sleep(0.15)
     cdp.evaluate("window.scrollTo(0, 0)")
@@ -1722,6 +2672,7 @@ def main():
         empty_api = http_json(args.empty_base.rstrip("/") + "/api/matrix.json")
         result["empty_counts"] = empty_api["meta"]["counts"]
         verify_empty(cdp, chk, args.empty_base, args.out_dir)
+    result["mobile"] = verify_mobile(cdp, chk, args.base, api, args.out_dir)
     cdp.evaluate("1")
     errors = list(cdp.console_errors) + list(cdp.exceptions) + list(cdp.log_errors)
     chk.check("no console errors, log errors, or JS exceptions", not errors, errors[:5])
