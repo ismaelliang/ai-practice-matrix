@@ -1538,22 +1538,22 @@
     {
       "name": "timeline: screenshot saved",
       "ok": true,
-      "detail": 1369427
+      "detail": 1398515
     },
     {
       "name": "timeline: median render under fail line 3000ms",
       "ok": true,
       "detail": {
         "runs_ms": [
-          247.2,
-          250.9,
-          413.1,
-          240.2,
-          231.6
+          236.4,
+          255.6,
+          215.9,
+          275,
+          254.3
         ],
-        "median_ms": 247.2,
-        "min_ms": 231.6,
-        "max_ms": 413.1,
+        "median_ms": 254.3,
+        "min_ms": 215.9,
+        "max_ms": 275,
         "count": 5
       }
     },
@@ -1733,7 +1733,7 @@
     {
       "name": "entity timeline: overview screenshot saved",
       "ok": true,
-      "detail": 508341
+      "detail": 515255
     },
     {
       "name": "entity timeline: search filters list",
@@ -1903,7 +1903,7 @@
     {
       "name": "entity timeline[lauren]: screenshot saved",
       "ok": true,
-      "detail": 1015370
+      "detail": 1045785
     },
     {
       "name": "entity timeline[ng]: selected and URL updated",
@@ -2012,7 +2012,7 @@
     {
       "name": "entity timeline[ng]: screenshot saved",
       "ok": true,
-      "detail": 486050
+      "detail": 498589
     },
     {
       "name": "entity timeline[meta]: selects Meta and shows two sources",
@@ -2363,9 +2363,14 @@
       "detail": "维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标签生成，待负责人确认。 每条主张按规则优先级匹配 applies_when 中的关键词，最多取前 2 个命中；没有命中的主张保持未标记。"
     },
     {
+      "name": "graph: desktop overview keeps desktop 怎么读 copy",
+      "ok": true,
+      "detail": "图例与说明从一个节点开始探索内圈是方法枢纽，外圈是来源节点。连线表示来源在某方法下有主张，连线越粗表示主张越多；节点大小按来源的主张数缩放。11方法26作者/机构255主张155主体-方法连线怎么读悬停节点：高亮相邻的节点与连线，其余变淡。"
+    },
+    {
       "name": "graph: screenshot saved",
       "ok": true,
-      "detail": 564007
+      "detail": 549593
     },
     {
       "name": "graph: hover method highlights neighborhood",
@@ -2800,14 +2805,14 @@
       "name": "graph: single group method meta shows filtered counts",
       "ok": true,
       "detail": [
-        "筛选命中 2 条",
+        "筛选命中 4 条",
         "筛选下无命中"
       ]
     },
     {
       "name": "graph: filtered tooltip reports combined hits",
       "ok": true,
-      "detail": "主动管理上下文预算context-economy13 个来源 · 13 条主张筛选中：命中 2 条上下文越长越杂，Agent 反而更容易跑偏。悬停高亮邻居，点击查看详情与全部主张"
+      "detail": "先对齐目标再动手align-goal-before-building25 个来源 · 31 条主张筛选中：命中 4 条Agent 不清楚要做什么，容易直接写偏。悬停高亮邻居，点击查看详情与全部主张"
     },
     {
       "name": "graph: source outside group shows filtered empty message",
@@ -2965,15 +2970,15 @@
       "ok": true,
       "detail": {
         "runs_ms": [
-          328.6,
-          264.8,
-          379.7,
-          253.3,
-          280.5
+          283.7,
+          256.9,
+          270.2,
+          238.8,
+          220.8
         ],
-        "median_ms": 280.5,
-        "min_ms": 253.3,
-        "max_ms": 379.7,
+        "median_ms": 256.9,
+        "min_ms": 220.8,
+        "max_ms": 283.7,
         "count": 5
       }
     },
@@ -3016,7 +3021,7 @@
     {
       "name": "extra timeline: screenshot saved",
       "ok": true,
-      "detail": 1403805
+      "detail": 1433588
     },
     {
       "name": "extra entities: new entity derived without code change",
@@ -3169,7 +3174,7 @@
     {
       "name": "extra graph: screenshot saved",
       "ok": true,
-      "detail": 562032
+      "detail": 548286
     },
     {
       "name": "edge timeline: renders all methods",
@@ -3313,7 +3318,7 @@
     {
       "name": "edge timeline: screenshot saved",
       "ok": true,
-      "detail": 339998
+      "detail": 345299
     },
     {
       "name": "edge graph: node and edge counts",
@@ -3480,7 +3485,7 @@
     {
       "name": "edge graph: screenshot saved",
       "ok": true,
-      "detail": 197461
+      "detail": 200034
     },
     {
       "name": "edge entities: expected entities derived",
@@ -3984,7 +3989,7 @@
     {
       "name": "graph mobile: overview screenshot saved",
       "ok": true,
-      "detail": 585707
+      "detail": 586295
     },
     {
       "name": "graph mobile: tap method selects node",
@@ -4129,7 +4134,7 @@
     {
       "name": "graph mobile: detail screenshot saved",
       "ok": true,
-      "detail": 329664
+      "detail": 333883
     },
     {
       "name": "graph mobile: tapping empty canvas closes sheet",
@@ -4350,7 +4355,7 @@
     {
       "name": "graph mobile: search screenshot saved",
       "ok": true,
-      "detail": 506810
+      "detail": 512956
     },
     {
       "name": "graph mobile: search result selects, opens detail and closes panel",
@@ -4537,7 +4542,7 @@
     {
       "name": "graph mobile: filter screenshot saved",
       "ok": true,
-      "detail": 312698
+      "detail": 314554
     },
     {
       "name": "graph mobile: closing filter overlay keeps state and badge",
@@ -4725,22 +4730,22 @@
           "left": 8,
           "top": 58,
           "w": 396,
-          "h": 419.58,
+          "h": 460.36,
           "right": 404,
-          "bottom": 477.58
+          "bottom": 518.36
         },
         677
       ]
     },
     {
-      "name": "graph mobile: legend carries colors, edge widths, node size, caveat and help",
+      "name": "graph mobile: legend carries colors, edge widths, node size, caveat and touch help",
       "ok": true,
-      "detail": "图例与说明×着色：来源分组AI 厂商10个人 KOL15海外大厂6国内大厂6连线1 条2 条≥3 条（越粗越多）节点大小 = 该作者/机构的主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标签生成，待负责人确认。 每条主张按规则优先级匹配 app"
+      "detail": "图例与说明×着色：来源分组AI 厂商10个人 KOL15海外大厂6国内大厂6连线1 条2 条≥3 条（越粗越多）节点大小 = 该作者/机构的主张数临时场景：场景维度不是数据中的字段。它是临时分类，由每条主张的 applies_when 按关键词规则打最多 2 个标签生成，待负责人确认。 每条主张按规则优先级匹配 applies_when 中的关键词，最多取前 2 个命中；没有命中的主张保持未标记。"
     },
     {
       "name": "graph mobile: legend screenshot saved",
       "ok": true,
-      "detail": 500677
+      "detail": 478197
     },
     {
       "name": "graph mobile: legend close button closes overlay",
@@ -4764,11 +4769,9 @@
       "ok": true,
       "detail": [
         1.9619048086802178,
-        4,
+        2,
         [
-          "cursor-agent-best-practices",
           "openai-codex-usage",
-          "tencent-codebuddy",
           "tencent-testmate"
         ]
       ]
@@ -4779,11 +4782,17 @@
       "detail": [
         [],
         [
-          "cursor-agent-best-practices",
           "openai-codex-usage",
-          "tencent-codebuddy",
           "tencent-testmate"
         ]
+      ]
+    },
+    {
+      "name": "graph mobile: revealed source labels avoid method pills and source dots",
+      "ok": true,
+      "detail": [
+        [],
+        []
       ]
     },
     {
@@ -4791,15 +4800,11 @@
       "ok": true,
       "detail": [
         [
-          "cursor-agent-best-practices",
           "openai-codex-usage",
-          "tencent-codebuddy",
           "tencent-testmate"
         ],
         [
-          "cursor-agent-best-practices",
           "openai-codex-usage",
-          "tencent-codebuddy",
           "tencent-testmate"
         ],
         17
@@ -4808,7 +4813,7 @@
     {
       "name": "graph mobile: zoom screenshot saved",
       "ok": true,
-      "detail": 725278
+      "detail": 722528
     },
     {
       "name": "graph mobile: selected source label wins collisions when zoomed",
@@ -4829,6 +4834,71 @@
         0,
         []
       ]
+    },
+    {
+      "name": "graph mobile: crowded selected source label stays visible above sheet",
+      "ok": true,
+      "detail": [
+        {
+          "type": "source",
+          "id": "thorsten-ball-how-i-use-ai"
+        },
+        true,
+        {
+          "x1": 14.336365699768066,
+          "y1": 340.3265075683594,
+          "x2": 94.50376224517822,
+          "y2": 358.3265075683594
+        },
+        366.83
+      ]
+    },
+    {
+      "name": "graph mobile: crowded selected source label avoids pills and dots",
+      "ok": true,
+      "detail": [
+        "verify-inside-loop",
+        {
+          "x1": 14.336365699768066,
+          "y1": 340.3265075683594,
+          "x2": 94.50376224517822,
+          "y2": 358.3265075683594
+        },
+        {
+          "x1": 154.5,
+          "y1": 300.6683654785156,
+          "x2": 241.8047637939453,
+          "y2": 347.7540588378906,
+          "cx": 198.15238189697266,
+          "cy": 324.2112121582031,
+          "w": 87.30476379394531,
+          "h": 47.085693359375
+        },
+        [],
+        []
+      ]
+    },
+    {
+      "name": "graph mobile: crowded selected dot visible above sheet",
+      "ok": true,
+      "detail": [
+        {
+          "x1": 100.15523529052734,
+          "y1": 334.2169494628906,
+          "x2": 116.83142852783203,
+          "y2": 350.89312744140625,
+          "cx": 108.49333190917969,
+          "cy": 342.55503845214844,
+          "w": 16.676193237304688,
+          "h": 16.676177978515625
+        },
+        366.83
+      ]
+    },
+    {
+      "name": "graph mobile: crowded selected label screenshot saved",
+      "ok": true,
+      "detail": 480028
     },
     {
       "name": "graph mobile: dimension switch keeps camera",
@@ -5044,41 +5114,41 @@
     "methods_in_viewport": 11,
     "sources_in_viewport": 26,
     "zoom_k": 1.962,
-    "zoom_labels_shown": 4,
+    "zoom_labels_shown": 2,
     "zoom_label_overlaps": 0,
     "checks_prefix": "graph mobile:"
   },
   "render": {
     "timeline": {
       "runs_ms": [
-        247.2,
-        250.9,
-        413.1,
-        240.2,
-        231.6
+        236.4,
+        255.6,
+        215.9,
+        275,
+        254.3
       ],
-      "median_ms": 247.2,
-      "min_ms": 231.6,
-      "max_ms": 413.1,
+      "median_ms": 254.3,
+      "min_ms": 215.9,
+      "max_ms": 275,
       "count": 5
     },
     "graph": {
       "runs_ms": [
-        328.6,
-        264.8,
-        379.7,
-        253.3,
-        280.5
+        283.7,
+        256.9,
+        270.2,
+        238.8,
+        220.8
       ],
-      "median_ms": 280.5,
-      "min_ms": 253.3,
-      "max_ms": 379.7,
+      "median_ms": 256.9,
+      "min_ms": 220.8,
+      "max_ms": 283.7,
       "count": 5
     },
     "fail_line_ms": 3000
   },
-  "total_checks": 527,
-  "passed": 527,
+  "total_checks": 533,
+  "passed": 533,
   "console_errors": [],
   "exceptions": [],
   "log_errors": []
