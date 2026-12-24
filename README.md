@@ -2,7 +2,7 @@
 
 把 AI 厂商、KOL、国内外大厂的公开 AI 编程实践，归并成一张可核对、可更新的矩阵。每个方法一行，展示它回答的共同问题、不同来源的相近说法、原话与出处、证据类型、适用条件与代价。跨来源重复出现的做法一眼可见。
 
-仓库用 YAML 存数据，用校验命令把关数据质量。当前阶段只有数据契约、校验命令和查看命令。总矩阵页面与派生统计在后续阶段加入。
+仓库用 YAML 存数据，用校验命令把关数据质量，并用 `build` 命令从数据生成 Markdown 总矩阵 `MATRIX.md`。矩阵中的计数只反映已收集样本的覆盖情况，不是全行业统计。
 
 ## 环境要求
 
@@ -123,6 +123,26 @@ python3 -m matrix show align-goal-before-building --data tests/fixtures/minimal
 
 方法不存在时向 stderr 打印错误并退出 1。
 
+生成 Markdown 总矩阵，默认输出到仓库根目录的 `MATRIX.md`：
+
+```
+python3 -m matrix build
+```
+
+总览表按来源类别数降序、来源数降序、`data/methods.yaml` 中的顺序排列。输出不含时间戳，重复生成结果逐字节相同。
+
+检查 `MATRIX.md` 是否与当前数据一致，不一致或文件不存在时退出 1：
+
+```
+python3 -m matrix build --check
+```
+
+指定数据目录与输出路径：
+
+```
+python3 -m matrix build --data data --out MATRIX.md
+```
+
 ## 新增来源
 
 1. 打开来源 URL，确认内容与要引用的说法对得上。按内容选择 `group`、`format` 和 `evidence`。
@@ -130,7 +150,8 @@ python3 -m matrix show align-goal-before-building --data tests/fixtures/minimal
 3. 在 `data/claims/<批次>.yaml` 中新增一条 claim 记录，填好 `source_id` 与 `method_id`。`direct` 必须抄录原文并写 `locator`；拿不到原文时用 `paraphrase`。
 4. 需要新方法时，在 `data/methods.yaml` 中新增 method 记录，再在 claim 里引用它的 `id`。
 5. 运行 `python3 -m matrix validate --data data`，确认退出码为 0。
-6. 运行 `python3 -m matrix show <方法 id> --data data`，确认主张与来源信息显示正确。
+6. 运行 `python3 -m matrix build`，再运行 `python3 -m matrix build --check`，确认 `MATRIX.md` 已更新且检查通过。
+7. 运行 `python3 -m matrix show <方法 id> --data data`，确认主张与来源信息显示正确。
 
 ## 运行测试
 
