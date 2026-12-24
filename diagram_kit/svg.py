@@ -1,5 +1,6 @@
 """Inline SVG builders. All colour and stroke styling lives in style.css."""
 
+from . import tokens
 from .tokens import ICON_SIZES
 
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -66,6 +67,162 @@ def icon_shield(size=20):
         '-4.5-1.7-7.5-5.4-7.5-10.2V5.5z"/>'
         '<path d="M8.5 11.8l2.5 2.5 4.8-5.1"/>',
     )
+
+
+def icon_target(size=24):
+    return _icon(
+        "target",
+        size,
+        '<circle cx="12" cy="12" r="8.5"/>'
+        '<circle cx="12" cy="12" r="4"/>'
+        '<circle cx="12" cy="12" r="0.6"/>',
+    )
+
+
+def icon_doc(size=24):
+    return _icon(
+        "doc",
+        size,
+        '<path d="M6 3.5h8l4 4v13H6z"/>'
+        '<path d="M14 3.5v4h4"/>'
+        '<path d="M9 12h6M9 15.5h6M9 8.5h3"/>',
+    )
+
+
+def icon_play(size=24):
+    return _icon(
+        "play",
+        size,
+        '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/>'
+        '<path d="M10 9l5 3-5 3z"/>',
+    )
+
+
+def icon_bolt(size=24):
+    return _icon(
+        "bolt",
+        size,
+        '<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',
+    )
+
+
+def icon_branch(size=24):
+    return _icon(
+        "branch",
+        size,
+        '<circle cx="6.5" cy="5.5" r="2.5"/>'
+        '<circle cx="6.5" cy="18.5" r="2.5"/>'
+        '<circle cx="17.5" cy="8" r="2.5"/>'
+        '<path d="M6.5 8v8M17.5 10.5c0 4-11 2-11 5.5"/>',
+    )
+
+
+def icon_layers(size=24):
+    return _icon(
+        "layers",
+        size,
+        '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/>'
+        '<path d="M3.5 12.5L12 17l8.5-4.5"/>'
+        '<path d="M3.5 16.5L12 21l8.5-4.5"/>',
+    )
+
+
+def icon_clock(size=24):
+    return _icon(
+        "clock",
+        size,
+        '<circle cx="12" cy="12" r="8.5"/>'
+        '<path d="M12 7.5V12l3.5 2.5"/>',
+    )
+
+
+def icon_alert(size=24):
+    return _icon(
+        "alert",
+        size,
+        '<path d="M12 3.5L21.5 20h-19z"/>'
+        '<path d="M12 9.5v4.5M12 17h0.01"/>',
+    )
+
+
+def icon_building(size=24):
+    return _icon(
+        "building",
+        size,
+        '<path d="M4.5 20.5V5.5h9v15M13.5 10.5h6v10"/>'
+        '<path d="M7.5 8.5h3M7.5 12h3M7.5 15.5h3M16.5 13.5h0.01M16.5 17h0.01"/>',
+    )
+
+
+def icon_info(size=20):
+    return _icon(
+        "info",
+        size,
+        '<circle cx="12" cy="12" r="8.5"/>'
+        '<path d="M12 11v5.5M12 8h0.01"/>',
+    )
+
+
+def icon_flag(size=24):
+    return _icon(
+        "flag",
+        size,
+        '<path d="M6 21V4"/>'
+        '<path d="M6 4.5h11l-2.5 4L17 13H6"/>',
+    )
+
+
+def icon_search(size=24):
+    return _icon(
+        "search",
+        size,
+        '<circle cx="10.5" cy="10.5" r="6.5"/>'
+        '<path d="M15.5 15.5L21 21"/>',
+    )
+
+
+def icon_gauge(size=24):
+    return _icon(
+        "gauge",
+        size,
+        '<path d="M4 17a8 8 0 0116 0"/>'
+        '<path d="M12 17l4-5"/>'
+        '<path d="M5.5 20h13"/>',
+    )
+
+
+_NAMED_ICONS = {
+    "agent": icon_agent,
+    "person": icon_person,
+    "wrench": icon_wrench,
+    "check": icon_check,
+    "x": icon_x,
+    "shield": icon_shield,
+    "target": icon_target,
+    "doc": icon_doc,
+    "play": icon_play,
+    "bolt": icon_bolt,
+    "branch": icon_branch,
+    "layers": icon_layers,
+    "clock": icon_clock,
+    "alert": icon_alert,
+    "building": icon_building,
+    "info": icon_info,
+    "flag": icon_flag,
+    "search": icon_search,
+    "gauge": icon_gauge,
+}
+
+
+def icon(name, size=24):
+    """Render a named icon from the shared icon set."""
+    if name not in _NAMED_ICONS:
+        raise ValueError("unknown icon: {!r}".format(name))
+    return _NAMED_ICONS[name](size)
+
+
+def icon_names():
+    return tuple(_NAMED_ICONS)
 
 
 def _arrow_body():
@@ -210,4 +367,223 @@ def flow_layer(layout):
         diamond=diamond_path,
         loop_line=loop_line,
         loop_head=loop_head,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Generic graph flow layout
+
+
+def _box_center(box, diamond):
+    if diamond is not None:
+        return float(diamond["cx"]), float(diamond["cy"])
+    return (
+        float(box["left"]) + float(box["width"]) / 2.0,
+        float(box["top"]) + float(box["height"]) / 2.0,
+    )
+
+
+def _anchor(box, diamond, side):
+    if diamond is not None:
+        cx, cy, radius = (
+            float(diamond["cx"]),
+            float(diamond["cy"]),
+            float(diamond["radius"]),
+        )
+        anchors = {
+            "left": (cx - radius, cy),
+            "right": (cx + radius, cy),
+            "top": (cx, cy - radius),
+            "bottom": (cx, cy + radius),
+        }
+    else:
+        left, top = float(box["left"]), float(box["top"])
+        width, height = float(box["width"]), float(box["height"])
+        anchors = {
+            "left": (left, top + height / 2.0),
+            "right": (left + width, top + height / 2.0),
+            "top": (left + width / 2.0, top),
+            "bottom": (left + width / 2.0, top + height),
+        }
+    if side not in anchors:
+        raise ValueError("unknown edge side: {!r}".format(side))
+    return anchors[side]
+
+
+def _infer_sides(from_box, from_diamond, to_box, to_diamond):
+    fcx, fcy = _box_center(from_box, from_diamond)
+    tcx, tcy = _box_center(to_box, to_diamond)
+    dx, dy = tcx - fcx, tcy - fcy
+    if abs(dx) >= abs(dy):
+        return ("right", "left") if dx >= 0 else ("left", "right")
+    return ("bottom", "top") if dy >= 0 else ("top", "bottom")
+
+
+def _head_horizontal(tip_x, y, direction, head):
+    base = tip_x - direction * head
+    return "M {} {} L {} {} L {} {}".format(
+        _fmt(base), _fmt(y - 7), _fmt(tip_x), _fmt(y), _fmt(base), _fmt(y + 7)
+    )
+
+
+def _head_vertical(x, tip_y, direction, head):
+    base = tip_y - direction * head
+    return "M {} {} L {} {} L {} {}".format(
+        _fmt(x - 7), _fmt(base), _fmt(x), _fmt(tip_y), _fmt(x + 7), _fmt(base)
+    )
+
+
+def _edge_path(edge, boxes, diamonds, head):
+    source = edge["from"]
+    target = edge["to"]
+    from_box = boxes.get(source)
+    to_box = boxes.get(target)
+    from_diamond = diamonds.get(source)
+    to_diamond = diamonds.get(target)
+    if (from_box is None and from_diamond is None) or (
+        to_box is None and to_diamond is None
+    ):
+        raise ValueError(
+            "edge {!r} -> {!r} references an unknown slot".format(source, target)
+        )
+
+    if edge.get("route") == "below":
+        start = _anchor(from_box, from_diamond, "bottom")
+        end = _anchor(to_box, to_diamond, "bottom")
+        offset = float(edge.get("offset", 0))
+        y = max(start[1], end[1]) + offset
+        base_y = end[1] + head
+        line = "M {} {} V {} H {} V {}".format(
+            _fmt(start[0]), _fmt(start[1]), _fmt(y), _fmt(end[0]), _fmt(base_y)
+        )
+        return line, _head_vertical(end[0], end[1], -1, head)
+
+    auto_from, auto_to = _infer_sides(from_box, from_diamond, to_box, to_diamond)
+    from_side = edge.get("from_side", auto_from)
+    to_side = edge.get("to_side", auto_to)
+    sx, sy = _anchor(from_box, from_diamond, from_side)
+    ex, ey = _anchor(to_box, to_diamond, to_side)
+    from_h = from_side in ("left", "right")
+    to_h = to_side in ("left", "right")
+
+    if from_h and to_h:
+        direction = 1 if to_side == "left" else -1
+        base_x = ex - direction * head
+        if abs(sy - ey) < 0.01:
+            line = "M {} {} H {}".format(_fmt(sx), _fmt(sy), _fmt(base_x))
+        else:
+            mid_x = (sx + ex) / 2.0
+            line = "M {} {} H {} V {} H {}".format(
+                _fmt(sx), _fmt(sy), _fmt(mid_x), _fmt(ey), _fmt(base_x)
+            )
+        return line, _head_horizontal(ex, ey, direction, head)
+
+    if not from_h and not to_h:
+        direction = 1 if to_side == "top" else -1
+        base_y = ey - direction * head
+        if abs(sx - ex) < 0.01:
+            line = "M {} {} V {}".format(_fmt(sx), _fmt(sy), _fmt(base_y))
+        else:
+            mid_y = (sy + ey) / 2.0
+            line = "M {} {} V {} H {} V {}".format(
+                _fmt(sx), _fmt(sy), _fmt(mid_y), _fmt(ex), _fmt(base_y)
+            )
+        return line, _head_vertical(ex, ey, direction, head)
+
+    if from_h and not to_h:
+        direction = 1 if to_side == "top" else -1
+        base_y = ey - direction * head
+        line = "M {} {} H {} V {}".format(_fmt(sx), _fmt(sy), _fmt(ex), _fmt(base_y))
+        return line, _head_vertical(ex, ey, direction, head)
+
+    direction = 1 if to_side == "left" else -1
+    base_x = ex - direction * head
+    line = "M {} {} V {} H {}".format(_fmt(sx), _fmt(sy), _fmt(ey), _fmt(base_x))
+    return line, _head_horizontal(ex, ey, direction, head)
+
+
+def graph_layer(layout):
+    """Build connectors and decision diamonds for a declarative graph layout."""
+    width = layout["width"]
+    height = layout["height"]
+    head = layout.get("arrow_head", 8)
+    boxes = layout["nodes"]
+    diamonds = layout.get("diamonds", {})
+    edges = layout.get("edges", [])
+
+    main_parts = []
+    loop_parts = []
+    for edge in edges:
+        line, tip = _edge_path(edge, boxes, diamonds, head)
+        if edge.get("style") == "loop":
+            if edge.get("dashed", True):
+                loop_parts.append('<path class="flow-loop-line" d="{}"/>'.format(line))
+            else:
+                loop_parts.append('<path d="{}"/>'.format(line))
+            if edge.get("arrow", True):
+                loop_parts.append('<path d="{}"/>'.format(tip))
+        else:
+            main_parts.append('<path d="{}"/>'.format(line))
+            if edge.get("arrow", True):
+                main_parts.append('<path d="{}"/>'.format(tip))
+
+    diamond_paths = []
+    for slot, diamond in diamonds.items():
+        cx, cy, radius = diamond["cx"], diamond["cy"], diamond["radius"]
+        path = "M {cx} {top} L {right} {cy} L {cx} {bottom} L {left} {cy} Z".format(
+            cx=_fmt(cx),
+            top=_fmt(cy - radius),
+            right=_fmt(cx + radius),
+            cy=_fmt(cy),
+            bottom=_fmt(cy + radius),
+            left=_fmt(cx - radius),
+        )
+        diamond_paths.append('<path class="diamond-shape" d="{}"/>'.format(path))
+
+    return (
+        '<svg class="flow-arrows" viewBox="0 0 {w} {h}" xmlns="{ns}" '
+        'aria-hidden="true" focusable="false">'
+        '<g class="flow-main">{main}</g>'
+        "{diamonds}"
+        '<g class="flow-loop">{loop}</g>'
+        "</svg>"
+    ).format(
+        w=_fmt(width),
+        h=_fmt(height),
+        ns=SVG_NS,
+        main="".join(main_parts),
+        diamonds="".join(diamond_paths),
+        loop="".join(loop_parts),
+    )
+
+
+def lane_return_layer():
+    """Dashed return arrow from the last swimlane back to the first."""
+    width = tokens.CONTENT_WIDTH
+    lane_width = tokens.LANE_WIDTH
+    height = 64
+    mid = height / 2.0
+    head = 10
+    x_left = lane_width / 2.0
+    x_right = width - lane_width / 2.0
+    line = "M {} 0 V {} H {} V {}".format(
+        _fmt(x_right), _fmt(mid), _fmt(x_left), _fmt(head)
+    )
+    tip = "M {} {} L {} 0 L {} {}".format(
+        _fmt(x_left - 7), _fmt(head), _fmt(x_left), _fmt(x_left + 7), _fmt(head)
+    )
+    return (
+        '<svg class="lane-return-arrows" viewBox="0 0 {w} {h}" xmlns="{ns}" '
+        'aria-hidden="true" focusable="false">'
+        '<g class="flow-loop">'
+        '<path class="flow-loop-line" d="{line}"/>'
+        '<path d="{tip}"/>'
+        "</g>"
+        "</svg>"
+    ).format(
+        w=_fmt(width),
+        h=_fmt(height),
+        ns=SVG_NS,
+        line=line,
+        tip=tip,
     )

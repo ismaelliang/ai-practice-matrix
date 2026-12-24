@@ -1,0 +1,285 @@
+{
+  "ok": true,
+  "url": "http://127.0.0.1:8784/viewer/",
+  "checks": {
+    "noErrors": true,
+    "baseHrefRoot": true,
+    "rootAndElevenBranches": true,
+    "initialNodes": true,
+    "levelTwoMatchesSections": true,
+    "depthButtonsChangeNodes": true,
+    "elbowsOnInitialRender": true,
+    "elbowsAfterDepthSwitches": true,
+    "elbowsAfterFit": true,
+    "elbowsAfterRerender": true,
+    "vividLinkColors": true,
+    "allSevenImagesLoad": true,
+    "richTablesPresent": true,
+    "sourceToggleShowsMarkdown": true,
+    "mapToggleReturnsToMap": true,
+    "oneDiagramNodeExpanded": true,
+    "lightboxOpensFullSize": true,
+    "lightboxCloses": true,
+    "screenshotSaved": true,
+    "navigationUnder3s": true,
+    "buildUnder1s": true,
+    "buildUnder2xBaseline": true
+  },
+  "initial": {
+    "title": "AI 实践矩阵 · MarkBrief 简报",
+    "status": "层级 2 · 18 个节点 · 深度 4",
+    "nodes": 18,
+    "root": true,
+    "methodBranches": [
+      "verify-inside-loop",
+      "align-goal-before-building",
+      "human-owns-direction",
+      "provide-project-context",
+      "measure-outcomes-not-usage",
+      "parallelize-after-boundaries",
+      "encode-lessons-in-guardrails",
+      "cross-model-review",
+      "context-economy",
+      "small-verifiable-increments",
+      "sample-multiple-and-select"
+    ],
+    "levelOn": "2",
+    "hasBase": true
+  },
+  "expected_level2_nodes": 18,
+  "levelCounts": {
+    "1": 1,
+    "2": 18,
+    "3": 99,
+    "all": 266
+  },
+  "links": {
+    "initial": {
+      "paths": 17,
+      "cubic": 0,
+      "invalid": 0,
+      "colors": [
+        "rgb(101, 163, 13)",
+        "rgb(124, 58, 237)",
+        "rgb(13, 148, 136)",
+        "rgb(217, 119, 6)",
+        "rgb(219, 39, 119)",
+        "rgb(225, 29, 72)",
+        "rgb(234, 88, 12)",
+        "rgb(37, 99, 235)",
+        "rgb(5, 150, 105)",
+        "rgb(8, 145, 178)"
+      ]
+    },
+    "levels": {
+      "1": {
+        "paths": 0,
+        "cubic": 0,
+        "invalid": 0,
+        "colors": []
+      },
+      "2": {
+        "paths": 17,
+        "cubic": 0,
+        "invalid": 0,
+        "colors": [
+          "rgb(101, 163, 13)",
+          "rgb(124, 58, 237)",
+          "rgb(13, 148, 136)",
+          "rgb(217, 119, 6)",
+          "rgb(219, 39, 119)",
+          "rgb(225, 29, 72)",
+          "rgb(234, 88, 12)",
+          "rgb(37, 99, 235)",
+          "rgb(5, 150, 105)",
+          "rgb(8, 145, 178)"
+        ]
+      },
+      "3": {
+        "paths": 98,
+        "cubic": 0,
+        "invalid": 0,
+        "colors": [
+          "rgb(101, 163, 13)",
+          "rgb(124, 58, 237)",
+          "rgb(13, 148, 136)",
+          "rgb(217, 119, 6)",
+          "rgb(219, 39, 119)",
+          "rgb(225, 29, 72)",
+          "rgb(234, 88, 12)",
+          "rgb(37, 99, 235)",
+          "rgb(5, 150, 105)",
+          "rgb(8, 145, 178)"
+        ]
+      },
+      "all": {
+        "paths": 265,
+        "cubic": 0,
+        "invalid": 0,
+        "colors": [
+          "rgb(101, 163, 13)",
+          "rgb(124, 58, 237)",
+          "rgb(13, 148, 136)",
+          "rgb(217, 119, 6)",
+          "rgb(219, 39, 119)",
+          "rgb(225, 29, 72)",
+          "rgb(234, 88, 12)",
+          "rgb(37, 99, 235)",
+          "rgb(5, 150, 105)",
+          "rgb(8, 145, 178)"
+        ]
+      }
+    },
+    "fit": {
+      "paths": 24,
+      "cubic": 0,
+      "invalid": 0,
+      "colors": [
+        "rgb(101, 163, 13)",
+        "rgb(124, 58, 237)",
+        "rgb(13, 148, 136)",
+        "rgb(217, 119, 6)",
+        "rgb(219, 39, 119)",
+        "rgb(225, 29, 72)",
+        "rgb(234, 88, 12)",
+        "rgb(37, 99, 235)",
+        "rgb(5, 150, 105)",
+        "rgb(8, 145, 178)"
+      ]
+    },
+    "backToMap": {
+      "paths": 265,
+      "cubic": 0,
+      "invalid": 0,
+      "colors": [
+        "rgb(101, 163, 13)",
+        "rgb(124, 58, 237)",
+        "rgb(13, 148, 136)",
+        "rgb(217, 119, 6)",
+        "rgb(219, 39, 119)",
+        "rgb(225, 29, 72)",
+        "rgb(234, 88, 12)",
+        "rgb(37, 99, 235)",
+        "rgb(5, 150, 105)",
+        "rgb(8, 145, 178)"
+      ]
+    },
+    "diagram": {
+      "paths": 24,
+      "cubic": 0,
+      "invalid": 0,
+      "colors": [
+        "rgb(101, 163, 13)",
+        "rgb(124, 58, 237)",
+        "rgb(13, 148, 136)",
+        "rgb(217, 119, 6)",
+        "rgb(219, 39, 119)",
+        "rgb(225, 29, 72)",
+        "rgb(234, 88, 12)",
+        "rgb(37, 99, 235)",
+        "rgb(5, 150, 105)",
+        "rgb(8, 145, 178)"
+      ]
+    },
+    "distinct_colors": 10
+  },
+  "all": {
+    "status": "层级 全部 · 266 个节点 · 深度 4",
+    "nodes": 266,
+    "tables": 14,
+    "images": [
+      {
+        "src": "diagrams/matrix-overview.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 4658
+      },
+      {
+        "src": "diagrams/verify-inside-loop.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 2026
+      },
+      {
+        "src": "diagrams/align-goal-before-building.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 2202
+      },
+      {
+        "src": "diagrams/human-owns-direction.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 1878
+      },
+      {
+        "src": "diagrams/provide-project-context.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 1428
+      },
+      {
+        "src": "diagrams/measure-outcomes-not-usage.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 1334
+      },
+      {
+        "src": "diagrams/parallelize-after-boundaries.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 2122
+      }
+    ]
+  },
+  "source": {
+    "sourceVisible": true,
+    "mapHidden": true,
+    "sourceLength": 19322,
+    "hasTitle": true,
+    "hasOverview": true
+  },
+  "backToMap": {
+    "mapVisible": true,
+    "sourceHidden": true,
+    "nodes": 266
+  },
+  "diagramNode": {
+    "src": "diagrams/verify-inside-loop.png",
+    "naturalWidth": 3200,
+    "naturalHeight": 2026,
+    "renderedWidth": 643,
+    "renderedHeight": 408,
+    "status": "层级 2 · 25 个节点 · 深度 4"
+  },
+  "lightbox": {
+    "open": true,
+    "src": "diagrams/verify-inside-loop.png",
+    "naturalWidth": 3200,
+    "renderedWidth": 1422,
+    "renderedHeight": 900,
+    "dialog": "dialog"
+  },
+  "navigation_ms": {
+    "runs_ms": [
+      276.4,
+      257,
+      297.9,
+      268.6,
+      275.7
+    ],
+    "median_ms": 275.7,
+    "min_ms": 257,
+    "max_ms": 297.9
+  },
+  "build_ms": {
+    "runs_ms": [
+      72.4,
+      101.3,
+      74.6,
+      73.7,
+      75
+    ],
+    "median_ms": 74.6,
+    "min_ms": 72.4,
+    "max_ms": 101.3,
+    "baseline_ms": null
+  },
+  "brief_bytes": 33476,
+  "screenshot": "docs/verification/matrix-brief.png",
+  "screenshot_bytes": 178852,
+  "errors": []
+}

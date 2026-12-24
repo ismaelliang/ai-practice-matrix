@@ -77,6 +77,9 @@ CANVAS = {
     "pad_x": 80,
 }
 CONTENT_WIDTH = CANVAS["width"] - 2 * CANVAS["pad_x"]
+LANE_GAP = 72
+LANE_WIDTH = (CONTENT_WIDTH - 2 * LANE_GAP) // 3
+LANE_COUNT = 3
 
 FONT_SIZE_VALUES = set(FONT_SIZES)
 SPACING_VALUES = set(SPACING)
@@ -129,5 +132,8 @@ def css_variables():
     lines.append("  --canvas-pad-y: {}px;".format(CANVAS["pad_y"]))
     lines.append("  --canvas-pad-x: {}px;".format(CANVAS["pad_x"]))
     lines.append("  --content-width: {}px;".format(CONTENT_WIDTH))
+    lines.append("  --lane-count: {};".format(LANE_COUNT))
+    lines.append("  --lane-width: {}px;".format(LANE_WIDTH))
+    lines.append("  --lane-gap: {}px;".format(LANE_GAP))
     lines.append("}")
     return "\n".join(lines)

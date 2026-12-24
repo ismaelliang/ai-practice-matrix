@@ -92,6 +92,16 @@ def _build(data_dir, out_path, check):
     return 0
 
 
+def _preview(port, core_dist):
+    from .preview import PreviewError, serve_preview
+
+    try:
+        return serve_preview(port=port, core_dist=core_dist)
+    except PreviewError as error:
+        print(f"错误: {error}", file=sys.stderr)
+        return 1
+
+
 def _build_parser():
     parser = argparse.ArgumentParser(prog="matrix", description="AI 实践矩阵：数据校验、查看与矩阵生成")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -113,6 +123,13 @@ def _build_parser():
     export = views_sub.add_parser("export", help="导出视图数据集 JSON")
     export.add_argument("--data", default="data", help="数据目录，默认 data")
     export.add_argument("--out", default=None, help="输出文件；省略时写到标准输出")
+    preview = subparsers.add_parser("preview", help="启动本地 MarkBrief 简报预览")
+    preview.add_argument("--port", type=int, default=8781, help="监听端口，默认 8781")
+    preview.add_argument(
+        "--core-dist",
+        default=None,
+        help="MarkBriefCore dist 路径，默认 MARKBRIEF_CORE_DIST 或 ../../MarkBriefCore/dist",
+    )
     return parser
 
 
@@ -126,4 +143,6 @@ def main(argv=None):
         if args.views_command == "export":
             return export_views(args.data, args.out)
         return serve_views(args.data, args.host, args.port)
+    if args.command == "preview":
+        return _preview(args.port, args.core_dist)
     return _build(args.data, args.out, args.check)

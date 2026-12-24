@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 实践矩阵 · MarkBrief 简报</title>
+    <base href="/" />
+    <link rel="stylesheet" href="/viewer/viewer.css" />
+  </head>
+  <body>
+    <div class="brief-shell">
+      <header class="brief-head">
+        <div class="brief-title">
+          <div class="brief-kicker">MarkBrief · AI 实践矩阵</div>
+          <h1 id="title">AI 实践矩阵简报</h1>
+          <p id="subtitle">正在读取 MATRIX_BRIEF.md…</p>
+        </div>
+        <div class="brief-controls">
+          <div class="brief-seg" id="levels" role="group" aria-label="展开层级">
+            <button type="button" data-level="1">1</button>
+            <button type="button" data-level="2">2</button>
+            <button type="button" data-level="3">3</button>
+            <button type="button" data-level="all">全部</button>
+          </div>
+          <button type="button" id="fit" class="brief-btn">适应</button>
+          <div class="brief-seg" id="modes" role="tablist" aria-label="视图">
+            <button type="button" data-mode="map" class="on" role="tab" aria-selected="true">导图</button>
+            <button type="button" data-mode="source" role="tab" aria-selected="false">原文</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="brief-main">
+        <section class="brief-canvas" id="canvas" aria-label="思维导图画布" data-mode="map">
+          <svg class="brief-map markmap" id="map" role="img" aria-label="AI 实践矩阵思维导图"></svg>
+          <pre class="brief-source" id="source" hidden></pre>
+        </section>
+      </main>
+
+      <div class="brief-status" id="status" role="status" aria-live="polite">正在加载…</div>
+    </div>
+
+    <div class="brief-lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="大图">
+      <button type="button" class="brief-lightbox-close" id="lightbox-close" aria-label="关闭大图">×</button>
+      <img id="lightbox-img" alt="" />
+    </div>
+
+    <script type="module" src="/viewer/viewer.js"></script>
+  </body>
+</html>
