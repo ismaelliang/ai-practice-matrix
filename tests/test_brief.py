@@ -254,8 +254,8 @@ def test_required_limits_counterexamples_and_new_methods_appear():
         method_section(body, "parallelize-after-boundaries"), "### 代价与反例"
     )
     assert "第二少" in parallel_limits
-    assert "18 个来源" in parallel_limits
-    assert "22 条主张" in parallel_limits
+    assert "19 个来源" in parallel_limits
+    assert "23 条主张" in parallel_limits
     assert "sample-multiple-and-select" in parallel_limits
 
     outcome_limits = h3_section(

@@ -502,8 +502,8 @@ def test_overview_matches_derived_stats_and_source_groups():
     }
     assert (len(dataset.methods), len(dataset.sources), len(dataset.claims)) == (
         11,
-        35,
-        230,
+        37,
+        255,
     )
 
     source_counts = {}
@@ -512,18 +512,18 @@ def test_overview_matches_derived_stats_and_source_groups():
             source_counts.get(source.evidence.value, 0) + 1
         )
     summary, segments = expected_mix(source_counts)
-    assert summary == "一手 26 · 官方 3 · 产品 4 · 二手 2"
+    assert summary == "一手 28 · 官方 3 · 产品 4 · 二手 2"
     assert spec["header"]["mix"]["summary"] == summary
     assert spec["header"]["mix"]["segments"] == segments
     assert "AI 实践矩阵" in body
-    assert "11" in body and "35" in body and "230" in body
+    assert "11" in body and "37" in body and "255" in body
 
     groups = {}
     for source in dataset.sources:
         groups.setdefault(source.group.value, []).append(source)
     assert {key: len(value) for key, value in groups.items()} == {
         "ai-vendor": 10,
-        "kol": 13,
+        "kol": 15,
         "global-company": 6,
         "china-company": 6,
     }
@@ -538,7 +538,7 @@ def test_overview_matches_derived_stats_and_source_groups():
         (
             "kol",
             "KOL / 实践者",
-            "13 来源",
+            "15 来源",
             [
                 "Poteto",
                 "Matt Pocock",
@@ -551,6 +551,7 @@ def test_overview_matches_derived_stats_and_source_groups():
                 "Geoffrey Huntley",
                 "Thorsten Ball",
                 "Mitchell Hashimoto",
+                "Garry Tan（gstack）",
             ],
         ),
         ("global-company", "海外大厂", "6 来源", ["Google", "Meta", "Amazon"]),
@@ -572,9 +573,10 @@ def test_overview_matches_derived_stats_and_source_groups():
         for chip in chips:
             assert components.esc(chip) in body
     kol_authors = {source.author for source in groups["kol"]}
-    assert len(kol_authors) == 11
+    assert len(kol_authors) == 12
     for chip in expected[1][3]:
-        assert any(chip in author for author in kol_authors), chip
+        name = chip.split("（", 1)[0]
+        assert any(name in author for author in kol_authors), chip
     for chip in expected[2][3]:
         assert any(chip in source.org for source in groups["global-company"]), chip
     for source in groups["ai-vendor"]:
@@ -617,17 +619,17 @@ def test_overview_matches_derived_stats_and_source_groups():
         else:
             assert card["chips"] == ["覆盖 {} 类来源".format(stat.group_count)]
     expected_values = {
-        "verify-inside-loop": "27 / 37",
-        "human-owns-direction": "26 / 37",
-        "align-goal-before-building": "23 / 28",
-        "provide-project-context": "23 / 30",
-        "parallelize-after-boundaries": "18 / 22",
-        "measure-outcomes-not-usage": "17 / 22",
-        "cross-model-review": "10 / 12",
-        "encode-lessons-in-guardrails": "14 / 16",
-        "context-economy": "12 / 12",
-        "small-verifiable-increments": "10 / 10",
-        "sample-multiple-and-select": "4 / 4",
+        "verify-inside-loop": "29 / 42",
+        "human-owns-direction": "27 / 40",
+        "align-goal-before-building": "25 / 31",
+        "provide-project-context": "25 / 33",
+        "parallelize-after-boundaries": "19 / 23",
+        "measure-outcomes-not-usage": "18 / 24",
+        "encode-lessons-in-guardrails": "15 / 19",
+        "context-economy": "13 / 13",
+        "cross-model-review": "11 / 14",
+        "small-verifiable-increments": "11 / 11",
+        "sample-multiple-and-select": "5 / 5",
     }
     assert {card["title"]: card["value"] for card in method_cards} == expected_values
 
@@ -659,7 +661,8 @@ def test_overview_matches_derived_stats_and_source_groups():
             "来源",
             "主张",
             "来源证据构成",
-            "一手 26 · 官方 3 · 产品 4 · 二手 2",
+            "一手 28 · 官方 3 · 产品 4 · 二手 2",
+            "Garry Tan（gstack）",
             "共识最强",
             "覆盖最低",
             "sample-multiple-and-select",

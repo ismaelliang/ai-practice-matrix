@@ -15,14 +15,14 @@ SPEC = {
         "slug": "AI 实践矩阵",
         "stats": [
             {"value": "11", "label": "方法"},
-            {"value": "35", "label": "来源"},
-            {"value": "230", "label": "主张"},
+            {"value": "37", "label": "来源"},
+            {"value": "255", "label": "主张"},
         ],
         "mix": {
             "label": "来源证据构成",
-            "summary": "一手 26 · 官方 3 · 产品 4 · 二手 2",
+            "summary": "一手 28 · 官方 3 · 产品 4 · 二手 2",
             "segments": [
-                {"tone": "accent", "count": 26},
+                {"tone": "accent", "count": 28},
                 {"tone": "muted", "count": 3},
                 {"tone": "secondary", "count": 4},
                 {"tone": "neutral", "count": 2},
@@ -47,9 +47,9 @@ SPEC = {
                 {
                     "title": "KOL / 实践者",
                     "en": "KOLs",
-                    "badge": "13 来源",
+                    "badge": "15 来源",
                     "icon": "person",
-                    "text": "个人实践者的一手文章、演讲与视频。",
+                    "text": "个人实践者的一手文章、演讲、视频与开源仓库。",
                     "chips": [
                         "Poteto",
                         "Matt Pocock",
@@ -62,6 +62,7 @@ SPEC = {
                         "Geoffrey Huntley",
                         "Thorsten Ball",
                         "Mitchell Hashimoto",
+                        "Garry Tan（gstack）",
                     ],
                 },
                 {
@@ -95,7 +96,7 @@ SPEC = {
                     "title": "verify-inside-loop",
                     "badge": "01",
                     "tone": "accent",
-                    "value": "27 / 37",
+                    "value": "29 / 42",
                     "value_label": "来源 / 主张",
                     "text": "让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。",
                     "chips": ["4 类来源全覆盖"],
@@ -103,7 +104,7 @@ SPEC = {
                 {
                     "title": "human-owns-direction",
                     "badge": "02",
-                    "value": "26 / 37",
+                    "value": "27 / 40",
                     "value_label": "来源 / 主张",
                     "text": "人把握方向，Agent 承担执行：人补充场景、优先级和验收判断，Agent 完成可检查的工作。",
                     "chips": ["4 类来源全覆盖"],
@@ -111,7 +112,7 @@ SPEC = {
                 {
                     "title": "align-goal-before-building",
                     "badge": "03",
-                    "value": "23 / 28",
+                    "value": "25 / 31",
                     "value_label": "来源 / 主张",
                     "text": "先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。",
                     "chips": ["4 类来源全覆盖"],
@@ -119,7 +120,7 @@ SPEC = {
                 {
                     "title": "provide-project-context",
                     "badge": "04",
-                    "value": "23 / 30",
+                    "value": "25 / 33",
                     "value_label": "来源 / 主张",
                     "text": "给够用且可维护的上下文：代码导航、关键约定、依赖关系和领域知识按需提供。",
                     "chips": ["4 类来源全覆盖"],
@@ -127,7 +128,7 @@ SPEC = {
                 {
                     "title": "parallelize-after-boundaries",
                     "badge": "05",
-                    "value": "18 / 22",
+                    "value": "19 / 23",
                     "value_label": "来源 / 主张",
                     "text": "在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。",
                     "chips": ["4 类来源全覆盖"],
@@ -135,7 +136,7 @@ SPEC = {
                 {
                     "title": "measure-outcomes-not-usage",
                     "badge": "06",
-                    "value": "17 / 22",
+                    "value": "18 / 24",
                     "value_label": "来源 / 主张",
                     "text": "看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。",
                     "chips": ["4 类来源全覆盖"],
@@ -143,7 +144,7 @@ SPEC = {
                 {
                     "title": "cross-model-review",
                     "badge": "07",
-                    "value": "10 / 12",
+                    "value": "11 / 14",
                     "value_label": "来源 / 主张",
                     "text": "让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。",
                     "chips": ["4 类来源全覆盖"],
@@ -151,7 +152,7 @@ SPEC = {
                 {
                     "title": "encode-lessons-in-guardrails",
                     "badge": "08",
-                    "value": "14 / 16",
+                    "value": "15 / 19",
                     "value_label": "来源 / 主张",
                     "text": "把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。",
                     "chips": ["覆盖 3 类来源"],
@@ -159,7 +160,7 @@ SPEC = {
                 {
                     "title": "context-economy",
                     "badge": "09",
-                    "value": "12 / 12",
+                    "value": "13 / 13",
                     "value_label": "来源 / 主张",
                     "text": "主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。",
                     "chips": ["覆盖 3 类来源"],
@@ -167,7 +168,7 @@ SPEC = {
                 {
                     "title": "small-verifiable-increments",
                     "badge": "10",
-                    "value": "10 / 10",
+                    "value": "11 / 11",
                     "value_label": "来源 / 主张",
                     "text": "把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。",
                     "chips": ["覆盖 3 类来源"],
@@ -175,7 +176,7 @@ SPEC = {
                 {
                     "title": "sample-multiple-and-select",
                     "badge": "11",
-                    "value": "4 / 4",
+                    "value": "5 / 5",
                     "value_label": "来源 / 主张",
                     "text": "同一任务并行生成多个候选（可跨模型），按明确标准比较，选出最佳或合并各自强项。",
                     "chips": ["覆盖 2 类来源"],
@@ -192,21 +193,21 @@ SPEC = {
                     "en": "Strongest Consensus",
                     "icon": "check",
                     "tone": "accent",
-                    "text": "verify-inside-loop：27 来源 · 37 主张，来源数第一、主张数并列第一。",
+                    "text": "verify-inside-loop：29 来源 · 42 主张，来源数与主张数均为第一。",
                 },
                 {
                     "title": "覆盖最低",
                     "en": "Lowest Coverage",
                     "icon": "alert",
                     "tone": "warn",
-                    "text": "sample-multiple-and-select：4 来源 · 4 主张，样本最少，谨慎使用。",
+                    "text": "sample-multiple-and-select：5 来源 · 5 主张，样本最少，谨慎使用。",
                 },
                 {
                     "title": "初始六条中覆盖最低",
                     "en": "Lowest of Initial Six",
                     "icon": "flag",
                     "tone": "neutral",
-                    "text": "measure-outcomes-not-usage：17 来源 · 22 主张，谨慎使用。",
+                    "text": "measure-outcomes-not-usage：18 来源 · 24 主张，谨慎使用。",
                 },
                 {
                     "title": "来源覆盖",
