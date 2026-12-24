@@ -1,21 +1,21 @@
 {
   "base": "http://172.21.21.20:8780",
   "counts": {
-    "methods": 6,
+    "methods": 11,
     "sources": 29,
     "dated_sources": 26,
     "quarter_dated_sources": 26,
     "year_only_sources": 0,
     "undated_sources": 3,
-    "claims": 152,
-    "dated_claims": 130,
-    "undated_claims": 22,
-    "source_method_edges": 117,
-    "method_scenario_edges": 37,
+    "claims": 186,
+    "dated_claims": 157,
+    "undated_claims": 29,
+    "source_method_edges": 151,
+    "method_scenario_edges": 56,
     "scenarios": 9,
-    "scenario_tags": 198,
-    "tagged_claims": 152,
-    "untagged_claims": 0,
+    "scenario_tags": 229,
+    "tagged_claims": 174,
+    "untagged_claims": 12,
     "sources_without_claims": 0
   },
   "checks": [
@@ -34,7 +34,12 @@
           "human-owns-direction",
           "provide-project-context",
           "measure-outcomes-not-usage",
-          "parallelize-after-boundaries"
+          "parallelize-after-boundaries",
+          "encode-lessons-in-guardrails",
+          "cross-model-review",
+          "context-economy",
+          "small-verifiable-increments",
+          "sample-multiple-and-select"
         ],
         [
           "verify-inside-loop",
@@ -42,7 +47,12 @@
           "human-owns-direction",
           "provide-project-context",
           "measure-outcomes-not-usage",
-          "parallelize-after-boundaries"
+          "parallelize-after-boundaries",
+          "encode-lessons-in-guardrails",
+          "cross-model-review",
+          "context-economy",
+          "small-verifiable-increments",
+          "sample-multiple-and-select"
         ]
       ]
     },
@@ -55,7 +65,12 @@
         "human-owns-direction",
         "provide-project-context",
         "measure-outcomes-not-usage",
-        "parallelize-after-boundaries"
+        "parallelize-after-boundaries",
+        "encode-lessons-in-guardrails",
+        "cross-model-review",
+        "context-economy",
+        "small-verifiable-increments",
+        "sample-multiple-and-select"
       ]
     },
     {
@@ -78,7 +93,7 @@
           "global-company",
           "china-company"
         ],
-        6,
+        11,
         [
           "first-party",
           "company-official",
@@ -119,12 +134,12 @@
     {
       "name": "timeline: header totals present",
       "ok": true,
-      "detail": "6 个方法29 个来源26 个有日期 · 3 个未注明日期可定位到季度 26152 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 130 条主张 · 未注明日期 22 条主张"
+      "detail": "11 个方法29 个来源26 个有日期 · 3 个未注明日期可定位到季度 26186 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 157 条主张 · 未注明日期 29 条主张"
     },
     {
       "name": "timeline: header date range",
       "ok": true,
-      "detail": "6 个方法29 个来源26 个有日期 · 3 个未注明日期可定位到季度 26152 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 130 条主张 · 未注明日期 22 条主张"
+      "detail": "11 个方法29 个来源26 个有日期 · 3 个未注明日期可定位到季度 26186 条主张发布日期 2024-03-02 → 2026-12-20有日期来源 157 条主张 · 未注明日期 29 条主张"
     },
     {
       "name": "timeline[verify-inside-loop]: stage cards match contract",
@@ -391,6 +406,218 @@
       ]
     },
     {
+      "name": "timeline[encode-lessons-in-guardrails]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "kol": "geoffrey-huntley-ralph",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "meta-forum-ai-native",
+          "china-company": "kuaishou-ai-delivery-salon"
+        },
+        {
+          "kol": "geoffrey-huntley-ralph",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "meta-forum-ai-native",
+          "china-company": "kuaishou-ai-delivery-salon"
+        }
+      ]
+    },
+    {
+      "name": "timeline[encode-lessons-in-guardrails]: at most four stages",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "timeline[encode-lessons-in-guardrails]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "7把错误教训固化进结构把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。8 来源 · 8 主张 · 4 类别首现 2025-07-14 "
+    },
+    {
+      "name": "timeline[encode-lessons-in-guardrails]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        6
+      ]
+    },
+    {
+      "name": "timeline[encode-lessons-in-guardrails]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 6"
+      ]
+    },
+    {
+      "name": "timeline[cross-model-review]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "china-company": "bytedance-bitsai-cr",
+          "kol": "addy-osmani-ai-coding-workflow",
+          "global-company": "google-cloud-code-samples",
+          "ai-vendor": "anthropic-sdlc-playbook"
+        },
+        {
+          "china-company": "bytedance-bitsai-cr",
+          "kol": "addy-osmani-ai-coding-workflow",
+          "global-company": "google-cloud-code-samples",
+          "ai-vendor": "anthropic-sdlc-playbook"
+        }
+      ]
+    },
+    {
+      "name": "timeline[cross-model-review]: at most four stages",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "timeline[cross-model-review]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "8让第二个独立模型或检查者审第一份产出让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。6 来源 · 6 主张 · 4 类别首现 2025-01-25 ·"
+    },
+    {
+      "name": "timeline[cross-model-review]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        4
+      ]
+    },
+    {
+      "name": "timeline[cross-model-review]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 4"
+      ]
+    },
+    {
+      "name": "timeline[context-economy]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "kol": "karpathy-how-i-use-llms",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "google-gemini-code-assist"
+        },
+        {
+          "kol": "karpathy-how-i-use-llms",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "google-gemini-code-assist"
+        }
+      ]
+    },
+    {
+      "name": "timeline[context-economy]: at most four stages",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "timeline[context-economy]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "9主动管理上下文预算主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。9 来源 · 9 主张 · 3 类别首现 2025-02-27 · Andrej "
+    },
+    {
+      "name": "timeline[context-economy]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        8
+      ]
+    },
+    {
+      "name": "timeline[context-economy]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 8"
+      ]
+    },
+    {
+      "name": "timeline[small-verifiable-increments]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "kol": "kent-beck-augmented-coding",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "google-cloud-code-samples"
+        },
+        {
+          "kol": "kent-beck-augmented-coding",
+          "ai-vendor": "cursor-agent-best-practices",
+          "global-company": "google-cloud-code-samples"
+        }
+      ]
+    },
+    {
+      "name": "timeline[small-verifiable-increments]: at most four stages",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "timeline[small-verifiable-increments]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "10把工作拆成一个个可验证的小单元把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。7 来源 · 7 主张 · 3 类别首现 2025-06-25 · Kent Beck061"
+    },
+    {
+      "name": "timeline[small-verifiable-increments]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        6
+      ]
+    },
+    {
+      "name": "timeline[small-verifiable-increments]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 6"
+      ]
+    },
+    {
+      "name": "timeline[sample-multiple-and-select]: stage cards match contract",
+      "ok": true,
+      "detail": [
+        {
+          "kol": "addy-osmani-ai-coding-workflow",
+          "ai-vendor": "cursor-agent-best-practices"
+        },
+        {
+          "kol": "addy-osmani-ai-coding-workflow",
+          "ai-vendor": "cursor-agent-best-practices"
+        }
+      ]
+    },
+    {
+      "name": "timeline[sample-multiple-and-select]: at most four stages",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "timeline[sample-multiple-and-select]: stage cards show label, method text, counts",
+      "ok": true,
+      "detail": "11只生成一个方案时，质量不稳，也看不到其他解法。同一任务并行生成多个候选（可跨模型），按明确标准比较，选出最佳或合并各自强项。4 来源 · 4 主张 · 2 类别首现 2026-01-04 · Ad"
+    },
+    {
+      "name": "timeline[sample-multiple-and-select]: chart matches dated sources",
+      "ok": true,
+      "detail": [
+        true,
+        false,
+        3
+      ]
+    },
+    {
+      "name": "timeline[sample-multiple-and-select]: cumulative label matches quarter sources",
+      "ok": true,
+      "detail": [
+        "累计 3"
+      ]
+    },
+    {
       "name": "timeline summary[verify-inside-loop]: stats",
       "ok": true,
       "detail": "1让代理在循环里自测并修正23 来源 · 31 主张 · 4 类别首现 2024-03-02 · Thorsten Ball个人 KOL 2024Q1国内大厂 2024Q3海外大厂 2025Q2AI 厂商 2026Q1"
@@ -625,9 +852,184 @@
       "detail": "6在任务可拆、结果可验后再并行14 来源 · 17 主张 · 4 类别首现 2024-06-11 · 吴恩达 (Andrew Ng)个人 KOL 2024Q2AI 厂商 2026Q1海外大厂 2026Q2国内大厂 2026Q4"
     },
     {
+      "name": "timeline summary[encode-lessons-in-guardrails]: stats",
+      "ok": true,
+      "detail": "7把错误教训固化进结构8 来源 · 8 主张 · 4 类别首现 2025-07-14 · Geoffrey Huntley个人 KOL 2025Q3AI 厂商 2026Q1海外大厂 2026Q4国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline summary[encode-lessons-in-guardrails]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "geoffrey-huntley-ralph",
+        "date": "2025-07-14",
+        "date_precision": "day",
+        "quarter": "2025Q3",
+        "group": "kol",
+        "org": "Independent",
+        "author": "Geoffrey Huntley",
+        "title": "Ralph"
+      }
+    },
+    {
+      "name": "timeline summary[encode-lessons-in-guardrails]: arrival quarter kol",
+      "ok": true,
+      "detail": "7把错误教训固化进结构8 来源 · 8 主张 · 4 类别首现 2025-07-14 · Geoffrey Huntley个人 KOL 2025Q3AI 厂商 2026Q1海外大厂 2026Q4国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline summary[encode-lessons-in-guardrails]: arrival quarter ai-vendor",
+      "ok": true,
+      "detail": "7把错误教训固化进结构8 来源 · 8 主张 · 4 类别首现 2025-07-14 · Geoffrey Huntley个人 KOL 2025Q3AI 厂商 2026Q1海外大厂 2026Q4国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline summary[encode-lessons-in-guardrails]: arrival quarter global-company",
+      "ok": true,
+      "detail": "7把错误教训固化进结构8 来源 · 8 主张 · 4 类别首现 2025-07-14 · Geoffrey Huntley个人 KOL 2025Q3AI 厂商 2026Q1海外大厂 2026Q4国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline summary[encode-lessons-in-guardrails]: arrival quarter china-company",
+      "ok": true,
+      "detail": "7把错误教训固化进结构8 来源 · 8 主张 · 4 类别首现 2025-07-14 · Geoffrey Huntley个人 KOL 2025Q3AI 厂商 2026Q1海外大厂 2026Q4国内大厂 2026Q4"
+    },
+    {
+      "name": "timeline summary[cross-model-review]: stats",
+      "ok": true,
+      "detail": "8让第二个独立模型或检查者审第一份产出6 来源 · 6 主张 · 4 类别首现 2025-01-25 · Tao Sun, Jian Xu 等国内大厂 2025Q1个人 KOL 2026Q1海外大厂 2026Q1AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[cross-model-review]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "bytedance-bitsai-cr",
+        "date": "2025-01-25",
+        "date_precision": "day",
+        "quarter": "2025Q1",
+        "group": "china-company",
+        "org": "字节跳动",
+        "author": "Tao Sun, Jian Xu 等",
+        "title": "BitsAI-CR: Automated Code Review via LLM in Practice"
+      }
+    },
+    {
+      "name": "timeline summary[cross-model-review]: arrival quarter china-company",
+      "ok": true,
+      "detail": "8让第二个独立模型或检查者审第一份产出6 来源 · 6 主张 · 4 类别首现 2025-01-25 · Tao Sun, Jian Xu 等国内大厂 2025Q1个人 KOL 2026Q1海外大厂 2026Q1AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[cross-model-review]: arrival quarter kol",
+      "ok": true,
+      "detail": "8让第二个独立模型或检查者审第一份产出6 来源 · 6 主张 · 4 类别首现 2025-01-25 · Tao Sun, Jian Xu 等国内大厂 2025Q1个人 KOL 2026Q1海外大厂 2026Q1AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[cross-model-review]: arrival quarter global-company",
+      "ok": true,
+      "detail": "8让第二个独立模型或检查者审第一份产出6 来源 · 6 主张 · 4 类别首现 2025-01-25 · Tao Sun, Jian Xu 等国内大厂 2025Q1个人 KOL 2026Q1海外大厂 2026Q1AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[cross-model-review]: undated group marker",
+      "ok": true,
+      "detail": "8让第二个独立模型或检查者审第一份产出6 来源 · 6 主张 · 4 类别首现 2025-01-25 · Tao Sun, Jian Xu 等国内大厂 2025Q1个人 KOL 2026Q1海外大厂 2026Q1AI 厂商 未注明日期"
+    },
+    {
+      "name": "timeline summary[context-economy]: stats",
+      "ok": true,
+      "detail": "9主动管理上下文预算9 来源 · 9 主张 · 3 类别首现 2025-02-27 · Andrej Karpathy个人 KOL 2025Q1AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[context-economy]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "karpathy-how-i-use-llms",
+        "date": "2025-02-27",
+        "date_precision": "day",
+        "quarter": "2025Q1",
+        "group": "kol",
+        "org": "Independent",
+        "author": "Andrej Karpathy",
+        "title": "How I use LLMs"
+      }
+    },
+    {
+      "name": "timeline summary[context-economy]: arrival quarter kol",
+      "ok": true,
+      "detail": "9主动管理上下文预算9 来源 · 9 主张 · 3 类别首现 2025-02-27 · Andrej Karpathy个人 KOL 2025Q1AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[context-economy]: arrival quarter ai-vendor",
+      "ok": true,
+      "detail": "9主动管理上下文预算9 来源 · 9 主张 · 3 类别首现 2025-02-27 · Andrej Karpathy个人 KOL 2025Q1AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[context-economy]: arrival quarter global-company",
+      "ok": true,
+      "detail": "9主动管理上下文预算9 来源 · 9 主张 · 3 类别首现 2025-02-27 · Andrej Karpathy个人 KOL 2025Q1AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[small-verifiable-increments]: stats",
+      "ok": true,
+      "detail": "10把工作拆成一个个可验证的小单元7 来源 · 7 主张 · 3 类别首现 2025-06-25 · Kent Beck个人 KOL 2025Q2AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[small-verifiable-increments]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "kent-beck-augmented-coding",
+        "date": "2025-06-25",
+        "date_precision": "day",
+        "quarter": "2025Q2",
+        "group": "kol",
+        "org": "Independent",
+        "author": "Kent Beck",
+        "title": "Augmented Coding: Beyond the Vibes"
+      }
+    },
+    {
+      "name": "timeline summary[small-verifiable-increments]: arrival quarter kol",
+      "ok": true,
+      "detail": "10把工作拆成一个个可验证的小单元7 来源 · 7 主张 · 3 类别首现 2025-06-25 · Kent Beck个人 KOL 2025Q2AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[small-verifiable-increments]: arrival quarter ai-vendor",
+      "ok": true,
+      "detail": "10把工作拆成一个个可验证的小单元7 来源 · 7 主张 · 3 类别首现 2025-06-25 · Kent Beck个人 KOL 2025Q2AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[small-verifiable-increments]: arrival quarter global-company",
+      "ok": true,
+      "detail": "10把工作拆成一个个可验证的小单元7 来源 · 7 主张 · 3 类别首现 2025-06-25 · Kent Beck个人 KOL 2025Q2AI 厂商 2026Q1海外大厂 2026Q1"
+    },
+    {
+      "name": "timeline summary[sample-multiple-and-select]: stats",
+      "ok": true,
+      "detail": "11只生成一个方案时，质量不稳，也看不到其他解法。4 来源 · 4 主张 · 2 类别首现 2026-01-04 · Addy Osmani个人 KOL 2026Q1AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[sample-multiple-and-select]: first dated",
+      "ok": true,
+      "detail": {
+        "source_id": "addy-osmani-ai-coding-workflow",
+        "date": "2026-01-04",
+        "date_precision": "day",
+        "quarter": "2026Q1",
+        "group": "kol",
+        "org": "Google",
+        "author": "Addy Osmani",
+        "title": "My LLM coding workflow going into 2026"
+      }
+    },
+    {
+      "name": "timeline summary[sample-multiple-and-select]: arrival quarter kol",
+      "ok": true,
+      "detail": "11只生成一个方案时，质量不稳，也看不到其他解法。4 来源 · 4 主张 · 2 类别首现 2026-01-04 · Addy Osmani个人 KOL 2026Q1AI 厂商 2026Q1"
+    },
+    {
+      "name": "timeline summary[sample-multiple-and-select]: arrival quarter ai-vendor",
+      "ok": true,
+      "detail": "11只生成一个方案时，质量不稳，也看不到其他解法。4 来源 · 4 主张 · 2 类别首现 2026-01-04 · Addy Osmani个人 KOL 2026Q1AI 厂商 2026Q1"
+    },
+    {
       "name": "timeline: has stage items",
       "ok": true,
-      "detail": 24
+      "detail": 40
     },
     {
       "name": "timeline: found stage with claims",
@@ -821,6 +1223,77 @@
       ]
     },
     {
+      "name": "timeline[encode-lessons-in-guardrails]: filtered cumulative 1",
+      "ok": true,
+      "detail": [
+        "累计 1"
+      ]
+    },
+    {
+      "name": "timeline[encode-lessons-in-guardrails]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline[cross-model-review]: filtered chart empty",
+      "ok": true,
+      "detail": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "timeline[cross-model-review]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline[context-economy]: filtered cumulative 1",
+      "ok": true,
+      "detail": [
+        "累计 1"
+      ]
+    },
+    {
+      "name": "timeline[context-economy]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline[small-verifiable-increments]: filtered cumulative 1",
+      "ok": true,
+      "detail": [
+        "累计 1"
+      ]
+    },
+    {
+      "name": "timeline[small-verifiable-increments]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
+      "name": "timeline[sample-multiple-and-select]: filtered cumulative 2",
+      "ok": true,
+      "detail": [
+        "累计 2"
+      ]
+    },
+    {
+      "name": "timeline[sample-multiple-and-select]: filtered stage groups",
+      "ok": true,
+      "detail": [
+        "ai-vendor"
+      ]
+    },
+    {
       "name": "timeline: evidence filter active",
       "ok": true,
       "detail": {
@@ -918,6 +1391,49 @@
       "detail": []
     },
     {
+      "name": "timeline: filtered stage source matches filters",
+      "ok": true,
+      "detail": [
+        "anthropic-sdlc-playbook",
+        "ai-vendor",
+        "first-party"
+      ]
+    },
+    {
+      "name": "timeline[encode-lessons-in-guardrails]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline: filtered stage source matches filters",
+      "ok": true,
+      "detail": [
+        "anthropic-sdlc-playbook",
+        "ai-vendor",
+        "first-party"
+      ]
+    },
+    {
+      "name": "timeline[cross-model-review]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline[context-economy]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline[small-verifiable-increments]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "timeline[sample-multiple-and-select]: combined filter chart empty",
+      "ok": true,
+      "detail": []
+    },
+    {
       "name": "timeline: reset clears filters",
       "ok": true,
       "detail": {
@@ -944,12 +1460,12 @@
     {
       "name": "timeline: method filter result line",
       "ok": true,
-      "detail": "显示 1 / 6 个方法 · 有日期来源 21 / 26 · 未注明日期 2 / 3 · 主张 31 / 152"
+      "detail": "显示 1 / 11 个方法 · 有日期来源 21 / 26 · 未注明日期 2 / 3 · 主张 31 / 186"
     },
     {
       "name": "timeline: reset after method filter",
       "ok": true,
-      "detail": 6
+      "detail": 11
     },
     {
       "name": "timeline: undated row expands",
@@ -957,8 +1473,8 @@
       "detail": [
         {
           "id": "anthropic-sdlc-playbook",
-          "bodyText": "来源备注：Anthropic Applied AI 团队的一手实践手册，PDF 共 54 页；正文未标注发布日期，PDF 元数据创建日期为 2026-09-23。来源 ID anthropic-sdlc-playbook · 访问日期 2026-12-24查看来源原文 ↗让代理在循环里自测并修正2 条主张verify-inside-loop直接引语测试与构建验证Always give Claude a way to verify its own work, whether tests, a build, or a screenshot diff. A session checks its own work and fixes its own mistakes before an engineer sees them.译文始终给 Claude 一种验证自己工作的方式，不管是测试、构建还是截图对比。会话在工程师看到结果之前先检查并修正自己的错误。含义让 Agent 在交给人之前跑测试、构建或做视觉检查，并自行修正错误。适用条件任务有能在本地运行的测试、构建，或有可观察的界面结果时。代价 / 限制需要测试套件和构建都能用单条命令在本地运行；界面工作还需要浏览器或截图工具，否则循环无法闭合。定位Stage 4: Test — Give Claude a feedback loop, p. 31出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-feedback-loop直接引语测试与构建验证State a target and make it quantifiable so Claude can check the work without asking you, for example: \"All tests in test_status.py pass,\" \"the screenshot matches the attached mock,\" or \"the endpoint returns 200 with the new field\".译文设定一个可量化的目标，让 Claude 不用问你就能检查工作，例如：“test_status.py 里的所有测试通过”“截图与附上的设计稿一致”或“端点返回 200 并包含新字段”。含义把验收条件写成可量化的可观察结果，Agent 才能不打断人地自检。适用条件测试、构建或接口行为可以用程序或截图明确判定时。代价 / 限制量化目标只覆盖写下来的条件；视觉、体验等模糊质量仍可能需要人判断。定位Stage 4: Test — How to execute it (step 3), p. 32出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-quantifiable-target先对齐目标再动手2 条主张align-goal-before-building直接引语复杂改动与新功能规划The originator brainstorms with Claude and writes the result down as intent.md, a proto-spec in the originator's own terms. The artifact contains what is wanted, why, and under which constraints.译文提出者与 Claude 一起头脑风暴，把结果写成 intent.md，一份用提出者自己的话写的准规格文档。这份文档包含想要什么、为什么，以及在哪些约束下完成。含义动手前先把意图、原因和约束写成可读、可提交的文档，作为后续阶段的输入。适用条件需求来自业务方或产品方，需要先澄清目标与边界再进入设计和实现时。代价 / 限制需要产品或提出者审阅确认；前置条件是模板、共享版本库和提交权限，前期搭建有一次性成本。定位Stage 1: Plan — Capture as intent.md (AI-native), p. 11出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-intent-artifact直接引语测试与构建验证复杂改动与新功能规划Engineers start Claude Code sessions in plan mode, give Claude the approved spec.md from Stage 2: Design, and let it interview them, iterating on the plan until the engineer is happy with it.译文工程师在 plan mode 下启动 Claude Code 会话，把 Stage 2 设计阶段批准的 spec.md 交给 Claude，让它向自己提问，并不断迭代计划，直到工程师满意。含义实现前先由 Agent 读取代码、反问并写出计划，人迭代到满意后再开始编码。适用条件改动跨文件、需要明确实施顺序和验证方式时。代价 / 限制需要已有 intent.md 或 spec.md 及仓库访问权限；实现偏离计划时，手册要求同步更新 plan.md，否则计划与 diff 会脱节。定位Stage 3: Build — Claude Code plan mode as the default starting point, p. 19出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-plan-mode-default人把握方向，Agent 承担执行3 条主张human-owns-direction直接引语复杂改动与新功能规划A human team mate always makes this call, and accepting the spec is what starts the plan mode play in Stage 3: Build.译文这个决定始终由人类同事做出；接受 spec 之后，才会启动 Stage 3 构建阶段的 plan mode 环节。含义是否从设计进入构建由人拍板，人的接受是 Agent 继续执行的闸门。适用条件方案需要明确的负责人确认，或组织要求阶段审批时。代价 / 限制手册要求组织先划分风险等级并指定技术负责人；风险分级不清时，审批可能流于形式或成为瓶颈。定位Stage 2: Design — How to execute it (step 6), p. 16出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-human-accepts-spec直接引语代码审查与合入生产测试与构建验证Human attention moves up a level, to whether the change does what the plan intended and whether the risk is acceptable.译文人的注意力上移一层，转向判断改动是否实现了计划的意图，以及风险是否可以接受。含义Agent 承担逐行检查和修改，人专注于意图、与计划的一致性和风险判断。适用条件Agent 已产出改动并有自动检查或审查结果，需要人做最终判断时。代价 / 限制仍需要分支保护和代码负责人审批；审查规则写在 REVIEW.md 并由技术负责人维护，规则本身也需要持续调优。定位Stage 5: Deploy — AI in the PR review loop (AI-native), p. 37出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-human-reviews-intent-risk直接引语代码审查与合入生产The engineer corrects the plan before code is written, and the approved version is committed as plan.md for later stages to check against.译文工程师在写代码之前修正计划，批准后的版本提交为 plan.md，供后续阶段对照检查。含义人修改并批准计划后才允许生成代码，批准的计划作为后续核对的依据。适用条件团队希望设计评审发生在代码生成之前，并能追溯批准了什么时。代价 / 限制需要工程师投入时间审阅和迭代计划；手册建议用 hook 强制 plan.md 与实现同步，增加配置成本。定位Stage 3: Build — Claude Code plan mode as the default starting point (AI-native), p. 19出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-engineer-corrects-plan给够用且可维护的上下文1 条主张provide-project-context直接引语测试与构建验证不熟悉的代码库与上下文CLAUDE.md gives Claude the context a new joiner would need, covering conventions, commands, architecture, and the mistakes the team sees most often.译文CLAUDE.md 给 Claude 提供一名新成员所需要的上下文，涵盖约定、命令、架构，以及团队最常看到的错误。含义把项目约定、命令、架构和常见错误写进 Agent 每次会话都会读取的文件。适用条件团队有稳定的开发约定、构建测试命令和架构知识时。代价 / 限制手册建议控制在一页以内，因为 Claude 每次会话都全量读取，过时内容会占用上下文；需要随错误重复出现而持续更新并像代码一样评审。定位Stage 3: Build — The CLAUDE.md, p. 23出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-claude-md-context看交付结果，不追使用量本身2 条主张measure-outcomes-not-usage直接引语团队度量与采用评估代码审查与合入生产Defects and vulnerabilities caught before merge set against those escaping to production, from the PR history and the incident tracker.译文滞后指标：合并前发现并修复的缺陷与漏洞数量，对照逃逸到生产环境的缺陷与漏洞数量，数据来自 PR 历史和事故跟踪系统。含义用合并前拦截与逃逸到生产的缺陷、漏洞等质量结果判断 AI 审查是否有效。适用条件评估某个 AI 编码或审查环节是否真正改善交付质量时。代价 / 限制依赖 PR 历史和事故跟踪数据；手册没有直接说不要统计 token 或调用次数等使用量，只是把衡量落在交付结果上。定位Stage 5: Deploy — AI in the PR review loop — How to measure it, p. 39出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-outcome-metrics直接引语团队度量与采用评估DevOps Research and Assessment (DORA) measures, which the CI system and deployment tooling already emit.译文滞后指标：DevOps 研究与评估（DORA）指标，CI 系统和部署工具本来就会产出这些数据。含义用已有的 DORA 交付指标衡量 AI 进入 CI/CD 后的效果，而不是另造使用量指标。适用条件团队已有 CI 和部署工具，想评估端到端交付变化时。代价 / 限制DORA 指标偏宏观，局部改进可能被其他因素掩盖；仍需要配合质量指标一起看。定位Stage 5: Deploy — CI/CD integration and deployment — How to measure it, p. 46出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-dora-outcomes在任务可拆、结果可验后再并行2 条主张parallelize-after-boundaries直接引语多 Agent 并行与长时自治复杂改动与新功能规划The engineer splits the work into tasks that touch different files, using the plan from the plan mode play (Stage 3: Build) to see where the work is independent. Tasks that share files run in a single session, one after another.译文工程师借助 plan mode 环节的计划，把工作拆成触及不同文件的任务，看清哪些工作相互独立。共享文件的任务放在同一个会话里依次执行。含义先按文件或模块边界拆出独立任务，再让多个会话分别在独立 worktree 中并行。适用条件计划已把工作拆开，且并行任务不会修改同一批文件时。代价 / 限制共享文件的任务必须串行；需要 git 仓库和合适的权限配置，否则会话会卡在审批提示。手册建议从两三个会话起步，上限取决于一个人能认真审查多少条工作流。定位Stage 3: Build — Parallel sessions and subagents — How to execute it (step 1), p. 28出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-parallel-worktrees直接引语多 Agent 并行与长时自治代码审查与合入生产The feedback loop (Stage 4: Test) also helps here, because less supervision from the engineer is needed when a session can verify its own work.译文反馈循环（Stage 4：测试）在这里也有帮助，因为当会话能自行验证工作时，工程师需要的监督就更少。含义并行前先让每个会话能验证自己的结果，减少人对每个会话的监督需求。适用条件准备同时运行多个 Agent 会话，希望控制人的审查负担时。代价 / 限制反馈循环只覆盖可自动验证的结果；手册仍要求工程师统筹并审查所有并行会话。定位Stage 3: Build — Parallel sessions and subagents — Getting started (Prerequisites), p. 28出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-feedback-loop-before-parallel",
-          "claims": 12
+          "bodyText": "来源备注：Anthropic Applied AI 团队的一手实践手册，PDF 共 54 页；正文未标注发布日期，PDF 元数据创建日期为 2026-09-23。来源 ID anthropic-sdlc-playbook · 访问日期 2026-12-24查看来源原文 ↗让代理在循环里自测并修正2 条主张verify-inside-loop直接引语测试与构建验证Always give Claude a way to verify its own work, whether tests, a build, or a screenshot diff. A session checks its own work and fixes its own mistakes before an engineer sees them.译文始终给 Claude 一种验证自己工作的方式，不管是测试、构建还是截图对比。会话在工程师看到结果之前先检查并修正自己的错误。含义让 Agent 在交给人之前跑测试、构建或做视觉检查，并自行修正错误。适用条件任务有能在本地运行的测试、构建，或有可观察的界面结果时。代价 / 限制需要测试套件和构建都能用单条命令在本地运行；界面工作还需要浏览器或截图工具，否则循环无法闭合。定位Stage 4: Test — Give Claude a feedback loop, p. 31出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-feedback-loop直接引语测试与构建验证State a target and make it quantifiable so Claude can check the work without asking you, for example: \"All tests in test_status.py pass,\" \"the screenshot matches the attached mock,\" or \"the endpoint returns 200 with the new field\".译文设定一个可量化的目标，让 Claude 不用问你就能检查工作，例如：“test_status.py 里的所有测试通过”“截图与附上的设计稿一致”或“端点返回 200 并包含新字段”。含义把验收条件写成可量化的可观察结果，Agent 才能不打断人地自检。适用条件测试、构建或接口行为可以用程序或截图明确判定时。代价 / 限制量化目标只覆盖写下来的条件；视觉、体验等模糊质量仍可能需要人判断。定位Stage 4: Test — How to execute it (step 3), p. 32出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-quantifiable-target先对齐目标再动手2 条主张align-goal-before-building直接引语复杂改动与新功能规划The originator brainstorms with Claude and writes the result down as intent.md, a proto-spec in the originator's own terms. The artifact contains what is wanted, why, and under which constraints.译文提出者与 Claude 一起头脑风暴，把结果写成 intent.md，一份用提出者自己的话写的准规格文档。这份文档包含想要什么、为什么，以及在哪些约束下完成。含义动手前先把意图、原因和约束写成可读、可提交的文档，作为后续阶段的输入。适用条件需求来自业务方或产品方，需要先澄清目标与边界再进入设计和实现时。代价 / 限制需要产品或提出者审阅确认；前置条件是模板、共享版本库和提交权限，前期搭建有一次性成本。定位Stage 1: Plan — Capture as intent.md (AI-native), p. 11出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-intent-artifact直接引语测试与构建验证复杂改动与新功能规划Engineers start Claude Code sessions in plan mode, give Claude the approved spec.md from Stage 2: Design, and let it interview them, iterating on the plan until the engineer is happy with it.译文工程师在 plan mode 下启动 Claude Code 会话，把 Stage 2 设计阶段批准的 spec.md 交给 Claude，让它向自己提问，并不断迭代计划，直到工程师满意。含义实现前先由 Agent 读取代码、反问并写出计划，人迭代到满意后再开始编码。适用条件改动跨文件、需要明确实施顺序和验证方式时。代价 / 限制需要已有 intent.md 或 spec.md 及仓库访问权限；实现偏离计划时，手册要求同步更新 plan.md，否则计划与 diff 会脱节。定位Stage 3: Build — Claude Code plan mode as the default starting point, p. 19出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-plan-mode-default人把握方向，Agent 承担执行3 条主张human-owns-direction直接引语复杂改动与新功能规划A human team mate always makes this call, and accepting the spec is what starts the plan mode play in Stage 3: Build.译文这个决定始终由人类同事做出；接受 spec 之后，才会启动 Stage 3 构建阶段的 plan mode 环节。含义是否从设计进入构建由人拍板，人的接受是 Agent 继续执行的闸门。适用条件方案需要明确的负责人确认，或组织要求阶段审批时。代价 / 限制手册要求组织先划分风险等级并指定技术负责人；风险分级不清时，审批可能流于形式或成为瓶颈。定位Stage 2: Design — How to execute it (step 6), p. 16出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-human-accepts-spec直接引语代码审查与合入生产测试与构建验证Human attention moves up a level, to whether the change does what the plan intended and whether the risk is acceptable.译文人的注意力上移一层，转向判断改动是否实现了计划的意图，以及风险是否可以接受。含义Agent 承担逐行检查和修改，人专注于意图、与计划的一致性和风险判断。适用条件Agent 已产出改动并有自动检查或审查结果，需要人做最终判断时。代价 / 限制仍需要分支保护和代码负责人审批；审查规则写在 REVIEW.md 并由技术负责人维护，规则本身也需要持续调优。定位Stage 5: Deploy — AI in the PR review loop (AI-native), p. 37出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-human-reviews-intent-risk直接引语代码审查与合入生产The engineer corrects the plan before code is written, and the approved version is committed as plan.md for later stages to check against.译文工程师在写代码之前修正计划，批准后的版本提交为 plan.md，供后续阶段对照检查。含义人修改并批准计划后才允许生成代码，批准的计划作为后续核对的依据。适用条件团队希望设计评审发生在代码生成之前，并能追溯批准了什么时。代价 / 限制需要工程师投入时间审阅和迭代计划；手册建议用 hook 强制 plan.md 与实现同步，增加配置成本。定位Stage 3: Build — Claude Code plan mode as the default starting point (AI-native), p. 19出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-engineer-corrects-plan给够用且可维护的上下文1 条主张provide-project-context直接引语测试与构建验证不熟悉的代码库与上下文CLAUDE.md gives Claude the context a new joiner would need, covering conventions, commands, architecture, and the mistakes the team sees most often.译文CLAUDE.md 给 Claude 提供一名新成员所需要的上下文，涵盖约定、命令、架构，以及团队最常看到的错误。含义把项目约定、命令、架构和常见错误写进 Agent 每次会话都会读取的文件。适用条件团队有稳定的开发约定、构建测试命令和架构知识时。代价 / 限制手册建议控制在一页以内，因为 Claude 每次会话都全量读取，过时内容会占用上下文；需要随错误重复出现而持续更新并像代码一样评审。定位Stage 3: Build — The CLAUDE.md, p. 23出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-claude-md-context看交付结果，不追使用量本身2 条主张measure-outcomes-not-usage直接引语团队度量与采用评估代码审查与合入生产Defects and vulnerabilities caught before merge set against those escaping to production, from the PR history and the incident tracker.译文滞后指标：合并前发现并修复的缺陷与漏洞数量，对照逃逸到生产环境的缺陷与漏洞数量，数据来自 PR 历史和事故跟踪系统。含义用合并前拦截与逃逸到生产的缺陷、漏洞等质量结果判断 AI 审查是否有效。适用条件评估某个 AI 编码或审查环节是否真正改善交付质量时。代价 / 限制依赖 PR 历史和事故跟踪数据；手册没有直接说不要统计 token 或调用次数等使用量，只是把衡量落在交付结果上。定位Stage 5: Deploy — AI in the PR review loop — How to measure it, p. 39出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-outcome-metrics直接引语团队度量与采用评估DevOps Research and Assessment (DORA) measures, which the CI system and deployment tooling already emit.译文滞后指标：DevOps 研究与评估（DORA）指标，CI 系统和部署工具本来就会产出这些数据。含义用已有的 DORA 交付指标衡量 AI 进入 CI/CD 后的效果，而不是另造使用量指标。适用条件团队已有 CI 和部署工具，想评估端到端交付变化时。代价 / 限制DORA 指标偏宏观，局部改进可能被其他因素掩盖；仍需要配合质量指标一起看。定位Stage 5: Deploy — CI/CD integration and deployment — How to measure it, p. 46出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-dora-outcomes在任务可拆、结果可验后再并行2 条主张parallelize-after-boundaries直接引语多 Agent 并行与长时自治复杂改动与新功能规划The engineer splits the work into tasks that touch different files, using the plan from the plan mode play (Stage 3: Build) to see where the work is independent. Tasks that share files run in a single session, one after another.译文工程师借助 plan mode 环节的计划，把工作拆成触及不同文件的任务，看清哪些工作相互独立。共享文件的任务放在同一个会话里依次执行。含义先按文件或模块边界拆出独立任务，再让多个会话分别在独立 worktree 中并行。适用条件计划已把工作拆开，且并行任务不会修改同一批文件时。代价 / 限制共享文件的任务必须串行；需要 git 仓库和合适的权限配置，否则会话会卡在审批提示。手册建议从两三个会话起步，上限取决于一个人能认真审查多少条工作流。定位Stage 3: Build — Parallel sessions and subagents — How to execute it (step 1), p. 28出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-parallel-worktrees直接引语多 Agent 并行与长时自治代码审查与合入生产The feedback loop (Stage 4: Test) also helps here, because less supervision from the engineer is needed when a session can verify its own work.译文反馈循环（Stage 4：测试）在这里也有帮助，因为当会话能自行验证工作时，工程师需要的监督就更少。含义并行前先让每个会话能验证自己的结果，减少人对每个会话的监督需求。适用条件准备同时运行多个 Agent 会话，希望控制人的审查负担时。代价 / 限制反馈循环只覆盖可自动验证的结果；手册仍要求工程师统筹并审查所有并行会话。定位Stage 3: Build — Parallel sessions and subagents — Getting started (Prerequisites), p. 28出处The AI-Native SDLC Playbook ↗ · Louis Claxtonanthropic-feedback-loop-before-parallel把错误教训固化进结构1 条主张encode-lessons-in-guardrails直接引语未标记场景A policy that must always hold needs something deterministic behind the skill, such as a hook that blocks the action or a review pass that re-checks the policy at the PR. The skill makes violations rare and the hook makes them close to impossible.译文一条必须始终成立的政策，不能只靠技能提示，而需要背后有确定性机制，例如阻止该动作的 hook，或在 PR 上重新检查政策的审查环节。技能让违规变少，hook 让违规几乎不可能发生。含义必须无条件遵守的规则要落到确定性 hook 或 PR 复查上，不能只靠给 Agent 的建议文本。适用条件安全、合规、权限或不可越过的工程约束。代价 / 限制原文是 Applied AI 团队手册里的建议；hook 只覆盖匹配到的动作，仍需维护规则与例外，且太重或太慢的检查应放到提交/PR 阶段。定位Stage 3: Build — Governance considerations, p. 26出处The AI-Native SDLC Playbook ↗ · Louis Claxtonext-anthropic-hooks-guardrails让第二个独立模型或检查者审第一份产出1 条主张cross-model-review直接引语未标记场景The verifier subagent, on the other hand, is one way to package the final check by running a fresh context window once the session believes the work is done. This way the verdict is not colored by the assumptions that produced the code.译文另一方面，验证子代理是一种打包最终检查的方式：当会话认为工作已经完成时，用一个全新上下文窗口运行验证。这样结论不会被产出代码时的假设所影响。含义最终验证用独立子代理和全新上下文运行，避免被写代码时的假设带偏。适用条件主会话已完成实现、需要在交付前做一次独立判断时。代价 / 限制手册把它与贯穿任务的反馈循环区分开；独立子代理仍可能漏检，原文没有给出不同模型是硬性要求。定位Stage 4: Test — Give Claude a feedback loop, p. 31出处The AI-Native SDLC Playbook ↗ · Louis Claxtonext-anthropic-verifier-fresh-context",
+          "claims": 14
         }
       ]
     },
@@ -966,8 +1482,8 @@
       "name": "timeline: undated claims count",
       "ok": true,
       "detail": [
-        12,
-        12
+        14,
+        14
       ]
     },
     {
@@ -988,22 +1504,22 @@
     {
       "name": "timeline: screenshot saved",
       "ok": true,
-      "detail": 846136
+      "detail": 1334751
     },
     {
       "name": "timeline: median render under fail line 3000ms",
       "ok": true,
       "detail": {
         "runs_ms": [
-          220.4,
-          175.8,
-          163.8,
-          205.6,
-          217.2
+          152.2,
+          159.6,
+          203,
+          236.8,
+          177.4
         ],
-        "median_ms": 205.6,
-        "min_ms": 163.8,
-        "max_ms": 220.4,
+        "median_ms": 177.4,
+        "min_ms": 152.2,
+        "max_ms": 236.8,
         "count": 5
       }
     },
@@ -1011,8 +1527,8 @@
       "name": "graph: method nodes",
       "ok": true,
       "detail": [
-        6,
-        6
+        11,
+        11
       ]
     },
     {
@@ -1027,8 +1543,8 @@
       "name": "graph: edges and weights match contract",
       "ok": true,
       "detail": [
-        117,
-        117
+        151,
+        151
       ]
     },
     {
@@ -1044,7 +1560,7 @@
     {
       "name": "graph: count subtitle from data",
       "ok": true,
-      "detail": "6 个方法 · 29 个来源 · 152 条主张 · 9 个临时场景"
+      "detail": "11 个方法 · 29 个来源 · 186 条主张 · 9 个临时场景"
     },
     {
       "name": "graph: source labels come from contract",
@@ -1099,6 +1615,26 @@
         {
           "id": "parallelize-after-boundaries",
           "text": "在任务可拆、结果可验后再并行"
+        },
+        {
+          "id": "encode-lessons-in-guardrails",
+          "text": "把错误教训固化进结构"
+        },
+        {
+          "id": "cross-model-review",
+          "text": "让第二个独立模型或检查者审第一份产出"
+        },
+        {
+          "id": "context-economy",
+          "text": "主动管理上下文预算"
+        },
+        {
+          "id": "small-verifiable-increments",
+          "text": "把工作拆成一个个可验证的小单元"
+        },
+        {
+          "id": "sample-multiple-and-select",
+          "text": "只生成一个方案时，质量不稳，也看不到其他解法。"
         }
       ]
     },
@@ -1106,8 +1642,8 @@
       "name": "graph: node size follows claim count",
       "ok": true,
       "detail": [
-        13,
-        7.8
+        13.9,
+        8.5
       ]
     },
     {
@@ -1181,7 +1717,7 @@
     {
       "name": "graph: screenshot saved",
       "ok": true,
-      "detail": 450301
+      "detail": 503207
     },
     {
       "name": "graph: hover method highlights neighborhood",
@@ -1217,8 +1753,8 @@
           "type": "source",
           "id": "addy-osmani-ai-coding-workflow"
         },
-        5,
-        5,
+        9,
+        9,
         1
       ]
     },
@@ -1310,29 +1846,29 @@
       "name": "graph: source detail claims count",
       "ok": true,
       "detail": [
-        5,
-        5
+        9,
+        9
       ]
     },
     {
       "name": "graph: source detail shows quote",
       "ok": true,
-      "detail": "For a new project, I’ll describe the idea and ask "
+      "detail": "LLMs do best when given focused prompts: implement"
     },
     {
       "name": "graph: source detail shows meaning",
       "ok": true,
-      "detail": "先让模型反问补齐需求与边界，再固化为可加载的 spec.md，之后按计划执行。"
+      "detail": "避免让模型一次产出大块整体代码；按计划一次做一个小任务，做完测试再继续。"
     },
     {
       "name": "graph: source detail shows applies_when",
       "ok": true,
-      "detail": "任何非平凡功能或新项目。"
+      "detail": "多文件功能或较长实现计划，模型容易在一次性大输出里跑偏时。"
     },
     {
       "name": "graph: source detail shows limits",
       "ok": true,
-      "detail": "他把计划视为自己的工件，会亲自迭代并让 AI 批评修改；计划必须加载进上下文才算落地，写码阶段还要拆"
+      "detail": "作者给的是个人工作流经验，没有对照数据；切得太碎会增加人工协调与上下文切换成本。"
     },
     {
       "name": "graph: clear selection restores overview",
@@ -1362,7 +1898,7 @@
     {
       "name": "graph[scenario]: legend regenerated from present scenarios",
       "ok": true,
-      "detail": "着色：临时场景新项目 0 到 15迁移重构与批量改造5多 Agent 并行与长时自治12搭建与配置 Agent 工作流8团队度量与采用评估15代码审查与合入生产14测试与构建验证19不熟悉的代码库与上下文20复杂改动与新功能规划19来源按主"
+      "detail": "着色：临时场景新项目 0 到 15迁移重构与批量改造6多 Agent 并行与长时自治12搭建与配置 Agent 工作流8团队度量与采用评估15代码审查与合入生产16测试与构建验证21不熟悉的代码库与上下文22复杂改动与新功能规划20来源按主"
     },
     {
       "name": "graph[scenario]: absent scenarios not in legend",
@@ -1400,7 +1936,7 @@
     {
       "name": "graph: search no-match fades nodes",
       "ok": true,
-      "detail": 35
+      "detail": 40
     },
     {
       "name": "graph: clear empty state restores",
@@ -1483,7 +2019,7 @@
       "ok": true,
       "detail": [
         null,
-        117
+        151
       ]
     },
     {
@@ -1504,29 +2040,29 @@
       "ok": true,
       "detail": {
         "runs_ms": [
-          298.1,
-          260.5,
-          205.8,
-          240.5,
-          287.1
+          307.2,
+          319.3,
+          311.2,
+          305.1,
+          306.6
         ],
-        "median_ms": 260.5,
-        "min_ms": 205.8,
-        "max_ms": 298.1,
+        "median_ms": 307.2,
+        "min_ms": 305.1,
+        "max_ms": 319.3,
         "count": 5
       }
     },
     {
       "name": "extra: api has additional method",
       "ok": true,
-      "detail": 7
+      "detail": 12
     },
     {
       "name": "extra timeline: renders all methods",
       "ok": true,
       "detail": [
-        7,
-        7
+        12,
+        12
       ]
     },
     {
@@ -1555,13 +2091,13 @@
     {
       "name": "extra timeline: screenshot saved",
       "ok": true,
-      "detail": 888962
+      "detail": 1371217
     },
     {
       "name": "extra graph: renders all method and source nodes",
       "ok": true,
       "detail": [
-        7,
+        12,
         30
       ]
     },
@@ -1575,6 +2111,11 @@
         "provide-project-context",
         "measure-outcomes-not-usage",
         "parallelize-after-boundaries",
+        "encode-lessons-in-guardrails",
+        "cross-model-review",
+        "context-economy",
+        "small-verifiable-increments",
+        "sample-multiple-and-select",
         "extra-verification-method"
       ]
     },
@@ -1605,6 +2146,26 @@
         {
           "id": "parallelize-after-boundaries",
           "text": "在任务可拆、结果可验后再并行"
+        },
+        {
+          "id": "encode-lessons-in-guardrails",
+          "text": "把错误教训固化进结构"
+        },
+        {
+          "id": "cross-model-review",
+          "text": "让第二个独立模型或检查者审第一份产出"
+        },
+        {
+          "id": "context-economy",
+          "text": "主动管理上下文预算"
+        },
+        {
+          "id": "small-verifiable-increments",
+          "text": "把工作拆成一个个可验证的小单元"
+        },
+        {
+          "id": "sample-multiple-and-select",
+          "text": "只生成一个方案时，质量不稳，也看不到其他解法。"
         },
         {
           "id": "extra-verification-method",
@@ -1646,7 +2207,7 @@
     {
       "name": "extra graph: screenshot saved",
       "ok": true,
-      "detail": 431819
+      "detail": 492591
     },
     {
       "name": "edge timeline: renders all methods",
@@ -1974,21 +2535,21 @@
     }
   ],
   "extra_counts": {
-    "methods": 7,
+    "methods": 12,
     "sources": 30,
     "dated_sources": 27,
     "quarter_dated_sources": 27,
     "year_only_sources": 0,
     "undated_sources": 3,
-    "claims": 153,
-    "dated_claims": 131,
-    "undated_claims": 22,
-    "source_method_edges": 118,
-    "method_scenario_edges": 39,
+    "claims": 187,
+    "dated_claims": 158,
+    "undated_claims": 29,
+    "source_method_edges": 152,
+    "method_scenario_edges": 58,
     "scenarios": 9,
-    "scenario_tags": 200,
-    "tagged_claims": 153,
-    "untagged_claims": 0,
+    "scenario_tags": 231,
+    "tagged_claims": 175,
+    "untagged_claims": 12,
     "sources_without_claims": 0
   },
   "edge_counts": {
@@ -2012,34 +2573,34 @@
   "render": {
     "timeline": {
       "runs_ms": [
-        220.4,
-        175.8,
-        163.8,
-        205.6,
-        217.2
+        152.2,
+        159.6,
+        203,
+        236.8,
+        177.4
       ],
-      "median_ms": 205.6,
-      "min_ms": 163.8,
-      "max_ms": 220.4,
+      "median_ms": 177.4,
+      "min_ms": 152.2,
+      "max_ms": 236.8,
       "count": 5
     },
     "graph": {
       "runs_ms": [
-        298.1,
-        260.5,
-        205.8,
-        240.5,
-        287.1
+        307.2,
+        319.3,
+        311.2,
+        305.1,
+        306.6
       ],
-      "median_ms": 260.5,
-      "min_ms": 205.8,
-      "max_ms": 298.1,
+      "median_ms": 307.2,
+      "min_ms": 305.1,
+      "max_ms": 319.3,
       "count": 5
     },
     "fail_line_ms": 3000
   },
-  "total_checks": 244,
-  "passed": 244,
+  "total_checks": 312,
+  "passed": 312,
   "console_errors": [],
   "exceptions": [],
   "log_errors": []
