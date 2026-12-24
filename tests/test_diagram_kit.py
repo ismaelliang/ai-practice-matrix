@@ -12,6 +12,14 @@ from matrix.loader import load_dataset
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 DIAGRAMS_DIR = REPO_ROOT / "diagrams"
+INITIAL_METHOD_IDS = [
+    "align-goal-before-building",
+    "provide-project-context",
+    "verify-inside-loop",
+    "human-owns-direction",
+    "parallelize-after-boundaries",
+    "measure-outcomes-not-usage",
+]
 STYLE_CSS = (REPO_ROOT / "diagram_kit" / "style.css").read_text(encoding="utf-8")
 COMPONENTS_PY = (REPO_ROOT / "diagram_kit" / "components.py").read_text(encoding="utf-8")
 SVG_PY = (REPO_ROOT / "diagram_kit" / "svg.py").read_text(encoding="utf-8")
@@ -283,7 +291,7 @@ def test_spec_numbers_quotes_and_limits_match_the_dataset():
     first_party_counts = [
         stat.evidence_counts["first-party"] for stat in derive_method_stats(dataset)
     ]
-    assert len(first_party_counts) == 6
+    assert len(first_party_counts) == len(dataset.methods)
     assert max(first_party_counts) == 23
     assert first_party_counts.count(23) == 1
 
@@ -389,7 +397,11 @@ def test_svg_builders_use_classes_not_inline_colors():
 
 def test_png_sources_registry_and_verify_inside_loop_artifact():
     dataset = load_dataset(str(DATA_DIR))
-    slugs = ["matrix-overview"] + [method.id for method in dataset.methods]
+    method_ids = {method.id for method in dataset.methods}
+    assert set(INITIAL_METHOD_IDS) <= method_ids
+    # Diagram artifacts cover the initial six methods; methods added later
+    # do not have diagrams in the data PRs.
+    slugs = ["matrix-overview"] + INITIAL_METHOD_IDS
     from diagram_kit import DIAGRAM_KIT_SPECS
 
     assert dict(DIAGRAM_KIT_SPECS) == {
