@@ -1,0 +1,222 @@
+{
+  "ok": true,
+  "html": "dist/diagrams/verify-inside-loop.html",
+  "checks": {
+    "canvas_width": {
+      "ok": true,
+      "expected": 1600,
+      "sheet_width": 1600,
+      "document_width": 1600,
+      "viewport_width": 1600
+    },
+    "horizontal_overflow": {
+      "ok": true,
+      "document_scroll_width": 1600,
+      "body_scroll_width": 1600,
+      "viewport_width": 1600
+    },
+    "outer_padding": {
+      "ok": true,
+      "expected": {
+        "top": 64,
+        "right": 80,
+        "bottom": 64,
+        "left": 80
+      },
+      "actual": {
+        "top": 64,
+        "right": 80,
+        "bottom": 64,
+        "left": 80
+      }
+    },
+    "body_font_stack": {
+      "ok": true,
+      "expected": [
+        "DM Sans",
+        "Noto Sans SC",
+        "Noto Sans CJK SC",
+        "Helvetica Neue",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ],
+      "actual": [
+        "DM Sans",
+        "Noto Sans SC",
+        "Noto Sans CJK SC",
+        "Helvetica Neue",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "font_stacks": {
+      "ok": true,
+      "count": 0,
+      "violations": []
+    },
+    "palette": {
+      "ok": true,
+      "count": 0,
+      "violations": [],
+      "colors_seen": [
+        "#272623",
+        "#3F6A8F",
+        "#4A4741",
+        "#5B84A6",
+        "#7B756C",
+        "#8FA9BE",
+        "#B8CEDF",
+        "#C9C6BE",
+        "#D8D2C7",
+        "#E9E4DA",
+        "#E9F1F7",
+        "#F3F8FB",
+        "#FAF8F4",
+        "#FFFEFB"
+      ]
+    },
+    "radii": {
+      "ok": true,
+      "allowed": [
+        8,
+        12,
+        16,
+        20,
+        999
+      ],
+      "count": 0,
+      "violations": [],
+      "values_seen": [
+        "8",
+        "12",
+        "16",
+        "999"
+      ]
+    },
+    "border_widths": {
+      "ok": true,
+      "allowed": [
+        1,
+        1.5,
+        2
+      ],
+      "count": 0,
+      "violations": [],
+      "values_seen": [
+        "1"
+      ]
+    },
+    "stroke_widths": {
+      "ok": true,
+      "allowed": [
+        1,
+        1.5,
+        2
+      ],
+      "count": 0,
+      "violations": [],
+      "values_seen": [
+        "1.5",
+        "2"
+      ]
+    },
+    "font_sizes": {
+      "ok": true,
+      "allowed": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        20,
+        24,
+        28,
+        32,
+        48
+      ],
+      "count": 0,
+      "violations": [],
+      "values_seen": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "18",
+        "20",
+        "28",
+        "32",
+        "48"
+      ]
+    },
+    "spacing": {
+      "ok": true,
+      "allowed": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        32,
+        40,
+        48,
+        64,
+        80
+      ],
+      "count": 0,
+      "violations": [],
+      "values_seen": [
+        "4",
+        "8",
+        "12",
+        "16",
+        "20",
+        "24",
+        "32",
+        "40",
+        "64",
+        "80"
+      ]
+    },
+    "clipped_text": {
+      "ok": true,
+      "checked": 90,
+      "failures": []
+    },
+    "text_bounds": {
+      "ok": true,
+      "failures": []
+    },
+    "overlap": {
+      "ok": true,
+      "failures": []
+    },
+    "label_overlap": {
+      "ok": true,
+      "failures": []
+    }
+  },
+  "failures": [],
+  "metrics": {
+    "canvas": {
+      "width": 1600,
+      "height": 2042,
+      "viewport_width": 1600
+    },
+    "elements": 254,
+    "svg_shapes": 36,
+    "text_boxes_checked": 90,
+    "content_box": {
+      "left": 80,
+      "right": 1520,
+      "top": 64,
+      "bottom": 1977.94
+    }
+  }
+}
