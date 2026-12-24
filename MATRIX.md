@@ -4,24 +4,24 @@
 
 | 共同问题 | 归并方法 | 来源覆盖 | 证据构成 |
 |---|---|---|---|
-| 生成结果无法确认是否真的可用。 | 让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。 | 来源 23 · 类别 4 · 主张 31 | first-party 23 · product 5 · secondary 3 |
-| Agent 不清楚要做什么，容易直接写偏。 | 先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。 | 来源 22 · 类别 4 · 主张 27 | first-party 15 · company-official 3 · product 6 · secondary 3 |
-| 代理能执行，但不掌握用户需求和产品取舍。 | 人把握方向，Agent 承担执行：人补充场景、优先级和验收判断，Agent 完成可检查的工作。 | 来源 22 · 类别 4 · 主张 30 | first-party 18 · company-official 4 · product 5 · secondary 3 |
-| Agent 不懂项目的约定和隐性知识。 | 给够用且可维护的上下文：代码导航、关键约定、依赖关系和领域知识按需提供。 | 来源 21 · 类别 4 · 主张 28 | first-party 14 · company-official 3 · product 8 · secondary 3 |
-| 团队把使用量误当成实际收益。 | 看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。 | 来源 15 · 类别 4 · 主张 19 | first-party 12 · company-official 3 · secondary 4 |
-| 单个 Agent 处理复杂任务慢，或越做越乱。 | 在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。 | 来源 14 · 类别 4 · 主张 17 | first-party 12 · product 3 · secondary 2 |
-| 同一类 Agent 错误反复出现，靠口头提醒改不掉。 | 把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。 | 来源 8 · 类别 4 · 主张 8 | first-party 6 · product 1 · secondary 1 |
-| 只让写代码的模型自查，容易放过自己的盲区。 | 让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。 | 来源 6 · 类别 4 · 主张 6 | first-party 6 |
-| 上下文越长越杂，Agent 反而更容易跑偏。 | 主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。 | 来源 9 · 类别 3 · 主张 9 | first-party 7 · product 2 |
-| 一次让 Agent 做太大一块，出错后难定位、难回退。 | 把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。 | 来源 7 · 类别 3 · 主张 7 | first-party 6 · product 1 |
+| 生成结果无法确认是否真的可用。 | 让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。 | 来源 27 · 类别 4 · 主张 37 | first-party 30 · product 5 · secondary 2 |
+| 代理能执行，但不掌握用户需求和产品取舍。 | 人把握方向，Agent 承担执行：人补充场景、优先级和验收判断，Agent 完成可检查的工作。 | 来源 26 · 类别 4 · 主张 37 | first-party 26 · company-official 4 · product 5 · secondary 2 |
+| Agent 不清楚要做什么，容易直接写偏。 | 先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。 | 来源 23 · 类别 4 · 主张 28 | first-party 17 · company-official 3 · product 6 · secondary 2 |
+| Agent 不懂项目的约定和隐性知识。 | 给够用且可维护的上下文：代码导航、关键约定、依赖关系和领域知识按需提供。 | 来源 23 · 类别 4 · 主张 30 | first-party 17 · company-official 3 · product 8 · secondary 2 |
+| 单个 Agent 处理复杂任务慢，或越做越乱。 | 在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。 | 来源 18 · 类别 4 · 主张 22 | first-party 18 · product 3 · secondary 1 |
+| 团队把使用量误当成实际收益。 | 看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。 | 来源 17 · 类别 4 · 主张 22 | first-party 17 · company-official 3 · secondary 2 |
+| 只让写代码的模型自查，容易放过自己的盲区。 | 让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。 | 来源 10 · 类别 4 · 主张 12 | first-party 12 |
+| 同一类 Agent 错误反复出现，靠口头提醒改不掉。 | 把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。 | 来源 14 · 类别 3 · 主张 16 | first-party 15 · product 1 |
+| 上下文越长越杂，Agent 反而更容易跑偏。 | 主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。 | 来源 12 · 类别 3 · 主张 12 | first-party 10 · product 2 |
+| 一次让 Agent 做太大一块，出错后难定位、难回退。 | 把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。 | 来源 10 · 类别 3 · 主张 10 | first-party 9 · product 1 |
 | 只生成一个方案时，质量不稳，也看不到其他解法。 | 同一任务并行生成多个候选（可跨模型），按明确标准比较，选出最佳或合并各自强项。 | 来源 4 · 类别 2 · 主张 4 | first-party 2 · company-official 1 · product 1 |
 
 ## 1. verify-inside-loop
 
 - **共同问题**：生成结果无法确认是否真的可用。
 - **归并方法**：让代理在循环里自测并修正：跑测试、构建、浏览器或其他可观察检查，再交给人审。
-- **来源覆盖**：来源 23 · 类别 4 · 主张 31
-- **证据构成**：first-party 23 · product 5 · secondary 3
+- **来源覆盖**：来源 27 · 类别 4 · 主张 37
+- **证据构成**：first-party 30 · product 5 · secondary 2
 
 ### ai-vendor
 
@@ -78,6 +78,69 @@
   - **含义**：用类型、linter 和测试把“正确”变成 Agent 能观察到的信号。
   - **适用条件**：项目能引入类型检查、静态检查或自动化测试作为反馈时。
   - **代价**：信号只覆盖工具能检查到的部分；缺少工具或测试覆盖不足时，Agent 仍看不到错误。
+
+- **原话**（直接引语）：Running the app end to end matters more than tests. You wouldn't ship an iOS change without trying it in a simulator, and the same goes for Claude.
+  - **译文**：端到端把应用跑起来比测试更重要。你不会没在模拟器里试过就发布 iOS 改动，对 Claude 也一样。
+  - **来源**：[How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  - **定位**：Verification means running the change
+  - **证据分级**：`first-party`
+  - **含义**：验证以实际运行改动为主，测试之外还要像人一样启动应用、模拟器或走真实流程。
+  - **适用条件**：改动能在本地、模拟器、浏览器或可观察环境中实际运行验证时。
+  - **代价**：需要可启动的应用与操作工具（如浏览器扩展、移动模拟器或 computer use）；团队仍建议投资测试，不是只要跑一遍。
+
+- **原话**（直接引语）：Run checks on finished work against clear completion criteria. Send specific verification failures back to Claude, and limit retries.
+  - **译文**：对照清楚的完成标准检查已完成的工作。把具体的验证失败反馈给 Claude，并限制重试次数。
+  - **来源**：[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+  - **定位**：Overall guidance — Verification
+  - **证据分级**：`first-party`
+  - **含义**：对完成的工作按明确标准跑检查，把具体失败反馈回去并限制重试次数。
+  - **适用条件**：设计 Agent 的验证循环或审查流程时。
+  - **代价**：原文同段提醒避免冗余验证指令和中间质量审查步骤；限制重试需配合升级到人的规则，否则失败可能被放过。
+
+- **原话**（直接引语）：To demonstrate the negative effects, we used a verification ritual on a toy support-desk benchmark. When we injected a ritual telling Claude Opus 5.5 to look an order up again after any refund or escalation, we saw cost increase ~23% due to unnecessary lookups without any gain in performance (Figure 2).
+  - **译文**：为了演示负面影响，我们在一个玩具客服基准上使用了一条验证仪式指令。当我们注入一条仪式，让 Claude Opus 5.5 在每次退款或升级后再次查询订单时，因为不必要的查询，成本上升了约 23%，性能没有任何提升（图 2）。
+  - **来源**：[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+  - **定位**：Verification rituals
+  - **证据分级**：`first-party`
+  - **含义**：给已经会自检的新模型加“再检查一遍”的仪式化指令，可能只增加成本而没有性能收益。
+  - **适用条件**：想给 Agent 添加重复检查或自我复核指令时。
+  - **代价**：来自玩具客服基准与特定模型 Opus 5.5；不同任务、模型与验证复杂度下结论会变，原文建议用自己的评测验证。
+
+- **原话**（直接引语）：Have Claude run it a few times, and fix any flaky behaviors. People ignore verification they don't trust.
+  - **译文**：让 Claude 跑几次，修掉任何不稳定的行为。人们会忽略自己不相信的验证。
+  - **来源**：[A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/)
+  - **定位**：Repeat setup becomes verify skills
+  - **证据分级**：`first-party`
+  - **含义**：验证脚本或技能要反复试跑并修掉不稳定行为，人才会信任并使用它。
+  - **适用条件**：编写应用启动与验证技能（如 .claude/skills/verify/SKILL.md）时。
+  - **代价**：信任是使用前提而非质量证明；验证本身仍可能漏检，需要专门维护与检查。
+
+- **原话**（直接引语）：It also pushes at most 3 times for a given issue, and then reports the attempted solutions.
+  - **译文**：对同一个问题，它最多推送 3 次，然后会报告尝试过的解决方案。
+  - **来源**：[A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/)
+  - **定位**：Claude escalates bigger calls to you
+  - **证据分级**：`first-party`
+  - **含义**：对同一问题最多尝试 3 次推送，然后上报已尝试的方案并升级给人。
+  - **适用条件**：Agent 自动修复失败检查或评审意见时。
+  - **代价**：原文说明这接近验证文章的三轮原则，仍是团队经验值；大改动与安全问题会直接升级给人。
+
+- **原话**（直接引语）：Each statement started in Lean with a placeholder for its proof, and it counted as proved only once Lean’s checker accepted a finished proof.
+  - **译文**：每个命题在 Lean 里先放一个证明占位符，只有 Lean 的检查器接受了完整证明，它才算被证明。
+  - **来源**：[Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
+  - **定位**：Without Prove2Me, the team built its own coordination system
+  - **证据分级**：`first-party`
+  - **含义**：任务是否完成由外部确定性检查器判定，而不是 Agent 自报。
+  - **适用条件**：任务有可自动运行的确定性校验器（编译、类型检查、测试、证明检查）时。
+  - **代价**：依赖 Lean 这类可自动判定的领域；日常任务往往只能部分自动化，原文也靠人工实验设定预算。
+
+- **原话**（直接引语）：Most review now happens before a PR exists. We give Claude something it can run—like tests, a build or a screenshot to compare against the design—and ask it to show the output instead of saying it's done.
+  - **译文**：现在大部分审查发生在 PR 存在之前。我们给 Claude 一些它能运行的东西——比如测试、构建，或用于和设计稿对比的截图——并要求它展示输出，而不是说“做完了”。
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**：1. The work is verified before anyone else looks
+  - **证据分级**：`first-party`
+  - **含义**：在 PR 出现前先给 Agent 可运行的东西（测试、构建、截图对比），并要求展示输出而不是口头说完成。
+  - **适用条件**：希望 Agent 在提交前自证工作结果时。
+  - **代价**：需要项目已有可运行的检查或设计对照；原文也说这只是第一层，后面还有自动审查、安全审查与 CI。
 
 ### kol
 
@@ -273,14 +336,6 @@
   - **适用条件**：缺陷明确、测试可运行，或能从问题描述直接复现的修复与开发任务。
   - **代价**：产品文章只说能执行测试和缺陷修复，没有说明测试是否由 Agent 自主运行、如何反馈修正；不能据此推断团队实际验证流程。
 
-- **原话**（直接引语）：夜间，AI据此生成另外两端的代码，再驱动两台真机逐条对比，发现不一致就回到代码里修改、复跑，并留下带截图、布局树、日志和埋点的报告供工程师次日审阅。
-  - **来源**：[从“一人多端”到“组织可托付”：快手技术沙龙探讨大前端AI交付实践路径](https://www.lukeji.com.cn/news/zx/66751.html)
-  - **定位**：多端交付：一个人做完三端，老业务搬进新平台 > 「日不落」交付方案段
-  - **证据分级**：`secondary`
-  - **含义**：Agent 生成后先在真机上逐条对比，发现差异就改代码重跑，并留下截图、布局树、日志等证据交人审阅。
-  - **适用条件**：结果能在真机或可观察环境里自动检查、失败后可以回到代码修正的任务。
-  - **代价**：媒体报道的演讲案例，数据与效果为演讲者自报；系统权限相关场景仍需人工验证，交期紧的需求仍适合多端并行，平台差异大的性能优化由各端分别实现。
-
 - **原话**（直接引语）：验收 Agent 则借助奇异果真机验收平台，对 App 进行真机验收，除了编译和在设备上安装之外，结合需求和代码改动，生成测试Case、及对应的操作步骤和检查点。
   - **来源**：[爱奇艺以 Kiwi Dev Hub 组织 AI 编码交付的工作流、真机验收与切换盲评](https://www.shaqiu.cn/tracking/practice%3Aiqiyi%3Akiwi-dev-hub%3A20261210)
   - **定位**：03 体系化破局：构建可信研发交付平台 > 3.3 责任人把关与真机验收
@@ -306,266 +361,12 @@
   - **适用条件**：测试和反馈成为交付瓶颈、需要 Agent 参与验证与归因时。
   - **代价**：沙丘智库的第三方研究总结（secondary）；总结未给出可泛化的统一投入产出数据，落地效果依赖团队已有的测试与可观测基础。
 
-## 2. align-goal-before-building
-
-- **共同问题**：Agent 不清楚要做什么，容易直接写偏。
-- **归并方法**：先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。
-- **来源覆盖**：来源 22 · 类别 4 · 主张 27
-- **证据构成**：first-party 15 · company-official 3 · product 6 · secondary 3
-
-### ai-vendor
-
-- **原话**（直接引语）：For large changes, start by prompting Codex for an implementation plan using Ask mode, which then becomes the input for follow-up prompts when you switch to Code Mode. This two-step flow keeps Codex grounded and helps avoid errors in its output.
-  - **译文**：对于较大的改动，先在 Ask 模式里让 Codex 给出实施计划，这个计划再作为切换到 Code 模式后继续提问的输入。这个两步流程让 Codex 有据可依，帮助减少输出中的错误。
-  - **来源**：[How OpenAI uses Codex](https://openai.com/business/learn/how-openai-uses-codex/)
-  - **定位**：Best practices — Start with Ask Mode
-  - **证据分级**：`company-official`
-  - **含义**：大改动先让 Agent 出实施计划，再用计划驱动后续生成，减少直接开写导致的方向偏差。
-  - **适用条件**：改动范围较大、涉及多处调整，或 Agent 容易一开始就写偏时。
-  - **代价**：文章只建议先索取计划，没有要求人工正式审批；很小的改动直接执行可能更快。
-
-- **原话**（直接引语）：Codex works best with well-scoped tasks that would take you or a teammate about an hour to complete or a few hundred lines of code to implement.
-  - **译文**：Codex 最适合范围清晰的任务：工作量大约相当于你或同事一小时能完成，或实现代码约几百行。
-  - **来源**：[How OpenAI uses Codex](https://openai.com/business/learn/how-openai-uses-codex/)
-  - **定位**：Best practices — Start with Ask Mode
-  - **证据分级**：`company-official`
-  - **含义**：把任务拆到范围清楚、能在约一小时或几百行内完成，Agent 输出更稳定。
-  - **适用条件**：大任务可以拆成范围明确的小步时。
-  - **代价**：文章也说明随着模型变强，Agent 能承担的任务规模会变大；固定按小时数切分可能很快过时。
-
-- **原话**（直接引语）：The originator brainstorms with Claude and writes the result down as intent.md, a proto-spec in the originator's own terms. The artifact contains what is wanted, why, and under which constraints.
-  - **译文**：提出者与 Claude 一起头脑风暴，把结果写成 intent.md，一份用提出者自己的话写的准规格文档。这份文档包含想要什么、为什么，以及在哪些约束下完成。
-  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
-  - **定位**：Stage 1: Plan — Capture as intent.md (AI-native), p. 11
-  - **证据分级**：`first-party`
-  - **含义**：动手前先把意图、原因和约束写成可读、可提交的文档，作为后续阶段的输入。
-  - **适用条件**：需求来自业务方或产品方，需要先澄清目标与边界再进入设计和实现时。
-  - **代价**：需要产品或提出者审阅确认；前置条件是模板、共享版本库和提交权限，前期搭建有一次性成本。
-
-- **原话**（直接引语）：Engineers start Claude Code sessions in plan mode, give Claude the approved spec.md from Stage 2: Design, and let it interview them, iterating on the plan until the engineer is happy with it.
-  - **译文**：工程师在 plan mode 下启动 Claude Code 会话，把 Stage 2 设计阶段批准的 spec.md 交给 Claude，让它向自己提问，并不断迭代计划，直到工程师满意。
-  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
-  - **定位**：Stage 3: Build — Claude Code plan mode as the default starting point, p. 19
-  - **证据分级**：`first-party`
-  - **含义**：实现前先由 Agent 读取代码、反问并写出计划，人迭代到满意后再开始编码。
-  - **适用条件**：改动跨文件、需要明确实施顺序和验证方式时。
-  - **代价**：需要已有 intent.md 或 spec.md 及仓库访问权限；实现偏离计划时，手册要求同步更新 plan.md，否则计划与 diff 会脱节。
-
-- **原话**（直接引语）：The most impactful change you can make is planning before coding.
-  - **译文**：你能做的最有影响的改变，是在编码之前先做计划。
-  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
-  - **定位**：Start with plans
-  - **证据分级**：`product`
-  - **含义**：先规划再让 Agent 写代码，是提升效果的关键一步。
-  - **适用条件**：任务不是简单到可以跳过计划，且希望减少返工时。
-  - **代价**：文章也说并非每个任务都需要详细计划，熟悉的小改动可以直接交给 Agent；如果 Agent 做出来不符合预期，文章建议回到计划重做，而不是继续补提示。
-
-- **原话**（直接引语）：Plans open as Markdown files you can edit directly to remove unnecessary steps, adjust the approach, or add context the agent missed.
-  - **译文**：计划会以 Markdown 文件打开，你可以直接编辑，删掉不必要的步骤、调整方案，或补充 Agent 漏掉的上下文。
-  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
-  - **定位**：Start with plans — Using Plan Mode
-  - **证据分级**：`product`
-  - **含义**：计划是可直接修改的文档，人可以在编码前调整目标、步骤和补充上下文。
-  - **适用条件**：使用 Plan Mode 处理需要评审和调整方案的任务时。
-  - **代价**：文章指出小任务可以不写详细计划；计划若不保存到工作区，团队复用和中断后续做都会受限。
-
-- **原话**（直接引语）：The agent's success rate improves significantly with specific instructions. Compare "add tests for auth.ts" with "Write a test case for auth.ts covering the logout edge case, using the patterns in __tests__/ and avoiding mocks."
-  - **译文**：指令越具体，Agent 的成功率提升越显著。比较“给 auth.ts 加测试”和“参照 __tests__/ 里现有的写法、避免 mock，为 auth.ts 写一个覆盖登出边界场景的测试用例”。
-  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
-  - **定位**：Developing your workflow — They write specific prompts
-  - **证据分级**：`product`
-  - **含义**：把目标、边界条件和参照写法写具体，Agent 才能对准预期结果。
-  - **适用条件**：任务有明确场景、边界条件或可参照的既有写法时。
-  - **代价**：文章没有给出指令模板；对探索性任务，过早限定写法可能缩小可选方案。
-
-### kol
-
-- **原话**（直接引语）：personally, i don't believe in planning. the best spec is code.
-  - **译文**：就个人而言，我不信规划。最好的规格就是代码。
-  - **来源**：[pstack](https://github.com/cursor/plugins/tree/main/pstack)
-  - **定位**：README.md, section 'why are there no planning skills?'
-  - **证据分级**：`first-party`
-  - **含义**：反例：先对齐目标不一定要先写计划文档；可运行的代码与原型本身可以作为规格。
-  - **适用条件**：设计问题能用原型或代码直接验证，且作者用只读调查、/architect 与 /arena 先降低不确定性时。
-  - **代价**：这是对“大任务先出计划”的限制，不是否定目标对齐；pstack 仍要求先理解代码、先定数据形状，需求模糊或不可逆改动仍需要明确意图与验收条件。
-
-- **原话**（直接引语）：Whenever I embark out on a big piece of work, I'm always thinking about creating a plan first.
-  - **译文**：每当我开始一件大工作时，我总会想着先做一份计划。
-  - **来源**：[How I use Claude Code for real engineering](https://www.youtube.com/watch?v=kZ-zzHVUrO4)
-  - **定位**：00:50–00:55
-  - **证据分级**：`first-party`
-  - **含义**：大任务先进入计划模式，让 agent 探索代码、提出澄清问题并产出计划，再动手写代码。
-  - **适用条件**：跨多个文件、可能超过单个上下文窗口的功能开发。
-  - **代价**：他的初始提示是口述的、几乎没打磨；计划质量靠规则文件约束，且他会在计划后人工回答澄清问题，不是一次性自动规划。
-
-- **原话**（直接引语）：a coder agent first runs a planner to build a plan that lists of the steps needed to complete the task
-  - **译文**：编码 agent 会先运行一个规划器，生成列出完成任务所需步骤的计划。
-  - **来源**：[Andrew Ng On AI Agentic Workflows And Their Potential For Driving AI Progress](https://www.youtube.com/watch?v=q1XFm21I-VQ)
-  - **定位**：20:18–20:24
-  - **证据分级**：`first-party`
-  - **含义**：把任务先拆成步骤计划，再检索工具描述并生成代码；计划是执行前的对齐步骤。
-  - **适用条件**：多步骤编码或视觉任务，且工具与步骤可被显式列出时。
-  - **代价**：这是 agent 内部自动规划，不是人写的规格；演示来自单一开源视觉 agent，他后文还说提示词措辞仍需反复调整才能更具体地描述步骤。
-
-- **原话**（直接引语）：Given a product specification and optionally a set of evals (that is, a dataset against which to measure performance), we can have an AI agent write code, test its work, and keep iterating until the code is bug-free and meets its specification.
-  - **译文**：给定产品规格以及可选的评测集（用于衡量表现的数据集），我们可以让 AI agent 写代码、测试自己的工作，并不断迭代，直到代码无缺陷且满足规格。
-  - **来源**：[Three Key Loops for Building Great Software](https://www.deeplearning.ai/the-batch/three-key-loops-for-building-great-software)
-  - **定位**：Three Key Loops for Building Great Software, Agentic coding loop paragraph
-  - **证据分级**：`first-party`
-  - **含义**：用规格与 evals 定义验收条件，让 agent 在循环里测试并迭代直到满足规格。
-  - **适用条件**：0 到 1 产品或需要 agent 长时间自治构建的任务。
-  - **代价**：规格仍需人把愿景翻译出来，看到实现后可能改规格；evals 是在系统反复遇到某些问题时才建立，不是默认必备；示例是小型个人应用。
-
-- **原话**（直接引语）：We spend all this time planning and making these really detailed specs up front. And now this is all gone. I don’t do planning with Claude. I just tell it broadly to do stuff.
-  - **译文**：过去我们花大量时间做规划、写非常详细的前置规格。现在这些都没了。我不和 Claude 做规划，只是宽泛地告诉它要做什么。
-  - **来源**：[Anthropic, Claude, Claude Code, AI Agents & the Future of Programming \| Lex Fridman Podcast #507](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/)
-  - **定位**：(00:24:16)
-  - **证据分级**：`first-party`
-  - **含义**：反例：对强模型可以只给目标层级的意图，让它自行决定步骤；他的提示从“修好这个测试”变成“保持代码库健康”“一直做下去”（00:20:59）。
-  - **适用条件**：模型足够强，且有自动审查、安全/隐私扫描与另一 Claude 批准等落地检查链兜底时。
-  - **代价**：这是对“先写详细规格”这一半的限制，不是否定说清目标；他能这样做依赖 00:45:42 的自动检查链，没有该类检查系统的团队不能直接照搬。
-
-- **原话**（直接引语）：For production code my LLM usage is much more authoritarian: I treat it like a digital intern, hired to type code for me based on my detailed instructions.
-  - **译文**：写生产代码时，我用 LLM 的方式要专制得多：把它当成按我详细指令打字的数字实习生。
-  - **来源**：[Here’s how I use LLMs to help me write code](https://simonwillison.net/2025/Mar/11/using-llms-for-code/)
-  - **定位**：Tell them exactly what to do
-  - **证据分级**：`first-party`
-  - **含义**：生产代码要精确指定函数签名、错误行为和技术选择，模型负责填充实现与测试。
-  - **适用条件**：生产代码，且约束、接口和验收明确时。
-  - **代价**：他把这种用法与 vibe coding 原型分开；学习与探索阶段保留宽松模式，所以不是所有场景都适合专制式指令。
-
-- **原话**（直接引语）：For a new project, I’ll describe the idea and ask the LLM to iteratively ask me questions until we’ve fleshed out requirements and edge cases. By the end, we compile this into a comprehensive spec.md - containing requirements, architecture decisions, data models, and even a testing strategy.
-  - **译文**：新项目里，我会描述想法，让 LLM 反复向我提问，直到需求与边界情况都被厘清。最后我们把它整理成一份完整的 spec.md，包含需求、架构决策、数据模型，甚至测试策略。
-  - **来源**：[My LLM coding workflow going into 2026](https://addyosmani.com/blog/ai-coding-workflow/)
-  - **定位**：Start with a clear plan (specs before code)
-  - **证据分级**：`first-party`
-  - **含义**：先让模型反问补齐需求与边界，再固化为可加载的 spec.md，之后按计划执行。
-  - **适用条件**：任何非平凡功能或新项目。
-  - **代价**：他把计划视为自己的工件，会亲自迭代并让 AI 批评修改；计划必须加载进上下文才算落地，写码阶段还要拆小步。
-
-- **原话**（直接引语）：Always follow the instructions in plan.md. When I say "go", find the next unmarked test in plan.md, implement the test, then implement only enough code to make that test pass.
-  - **译文**：始终遵循 plan.md 中的指令。当我说“go”时，在 plan.md 里找到下一个未标记的测试，实现该测试，然后只写让该测试通过的最小代码。
-  - **来源**：[Augmented Coding: Beyond the Vibes](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes)
-  - **定位**：Appendix 1: System Prompt
-  - **证据分级**：`first-party`
-  - **含义**：用 plan.md 作为共享契约，每个增量由人的 “go” 信号触发，且以测试通过为边界。
-  - **适用条件**：多步骤、设计敏感的 agent 编码任务。
-  - **代价**：他在前两次尝试因复杂度累积而卡住后才加大介入；plan.md 需人维护和按 go 推进，不是一次性自动规划。
-
-- **原话**（直接引语）：Specs are formed through a conversation with the agent at the beginning phase of a project. Instead of asking the agent to implement the project, what you want to do is have a long conversation with the LLM about your requirements for what you're about to implement. Once your agent has a decent understanding of the task to be done, it's at that point that you issue a prompt to write the specifications out, one per file, in the specifications folder.
-  - **译文**：规格来自项目开始时与 agent 的对话。先别让 agent 实现项目，而是就你要做的事与 LLM 长谈需求；等它足够理解任务后，再让它把规格按文件写进 specifications 目录。
-  - **来源**：[Ralph](https://ghuntley.com/ralph)
-  - **定位**：first some fundamentals
-  - **证据分级**：`first-party`
-  - **含义**：先通过长对话对齐需求，再把规格写成分文件工件，供后续每轮循环重读。
-  - **适用条件**：启动长时间运行的 agent 循环项目前。
-  - **代价**：规格错了整个构建会走错方向，他也承认容易怪工具而不怪操作者；规格每轮都会消耗上下文（burning the allocation of the specifications every loop），且他因一条错误规格浪费了一个月。
-
-- **原话**（直接引语）：Break down sessions into separate clear, actionable tasks. Don't try to "draw the owl" in one mega session.
-  - **译文**：把会话拆成一个个清晰、可执行的任务。别想在一个巨型会话里“一步画出猫头鹰”。
-  - **来源**：[My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey)
-  - **定位**：Step 2: Reproduce Your Own Work
-  - **证据分级**：`first-party`
-  - **含义**：任务颗粒度与阶段分离是提升 agent 质量的第一杠杆；模糊请求要把规划会话与执行会话分开。
-  - **适用条件**：任何非平凡的 agent 任务。
-  - **代价**：他是通过把每项工作手工和 agent 各做一遍才学到这些经验，代价很高；更泛指他也强调要识别什么时候不该用 agent。
-
-### global-company
-
-- **原话**（直接引语）：The agent analyzes your request, proposes a multi-step plan for your approval and then executes it.
-  - **译文**：代理会分析你的请求，提出一份多步计划供你批准，然后再执行。
-  - **来源**：[Unleash Your Development Superpowers: Refining the Core Coding Experience](https://developers.googleblog.com/unleash-your-development-superpowers-refining-the-core-coding-experience/)
-  - **定位**：正文功能列表 / Agent Mode with Auto Approve 条目
-  - **证据分级**：`product`
-  - **含义**：动手前先给出可审阅的步骤计划，经人批准后再执行。
-  - **适用条件**：任务跨多个文件或步骤，需要先确认方案再改动时。
-  - **代价**：产品功能说明，没有团队使用效果数据；同一条目提供 Auto Approve 跳过逐步人工确认，说明计划审阅也可被关闭。
-
-- **原话**（直接引语）：Be specific in your prompts, and make the implicit explicit.
-  - **译文**：提示要具体，把隐含要求明确说出来。
-  - **来源**：[7 Technical Takeaways from Using Gemini to Generate Code Samples at Scale](https://cloud.google.com/blog/topics/developers-practitioners/7-technical-takeaways-from-using-gemini-to-generate-code-samples-at-scale)
-  - **定位**：Takeaway 3: Be specific in your prompts / 第 1 段
-  - **证据分级**：`first-party`
-  - **含义**：动手前把意图、规则和边界写清楚，减少模型自由发挥。
-  - **适用条件**：输出需要严格符合既定规范、风格或教学标准时。
-  - **代价**：团队为样例达成了一百多项设计决定的共识；规则繁多的场景前期编写成本高。
-
-- **原话**（直接引语）：It was clear that we have to break down the problem into smaller subproblems. We had to decompose. For us, this meant breaking down the sample file into multiple parts.
-  - **译文**：很明显，我们必须把问题拆成更小的子问题，也就是做分解。对我们来说，这意味着把样例文件拆成多个部分。
-  - **来源**：[7 Technical Takeaways from Using Gemini to Generate Code Samples at Scale](https://cloud.google.com/blog/topics/developers-practitioners/7-technical-takeaways-from-using-gemini-to-generate-code-samples-at-scale)
-  - **定位**：Takeaway 1: Decompose / 第 3 段
-  - **证据分级**：`first-party`
-  - **含义**：大任务先拆成边界更清楚的子问题，再分别生成。
-  - **适用条件**：单个提示要求生成整份文件或完整功能、偏差较多时。
-  - **代价**：文中按样例文件结构（snippet 与 CLI 逻辑）拆分；拆法依赖任务结构，拆得过细会增加拼接和一致性成本。
-
-- **原话**（直接引语）：Planning as technical specification: Agentic execution requires extreme precision. Ambiguity that an engineer might resolve through intuition results in agent failure. We invested in rigorous upstream decomposition and machine-readable context, which tightened the engineering loop for engineers and agents alike.
-  - **译文**：把计划当作技术规格：代理执行需要极高的精确度。人类工程师可以靠直觉消解的二义性，会导致代理失败。我们投入做严格的上游分解和机器可读的上下文，让工程师和代理的循环都更紧凑。
-  - **来源**：[How Meta Built Forum With AI-Native Engineering](https://engineering.fb.com/2026/10/15/ml-applications/how-meta-built-forum-ai-native-engineering/)
-  - **定位**：From Human-In-The-Loop to Human-On-The-Loop / Planning as technical specification 段
-  - **证据分级**：`first-party`
-  - **含义**：先把目标、边界和规格拆到无歧义、机器可读，再交给代理执行。
-  - **适用条件**：让代理承担较完整任务、希望减少人工临时补充意图时。
-  - **代价**：作者称这是努力方向而非完成状态；前期分解和规格编写需要工程师投入，二义性无法完全消除。
-
-### china-company
-
-- **原话**（直接引语）：针对从 0 到 1 的开发任务，用户也只需输入自然语言描述需求，即可自动完成理解需求、拆解开发任务、编码、测试和修复等全链路开发过程。
-  - **来源**：[通义灵码 AI 程序员正式上线！](https://developer.aliyun.com/article/1610941)
-  - **定位**：正文「AI 程序员，数十倍提效」一节，云栖大会现场演示段
-  - **证据分级**：`product`
-  - **含义**：用户给出自然语言需求后，AI 先把需求理解清楚并拆成开发任务，再进入编码、测试和修复；先对齐目标与任务拆解再动手。
-  - **适用条件**：需求能用自然语言较完整描述、任务边界相对清晰的 0 到 1 开发任务。
-  - **代价**：产品文章描述的是能力演示；没有说明需求有歧义时如何澄清，也不能证明阿里内部团队实际按此流程工作。
-
-- **原话**（直接引语）：Quest 2.0 upgrade: This major upgrade to task planning and execution allows Quest to automatically break down complex development tasks into executable steps, delivering project-level results from end to end.
-  - **译文**：Quest 2.0 升级：这次任务规划与执行的重大升级让 Quest 能自动把复杂开发任务拆解成可执行步骤，端到端交付项目级结果。
-  - **来源**：[Qoder CN suite](https://www.alibabacloud.com/help/en/lingma/introduction-of-lingma)
-  - **定位**：Qoder CN suite features > Software development > Qoder CN > Quest 2.0 upgrade
-  - **证据分级**：`product`
-  - **含义**：先把复杂开发任务拆成可执行步骤再执行，以项目级结果为目标。
-  - **适用条件**：任务较大、可以分步实施并能按步骤检查的复杂开发需求。
-  - **代价**：产品文档只说明 Quest 2.0 的能力，不证明团队实际使用方式；拆解后的步骤质量与人工确认环节未描述。
-
-- **原话**（直接引语）：Yao said AI is entering a new phase, with the focus shifting from finding the right methods to identifying the right problems to solve.
-  - **译文**：姚顺雨表示，AI 正进入新阶段，重点正从寻找正确的方法转向确定要解决的正确问题。
-  - **来源**：[Tencent Cloud Debuts Productivity Agent Suite, Creating a New Gateway to AI for Users and Enterprises](https://www.tencent.com/en-us/articles/2202350.html)
-  - **定位**：Dowson Tong and Shunyu Yao Share a Stage for a Dialogue on AI > paragraph 3
-  - **证据分级**：`company-official`
-  - **含义**：先把要解决的问题选对、定义清楚，再谈方法和执行。
-  - **适用条件**：AI 能力不再稀缺、团队容易直接开始做方案而忽略问题本身时。
-  - **代价**：公司高管的战略判断，不是团队开发流程细节；没有说明如何在具体项目中判断问题是否选对。
-
-- **原话**（直接引语）：最终的方向是“目标驱动”：告诉AI明确的交付目标，流程只是参考路径而不是完成条件
-  - **来源**：[从“一人多端”到“组织可托付”：快手技术沙龙探讨大前端AI交付实践路径](https://www.lukeji.com.cn/news/zx/66751.html)
-  - **定位**：多端交付：一个人做完三端，老业务搬进新平台 > 「日不落」交付方案段
-  - **证据分级**：`secondary`
-  - **含义**：给 Agent 明确交付目标，把预设流程当作参考而不是硬性完成条件，避免长会话偏离目标。
-  - **适用条件**：Agent 需要长时间自主执行、流程步骤多且会话变长容易偏离目标的任务。
-  - **代价**：快手演讲者在技术沙龙上的经验总结（媒体报道，信息为自报）；目标如何写清、如何验证是否达成，原文只给了方向。
-
-- **原话**（直接引语）：要求分析 Agent 除输出设计方案之外，同时需注影响范围和验收Case
-  - **来源**：[爱奇艺以 Kiwi Dev Hub 组织 AI 编码交付的工作流、真机验收与切换盲评](https://www.shaqiu.cn/tracking/practice%3Aiqiyi%3Akiwi-dev-hub%3A20261210)
-  - **定位**：03 体系化破局：构建可信研发交付平台 > 3.2 适配多项目异构流程 > KiwiSpec 交接规范段
-  - **证据分级**：`secondary`
-  - **含义**：在开发前先由分析 Agent 产出设计方案、影响范围和验收 Case，作为后续开发的约束。
-  - **适用条件**：需求进入开发前，需要先对齐改动范围和可验收标准时。
-  - **代价**：第三方转载的爱奇艺团队文章（secondary）；原文此处的“需注”疑为笔误，引文保持原样。验收 Case 是否真的被开发 Agent 使用未给出独立数据。
-
-- **原话**（直接引语）：规格化输入则通过BDD、测试契约等方式描述前置条件、操作和预期结果，智能体按照既定规格执行，适用于常规回归与明确业务流程。
-  - **来源**：[测试智能体驱动质量工程范式革新，腾讯、小红书、58同城实践案例](https://www.shaqiu.cn/article/58)
-  - **定位**：案例1：腾讯测试智能体TestMate实践 > 两类输入模式段
-  - **证据分级**：`secondary`
-  - **含义**：对常规回归和明确流程，用 BDD 或测试契约写清前置条件、操作和预期结果，再让 Agent 执行。
-  - **适用条件**：测试路径和预期结果比较明确、需要稳定回归时。
-  - **代价**：沙丘智库的第三方总结（secondary），非腾讯官方文档；规格本身需要维护，目标式探索模式则不靠固定规格，两者是取舍。
-
-## 3. human-owns-direction
+## 2. human-owns-direction
 
 - **共同问题**：代理能执行，但不掌握用户需求和产品取舍。
 - **归并方法**：人把握方向，Agent 承担执行：人补充场景、优先级和验收判断，Agent 完成可检查的工作。
-- **来源覆盖**：来源 22 · 类别 4 · 主张 30
-- **证据构成**：first-party 18 · company-official 4 · product 5 · secondary 3
+- **来源覆盖**：来源 26 · 类别 4 · 主张 37
+- **证据构成**：first-party 26 · company-official 4 · product 5 · secondary 2
 
 ### ai-vendor
 
@@ -631,6 +432,78 @@
   - **含义**：人主动追问计划和理由、否决不合适的方案，而不是被动接受输出。
   - **适用条件**：Agent 提出方案或实现路径，存在取舍需要人判断时。
   - **代价**：这是行为建议，没有给出判断方案好坏的标准；需要人具备评估方案的能力。
+
+- **原话**（直接引语）：If a check is still failing after three rounds, Claude stops and brings in a human.
+  - **译文**：如果检查连续三轮仍然失败，Claude 会停下来交给人工处理。
+  - **来源**：[How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  - **定位**：Failing tests require human attention
+  - **证据分级**：`first-party`
+  - **含义**：限定自动修复轮数，检查连续失败三轮回退给人判断，而不是无限重试。
+  - **适用条件**：Agent 自动跑检查并尝试修复失败时。
+  - **代价**：三轮是 Claude Code 团队的阈值，不是通用最佳值；前两轮仍可能反复试错消耗时间。
+
+- **原话**（直接引语）：Do that and your job shifts from reading every diff to defining what “done” looks like and reviewing the evidence, which is what lets you run many Claudes at once.
+  - **译文**：做到这些后，你的工作会从逐个读 diff 转向定义“完成”是什么样并审阅证据，而这正是让你能同时运行许多 Claude 的原因。
+  - **来源**：[How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  - **定位**：GOOD TESTS, GOOD RESULTS
+  - **证据分级**：`first-party`
+  - **含义**：人的职责从逐行读 diff 转为定义“完成”标准和审阅证据，这样才能同时跑多个 Claude。
+  - **适用条件**：团队把更多验证交给自动检查、准备扩大 Agent 并行规模时。
+  - **代价**：前提是验证层可信且规则不被改动篡改；定义 done 与审阅证据仍需人来做。
+
+- **原话**（直接引语）：You can approve a PR, leave a comment with the changes you want, and trust that the PR will land without you having to take another look, as long as the changes that follow stay within your comments and do not add risk or scope.
+  - **译文**：你可以批准一个 PR、留言说明你想改的地方，然后相信它会落地而不用再看第二眼，只要后续改动不超出你的评论、不增加风险或范围。
+  - **来源**：[Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/)
+  - **定位**：MAKING PR APPROVAL TUNABLE
+  - **证据分级**：`first-party`
+  - **含义**：人给出批准和评论约束后，后续改动只要不超出评论范围、不增加风险或范围，就无需再看一遍。
+  - **适用条件**：审批流程中希望减少同一 PR 反复人工确认时。
+  - **代价**：依赖系统能判断 PR 的意图或形状是否变化；超出评论、增加风险或改动敏感路径时仍需人重新审批。
+
+- **原话**（直接引语）：You're still the architect of the process, so you're defining what to build, how to build it, and what the bar for merging is.
+  - **译文**：你仍然是流程的架构师，因此你要定义做什么、怎么做，以及合并的门槛是什么。
+  - **来源**：[A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/)
+  - **定位**：Introduction
+  - **证据分级**：`first-party`
+  - **含义**：即使把 PR 后续交给 Agent，人仍是流程架构师，定义做什么、怎么做以及合并门槛。
+  - **适用条件**：引入 /ship、/steward 或自动审查代理处理 PR 后续时。
+  - **代价**：原文也说明有些步骤只能人决定；自动化工具会漏 bug，仍需保留现有测试、扫描器和审查。
+
+- **原话**（直接引语）：I'd like to make it clear that for the Claude Code team, the person who called the agent is responsible for a change. It's as if they typed it themselves.
+  - **译文**：我想明确一点：对 Claude Code 团队来说，调用 Agent 的人对改动负责，就好像代码是 ta 自己敲的一样。
+  - **来源**：[A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/)
+  - **定位**：THINGS TO TRY THIS WEEK
+  - **证据分级**：`first-party`
+  - **含义**：调用 Agent 的人对改动负责，等同于自己亲手写。
+  - **适用条件**：团队允许 Agent 开 PR 或自动修改代码时。
+  - **代价**：这是团队责任规范，不是自动检查；需要配合审查权限、分支保护与回滚机制。
+
+- **原话**（直接引语）：Agents tend to give up on hard problems and misjudge their difficulty. Early on, helpers judged 47 of the 60 statements infeasible within the run’s budget, yet the team went on to prove most of them. Human encouragement at such moments can keep agents from stopping too early.
+  - **译文**：Agent 容易在难题上放弃并误判难度。早期 helpers 判断 60 个命题中有 47 个在本次运行预算内不可行，但团队后来证明了其中大部分。在这种时刻，人的鼓励能让 Agent 不至于过早停止。
+  - **来源**：[Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
+  - **定位**：CONCLUSIONS
+  - **证据分级**：`first-party`
+  - **含义**：Agent 容易低估自己、过早放弃；人可在困难节点介入鼓励与重定向，避免任务过早停止。
+  - **适用条件**：长时间无人值守任务中 Agent 报告“不可行”或想停下时。
+  - **代价**：这是单次玩具实验的观察；人持续介入会增加协调成本，原文也强调人的方向在特定节点有用而非全程。
+
+- **原话**（直接引语）：When the classifier blocks a tool call, the whole agent team stops and a person must review the block before the team can restart.
+  - **译文**：当分类器拦截一次工具调用时，整个 Agent 团队都会停下，必须由人复核这次拦截后团队才能重启。
+  - **来源**：[Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
+  - **定位**：Real-time monitoring
+  - **证据分级**：`first-party`
+  - **含义**：安全分类器拦截工具调用时暂停整个 Agent 团队，等人工复核后才恢复。
+  - **适用条件**：多 Agent 自主运行需要安全边界与人工兜底时。
+  - **代价**：需要分类器和监控基础设施；原文实验中百万次调用没有一次达到拦截门槛，且拦截后全体暂停会损失进度。
+
+- **原话**（直接引语）：Owning the outcome. A person is accountable for every change that ships, whoever typed it.
+  - **译文**：对结果负责。每个上线的改动都由一个人负责，无论代码是谁敲的。
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**：WHERE HUMANS STAY IN THE LOOP
+  - **证据分级**：`first-party`
+  - **含义**：无论代码是谁写的，每个上线改动都由一个人负责。
+  - **适用条件**：团队让 Agent 直接提交或合并代码时。
+  - **代价**：这是责任规范，不能替代检查；原文同节列出人仍负责方向、风险评审、架构与读证据。
 
 ### kol
 
@@ -818,14 +691,6 @@
   - **适用条件**：决定 AI 产品方向、任务优先级或投入重点时。
   - **代价**：高管在发布会上的战略表述，不是团队级开发工作流；不能据此推断具体项目里由谁补充需求和验收判断。
 
-- **原话**（直接引语）：首先要改变人和AI的分工，解放工程师的注意力：前期以高注意力做意图澄清与方案设计，后期以少量注意力做最终验收，中间执行尽量交给AI。
-  - **来源**：[从“一人多端”到“组织可托付”：快手技术沙龙探讨大前端AI交付实践路径](https://www.lukeji.com.cn/news/zx/66751.html)
-  - **定位**：编码快了，交付没快：复杂任务怎样真正托付给AI > 李思分享段
-  - **证据分级**：`secondary`
-  - **含义**：人把注意力放在前期的意图澄清、方案设计和后期的最终验收，中间执行尽量交给 Agent。
-  - **适用条件**：复杂开发任务中，人容易既当执行者又当验收者、注意力被中间环节占满时。
-  - **代价**：演讲者经验总结（媒体报道）；如何保证前期澄清充分、后期验收有效，原文没有给出检查清单；不等于人可以完全不介入中间过程。
-
 - **原话**（直接引语）：该流程主要由平台推进，人作为关键节点决定继续推进、打回返工还是补充更多信息（图 1）。
   - **来源**：[爱奇艺以 Kiwi Dev Hub 组织 AI 编码交付的工作流、真机验收与切换盲评](https://www.shaqiu.cn/tracking/practice%3Aiqiyi%3Akiwi-dev-hub%3A20261210)
   - **定位**：03 体系化破局：构建可信研发交付平台 > 总体架构段
@@ -842,12 +707,276 @@
   - **适用条件**：AI 改动需要合入并上线、存在架构、规范或验收风险时。
   - **代价**：第三方转载的爱奇艺团队文章（secondary）；属于团队立场，未量化拒绝或返工的比例；如何判断“达到上线标准”仍需项目自己定义。
 
+## 3. align-goal-before-building
+
+- **共同问题**：Agent 不清楚要做什么，容易直接写偏。
+- **归并方法**：先对齐目标再动手：写清意图、规格、边界和验收条件；大任务先拆阶段或出计划。
+- **来源覆盖**：来源 23 · 类别 4 · 主张 28
+- **证据构成**：first-party 17 · company-official 3 · product 6 · secondary 2
+
+### ai-vendor
+
+- **原话**（直接引语）：For large changes, start by prompting Codex for an implementation plan using Ask mode, which then becomes the input for follow-up prompts when you switch to Code Mode. This two-step flow keeps Codex grounded and helps avoid errors in its output.
+  - **译文**：对于较大的改动，先在 Ask 模式里让 Codex 给出实施计划，这个计划再作为切换到 Code 模式后继续提问的输入。这个两步流程让 Codex 有据可依，帮助减少输出中的错误。
+  - **来源**：[How OpenAI uses Codex](https://openai.com/business/learn/how-openai-uses-codex/)
+  - **定位**：Best practices — Start with Ask Mode
+  - **证据分级**：`company-official`
+  - **含义**：大改动先让 Agent 出实施计划，再用计划驱动后续生成，减少直接开写导致的方向偏差。
+  - **适用条件**：改动范围较大、涉及多处调整，或 Agent 容易一开始就写偏时。
+  - **代价**：文章只建议先索取计划，没有要求人工正式审批；很小的改动直接执行可能更快。
+
+- **原话**（直接引语）：Codex works best with well-scoped tasks that would take you or a teammate about an hour to complete or a few hundred lines of code to implement.
+  - **译文**：Codex 最适合范围清晰的任务：工作量大约相当于你或同事一小时能完成，或实现代码约几百行。
+  - **来源**：[How OpenAI uses Codex](https://openai.com/business/learn/how-openai-uses-codex/)
+  - **定位**：Best practices — Start with Ask Mode
+  - **证据分级**：`company-official`
+  - **含义**：把任务拆到范围清楚、能在约一小时或几百行内完成，Agent 输出更稳定。
+  - **适用条件**：大任务可以拆成范围明确的小步时。
+  - **代价**：文章也说明随着模型变强，Agent 能承担的任务规模会变大；固定按小时数切分可能很快过时。
+
+- **原话**（直接引语）：The originator brainstorms with Claude and writes the result down as intent.md, a proto-spec in the originator's own terms. The artifact contains what is wanted, why, and under which constraints.
+  - **译文**：提出者与 Claude 一起头脑风暴，把结果写成 intent.md，一份用提出者自己的话写的准规格文档。这份文档包含想要什么、为什么，以及在哪些约束下完成。
+  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
+  - **定位**：Stage 1: Plan — Capture as intent.md (AI-native), p. 11
+  - **证据分级**：`first-party`
+  - **含义**：动手前先把意图、原因和约束写成可读、可提交的文档，作为后续阶段的输入。
+  - **适用条件**：需求来自业务方或产品方，需要先澄清目标与边界再进入设计和实现时。
+  - **代价**：需要产品或提出者审阅确认；前置条件是模板、共享版本库和提交权限，前期搭建有一次性成本。
+
+- **原话**（直接引语）：Engineers start Claude Code sessions in plan mode, give Claude the approved spec.md from Stage 2: Design, and let it interview them, iterating on the plan until the engineer is happy with it.
+  - **译文**：工程师在 plan mode 下启动 Claude Code 会话，把 Stage 2 设计阶段批准的 spec.md 交给 Claude，让它向自己提问，并不断迭代计划，直到工程师满意。
+  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
+  - **定位**：Stage 3: Build — Claude Code plan mode as the default starting point, p. 19
+  - **证据分级**：`first-party`
+  - **含义**：实现前先由 Agent 读取代码、反问并写出计划，人迭代到满意后再开始编码。
+  - **适用条件**：改动跨文件、需要明确实施顺序和验证方式时。
+  - **代价**：需要已有 intent.md 或 spec.md 及仓库访问权限；实现偏离计划时，手册要求同步更新 plan.md，否则计划与 diff 会脱节。
+
+- **原话**（直接引语）：The most impactful change you can make is planning before coding.
+  - **译文**：你能做的最有影响的改变，是在编码之前先做计划。
+  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
+  - **定位**：Start with plans
+  - **证据分级**：`product`
+  - **含义**：先规划再让 Agent 写代码，是提升效果的关键一步。
+  - **适用条件**：任务不是简单到可以跳过计划，且希望减少返工时。
+  - **代价**：文章也说并非每个任务都需要详细计划，熟悉的小改动可以直接交给 Agent；如果 Agent 做出来不符合预期，文章建议回到计划重做，而不是继续补提示。
+
+- **原话**（直接引语）：Plans open as Markdown files you can edit directly to remove unnecessary steps, adjust the approach, or add context the agent missed.
+  - **译文**：计划会以 Markdown 文件打开，你可以直接编辑，删掉不必要的步骤、调整方案，或补充 Agent 漏掉的上下文。
+  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
+  - **定位**：Start with plans — Using Plan Mode
+  - **证据分级**：`product`
+  - **含义**：计划是可直接修改的文档，人可以在编码前调整目标、步骤和补充上下文。
+  - **适用条件**：使用 Plan Mode 处理需要评审和调整方案的任务时。
+  - **代价**：文章指出小任务可以不写详细计划；计划若不保存到工作区，团队复用和中断后续做都会受限。
+
+- **原话**（直接引语）：The agent's success rate improves significantly with specific instructions. Compare "add tests for auth.ts" with "Write a test case for auth.ts covering the logout edge case, using the patterns in __tests__/ and avoiding mocks."
+  - **译文**：指令越具体，Agent 的成功率提升越显著。比较“给 auth.ts 加测试”和“参照 __tests__/ 里现有的写法、避免 mock，为 auth.ts 写一个覆盖登出边界场景的测试用例”。
+  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
+  - **定位**：Developing your workflow — They write specific prompts
+  - **证据分级**：`product`
+  - **含义**：把目标、边界条件和参照写法写具体，Agent 才能对准预期结果。
+  - **适用条件**：任务有明确场景、边界条件或可参照的既有写法时。
+  - **代价**：文章没有给出指令模板；对探索性任务，过早限定写法可能缩小可选方案。
+
+- **原话**（直接引语）：Before Claude changes any code, we can ask it to write down what "done" means as acceptance tests, which check the result like a user would (for example, that people stay logged in after the move). We do want to make sure we review those, but they're a lot shorter to review than the whole change at the end.
+  - **译文**：在 Claude 修改任何代码前，我们可以让它把“完成”的含义写成验收测试，像用户一样检查结果（例如迁移后用户仍保持登录）。这些测试我们确实要审阅，但它们比最后审整个改动短得多。
+  - **来源**：[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
+  - **定位**：Write the tests first
+  - **证据分级**：`first-party`
+  - **含义**：动手前先让 Agent 把“完成”定义写成面向用户的验收测试，人只需审更短的测试而非整份改动。
+  - **适用条件**：改动会触及用户可见流程、需要先明确完成标准时。
+  - **代价**：测试仍需人审；写测试本身也花时间，且单元测试可能全通过但功能仍坏，原文另建议优先端到端测试。
+
+- **原话**（直接引语）：Give Claude the goal, the reasons behind it, and completion criteria.
+  - **译文**：给 Claude 目标、目标背后的原因，以及完成标准。
+  - **来源**：[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+  - **定位**：Overall guidance — Process guidance
+  - **证据分级**：`first-party`
+  - **含义**：给 Agent 目标、目标背后的原因和完成标准，而不是逐步指令。
+  - **适用条件**：给 Agent 布置任务、写提示或 harness 指令时。
+  - **代价**：原文补充：只有步骤顺序或完整性确实重要时才规定步骤；复杂风险仍需边界与检查。
+
+### kol
+
+- **原话**（直接引语）：personally, i don't believe in planning. the best spec is code.
+  - **译文**：就个人而言，我不信规划。最好的规格就是代码。
+  - **来源**：[pstack](https://github.com/cursor/plugins/tree/main/pstack)
+  - **定位**：README.md, section 'why are there no planning skills?'
+  - **证据分级**：`first-party`
+  - **含义**：反例：先对齐目标不一定要先写计划文档；可运行的代码与原型本身可以作为规格。
+  - **适用条件**：设计问题能用原型或代码直接验证，且作者用只读调查、/architect 与 /arena 先降低不确定性时。
+  - **代价**：这是对“大任务先出计划”的限制，不是否定目标对齐；pstack 仍要求先理解代码、先定数据形状，需求模糊或不可逆改动仍需要明确意图与验收条件。
+
+- **原话**（直接引语）：Whenever I embark out on a big piece of work, I'm always thinking about creating a plan first.
+  - **译文**：每当我开始一件大工作时，我总会想着先做一份计划。
+  - **来源**：[How I use Claude Code for real engineering](https://www.youtube.com/watch?v=kZ-zzHVUrO4)
+  - **定位**：00:50–00:55
+  - **证据分级**：`first-party`
+  - **含义**：大任务先进入计划模式，让 agent 探索代码、提出澄清问题并产出计划，再动手写代码。
+  - **适用条件**：跨多个文件、可能超过单个上下文窗口的功能开发。
+  - **代价**：他的初始提示是口述的、几乎没打磨；计划质量靠规则文件约束，且他会在计划后人工回答澄清问题，不是一次性自动规划。
+
+- **原话**（直接引语）：a coder agent first runs a planner to build a plan that lists of the steps needed to complete the task
+  - **译文**：编码 agent 会先运行一个规划器，生成列出完成任务所需步骤的计划。
+  - **来源**：[Andrew Ng On AI Agentic Workflows And Their Potential For Driving AI Progress](https://www.youtube.com/watch?v=q1XFm21I-VQ)
+  - **定位**：20:18–20:24
+  - **证据分级**：`first-party`
+  - **含义**：把任务先拆成步骤计划，再检索工具描述并生成代码；计划是执行前的对齐步骤。
+  - **适用条件**：多步骤编码或视觉任务，且工具与步骤可被显式列出时。
+  - **代价**：这是 agent 内部自动规划，不是人写的规格；演示来自单一开源视觉 agent，他后文还说提示词措辞仍需反复调整才能更具体地描述步骤。
+
+- **原话**（直接引语）：Given a product specification and optionally a set of evals (that is, a dataset against which to measure performance), we can have an AI agent write code, test its work, and keep iterating until the code is bug-free and meets its specification.
+  - **译文**：给定产品规格以及可选的评测集（用于衡量表现的数据集），我们可以让 AI agent 写代码、测试自己的工作，并不断迭代，直到代码无缺陷且满足规格。
+  - **来源**：[Three Key Loops for Building Great Software](https://www.deeplearning.ai/the-batch/three-key-loops-for-building-great-software)
+  - **定位**：Three Key Loops for Building Great Software, Agentic coding loop paragraph
+  - **证据分级**：`first-party`
+  - **含义**：用规格与 evals 定义验收条件，让 agent 在循环里测试并迭代直到满足规格。
+  - **适用条件**：0 到 1 产品或需要 agent 长时间自治构建的任务。
+  - **代价**：规格仍需人把愿景翻译出来，看到实现后可能改规格；evals 是在系统反复遇到某些问题时才建立，不是默认必备；示例是小型个人应用。
+
+- **原话**（直接引语）：We spend all this time planning and making these really detailed specs up front. And now this is all gone. I don’t do planning with Claude. I just tell it broadly to do stuff.
+  - **译文**：过去我们花大量时间做规划、写非常详细的前置规格。现在这些都没了。我不和 Claude 做规划，只是宽泛地告诉它要做什么。
+  - **来源**：[Anthropic, Claude, Claude Code, AI Agents & the Future of Programming \| Lex Fridman Podcast #507](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/)
+  - **定位**：(00:24:16)
+  - **证据分级**：`first-party`
+  - **含义**：反例：对强模型可以只给目标层级的意图，让它自行决定步骤；他的提示从“修好这个测试”变成“保持代码库健康”“一直做下去”（00:20:59）。
+  - **适用条件**：模型足够强，且有自动审查、安全/隐私扫描与另一 Claude 批准等落地检查链兜底时。
+  - **代价**：这是对“先写详细规格”这一半的限制，不是否定说清目标；他能这样做依赖 00:45:42 的自动检查链，没有该类检查系统的团队不能直接照搬。
+
+- **原话**（直接引语）：For production code my LLM usage is much more authoritarian: I treat it like a digital intern, hired to type code for me based on my detailed instructions.
+  - **译文**：写生产代码时，我用 LLM 的方式要专制得多：把它当成按我详细指令打字的数字实习生。
+  - **来源**：[Here’s how I use LLMs to help me write code](https://simonwillison.net/2025/Mar/11/using-llms-for-code/)
+  - **定位**：Tell them exactly what to do
+  - **证据分级**：`first-party`
+  - **含义**：生产代码要精确指定函数签名、错误行为和技术选择，模型负责填充实现与测试。
+  - **适用条件**：生产代码，且约束、接口和验收明确时。
+  - **代价**：他把这种用法与 vibe coding 原型分开；学习与探索阶段保留宽松模式，所以不是所有场景都适合专制式指令。
+
+- **原话**（直接引语）：For a new project, I’ll describe the idea and ask the LLM to iteratively ask me questions until we’ve fleshed out requirements and edge cases. By the end, we compile this into a comprehensive spec.md - containing requirements, architecture decisions, data models, and even a testing strategy.
+  - **译文**：新项目里，我会描述想法，让 LLM 反复向我提问，直到需求与边界情况都被厘清。最后我们把它整理成一份完整的 spec.md，包含需求、架构决策、数据模型，甚至测试策略。
+  - **来源**：[My LLM coding workflow going into 2026](https://addyosmani.com/blog/ai-coding-workflow/)
+  - **定位**：Start with a clear plan (specs before code)
+  - **证据分级**：`first-party`
+  - **含义**：先让模型反问补齐需求与边界，再固化为可加载的 spec.md，之后按计划执行。
+  - **适用条件**：任何非平凡功能或新项目。
+  - **代价**：他把计划视为自己的工件，会亲自迭代并让 AI 批评修改；计划必须加载进上下文才算落地，写码阶段还要拆小步。
+
+- **原话**（直接引语）：Always follow the instructions in plan.md. When I say "go", find the next unmarked test in plan.md, implement the test, then implement only enough code to make that test pass.
+  - **译文**：始终遵循 plan.md 中的指令。当我说“go”时，在 plan.md 里找到下一个未标记的测试，实现该测试，然后只写让该测试通过的最小代码。
+  - **来源**：[Augmented Coding: Beyond the Vibes](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes)
+  - **定位**：Appendix 1: System Prompt
+  - **证据分级**：`first-party`
+  - **含义**：用 plan.md 作为共享契约，每个增量由人的 “go” 信号触发，且以测试通过为边界。
+  - **适用条件**：多步骤、设计敏感的 agent 编码任务。
+  - **代价**：他在前两次尝试因复杂度累积而卡住后才加大介入；plan.md 需人维护和按 go 推进，不是一次性自动规划。
+
+- **原话**（直接引语）：Specs are formed through a conversation with the agent at the beginning phase of a project. Instead of asking the agent to implement the project, what you want to do is have a long conversation with the LLM about your requirements for what you're about to implement. Once your agent has a decent understanding of the task to be done, it's at that point that you issue a prompt to write the specifications out, one per file, in the specifications folder.
+  - **译文**：规格来自项目开始时与 agent 的对话。先别让 agent 实现项目，而是就你要做的事与 LLM 长谈需求；等它足够理解任务后，再让它把规格按文件写进 specifications 目录。
+  - **来源**：[Ralph](https://ghuntley.com/ralph)
+  - **定位**：first some fundamentals
+  - **证据分级**：`first-party`
+  - **含义**：先通过长对话对齐需求，再把规格写成分文件工件，供后续每轮循环重读。
+  - **适用条件**：启动长时间运行的 agent 循环项目前。
+  - **代价**：规格错了整个构建会走错方向，他也承认容易怪工具而不怪操作者；规格每轮都会消耗上下文（burning the allocation of the specifications every loop），且他因一条错误规格浪费了一个月。
+
+- **原话**（直接引语）：Break down sessions into separate clear, actionable tasks. Don't try to "draw the owl" in one mega session.
+  - **译文**：把会话拆成一个个清晰、可执行的任务。别想在一个巨型会话里“一步画出猫头鹰”。
+  - **来源**：[My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey)
+  - **定位**：Step 2: Reproduce Your Own Work
+  - **证据分级**：`first-party`
+  - **含义**：任务颗粒度与阶段分离是提升 agent 质量的第一杠杆；模糊请求要把规划会话与执行会话分开。
+  - **适用条件**：任何非平凡的 agent 任务。
+  - **代价**：他是通过把每项工作手工和 agent 各做一遍才学到这些经验，代价很高；更泛指他也强调要识别什么时候不该用 agent。
+
+### global-company
+
+- **原话**（直接引语）：The agent analyzes your request, proposes a multi-step plan for your approval and then executes it.
+  - **译文**：代理会分析你的请求，提出一份多步计划供你批准，然后再执行。
+  - **来源**：[Unleash Your Development Superpowers: Refining the Core Coding Experience](https://developers.googleblog.com/unleash-your-development-superpowers-refining-the-core-coding-experience/)
+  - **定位**：正文功能列表 / Agent Mode with Auto Approve 条目
+  - **证据分级**：`product`
+  - **含义**：动手前先给出可审阅的步骤计划，经人批准后再执行。
+  - **适用条件**：任务跨多个文件或步骤，需要先确认方案再改动时。
+  - **代价**：产品功能说明，没有团队使用效果数据；同一条目提供 Auto Approve 跳过逐步人工确认，说明计划审阅也可被关闭。
+
+- **原话**（直接引语）：Be specific in your prompts, and make the implicit explicit.
+  - **译文**：提示要具体，把隐含要求明确说出来。
+  - **来源**：[7 Technical Takeaways from Using Gemini to Generate Code Samples at Scale](https://cloud.google.com/blog/topics/developers-practitioners/7-technical-takeaways-from-using-gemini-to-generate-code-samples-at-scale)
+  - **定位**：Takeaway 3: Be specific in your prompts / 第 1 段
+  - **证据分级**：`first-party`
+  - **含义**：动手前把意图、规则和边界写清楚，减少模型自由发挥。
+  - **适用条件**：输出需要严格符合既定规范、风格或教学标准时。
+  - **代价**：团队为样例达成了一百多项设计决定的共识；规则繁多的场景前期编写成本高。
+
+- **原话**（直接引语）：It was clear that we have to break down the problem into smaller subproblems. We had to decompose. For us, this meant breaking down the sample file into multiple parts.
+  - **译文**：很明显，我们必须把问题拆成更小的子问题，也就是做分解。对我们来说，这意味着把样例文件拆成多个部分。
+  - **来源**：[7 Technical Takeaways from Using Gemini to Generate Code Samples at Scale](https://cloud.google.com/blog/topics/developers-practitioners/7-technical-takeaways-from-using-gemini-to-generate-code-samples-at-scale)
+  - **定位**：Takeaway 1: Decompose / 第 3 段
+  - **证据分级**：`first-party`
+  - **含义**：大任务先拆成边界更清楚的子问题，再分别生成。
+  - **适用条件**：单个提示要求生成整份文件或完整功能、偏差较多时。
+  - **代价**：文中按样例文件结构（snippet 与 CLI 逻辑）拆分；拆法依赖任务结构，拆得过细会增加拼接和一致性成本。
+
+- **原话**（直接引语）：Planning as technical specification: Agentic execution requires extreme precision. Ambiguity that an engineer might resolve through intuition results in agent failure. We invested in rigorous upstream decomposition and machine-readable context, which tightened the engineering loop for engineers and agents alike.
+  - **译文**：把计划当作技术规格：代理执行需要极高的精确度。人类工程师可以靠直觉消解的二义性，会导致代理失败。我们投入做严格的上游分解和机器可读的上下文，让工程师和代理的循环都更紧凑。
+  - **来源**：[How Meta Built Forum With AI-Native Engineering](https://engineering.fb.com/2026/10/15/ml-applications/how-meta-built-forum-ai-native-engineering/)
+  - **定位**：From Human-In-The-Loop to Human-On-The-Loop / Planning as technical specification 段
+  - **证据分级**：`first-party`
+  - **含义**：先把目标、边界和规格拆到无歧义、机器可读，再交给代理执行。
+  - **适用条件**：让代理承担较完整任务、希望减少人工临时补充意图时。
+  - **代价**：作者称这是努力方向而非完成状态；前期分解和规格编写需要工程师投入，二义性无法完全消除。
+
+### china-company
+
+- **原话**（直接引语）：针对从 0 到 1 的开发任务，用户也只需输入自然语言描述需求，即可自动完成理解需求、拆解开发任务、编码、测试和修复等全链路开发过程。
+  - **来源**：[通义灵码 AI 程序员正式上线！](https://developer.aliyun.com/article/1610941)
+  - **定位**：正文「AI 程序员，数十倍提效」一节，云栖大会现场演示段
+  - **证据分级**：`product`
+  - **含义**：用户给出自然语言需求后，AI 先把需求理解清楚并拆成开发任务，再进入编码、测试和修复；先对齐目标与任务拆解再动手。
+  - **适用条件**：需求能用自然语言较完整描述、任务边界相对清晰的 0 到 1 开发任务。
+  - **代价**：产品文章描述的是能力演示；没有说明需求有歧义时如何澄清，也不能证明阿里内部团队实际按此流程工作。
+
+- **原话**（直接引语）：Quest 2.0 upgrade: This major upgrade to task planning and execution allows Quest to automatically break down complex development tasks into executable steps, delivering project-level results from end to end.
+  - **译文**：Quest 2.0 升级：这次任务规划与执行的重大升级让 Quest 能自动把复杂开发任务拆解成可执行步骤，端到端交付项目级结果。
+  - **来源**：[Qoder CN suite](https://www.alibabacloud.com/help/en/lingma/introduction-of-lingma)
+  - **定位**：Qoder CN suite features > Software development > Qoder CN > Quest 2.0 upgrade
+  - **证据分级**：`product`
+  - **含义**：先把复杂开发任务拆成可执行步骤再执行，以项目级结果为目标。
+  - **适用条件**：任务较大、可以分步实施并能按步骤检查的复杂开发需求。
+  - **代价**：产品文档只说明 Quest 2.0 的能力，不证明团队实际使用方式；拆解后的步骤质量与人工确认环节未描述。
+
+- **原话**（直接引语）：Yao said AI is entering a new phase, with the focus shifting from finding the right methods to identifying the right problems to solve.
+  - **译文**：姚顺雨表示，AI 正进入新阶段，重点正从寻找正确的方法转向确定要解决的正确问题。
+  - **来源**：[Tencent Cloud Debuts Productivity Agent Suite, Creating a New Gateway to AI for Users and Enterprises](https://www.tencent.com/en-us/articles/2202350.html)
+  - **定位**：Dowson Tong and Shunyu Yao Share a Stage for a Dialogue on AI > paragraph 3
+  - **证据分级**：`company-official`
+  - **含义**：先把要解决的问题选对、定义清楚，再谈方法和执行。
+  - **适用条件**：AI 能力不再稀缺、团队容易直接开始做方案而忽略问题本身时。
+  - **代价**：公司高管的战略判断，不是团队开发流程细节；没有说明如何在具体项目中判断问题是否选对。
+
+- **原话**（直接引语）：要求分析 Agent 除输出设计方案之外，同时需注影响范围和验收Case
+  - **来源**：[爱奇艺以 Kiwi Dev Hub 组织 AI 编码交付的工作流、真机验收与切换盲评](https://www.shaqiu.cn/tracking/practice%3Aiqiyi%3Akiwi-dev-hub%3A20261210)
+  - **定位**：03 体系化破局：构建可信研发交付平台 > 3.2 适配多项目异构流程 > KiwiSpec 交接规范段
+  - **证据分级**：`secondary`
+  - **含义**：在开发前先由分析 Agent 产出设计方案、影响范围和验收 Case，作为后续开发的约束。
+  - **适用条件**：需求进入开发前，需要先对齐改动范围和可验收标准时。
+  - **代价**：第三方转载的爱奇艺团队文章（secondary）；原文此处的“需注”疑为笔误，引文保持原样。验收 Case 是否真的被开发 Agent 使用未给出独立数据。
+
+- **原话**（直接引语）：规格化输入则通过BDD、测试契约等方式描述前置条件、操作和预期结果，智能体按照既定规格执行，适用于常规回归与明确业务流程。
+  - **来源**：[测试智能体驱动质量工程范式革新，腾讯、小红书、58同城实践案例](https://www.shaqiu.cn/article/58)
+  - **定位**：案例1：腾讯测试智能体TestMate实践 > 两类输入模式段
+  - **证据分级**：`secondary`
+  - **含义**：对常规回归和明确流程，用 BDD 或测试契约写清前置条件、操作和预期结果，再让 Agent 执行。
+  - **适用条件**：测试路径和预期结果比较明确、需要稳定回归时。
+  - **代价**：沙丘智库的第三方总结（secondary），非腾讯官方文档；规格本身需要维护，目标式探索模式则不靠固定规格，两者是取舍。
+
 ## 4. provide-project-context
 
 - **共同问题**：Agent 不懂项目的约定和隐性知识。
 - **归并方法**：给够用且可维护的上下文：代码导航、关键约定、依赖关系和领域知识按需提供。
-- **来源覆盖**：来源 21 · 类别 4 · 主张 28
-- **证据构成**：first-party 14 · company-official 3 · product 8 · secondary 3
+- **来源覆盖**：来源 23 · 类别 4 · 主张 30
+- **证据构成**：first-party 17 · company-official 3 · product 8 · secondary 2
 
 ### ai-vendor
 
@@ -913,6 +1042,33 @@
   - **含义**：把领域知识按需加载，而不是全部常驻在提示里。
   - **适用条件**：有较多专门知识或流程，但每次任务只会用到其中一部分时。
   - **代价**：文章注明 Agent Skills 当时只在 nightly 发布通道可用；是否加载取决于 Agent 自己的判断。
+
+- **原话**（直接引语）：Your CLAUDE.md file should really only include the things that Claude cannot see from your code, like a service that is still using the legacy source somewhere but it's not referenced directly in the code, or the exact command to run your tests. But everything else, like what stack you're using or where to look, can be removed.
+  - **译文**：你的 CLAUDE.md 其实只应包含 Claude 从代码里看不到的信息，比如某个服务仍在使用遗留数据源但代码里没有直接引用，或者运行测试的确切命令。其余像技术栈是什么、去哪里找代码之类的内容都可以删掉。
+  - **来源**：[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
+  - **定位**：REMOVE UNNECESSARY INSTRUCTIONS
+  - **证据分级**：`first-party`
+  - **含义**：CLAUDE.md 只放代码里看不出的信息（隐性依赖、测试命令），目录结构或技术栈等能从代码看到的可删。
+  - **适用条件**：维护 CLAUDE.md 或其他 Agent 指令文件时。
+  - **代价**：需要团队判断哪些知识真的无法从代码推断；原文建议随模型换代重新审查。
+
+- **原话**（直接引语）：The prompt that replaced it told Claude to match the surrounding code’s “comment density, naming, and idiom,” so Claude decided based on the codebase context.
+  - **译文**：取代它的提示让 Claude 匹配周围代码的“注释密度、命名和惯用法”，于是 Claude 根据代码库上下文来做决定。
+  - **来源**：[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+  - **定位**：Fixed process guidance
+  - **证据分级**：`first-party`
+  - **含义**：用“参照周围代码”的上下文指令替代一刀切规则，让 Agent 根据代码库现状做决定。
+  - **适用条件**：代码风格或约定因目录而异、固定规则容易误伤时。
+  - **代价**：前提是代码库本身有可参照的一致约定；若周围代码质量差，匹配会比较照抄坏模式。
+
+- **原话**（直接引语）：The good ones are short. They say what failure looks like in that repo (for docs it's "it lies," for config it's "it misroutes"), cap the nits, list paths to skip, and ask for a file and line as evidence instead of a guess from a name.
+  - **译文**：写得好的 REVIEW.md 都很短。它们说明该仓库里失败长什么样（对文档是“它撒谎”，对配置是“它路由错了”），限制吹毛求疵的数量，列出要跳过的路径，并要求用文件和行号作证据，而不是凭名字猜。
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**：1. The work is verified before anyone else looks
+  - **证据分级**：`first-party`
+  - **含义**：好的 REVIEW.md 短而具体：写清该仓库失败长什么样、限制吹毛求疵、列出跳过路径并要求给文件和行号证据。
+  - **适用条件**：为代码所有者的模块编写审查规则文件 REVIEW.md 时。
+  - **代价**：原文提醒要单独检查审查器是否真的遵守 REVIEW.md；且它放在默认分支，PR 改不到。
 
 ### kol
 
@@ -1072,14 +1228,6 @@
   - **适用条件**：需求、决策或讨论分散在会议和文档中，需要让 Agent 接手后续工作时。
   - **代价**：腾讯官网对产品能力的说明，不是内部团队实际采用方式的证据；会议内容结构化后的准确性、权限和隐私边界未说明。
 
-- **原话**（直接引语）：傍晚交接时交给 AI三样代码参考：主端代码Diff、澄清后的Spec、一份描述两端模块与功能映射的转译知识库，以及一样验收参考：主端真机的实际表现。
-  - **来源**：[从“一人多端”到“组织可托付”：快手技术沙龙探讨大前端AI交付实践路径](https://www.lukeji.com.cn/news/zx/66751.html)
-  - **定位**：多端交付：一个人做完三端，老业务搬进新平台 > 「日不落」交付方案段
-  - **证据分级**：`secondary`
-  - **含义**：把人机交接所需的上下文备齐：代码改动、澄清后的规格、跨端模块映射知识，以及可参照的真机表现。
-  - **适用条件**：同一功能需要从一个平台迁移或复制到其他平台，Agent 缺少另一端上下文时。
-  - **代价**：媒体报道的演讲案例，非一手文档；转译知识库需要人工预先整理和维护，且锁屏截图、通话等系统权限场景仍需人工验证。
-
 - **原话**（直接引语）：开发 Agent 动手前会先用需求QA Skill检索历史需求，查清既有交互当初为何保留，同时在工程中寻找相似案例和可复用的架构、在组件库查找可复用控件，并顺着模块索引核对当前分支代码；评审 Agent 则挂载项目专属的质量检查规则。
   - **来源**：[爱奇艺以 Kiwi Dev Hub 组织 AI 编码交付的工作流、真机验收与切换盲评](https://www.shaqiu.cn/tracking/practice%3Aiqiyi%3Akiwi-dev-hub%3A20261210)
   - **定位**：03 体系化破局：构建可信研发交付平台 > 3.1 屏蔽配置门槛，拉齐交付水位
@@ -1105,12 +1253,224 @@
   - **适用条件**：希望 Agent 在明确约束内执行、减少自由发挥时。
   - **代价**：沙丘智库的第三方研究总结（secondary），非腾讯官方发布；Guides 需要持续维护，具体格式和内容原文未展开。
 
-## 5. measure-outcomes-not-usage
+## 5. parallelize-after-boundaries
+
+- **共同问题**：单个 Agent 处理复杂任务慢，或越做越乱。
+- **归并方法**：在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。
+- **来源覆盖**：来源 18 · 类别 4 · 主张 22
+- **证据构成**：first-party 18 · product 3 · secondary 1
+
+### ai-vendor
+
+- **原话**（直接引语）：The engineer splits the work into tasks that touch different files, using the plan from the plan mode play (Stage 3: Build) to see where the work is independent. Tasks that share files run in a single session, one after another.
+  - **译文**：工程师借助 plan mode 环节的计划，把工作拆成触及不同文件的任务，看清哪些工作相互独立。共享文件的任务放在同一个会话里依次执行。
+  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
+  - **定位**：Stage 3: Build — Parallel sessions and subagents — How to execute it (step 1), p. 28
+  - **证据分级**：`first-party`
+  - **含义**：先按文件或模块边界拆出独立任务，再让多个会话分别在独立 worktree 中并行。
+  - **适用条件**：计划已把工作拆开，且并行任务不会修改同一批文件时。
+  - **代价**：共享文件的任务必须串行；需要 git 仓库和合适的权限配置，否则会话会卡在审批提示。手册建议从两三个会话起步，上限取决于一个人能认真审查多少条工作流。
+
+- **原话**（直接引语）：The feedback loop (Stage 4: Test) also helps here, because less supervision from the engineer is needed when a session can verify its own work.
+  - **译文**：反馈循环（Stage 4：测试）在这里也有帮助，因为当会话能自行验证工作时，工程师需要的监督就更少。
+  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
+  - **定位**：Stage 3: Build — Parallel sessions and subagents — Getting started (Prerequisites), p. 28
+  - **证据分级**：`first-party`
+  - **含义**：并行前先让每个会话能验证自己的结果，减少人对每个会话的监督需求。
+  - **适用条件**：准备同时运行多个 Agent 会话，希望控制人的审查负担时。
+  - **代价**：反馈循环只覆盖可自动验证的结果；手册仍要求工程师统筹并审查所有并行会话。
+
+- **原话**（直接引语）：Cursor automatically creates and manages git worktrees for parallel agents. Each agent runs in its own worktree with isolated files and changes, so agents can edit, build, and test code without stepping on each other.
+  - **译文**：Cursor 会为并行 Agent 自动创建和管理 git worktree。每个 Agent 在自己的 worktree 中运行，文件和改动相互隔离，因此可以各自编辑、构建和测试代码而不互相踩踏。
+  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
+  - **定位**：Running agents in parallel — Native worktree support
+  - **证据分级**：`product`
+  - **含义**：用独立 worktree 隔离并行 Agent 的文件改动，避免相互覆盖。
+  - **适用条件**：多个 Agent 同时处理彼此独立的改动，或需要并行尝试方案时。
+  - **代价**：隔离文件不等于隔离依赖或外部资源；改动合回主干时仍需处理冲突和审查，多 Agent 运行时需要配置通知。
+
+- **原话**（直接引语）：Cloud agents work well for tasks you'd otherwise add to a todo list:
+  - **译文**：云端 Agent 很适合你原本会写进待办清单的任务：
+  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
+  - **定位**：Delegating to cloud agents
+  - **证据分级**：`product`
+  - **含义**：把与当前工作相互独立、适合排队的任务交给云端 Agent 处理。
+  - **适用条件**：有可以独立处理的顺手修复、近期重构、补测试或改文档等任务时。
+  - **代价**：文章给出的例子都是边界清楚的小任务；云端 Agent 完成后仍由人审查改动并决定合并。
+
+- **原话**（直接引语）：Verification loops are the building block that lets you delegate more work to Claude. Without them, you can really only run one or two Claudes at a time, because you have to check everything yourself. With them, you can run dozens or hundreds in parallel.
+  - **译文**：验证闭环是让你能委派更多工作的基础。没有它，你只能同时跑一两个 Claude，因为所有东西都得自己检查；有了它，你可以并行运行几十甚至上百个。
+  - **来源**：[How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  - **定位**：Introduction / paragraph 2
+  - **证据分级**：`first-party`
+  - **含义**：先建立可自动验证的闭环，才能把工作委派给多个 Agent 并行；否则人必须亲自检查一切，只能串行盯一两个。
+  - **适用条件**：准备同时运行多个 Agent 并行处理任务时。
+  - **代价**：文章谈的是 Claude Code 团队的做法，并行规模依赖验证层可靠；验证本身出错会放大错误。
+
+- **原话**（直接引语）：Instead you have one main session that's really just an orchestrator. You tell it what needs to be done, it splits that up, starts another session for each task, and keeps track of what comes back.
+  - **译文**：取而代之的是，你有一个主会话，它其实只是个编排者。你告诉它需要做什么，它把工作拆开，为每个任务启动另一个会话，并跟踪返回的结果。
+  - **来源**：[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
+  - **定位**：LET ONE SESSION START THE OTHERS
+  - **证据分级**：`first-party`
+  - **含义**：用一个主会话做编排者，把任务拆开、为每项启动独立会话并跟踪回报。
+  - **适用条件**：有多个可并行任务、希望减少人工逐个开会话时。
+  - **代价**：原文示例要求最多同时跑三个且不同时碰同一批文件；Projects 仍是 beta，且没有硬性的线程数量限制。
+
+- **原话**（直接引语）：Tell Claude when sub-agent delegation is worthwhile. Avoid mandatory delegation. Let Claude divide work by the context each part needs. Avoid fixed sub-agent roles (e.g., roles that mirror your org chart).
+  - **译文**：告诉 Claude 什么时候值得委派给子代理。避免强制委派。让 Claude 按各部分所需的上下文来划分工作。避免固定的子代理角色（例如照搬组织架构图的角色）。
+  - **来源**：[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+  - **定位**：Overall guidance — Multi-agent
+  - **证据分级**：`first-party`
+  - **含义**：告诉 Agent 何时值得委派子代理，但不要强制委派或按组织架构固化角色，让它按各部分所需上下文分工。
+  - **适用条件**：设计多 Agent 协作或子代理分工时。
+  - **代价**：原文基于新模型能力；仍需要显式的多 Agent 边界和安全控制，小团队未必需要复杂编排。
+
+- **原话**（直接引语）：Ensure that the watch has its own checkout. You need to leave the branch checked out. If you're just going to jump straight into your next task, then make sure to use a separate worktree for one of them.
+  - **译文**：确保 watch 有自己独立的检出。你需要让那个分支保持检出状态。如果你打算直接进入下一个任务，就要给其中一个用单独的 worktree。
+  - **来源**：[A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/)
+  - **定位**：Letting Claude watch the PR
+  - **证据分级**：`first-party`
+  - **含义**：让 Agent 盯 PR 时给它独立检出/分支，自己继续下一任务时用单独 worktree，避免共享工作区冲突。
+  - **适用条件**：同时推进多个分支或让 Agent 在后台跟进 PR 时。
+  - **代价**：原文仍要求人在场保持会话开启（本机 watch 依赖机器不休眠），且 watch 只在受信仓库运行。
+
+- **原话**（直接引语）：Each statement and its proof were kept in a separate file that compiled independently, so many agents could work in parallel without editing the same files.
+  - **译文**：每个命题及其证明都放在独立编译的单独文件里，因此许多 Agent 可以并行工作而不修改同一批文件。
+  - **来源**：[Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
+  - **定位**：PROBLEM
+  - **证据分级**：`first-party`
+  - **含义**：把工作拆到独立编译/运行的文件，多个 Agent 才能并行而不互相改同一批文件。
+  - **适用条件**：多个 Agent 并行处理可拆分的工作单元时。
+  - **代价**：这是 Prove2Me 平台的设计；后文实验用通用工具时仍需数据库与 Git 协调，文件隔离不等于依赖隔离。
+
+- **原话**（直接引语）：We chose SQL because it offers general primitives for organizing information, its transactions handle concurrent writes from 1,000 agents, and Claude is already familiar with it.
+  - **译文**：我们选择 SQL，因为它提供组织信息的通用原语，其事务能处理来自 1,000 个 Agent 的并发写入，而且 Claude 已经熟悉它。
+  - **来源**：[Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
+  - **定位**：Collaboration
+  - **证据分级**：`first-party`
+  - **含义**：用带事务的共享数据库让大量 Agent 安全地声明任务、共享笔记和记录完成。
+  - **适用条件**：多个 Agent 并行推进、需要共享任务状态与协调写入时。
+  - **代价**：需要为并发写入设计表和权限；原文是 1,000 个沙箱的特定实验，规模与成本不一定适用普通团队。
+
+### kol
+
+- **原话**（直接引语）：when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence.
+  - **译文**：当你把一个问题做深，并相信一个 agent 能写出好的、可验证的代码时，你才能真正放心地并行。
+  - **来源**：[pstack](https://github.com/cursor/plugins/tree/main/pstack)
+  - **定位**：README.md, intro paragraph on fearless parallelism
+  - **证据分级**：`first-party`
+  - **含义**：并行以单个 agent 的深度与可验证产出为前提；先建立可信任的验证与工程规范，再开多个 agent。
+  - **适用条件**：准备把同一类任务分给多个 agent 并行时。
+  - **代价**：作者没有给出并行数量公式；他强调没有质量的吞吐不是目标，验证能力不足时并行只会增加待检查的代码。
+
+- **原话**（转述）：The vision agent is built with two agents: a code agent and also a tester agent.
+  - **译文**：这个视觉 agent 由两个 agent 组成：一个编码 agent，以及一个测试 agent。
+  - **来源**：[Andrew Ng On AI Agentic Workflows And Their Potential For Driving AI Progress](https://www.youtube.com/watch?v=q1XFm21I-VQ)
+  - **定位**：20:13–20:15
+  - **证据分级**：`first-party`
+  - **含义**：按角色拆分编码与测试 agent，用独立测试角色检查实现结果。
+  - **适用条件**：任务可以分出实现与验证两种角色时。
+  - **代价**：转述自自动字幕（字幕识别角色名有误）；两个 agent 是顺序协作而非并行 fan-out，不能当作并行提速的证据。
+
+- **原话**（直接引语）：There’s also this misconception that if you have a problem, you should just throw more agents at it- … and it’ll get better somehow. That’s actually not true for probably most problems. ‘Cause unless a problem is hard enough, it just needs, like, one agent. It doesn’t need 10 agents.
+  - **译文**：还有一个误解是，遇到问题就往上堆更多 agent，然后它就会自己变好。对多数问题这其实不成立。除非问题足够难，否则它只需要一个 agent，不需要 10 个。
+  - **来源**：[Anthropic, Claude, Claude Code, AI Agents & the Future of Programming \| Lex Fridman Podcast #507](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/)
+  - **定位**：(00:58:47)
+  - **证据分级**：`first-party`
+  - **含义**：是否并行由问题的可分解性决定，不是 agent 越多越好；多数问题一个 agent 就够。
+  - **适用条件**：决定是否把任务 fan-out 给多个 agent 前。
+  - **代价**：他随后说多 agent 的主要收益常是延迟而非智力（01:01:33）；智力提升多来自投入更多 token，需要设计 agent topologies（01:00:18）。
+
+- **原话**（直接引语）：It’s really good because it’s Claude that fans out work to other Claudes, so I don’t have to manage my parallel sessions. And it’s quite good at it.
+  - **译文**：它很好用，因为是由 Claude 把工作分派给其他 Claude，所以我不必亲手管理并行会话。而且它做得相当好。
+  - **来源**：[Anthropic, Claude, Claude Code, AI Agents & the Future of Programming \| Lex Fridman Podcast #507](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/)
+  - **定位**：(00:18:47)
+  - **证据分级**：`first-party`
+  - **含义**：把 fan-out 交给工具/harness 管理，人只给目标；避免手工并行会话分散注意力。
+  - **适用条件**：在多任务 agent 平台中，工具支持自动分派子任务时。
+  - **代价**：他说旧的手工并行到第六个会话时，第一个又需要注意力（00:37:19）；Projects 替代的是人的注意力负担，不取消验证责任。
+
+- **原话**（直接引语）：I’ve dabbled in this “massively parallel” approach; it’s surprisingly effective at getting a lot done quickly, but it’s also mentally taxing to monitor multiple AI threads! For most cases, I stick to one main agent at a time and maybe a secondary one for reviews (discussed below).
+  - **译文**：我试过这种“大规模并行”的做法；它出活快得出奇，但盯多条 AI 线程非常耗神！多数情况下我只用一个主 agent，最多加一个做评审。
+  - **来源**：[My LLM coding workflow going into 2026](https://addyosmani.com/blog/ai-coding-workflow/)
+  - **定位**：Leverage AI coding across the lifecycle
+  - **证据分级**：`first-party`
+  - **含义**：并行受人的监控和认知带宽约束；多数时候一个主 agent 加一个评审 agent 就够。
+  - **适用条件**：决定同时运行多少个 agent 时。
+  - **代价**：他没有否定并行，承认可分离任务并行有效；代价是监控线程的认知负担，且评审本身也需要额外注意力。
+
+- **原话**（直接引语）：And then there’s the orchestration tax ~ its easy to spin up lots of agents now, but your cognitive bandwidth doesn’t parallelize in the same way.
+  - **译文**：还有编排税：现在启动很多 agent 很容易，但你的认知带宽不会以同样方式并行扩展。
+  - **来源**：[Own the Outer Loop](https://addyosmani.com/blog/own-the-outer-loop/)
+  - **定位**：Three hidden costs
+  - **证据分级**：`first-party`
+  - **含义**：并行 agent 的隐性成本是人的认知带宽无法同步扩展；fan-out 受监控与判断能力约束。
+  - **适用条件**：扩大并行 agent 数量前。
+  - **代价**：他没有禁止并行，而是列出三项隐藏成本（认知投降、认知债务、编排税），并说这些工作无法自动化，只能靠人的判断。
+
+- **原话**（直接引语）：You may use up to 500 parrallel subagents for all operations but only 1 subagent for build/tests of rust.
+  - **译文**：所有操作最多可以使用 500 个并行子代理，但 Rust 的构建/测试只能由 1 个子代理执行。
+  - **来源**：[Ralph](https://ghuntley.com/ralph)
+  - **定位**：current prompt used to build cursed (prompt text, spelling as in original)
+  - **证据分级**：`first-party`
+  - **含义**：按资源边界限制并行：独立操作可广泛 fan-out，共享的构建/测试目标必须串行化。
+  - **适用条件**：为并行 agent 写提示与资源约束时。
+  - **代价**：这是特定项目提示词的硬编码上限（500 与 1），不是通用比例；循环还要求每次只做一个 item，防止范围失控。
+
+- **原话**（直接引语）：I would start each day by taking the results of my prior night's triage agents, filter them manually to find the issues that an agent will almost certainly solve well, and then keep them going in the background (one at a time, not in parallel).
+  - **译文**：我每天开始时会看前一夜 triage agent 的结果，手工筛选出 agent 几乎肯定能解决好的问题，再让它在后台运行，一次一个，不并行。
+  - **来源**：[My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey)
+  - **定位**：Step 4: Outsource the Slam Dunks
+  - **证据分级**：`first-party`
+  - **含义**：人先筛出高置信、边界清晰的任务，再串行后台执行；并行与否取决于任务可解性。
+  - **适用条件**：使用后台 agent 分派明确任务时。
+  - **代价**：他在 Step 6 明确说目前不想并行跑多个 agent，这是当前平衡而非上限；也强调不要为了跑 agent 而跑 agent。
+
+### global-company
+
+- **原话**（直接引语）：We used a large-context-window model and task orchestration to structure the work in phases: Two explorer agents mapped the codebase, 11 module analysts read every file and answered five key questions, Two writers generated context files, and 10+ critic passes ran three rounds of independent quality review, Four fixers applied corrections, Eight upgraders refined the routing layer, Three prompt testers validated 55+ queries across five personas, Four gap-fillers covered remaining directories, and Three final critics ran integration tests – 50+ specialized tasks orchestrated in a single session.
+  - **译文**：我们使用大上下文窗口模型和任务编排，把工作按阶段组织起来：两个探索代理绘制代码库地图，11 个模块分析师读取每个文件并回答五个关键问题，两个写作者生成上下文文件，10 多个评审代理完成三轮独立质量审查，四名修复者应用修正，八名升级者改进路由层，三名提示测试者验证跨五类角色的 55 个以上查询，四名补缺者覆盖剩余目录，三名最终评审者运行集成测试——50 多个专门任务在一个会话中编排完成。
+  - **来源**：[How Meta Used AI to Map Tribal Knowledge in Large-Scale Data Pipelines](https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/)
+  - **定位**：The Approach: Teach the Agents Before They Explore / 第 1 段及阶段列表
+  - **证据分级**：`first-party`
+  - **含义**：把大任务按角色拆给多个专门代理，并用独立评审轮次检查结果。
+  - **适用条件**：需要批量梳理大量模块或文档，任务可拆成角色且结果可检查时。
+  - **代价**：团队描述的是单会话批量建库的任务编排，没有证明并发带来的吞吐提升；文中报告的是工具调用减少与评审分数提高（团队自报），不是并行加速数据。
+
+- **原话**（直接引语）：When the engineer supervises, work stops being strictly sequential. Cycles that used to run one at a time can overlap, and an engineer’s time goes to direction and judgment rather than to sitting through the loop.
+  - **译文**：当工程师只做监督时，工作不再严格串行。过去一次只跑一轮的循环可以重叠，工程师的时间用于把握方向和判断，而不是坐在循环里等待。
+  - **来源**：[How Meta Built Forum With AI-Native Engineering](https://engineering.fb.com/2026/10/15/ml-applications/how-meta-built-forum-ai-native-engineering/)
+  - **定位**：From Human-In-The-Loop to Human-On-The-Loop / When the engineer supervises 段
+  - **证据分级**：`first-party`
+  - **含义**：人转为监督后，可验证的迭代循环可以重叠并行，提高吞吐。
+  - **适用条件**：任务能拆成独立循环、且每个循环结果可被验证时。
+  - **代价**：同段紧接警告：只有结果可信时并行才成立；缺少验证时，未确认可用的代码会把负担转移到评审。
+
+### china-company
+
+- **原话**（直接引语）：Batch parallel execution: Submit a task once and run it across multiple instances in parallel.
+  - **译文**：批量并行执行：提交一次任务，在多个实例中并行运行。
+  - **来源**：[Qoder CN suite](https://www.alibabacloud.com/help/en/lingma/introduction-of-lingma)
+  - **定位**：Qoder CN suite features > Cloud-hosted execution > Cloud Agents CN > Batch parallel execution
+  - **证据分级**：`product`
+  - **含义**：把同一类任务复制到多个独立实例并行执行，适合原本就能拆开、可独立处理的批量任务。
+  - **适用条件**：批量代码评审、批量文档生成、合规扫描等各实例互不依赖的任务。
+  - **代价**：产品能力说明，不是团队实践；并行实例之间是否隔离、结果如何汇总与复核未说明，任务有共享状态时并不适用。
+
+- **原话**（直接引语）：围绕同一条需求拆分子任务，交给多个 Agent 并行推进开发。
+  - **来源**：[爱奇艺以 Kiwi Dev Hub 组织 AI 编码交付的工作流、真机验收与切换盲评](https://www.shaqiu.cn/tracking/practice%3Aiqiyi%3Akiwi-dev-hub%3A20261210)
+  - **定位**：05 演进规划 > 5.1 跨端需求的动态规划与多 Agent 并行开发
+  - **证据分级**：`secondary`
+  - **含义**：把跨端需求拆成子任务，交给多个 Agent 并行开发；这是正在验证的方向，不是已上线实践。
+  - **适用条件**：同一条需求横跨多个端或仓库、子任务之间可以拆分时。
+  - **代价**：原文明确处于验证阶段，现有需求大多在单一代码仓库或单端流转；原文还提醒“单纯地实现多 Agent 协同并不是解决问题的万能钥匙”。
+
+## 6. measure-outcomes-not-usage
 
 - **共同问题**：团队把使用量误当成实际收益。
 - **归并方法**：看交付结果，不追使用量本身：结合质量、交付和业务影响判断是否有效。
-- **来源覆盖**：来源 15 · 类别 4 · 主张 19
-- **证据构成**：first-party 12 · company-official 3 · secondary 4
+- **来源覆盖**：来源 17 · 类别 4 · 主张 22
+- **证据构成**：first-party 17 · company-official 3 · secondary 2
 
 ### ai-vendor
 
@@ -1131,6 +1491,51 @@
   - **含义**：用已有的 DORA 交付指标衡量 AI 进入 CI/CD 后的效果，而不是另造使用量指标。
   - **适用条件**：团队已有 CI 和部署工具，想评估端到端交付变化时。
   - **代价**：DORA 指标偏宏观，局部改进可能被其他因素掩盖；仍需要配合质量指标一起看。
+
+- **原话**（直接引语）：The Claude Code team also regularly reviews the reviewers. We track how many merged changes were reverted, how many changes a maintainer rejected before merging, and a size-matched subset of changes that have stayed clean.
+  - **译文**：Claude Code 团队也定期审查审查者。我们追踪有多少已合并改动被回滚、有多少改动在合并前被维护者拒绝，以及一个规模匹配、保持干净的改动手集。
+  - **来源**：[How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  - **定位**：Test your checks on what actually matters
+  - **证据分级**：`first-party`
+  - **含义**：用合并后被回滚数、合并前被维护者拒绝数和保持干净的对照子集衡量检查是否真的有效。
+  - **适用条件**：评估自动审查、验证门禁或测试套件是否值得投入时。
+  - **代价**：指标需要长期追踪历史记录与对照样本；原文也提醒要分阶段看召回率，避免单一总分掩盖问题。
+
+- **原话**（直接引语）：What we did instead is look at outcomes: issues that had user impact. The nice quality of these is that they usually have a single source of truth. We can tell whether a change was safe or not.
+  - **译文**：我们改为看结果：对用户产生影响的问题。它们的好处在于通常有单一事实来源，我们能判断一项改动是否安全。
+  - **来源**：[Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/)
+  - **定位**：IDENTIFYING SAFE CHANGES BY LOOKING AT OUTCOMES
+  - **证据分级**：`first-party`
+  - **含义**：用有用户影响的结果（事故、回滚、公开问题）判断改动是否安全，而不是靠主观评审意见。
+  - **适用条件**：想评估审查或门禁是否真正减少问题时。
+  - **代价**：原文先说评审意见主观且不一致、难做评估；结果数据仍需要长期收集并归因到具体改动。
+
+- **原话**（直接引语）：From June to October, the rate at which we revert changes went down by about two thirds, while we landed more than seven times as many changes.
+  - **译文**：从六月到十月，我们回滚改动的比例下降了约三分之二，同时落地的改动是原来的七倍多。
+  - **来源**：[Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/)
+  - **定位**：THE OUTER LOOP: CHECKING THAT QUALITY HOLDS
+  - **证据分级**：`first-party`
+  - **含义**：以回滚率与落地改动量等结果指标衡量流程改进，而不是只看审查通过率。
+  - **适用条件**：汇报或评估 AI 编码与代码审查流程的成效时。
+  - **代价**：这是 Anthropic 团队自报数据，统计范围限定 Claude Code CLI 与 Claude 应用；没有给出对照组或完整口径。
+
+- **原话**（直接引语）：By early November, 96% of our changes across our web and desktop, mobile and CLI repos went in with one human or fewer, and about a third went in with no human review at all, where policy allows.
+  - **译文**：到十一月初，我们 web、桌面、移动和 CLI 仓库中 96% 的改动在只有一人或零人参与的情况下落地，约三分之一在政策允许的地方完全没有人工审查。
+  - **来源**：[Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/)
+  - **定位**：From one to zero
+  - **证据分级**：`first-party`
+  - **含义**：用人工审查投入比例衡量流程改进：绝大多数改动只需一人或无需人审，但仍受政策约束。
+  - **适用条件**：评估审批自动化程度或人工审查负担时。
+  - **代价**：团队自报数据；低风险路径自动化不代表敏感路径（计费、用户数据、安全、登录、凭据）也可放开。
+
+- **原话**（直接引语）：To measure human time, we track human approvals per PR (median and 95th percentile), human comments, and how long a PR waits on a person. Revert and incident rates are the guardrail: if they rise, we haven't saved human time, we've only moved it.
+  - **译文**：为了衡量人工时间，我们追踪每个 PR 的人工批准数（中位数和 95 分位）、人工评论数，以及 PR 等人等了多久。回滚率和事故率是护栏：如果它们上升，我们就没有省下人工时间，只是把时间挪到了别处。
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**：THE SCARCE RESOURCE: HUMAN TIME AND ATTENTION
+  - **证据分级**：`first-party`
+  - **含义**：用每 PR 人工批准数、评论数、等待时长衡量节省的人工时间，并把回滚率和事故率作为护栏：升高说明时间只是转移没省下来。
+  - **适用条件**：评估审批自动化或 AI 审查是否真的减少人工投入时。
+  - **代价**：需要长期的可观测数据与口径；原文承认还要结合中位数与 95 分位、等待时间一起看，单一指标会被绕过。
 
 ### kol
 
@@ -1246,22 +1651,6 @@
   - **适用条件**：介绍或评估 AI 编码工具在组织内的采用规模与编码环节节省时。
   - **代价**：公司自报数据，未经独立验证；指标是使用覆盖率与编码时间，不是端到端交付周期、缺陷率或业务结果，不能直接当作方法有效性的证据。
 
-- **原话**（直接引语）：编码耗时明显下降，但端到端交付周期却没有同比改善，编码省下来的时间，被验证和交接环节重新吃掉了。
-  - **来源**：[从“一人多端”到“组织可托付”：快手技术沙龙探讨大前端AI交付实践路径](https://www.lukeji.com.cn/news/zx/66751.html)
-  - **定位**：编码快了，交付没快：复杂任务怎样真正托付给AI > 李思分享段
-  - **证据分级**：`secondary`
-  - **含义**：只看编码耗时下降会误判收益；端到端交付周期没改善时，验证和交接会吃掉编码省下的时间。
-  - **适用条件**：评估 AI 编程效果、团队把编码速度当成主要成功指标时。
-  - **代价**：演讲者的行业观察与内部经验（媒体报道），没有给出统计口径、样本量和基线；端到端口径本身需要结合团队交付阶段定义。
-
-- **原话**（直接引语）：目前在快手采用日不落交付的团队中，对端的交付效率提升了41%；经日不落交付的需求，有63%在AI交付后的半天内提测。
-  - **来源**：[从“一人多端”到“组织可托付”：快手技术沙龙探讨大前端AI交付实践路径](https://www.lukeji.com.cn/news/zx/66751.html)
-  - **定位**：多端交付：一个人做完三端，老业务搬进新平台 > 吴潇轩分享段
-  - **证据分级**：`secondary`
-  - **含义**：用交付效率和提测时间等交付结果衡量效果，而不是只看生成了多少代码。
-  - **适用条件**：评估采用自动化交付方案后的实际交付表现时。
-  - **代价**：演讲者在技术沙龙上自报的数据（媒体报道），只覆盖采用日不落交付的团队，未说明基线、样本量和是否独立统计。
-
 - **原话**（直接引语）：平台隐去双方配置名称，由负责人按同一套验收项盲评对比，确认代码规范和边界处理没有退步，才正式切换上线。
   - **来源**：[爱奇艺以 Kiwi Dev Hub 组织 AI 编码交付的工作流、真机验收与切换盲评](https://www.shaqiu.cn/tracking/practice%3Aiqiyi%3Akiwi-dev-hub%3A20261210)
   - **定位**：03 体系化破局：构建可信研发交付平台 > 3.4 Agent 切换盲评机制
@@ -1287,180 +1676,218 @@
   - **适用条件**：运行测试智能体或其他 Agent 系统，需要持续衡量质量与成本时。
   - **代价**：沙丘智库的第三方总结（secondary）；包含成本/用量指标，也包含成功率和失败分布，但未给出跨团队的投入产出或交付结果数据。
 
-## 6. parallelize-after-boundaries
+## 7. cross-model-review
 
-- **共同问题**：单个 Agent 处理复杂任务慢，或越做越乱。
-- **归并方法**：在任务可拆、结果可验后再并行：按角色或模块分工，用独立检查提高吞吐。
-- **来源覆盖**：来源 14 · 类别 4 · 主张 17
-- **证据构成**：first-party 12 · product 3 · secondary 2
+- **共同问题**：只让写代码的模型自查，容易放过自己的盲区。
+- **归并方法**：让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。
+- **来源覆盖**：来源 10 · 类别 4 · 主张 12
+- **证据构成**：first-party 12
 
 ### ai-vendor
 
-- **原话**（直接引语）：The engineer splits the work into tasks that touch different files, using the plan from the plan mode play (Stage 3: Build) to see where the work is independent. Tasks that share files run in a single session, one after another.
-  - **译文**：工程师借助 plan mode 环节的计划，把工作拆成触及不同文件的任务，看清哪些工作相互独立。共享文件的任务放在同一个会话里依次执行。
-  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
-  - **定位**：Stage 3: Build — Parallel sessions and subagents — How to execute it (step 1), p. 28
+- **原话**（直接引语）：We don't try to improve reviews by stacking on more reviewers. Adding a second, more expensive, reviewer on top of the primary one is often a worse approach than tuning the primary. Instead, we have a REVIEW.md that says what the reviewer should pay attention to for this code.
+  - **译文**：我们不靠叠加更多审查者来改进审查。在主审查者之上再加一个更贵的审查者，往往不如把主审查者调准。作为替代，我们用 REVIEW.md 说明这个审查者在该代码库该关注什么。
+  - **来源**：[How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  - **定位**：One reviewer, multiple rounds
   - **证据分级**：`first-party`
-  - **含义**：先按文件或模块边界拆出独立任务，再让多个会话分别在独立 worktree 中并行。
-  - **适用条件**：计划已把工作拆开，且并行任务不会修改同一批文件时。
-  - **代价**：共享文件的任务必须串行；需要 git 仓库和合适的权限配置，否则会话会卡在审批提示。手册建议从两三个会话起步，上限取决于一个人能认真审查多少条工作流。
+  - **含义**：与其叠加第二个更贵的审查者，不如把主要审查者调准，并用 REVIEW.md 告诉它该项目该关注什么。
+  - **适用条件**：自动审查效果不够好、考虑增加更多审查模型或轮次时。
+  - **代价**：这是 Claude Code 团队在已有基础审查与 REVIEW.md 前提下的经验；没有 REVIEW.md 或主审查者不可信时，换模型仍可能是必要的。
 
-- **原话**（直接引语）：The feedback loop (Stage 4: Test) also helps here, because less supervision from the engineer is needed when a session can verify its own work.
-  - **译文**：反馈循环（Stage 4：测试）在这里也有帮助，因为当会话能自行验证工作时，工程师需要的监督就更少。
-  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
-  - **定位**：Stage 3: Build — Parallel sessions and subagents — Getting started (Prerequisites), p. 28
+- **原话**（直接引语）：On our team, every PR gets reviewed by Claude first. It's a different session than the one that wrote the code, so it comes in with fresh context, and a separate group of agents double-checks every bug it finds.
+  - **译文**：在我们团队，每个 PR 都会先由 Claude 审查。它是与写代码不同的会话，因此带着新鲜上下文进入，另有一组 Agent 复核它发现的每个 bug。
+  - **来源**：[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
+  - **定位**：LET CLAUDE REVIEW EVERY PR FIRST
   - **证据分级**：`first-party`
-  - **含义**：并行前先让每个会话能验证自己的结果，减少人对每个会话的监督需求。
-  - **适用条件**：准备同时运行多个 Agent 会话，希望控制人的审查负担时。
-  - **代价**：反馈循环只覆盖可自动验证的结果；手册仍要求工程师统筹并审查所有并行会话。
+  - **含义**：每个 PR 先由另一个全新会话的 Claude 审查，再由另一组 Agent 复核它发现的每个 bug。
+  - **适用条件**：代码由 Agent 大量产出、需要独立审查时。
+  - **代价**：原文另提醒审查轮次会无限循环（有 PR 一夜超过五十轮），需要限制轮数；且仍需人保留最终责任。
 
-- **原话**（直接引语）：Cursor automatically creates and manages git worktrees for parallel agents. Each agent runs in its own worktree with isolated files and changes, so agents can edit, build, and test code without stepping on each other.
-  - **译文**：Cursor 会为并行 Agent 自动创建和管理 git worktree。每个 Agent 在自己的 worktree 中运行，文件和改动相互隔离，因此可以各自编辑、构建和测试代码而不互相踩踏。
-  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
-  - **定位**：Running agents in parallel — Native worktree support
-  - **证据分级**：`product`
-  - **含义**：用独立 worktree 隔离并行 Agent 的文件改动，避免相互覆盖。
-  - **适用条件**：多个 Agent 同时处理彼此独立的改动，或需要并行尝试方案时。
-  - **代价**：隔离文件不等于隔离依赖或外部资源；改动合回主干时仍需处理冲突和审查，多 Agent 运行时需要配置通知。
+- **原话**（直接引语）：On our support-desk benchmark, a reviewer that checks every tool call raised cost per ticket by ~89% and didn’t improve accuracy (Figure 3).
+  - **译文**：在我们的客服基准上，一个检查每次工具调用的审查者把每张工单的成本提高了约 89%，准确性却没有改善（图 3）。
+  - **来源**：[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+  - **定位**：Redundant review steps
+  - **证据分级**：`first-party`
+  - **含义**：在每一步之间插入审查者检查所有工具调用，成本大幅上升却没有提高准确率。
+  - **适用条件**：考虑给 Agent 加逐步审查或中间评审环节时。
+  - **代价**：同一基准与特定模型设置下的结果；最终完成检查仍然有价值，原文建议只在完成的产出上做检查。
 
-- **原话**（直接引语）：Cloud agents work well for tasks you'd otherwise add to a todo list:
-  - **译文**：云端 Agent 很适合你原本会写进待办清单的任务：
-  - **来源**：[Best practices for coding with agents](https://cursor.com/blog/agent-best-practices)
-  - **定位**：Delegating to cloud agents
-  - **证据分级**：`product`
-  - **含义**：把与当前工作相互独立、适合排队的任务交给云端 Agent 处理。
-  - **适用条件**：有可以独立处理的顺手修复、近期重构、补测试或改文档等任务时。
-  - **代价**：文章给出的例子都是边界清楚的小任务；云端 Agent 完成后仍由人审查改动并决定合并。
+- **原话**（直接引语）：Then a subagent reviews the diff with fresh context.
+  - **译文**：然后由一个子代理带着全新上下文审查 diff。
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**：1. The work is verified before anyone else looks
+  - **证据分级**：`first-party`
+  - **含义**：写完后由拥有全新上下文的子代理审查 diff，避免作者自评的盲区。
+  - **适用条件**：Agent 完成改动、交付前需要独立检查时。
+  - **代价**：子代理仍是同一模型族，可能共享盲区；原文在后续环节还叠加多 Agent 找 bug 与投票，且人工仍负最终责任。
+
+- **原话**（直接引语）：Findings get verified by other agents before humans review them. Several agents look for bugs at the same time. Then a separate group votes on each finding, and it only gets posted if enough of them agree it's real.
+  - **译文**：在人类审查之前，发现会先由其他 Agent 核实。多个 Agent 同时查找 bug，然后由另一组对每条发现投票，只有足够多 Agent 认同它是真的，才会被发布。
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**：2. AI review on every pull request
+  - **证据分级**：`first-party`
+  - **含义**：多个 Agent 并行找 bug，再由另一组独立投票确认发现是否真实，才提交给人。
+  - **适用条件**：自动审查发现多、误报或幻觉会干扰人时。
+  - **代价**：投票机制需要调参与 A/B 测试；它过滤的是发现，不替代人对高风险改动的判断，也可能漏掉只有少数 Agent 发现的问题。
+
+- **原话**（直接引语）：Review has to converge. An agent author and an agent reviewer can keep each other busy indefinitely. One CLI PR went through more than fifty rounds of review and fixes overnight before its author stopped it.
+  - **译文**：审查必须收敛。Agent 作者和 Agent 审查者可以无限地互相折腾。有一个 CLI PR 一夜之间经历了五十多轮审查和修复，直到作者叫停。
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**：HOW WE MAKE THE REVIEWER BETTER
+  - **证据分级**：`first-party`
+  - **含义**：Agent 作者与审查者会无限互刷；需要让审查收敛、限制轮数，否则一夜可跑五十多轮。
+  - **适用条件**：自动审查反馈会触发 Agent 自动修复并再次审查时。
+  - **代价**：原文随后给出轮数上限、只重审新 diff 等做法，但仍是团队调整中的实践；上限阈值未必通用。
+
+- **原话**（直接引语）：The verifier subagent, on the other hand, is one way to package the final check by running a fresh context window once the session believes the work is done. This way the verdict is not colored by the assumptions that produced the code.
+  - **译文**：另一方面，验证子代理是一种打包最终检查的方式：当会话认为工作已经完成时，用一个全新上下文窗口运行验证。这样结论不会被产出代码时的假设所影响。
+  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
+  - **定位**：Stage 4: Test — Give Claude a feedback loop, p. 31
+  - **证据分级**：`first-party`
+  - **含义**：最终验证用独立子代理和全新上下文运行，避免被写代码时的假设带偏。
+  - **适用条件**：主会话已完成实现、需要在交付前做一次独立判断时。
+  - **代价**：手册把它与贯穿任务的反馈循环区分开；独立子代理仍可能漏检，原文没有给出不同模型是硬性要求。
 
 ### kol
 
-- **原话**（直接引语）：when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence.
-  - **译文**：当你把一个问题做深，并相信一个 agent 能写出好的、可验证的代码时，你才能真正放心地并行。
-  - **来源**：[pstack](https://github.com/cursor/plugins/tree/main/pstack)
-  - **定位**：README.md, intro paragraph on fearless parallelism
-  - **证据分级**：`first-party`
-  - **含义**：并行以单个 agent 的深度与可验证产出为前提；先建立可信任的验证与工程规范，再开多个 agent。
-  - **适用条件**：准备把同一类任务分给多个 agent 并行时。
-  - **代价**：作者没有给出并行数量公式；他强调没有质量的吞吐不是目标，验证能力不足时并行只会增加待检查的代码。
-
-- **原话**（转述）：The vision agent is built with two agents: a code agent and also a tester agent.
-  - **译文**：这个视觉 agent 由两个 agent 组成：一个编码 agent，以及一个测试 agent。
-  - **来源**：[Andrew Ng On AI Agentic Workflows And Their Potential For Driving AI Progress](https://www.youtube.com/watch?v=q1XFm21I-VQ)
-  - **定位**：20:13–20:15
-  - **证据分级**：`first-party`
-  - **含义**：按角色拆分编码与测试 agent，用独立测试角色检查实现结果。
-  - **适用条件**：任务可以分出实现与验证两种角色时。
-  - **代价**：转述自自动字幕（字幕识别角色名有误）；两个 agent 是顺序协作而非并行 fan-out，不能当作并行提速的证据。
-
-- **原话**（直接引语）：There’s also this misconception that if you have a problem, you should just throw more agents at it- … and it’ll get better somehow. That’s actually not true for probably most problems. ‘Cause unless a problem is hard enough, it just needs, like, one agent. It doesn’t need 10 agents.
-  - **译文**：还有一个误解是，遇到问题就往上堆更多 agent，然后它就会自己变好。对多数问题这其实不成立。除非问题足够难，否则它只需要一个 agent，不需要 10 个。
-  - **来源**：[Anthropic, Claude, Claude Code, AI Agents & the Future of Programming \| Lex Fridman Podcast #507](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/)
-  - **定位**：(00:58:47)
-  - **证据分级**：`first-party`
-  - **含义**：是否并行由问题的可分解性决定，不是 agent 越多越好；多数问题一个 agent 就够。
-  - **适用条件**：决定是否把任务 fan-out 给多个 agent 前。
-  - **代价**：他随后说多 agent 的主要收益常是延迟而非智力（01:01:33）；智力提升多来自投入更多 token，需要设计 agent topologies（01:00:18）。
-
-- **原话**（直接引语）：It’s really good because it’s Claude that fans out work to other Claudes, so I don’t have to manage my parallel sessions. And it’s quite good at it.
-  - **译文**：它很好用，因为是由 Claude 把工作分派给其他 Claude，所以我不必亲手管理并行会话。而且它做得相当好。
-  - **来源**：[Anthropic, Claude, Claude Code, AI Agents & the Future of Programming \| Lex Fridman Podcast #507](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/)
-  - **定位**：(00:18:47)
-  - **证据分级**：`first-party`
-  - **含义**：把 fan-out 交给工具/harness 管理，人只给目标；避免手工并行会话分散注意力。
-  - **适用条件**：在多任务 agent 平台中，工具支持自动分派子任务时。
-  - **代价**：他说旧的手工并行到第六个会话时，第一个又需要注意力（00:37:19）；Projects 替代的是人的注意力负担，不取消验证责任。
-
-- **原话**（直接引语）：I’ve dabbled in this “massively parallel” approach; it’s surprisingly effective at getting a lot done quickly, but it’s also mentally taxing to monitor multiple AI threads! For most cases, I stick to one main agent at a time and maybe a secondary one for reviews (discussed below).
-  - **译文**：我试过这种“大规模并行”的做法；它出活快得出奇，但盯多条 AI 线程非常耗神！多数情况下我只用一个主 agent，最多加一个做评审。
+- **原话**（直接引语）：Sometimes I’ll spawn a second AI session (or a different model) and ask it to critique or review code produced by the first. For example, I might have Claude write the code and then ask Gemini, “Can you review this function for any errors or improvements?” This can catch subtle issues.
+  - **译文**：有时我会开第二个 AI 会话（或换一个不同模型），让它批评或审查第一个会话产出的代码。比如我让 Claude 写代码，再问 Gemini：“你能检查一下这个函数有没有错误或可改进之处吗？”这能抓出细微问题。
   - **来源**：[My LLM coding workflow going into 2026](https://addyosmani.com/blog/ai-coding-workflow/)
-  - **定位**：Leverage AI coding across the lifecycle
+  - **定位**：Keep a human in the loop - verify, test, and review everything / 第 3 段
   - **证据分级**：`first-party`
-  - **含义**：并行受人的监控和认知带宽约束；多数时候一个主 agent 加一个评审 agent 就够。
-  - **适用条件**：决定同时运行多少个 agent 时。
-  - **代价**：他没有否定并行，承认可分离任务并行有效；代价是监控线程的认知负担，且评审本身也需要额外注意力。
+  - **含义**：用第二个会话或另一个模型审查第一份产出，专门抓作者模型容易忽略的问题。
+  - **适用条件**：代码看似合理但风险较高，或想获得不同模型的盲区检查时。
+  - **代价**：作者是个人经验分享，没有量化效果；他同时强调人工逐行审查和测试，第二模型不能替代人。
 
-- **原话**（直接引语）：And then there’s the orchestration tax ~ its easy to spin up lots of agents now, but your cognitive bandwidth doesn’t parallelize in the same way.
-  - **译文**：还有编排税：现在启动很多 agent 很容易，但你的认知带宽不会以同样方式并行扩展。
-  - **来源**：[Own the Outer Loop](https://addyosmani.com/blog/own-the-outer-loop/)
-  - **定位**：Three hidden costs
+- **原话**（直接引语）：Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+  - **译文**：交回之前，启动一个与干活模型不同厂商的子代理。自我审查不能替代这一步。子代理阅读审计记录和运行记录，标出用户该注意的地方。它不是重做工作，而是扫描次优或有风险之处。
+  - **来源**：[pstack](https://github.com/cursor/plugins/tree/main/pstack)
+  - **定位**：skills/show-me-your-work/SKILL.md, section 'Cross-model review of the trail'
   - **证据分级**：`first-party`
-  - **含义**：并行 agent 的隐性成本是人的认知带宽无法同步扩展；fan-out 受监控与判断能力约束。
-  - **适用条件**：扩大并行 agent 数量前。
-  - **代价**：他没有禁止并行，而是列出三项隐藏成本（认知投降、认知债务、编排税），并说这些工作无法自动化，只能靠人的判断。
+  - **含义**：在交付前让另一厂商模型读审计记录和会话记录做独立扫描，而且明确不接受自审。
+  - **适用条件**：长任务、无人值守运行，或需要向人提交可信任决策记录时。
+  - **代价**：需要能调度另一个厂商的模型；作者把它限定为“扫描风险与次优”，不是重做实现，也可能产生误报需人判断。
 
-- **原话**（直接引语）：You may use up to 500 parrallel subagents for all operations but only 1 subagent for build/tests of rust.
-  - **译文**：所有操作最多可以使用 500 个并行子代理，但 Rust 的构建/测试只能由 1 个子代理执行。
-  - **来源**：[Ralph](https://ghuntley.com/ralph)
-  - **定位**：current prompt used to build cursed (prompt text, spelling as in original)
+- **原话**（直接引语）：you could say maybe you have an agent that’s job is to grade the work of the executor agent and tell it to iterate until it got the work done. Or maybe you have an agent that is powered by a bigger model that’s an advisor to the executor agent, and it can reach out to the advisor and get help when it needs to.
+  - **译文**：你可以说，也许你有一个 Agent，它的工作是给执行 Agent 的工作打分，并告诉它持续迭代直到完成。或者你有一个由更大模型驱动的 Agent，作为执行 Agent 的顾问；执行 Agent 需要时可以找顾问求助。
+  - **来源**：[Anthropic, Claude, Claude Code, AI Agents & the Future of Programming \| Lex Fridman Podcast #507](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/)
+  - **定位**：(00:55:59)
   - **证据分级**：`first-party`
-  - **含义**：按资源边界限制并行：独立操作可广泛 fan-out，共享的构建/测试目标必须串行化。
-  - **适用条件**：为并行 agent 写提示与资源约束时。
-  - **代价**：这是特定项目提示词的硬编码上限（500 与 1），不是通用比例；循环还要求每次只做一个 item，防止范围失控。
-
-- **原话**（直接引语）：I would start each day by taking the results of my prior night's triage agents, filter them manually to find the issues that an agent will almost certainly solve well, and then keep them going in the background (one at a time, not in parallel).
-  - **译文**：我每天开始时会看前一夜 triage agent 的结果，手工筛选出 agent 几乎肯定能解决好的问题，再让它在后台运行，一次一个，不并行。
-  - **来源**：[My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey)
-  - **定位**：Step 4: Outsource the Slam Dunks
-  - **证据分级**：`first-party`
-  - **含义**：人先筛出高置信、边界清晰的任务，再串行后台执行；并行与否取决于任务可解性。
-  - **适用条件**：使用后台 agent 分派明确任务时。
-  - **代价**：他在 Step 6 明确说目前不想并行跑多个 agent，这是当前平衡而非上限；也强调不要为了跑 agent 而跑 agent。
+  - **含义**：给 Agent 分配不同“工作”：用评审/打分 Agent 监督执行 Agent，或用更强模型做顾问。
+  - **适用条件**：单 Agent 执行质量不稳，需要独立评估或更强模型指导时。
+  - **代价**：这是 Katelyn Lesse 在访谈中提出的思路与实验方向，不是落地指标报告；她说实验显示有收益，但未给出可核对的数据。
 
 ### global-company
 
-- **原话**（直接引语）：We used a large-context-window model and task orchestration to structure the work in phases: Two explorer agents mapped the codebase, 11 module analysts read every file and answered five key questions, Two writers generated context files, and 10+ critic passes ran three rounds of independent quality review, Four fixers applied corrections, Eight upgraders refined the routing layer, Three prompt testers validated 55+ queries across five personas, Four gap-fillers covered remaining directories, and Three final critics ran integration tests – 50+ specialized tasks orchestrated in a single session.
-  - **译文**：我们使用大上下文窗口模型和任务编排，把工作按阶段组织起来：两个探索代理绘制代码库地图，11 个模块分析师读取每个文件并回答五个关键问题，两个写作者生成上下文文件，10 多个评审代理完成三轮独立质量审查，四名修复者应用修正，八名升级者改进路由层，三名提示测试者验证跨五类角色的 55 个以上查询，四名补缺者覆盖剩余目录，三名最终评审者运行集成测试——50 多个专门任务在一个会话中编排完成。
-  - **来源**：[How Meta Used AI to Map Tribal Knowledge in Large-Scale Data Pipelines](https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/)
-  - **定位**：The Approach: Teach the Agents Before They Explore / 第 1 段及阶段列表
+- **原话**（直接引语）：The generator-evaluator model works well because — similar to us, humans — LLMs are generally better at evaluating content than they are at creating the content to be evaluated.
+  - **译文**：生成器—评估器模式之所以有效，是因为——和我们人类类似——LLM 通常更擅长评估内容，而不是创造要被评估的内容。
+  - **来源**：[7 Technical Takeaways from Using Gemini to Generate Code Samples at Scale](https://cloud.google.com/blog/topics/developers-practitioners/7-technical-takeaways-from-using-gemini-to-generate-code-samples-at-scale)
+  - **定位**：Takeaway 4: Evaluate your evaluator / 第 2 段
   - **证据分级**：`first-party`
-  - **含义**：把大任务按角色拆给多个专门代理，并用独立评审轮次检查结果。
-  - **适用条件**：需要批量梳理大量模块或文档，任务可拆成角色且结果可检查时。
-  - **代价**：团队描述的是单会话批量建库的任务编排，没有证明并发带来的吞吐提升；文中报告的是工具调用减少与评审分数提高（团队自报），不是并行加速数据。
-
-- **原话**（直接引语）：When the engineer supervises, work stops being strictly sequential. Cycles that used to run one at a time can overlap, and an engineer’s time goes to direction and judgment rather than to sitting through the loop.
-  - **译文**：当工程师只做监督时，工作不再严格串行。过去一次只跑一轮的循环可以重叠，工程师的时间用于把握方向和判断，而不是坐在循环里等待。
-  - **来源**：[How Meta Built Forum With AI-Native Engineering](https://engineering.fb.com/2026/10/15/ml-applications/how-meta-built-forum-ai-native-engineering/)
-  - **定位**：From Human-In-The-Loop to Human-On-The-Loop / When the engineer supervises 段
-  - **证据分级**：`first-party`
-  - **含义**：人转为监督后，可验证的迭代循环可以重叠并行，提高吞吐。
-  - **适用条件**：任务能拆成独立循环、且每个循环结果可被验证时。
-  - **代价**：同段紧接警告：只有结果可信时并行才成立；缺少验证时，未确认可用的代码会把负担转移到评审。
+  - **含义**：把生成与评估拆给不同角色/模型，利用模型更擅长评价的特点提高产出质量。
+  - **适用条件**：有明确评估标准、可以把生成和评审分开的流程。
+  - **代价**：团队也强调必须评估评估器本身，并发现 LLM 评判存在“flaky”问题；引文未说明评估器必须是不同厂商模型。
 
 ### china-company
 
-- **原话**（直接引语）：Batch parallel execution: Submit a task once and run it across multiple instances in parallel.
-  - **译文**：批量并行执行：提交一次任务，在多个实例中并行运行。
-  - **来源**：[Qoder CN suite](https://www.alibabacloud.com/help/en/lingma/introduction-of-lingma)
-  - **定位**：Qoder CN suite features > Cloud-hosted execution > Cloud Agents CN > Batch parallel execution
-  - **证据分级**：`product`
-  - **含义**：把同一类任务复制到多个独立实例并行执行，适合原本就能拆开、可独立处理的批量任务。
-  - **适用条件**：批量代码评审、批量文档生成、合规扫描等各实例互不依赖的任务。
-  - **代价**：产品能力说明，不是团队实践；并行实例之间是否隔离、结果如何汇总与复核未说明，任务有共享状态时并不适用。
+- **原话**（直接引语）：The ReviewFilter takes a review comment as input and outputs a binary decision (yes/no) to determine whether the comment should be retained. This component enhances pipeline precision by addressing hallucination and factual errors in the output of RuleChecker.
+  - **译文**：ReviewFilter 以一条审查评论为输入，输出一个二元决定（是/否），判断这条评论是否应保留。该组件通过处理 RuleChecker 输出中的幻觉和事实错误来提高流水线精度。
+  - **来源**：[BitsAI-CR: Automated Code Review via LLM in Practice](https://arxiv.org/html/2501.15134v1)
+  - **定位**：Section 3.3 The Pipeline of Review Comment Generation > ReviewFilter / 第 1 段
+  - **证据分级**：`first-party`
+  - **含义**：在生成器之后再加一个独立模型做二次校验，专门过滤前者产生的幻觉和错误评论。
+  - **适用条件**：第一模型生成候选判断，且有足够数据训练或配置第二校验模型时。
+  - **代价**：论文里是 ByteDance 针对代码审查训练的专用模型，不是通用做法；第二模型本身也基于 fine-tuned LLM，原文未给出跨厂商模型的对比。
 
-- **原话**（直接引语）：团队由此分成两层：按需求组织、负责跨端交付的虚拟小组，以及按端建设、守护架构与质量的实体小组。
-  - **来源**：[从“一人多端”到“组织可托付”：快手技术沙龙探讨大前端AI交付实践路径](https://www.lukeji.com.cn/news/zx/66751.html)
-  - **定位**：多端交付：一个人做完三端，老业务搬进新平台 > 吴潇轩分享段末
-  - **证据分级**：`secondary`
-  - **含义**：按交付边界和架构守护边界拆分团队：一类小组按需求组织跨端交付，另一类小组按端维护架构和质量。
-  - **适用条件**：多端或多平台交付中，单个人难以同时精通多端，同时又要有人守住架构和质量时。
-  - **代价**：单个公司的组织调整（媒体报道）；不是 Agent 并行本身的证据，是否适用于更小团队或不同业务边界未经验证。
-
-- **原话**（直接引语）：围绕同一条需求拆分子任务，交给多个 Agent 并行推进开发。
-  - **来源**：[爱奇艺以 Kiwi Dev Hub 组织 AI 编码交付的工作流、真机验收与切换盲评](https://www.shaqiu.cn/tracking/practice%3Aiqiyi%3Akiwi-dev-hub%3A20261210)
-  - **定位**：05 演进规划 > 5.1 跨端需求的动态规划与多 Agent 并行开发
-  - **证据分级**：`secondary`
-  - **含义**：把跨端需求拆成子任务，交给多个 Agent 并行开发；这是正在验证的方向，不是已上线实践。
-  - **适用条件**：同一条需求横跨多个端或仓库、子任务之间可以拆分时。
-  - **代价**：原文明确处于验证阶段，现有需求大多在单一代码仓库或单端流转；原文还提醒“单纯地实现多 Agent 协同并不是解决问题的万能钥匙”。
-
-## 7. encode-lessons-in-guardrails
+## 8. encode-lessons-in-guardrails
 
 - **共同问题**：同一类 Agent 错误反复出现，靠口头提醒改不掉。
 - **归并方法**：把错误教训固化进结构：写进 AGENTS.md、rules、lint、类型、脚本或 hook，让同类错误不再发生。
-- **来源覆盖**：来源 8 · 类别 4 · 主张 8
-- **证据构成**：first-party 6 · product 1 · secondary 1
+- **来源覆盖**：来源 14 · 类别 3 · 主张 16
+- **证据构成**：first-party 15 · product 1
 
 ### ai-vendor
+
+- **原话**（直接引语）：If a change can modify the check that judges it, the check is broken. Code Review reads the REVIEW.md file from the base or default branch, never from the pull request's changes.
+  - **译文**：如果一项改动能修改评判它自己的检查，这个检查就是坏的。Code Review 从基线或默认分支读取 REVIEW.md，绝不从拉取请求的改动里读。
+  - **来源**：[How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  - **定位**：Changes can't modify their own checks
+  - **证据分级**：`first-party`
+  - **含义**：审查规则和检查要放在改动改不到的位置（默认分支），否则被审的改动可以改掉裁判。
+  - **适用条件**：用自动审查、规则文件或门禁判断 Agent 改动是否可通过时。
+  - **代价**：需要分支保护与维护默认分支规则；原文另提醒批准只对某一提交有效，有新提交就要重审。
+
+- **原话**（直接引语）：The first is extracting patterns in human code review comments and PR reverts to identify common issues. These must occur in at least two PRs and be identifiable from a diff to be considered a potential rule.
+  - **译文**：第一种方法是从人工代码评审意见和 PR 回滚中提取模式，找出常见问题。它们必须至少在两个 PR 中出现，并且能从 diff 识别，才会被当作候选规则。
+  - **来源**：[How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  - **定位**：Turn misses into rules
+  - **证据分级**：`first-party`
+  - **含义**：从人工评审意见和回滚中找重复出现至少两次、且能从 diff 识别的问题，作为候选规则。
+  - **适用条件**：同一类问题在多个 PR 或多次人工评审里重复出现时。
+  - **代价**：原文还要求至少三个 Agent 尝试反驳、由人在 PR 里批准，规则也需定期清理；两个 PR 门槛是团队自定。
+
+- **原话**（直接引语）：A never or always in your CLAUDE.md is still up to the model. So if it really can't be broken, it should be a deny rule, a hook or a CI check.
+  - **译文**：CLAUDE.md 里的 never 或 always 仍然取决于模型。所以如果一条规则真的不能破，就应该写成 deny rule、hook 或 CI 检查。
+  - **来源**：[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
+  - **定位**：REMOVE UNNECESSARY INSTRUCTIONS
+  - **证据分级**：`first-party`
+  - **含义**：CLAUDE.md 里的 never/always 仍靠模型自觉；不能破的规则要写成 deny rule、hook 或 CI 检查。
+  - **适用条件**：有安全、权限或不可越过的工程约束需要稳定执行时。
+  - **代价**：并非所有规则都需要硬约束，只有越界代价不可接受时才值得上 deny/hook/CI；这些机制也需要维护。
+
+- **原话**（直接引语）：But again, prompting is not a guarantee that a model will do it, and in a long session your instructions can get lost after a compaction. So for the checks that have to run, you want to use hooks, which are just scripts that Claude Code runs at a certain point.
+  - **译文**：但再强调一次，提示并不能保证模型会照做，而且在长会话里，你的指令可能在上下文压缩后丢失。所以对于那些必须运行的检查，应该使用 hook，也就是 Claude Code 在特定时点运行的脚本。
+  - **来源**：[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
+  - **定位**：RUN YOUR CHECKS IN A HOOK
+  - **证据分级**：`first-party`
+  - **含义**：提示不能保证 Agent 在长会话中始终执行检查，必须跑的检查应放进 hook 等确定性机制。
+  - **适用条件**：长会话或无人值守运行，关键检查在上下文压缩后可能丢失时。
+  - **代价**：hook 运行在沙箱外、有超时限制，且可能让失败代码通过，合并前仍需再跑一次；原文建议限制重试次数。
+
+- **原话**（直接引语）：We changed our coding standards to be more clear about what we expect to help Claude get it right the first time, and we optimized the reviewer to give fewer, more useful comments.
+  - **译文**：我们修改了编码标准，把期望写得更清楚，帮助 Claude 一次就做对；同时优化了审查器，让它给出更少、更有用的意见。
+  - **来源**：[Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/)
+  - **定位**：GETTING CODE REVIEW TO WHERE GREEN MEANS SOMETHING
+  - **证据分级**：`first-party`
+  - **含义**：把编码标准写清楚让 Agent 一次做对，同时调优审查器少提无效意见。
+  - **适用条件**：审查意见数量多、同类问题反复出现时。
+  - **代价**：原文没有给出修改后的标准样例或量化效果；标准本身也需随实践维护。
+
+- **原话**（直接引语）：Harness engineering often involves adding structure, such as prescriptive instructions, to patch model limitations or fix observed agent failures. But, as Claude gets more capable, it’s important to get out of Claude’s way by removing structure that is no longer helpful (Figure 1).
+  - **译文**：Harness 工程常常添加结构化内容，比如规定性指令，来修补模型局限或修复观察到的 Agent 失败。但随着 Claude 能力提升，重要的是删掉不再有帮助的结构，别挡着 Claude。
+  - **来源**：[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+  - **定位**：Introduction / paragraph 2
+  - **证据分级**：`first-party`
+  - **含义**：为补模型短板加的指令和结构会过时；模型变强后应定期删除不再有用的护栏。
+  - **适用条件**：维护 AGENTS.md、CLAUDE.md、规则或自定义 harness 时。
+  - **代价**：原文说的是删除过时结构，不是取消所有约束；安全边界和仍有效的规则应保留并说明适用原因。
+
+- **原话**（直接引语）：Not every comment should be elevated. On our team, we have a principle that a pattern has to be repeated on at least 2 PRs to be considered for a rule. A person then approves the PR that adds the rule. That's a good bar to adopt. You should also be deleting rules as needed.
+  - **译文**：不是每条评论都该升级成规则。在我们团队，有一条原则：一种模式必须在至少 2 个 PR 中重复出现，才会被考虑写成规则。然后由一个人批准添加这条规则的 PR。这是值得采用的门槛，同时也要按需删除规则。
+  - **来源**：[A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/)
+  - **定位**：Repeat comments become review rules
+  - **证据分级**：`first-party`
+  - **含义**：同一评审意见至少重复出现在 2 个 PR 才考虑固化成规则，由人批准加入，也要定期删除过时规则。
+  - **适用条件**：团队想把人肉评审意见转成 REVIEW.md、CLAUDE.md 或 lint 规则时。
+  - **代价**：两个 PR 门槛是团队经验值；规则增删仍需人判断，不是所有意见都值得升级。
+
+- **原话**（直接引语）：Each agent worked in a sandbox with no internet access. A classifier checked every shell command and file edit before it ran, and an offline monitor reviewed each of the team’s actions.
+  - **译文**：每个 Agent 都在无法访问互联网的沙箱里工作。分类器在执行前检查每条 shell 命令和文件编辑，另有一个离线监控审查团队的全部动作。
+  - **来源**：[Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
+  - **定位**：Introduction / paragraph 1
+  - **证据分级**：`first-party`
+  - **含义**：给自主 Agent 套上无网络沙箱、先检查每个命令与文件编辑，再加离线监控作为结构性护栏。
+  - **适用条件**：运行高自主或多 Agent 任务、担心越权或破坏性操作时。
+  - **代价**：原文承认没有单层防线足够；沙箱和分类器仍可能被绕过，需要多层监控与人工复核，且成本不低。
+
+- **原话**（直接引语）：When the automated reviewer keeps flagging the same thing, we fix it at the source: in the skill, with a lint rule, or with updates to instructional files such as:
+  - **译文**：当自动审查器反复指出同一件事，我们会在源头修掉：改技能、加 lint 规则，或更新说明文件，例如：
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**：1. The work is verified before anyone else looks
+  - **证据分级**：`first-party`
+  - **含义**：自动审查反复指出同一问题时，回到源头修技能、加 lint 规则或更新说明文件，而不是逐次改代码。
+  - **适用条件**：同一类审查意见反复出现时。
+  - **代价**：需要一个可沉淀规则的仓库与评审流程；原文提醒 CLAUDE.md、REVIEW.md 等也要保持简短并定期清理。
 
 - **原话**（直接引语）：They iterate on their setup. Start simple. Add rules only when you notice the agent making the same mistake repeatedly. Add commands only after you've figured out a workflow you want to repeat. Don't over-optimize before you understand your patterns.
   - **译文**：他们会迭代自己的配置。从简单开始。只有当你注意到 Agent 反复犯同一个错误时再加规则。只有当你已经摸清想重复的流程后再加命令。在理解自己的模式之前不要过度优化。
@@ -1529,93 +1956,41 @@
   - **适用条件**：同一 Agent 错误在项目中重复出现，人工已多次口头纠正时。
   - **代价**：这是 Meta 团队自述的工程实践，没有给出规则数量、维护成本或效果对照；“超过两次”是该团队自己的门槛。
 
-### china-company
-
-- **原话**（直接引语）：二是积累组织的能力复利：通过知识与Memory，把业务语义、历史踩坑这类没有写进代码的“暗知识”沉淀下来，跨任务、跨工程师复用；再从Agent的执行轨迹中发现共性问题，推动Harness持续自进化。
-  - **来源**：[从“一人多端”到“组织可托付”：快手技术沙龙探讨大前端AI交付实践路径](https://www.lukeji.com.cn/news/zx/66751.html)
-  - **定位**：编码快了，交付没快：复杂任务怎样真正托付给AI > 李思分享段（能力复利段）
-  - **证据分级**：`secondary`
-  - **含义**：把业务语义和历史踩坑沉淀进知识与 Memory，并从 Agent 执行轨迹里找共性问题，推动 Harness 持续进化。
-  - **适用条件**：团队希望把个人 AI 经验转成组织可复用能力，或同类问题在多个任务里重复出现时。
-  - **代价**：来源是快手技术沙龙的媒体报道（secondary），讲的是方向性做法，没有给出落地机制、频率或效果数据。
-
-## 8. cross-model-review
-
-- **共同问题**：只让写代码的模型自查，容易放过自己的盲区。
-- **归并方法**：让第二个独立模型或检查者审第一份产出：换模型或开新上下文做审查、批判和验证，不把作者自评当结论。
-- **来源覆盖**：来源 6 · 类别 4 · 主张 6
-- **证据构成**：first-party 6
-
-### ai-vendor
-
-- **原话**（直接引语）：The verifier subagent, on the other hand, is one way to package the final check by running a fresh context window once the session believes the work is done. This way the verdict is not colored by the assumptions that produced the code.
-  - **译文**：另一方面，验证子代理是一种打包最终检查的方式：当会话认为工作已经完成时，用一个全新上下文窗口运行验证。这样结论不会被产出代码时的假设所影响。
-  - **来源**：[The AI-Native SDLC Playbook](https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf)
-  - **定位**：Stage 4: Test — Give Claude a feedback loop, p. 31
-  - **证据分级**：`first-party`
-  - **含义**：最终验证用独立子代理和全新上下文运行，避免被写代码时的假设带偏。
-  - **适用条件**：主会话已完成实现、需要在交付前做一次独立判断时。
-  - **代价**：手册把它与贯穿任务的反馈循环区分开；独立子代理仍可能漏检，原文没有给出不同模型是硬性要求。
-
-### kol
-
-- **原话**（直接引语）：Sometimes I’ll spawn a second AI session (or a different model) and ask it to critique or review code produced by the first. For example, I might have Claude write the code and then ask Gemini, “Can you review this function for any errors or improvements?” This can catch subtle issues.
-  - **译文**：有时我会开第二个 AI 会话（或换一个不同模型），让它批评或审查第一个会话产出的代码。比如我让 Claude 写代码，再问 Gemini：“你能检查一下这个函数有没有错误或可改进之处吗？”这能抓出细微问题。
-  - **来源**：[My LLM coding workflow going into 2026](https://addyosmani.com/blog/ai-coding-workflow/)
-  - **定位**：Keep a human in the loop - verify, test, and review everything / 第 3 段
-  - **证据分级**：`first-party`
-  - **含义**：用第二个会话或另一个模型审查第一份产出，专门抓作者模型容易忽略的问题。
-  - **适用条件**：代码看似合理但风险较高，或想获得不同模型的盲区检查时。
-  - **代价**：作者是个人经验分享，没有量化效果；他同时强调人工逐行审查和测试，第二模型不能替代人。
-
-- **原话**（直接引语）：Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
-  - **译文**：交回之前，启动一个与干活模型不同厂商的子代理。自我审查不能替代这一步。子代理阅读审计记录和运行记录，标出用户该注意的地方。它不是重做工作，而是扫描次优或有风险之处。
-  - **来源**：[pstack](https://github.com/cursor/plugins/tree/main/pstack)
-  - **定位**：skills/show-me-your-work/SKILL.md, section 'Cross-model review of the trail'
-  - **证据分级**：`first-party`
-  - **含义**：在交付前让另一厂商模型读审计记录和会话记录做独立扫描，而且明确不接受自审。
-  - **适用条件**：长任务、无人值守运行，或需要向人提交可信任决策记录时。
-  - **代价**：需要能调度另一个厂商的模型；作者把它限定为“扫描风险与次优”，不是重做实现，也可能产生误报需人判断。
-
-- **原话**（直接引语）：you could say maybe you have an agent that’s job is to grade the work of the executor agent and tell it to iterate until it got the work done. Or maybe you have an agent that is powered by a bigger model that’s an advisor to the executor agent, and it can reach out to the advisor and get help when it needs to.
-  - **译文**：你可以说，也许你有一个 Agent，它的工作是给执行 Agent 的工作打分，并告诉它持续迭代直到完成。或者你有一个由更大模型驱动的 Agent，作为执行 Agent 的顾问；执行 Agent 需要时可以找顾问求助。
-  - **来源**：[Anthropic, Claude, Claude Code, AI Agents & the Future of Programming \| Lex Fridman Podcast #507](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/)
-  - **定位**：(00:55:59)
-  - **证据分级**：`first-party`
-  - **含义**：给 Agent 分配不同“工作”：用评审/打分 Agent 监督执行 Agent，或用更强模型做顾问。
-  - **适用条件**：单 Agent 执行质量不稳，需要独立评估或更强模型指导时。
-  - **代价**：这是 Katelyn Lesse 在访谈中提出的思路与实验方向，不是落地指标报告；她说实验显示有收益，但未给出可核对的数据。
-
-### global-company
-
-- **原话**（直接引语）：The generator-evaluator model works well because — similar to us, humans — LLMs are generally better at evaluating content than they are at creating the content to be evaluated.
-  - **译文**：生成器—评估器模式之所以有效，是因为——和我们人类类似——LLM 通常更擅长评估内容，而不是创造要被评估的内容。
-  - **来源**：[7 Technical Takeaways from Using Gemini to Generate Code Samples at Scale](https://cloud.google.com/blog/topics/developers-practitioners/7-technical-takeaways-from-using-gemini-to-generate-code-samples-at-scale)
-  - **定位**：Takeaway 4: Evaluate your evaluator / 第 2 段
-  - **证据分级**：`first-party`
-  - **含义**：把生成与评估拆给不同角色/模型，利用模型更擅长评价的特点提高产出质量。
-  - **适用条件**：有明确评估标准、可以把生成和评审分开的流程。
-  - **代价**：团队也强调必须评估评估器本身，并发现 LLM 评判存在“flaky”问题；引文未说明评估器必须是不同厂商模型。
-
-### china-company
-
-- **原话**（直接引语）：The ReviewFilter takes a review comment as input and outputs a binary decision (yes/no) to determine whether the comment should be retained. This component enhances pipeline precision by addressing hallucination and factual errors in the output of RuleChecker.
-  - **译文**：ReviewFilter 以一条审查评论为输入，输出一个二元决定（是/否），判断这条评论是否应保留。该组件通过处理 RuleChecker 输出中的幻觉和事实错误来提高流水线精度。
-  - **来源**：[BitsAI-CR: Automated Code Review via LLM in Practice](https://arxiv.org/html/2501.15134v1)
-  - **定位**：Section 3.3 The Pipeline of Review Comment Generation > ReviewFilter / 第 1 段
-  - **证据分级**：`first-party`
-  - **含义**：在生成器之后再加一个独立模型做二次校验，专门过滤前者产生的幻觉和错误评论。
-  - **适用条件**：第一模型生成候选判断，且有足够数据训练或配置第二校验模型时。
-  - **代价**：论文里是 ByteDance 针对代码审查训练的专用模型，不是通用做法；第二模型本身也基于 fine-tuned LLM，原文未给出跨厂商模型的对比。
-
 ## 9. context-economy
 
 - **共同问题**：上下文越长越杂，Agent 反而更容易跑偏。
 - **归并方法**：主动管理上下文预算：只给当前任务需要的内容，明确告诉它不必关注什么，按需加载技能，必要时清空重开。
-- **来源覆盖**：来源 9 · 类别 3 · 主张 9
-- **证据构成**：first-party 7 · product 2
+- **来源覆盖**：来源 12 · 类别 3 · 主张 12
+- **证据构成**：first-party 10 · product 2
 
 ### ai-vendor
+
+- **原话**（直接引语）：If you followed our best practices from earlier this year, you may still have things like IMPORTANT or NEVER DO THIS in your CLAUDE.md file. If you keep pushing newer models as hard as before, it can even work against you.
+  - **译文**：如果你沿用了我们今年早些时候的最佳实践，你的 CLAUDE.md 里可能还留着 IMPORTANT 或 NEVER DO THIS 这类内容。如果你还像以前那样使劲推动更新的模型，它甚至会反过来对你不利。
+  - **来源**：[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
+  - **定位**：REMOVE UNNECESSARY INSTRUCTIONS
+  - **证据分级**：`first-party`
+  - **含义**：旧指令里的 IMPORTANT、NEVER DO THIS 等强调词会占用上下文，甚至让新模型跑偏，应定期清理。
+  - **适用条件**：升级模型后审查旧的 CLAUDE.md、规则与技能时。
+  - **代价**：原文针对 Opus 5.5 等较新模型；仍然成立的安全硬约束应改写成 deny rule、hook 或 CI，而不是整段删除。
+
+- **原话**（直接引语）：For models like Claude Opus 5 and Claude Fable 5, Claude Code removed over 80% of its system prompt, including many fixed rules, with no measurable loss on coding evaluations. The change moved judgment from the prompt to Claude.
+  - **译文**：对 Claude Opus 5 和 Claude Fable 5 这类模型，Claude Code 删除了超过 80% 的系统提示，其中包括许多固定规则，编码评测上没有可测量的损失。变化把判断从提示交给了 Claude。
+  - **来源**：[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+  - **定位**：Fixed process guidance
+  - **证据分级**：`first-party`
+  - **含义**：新模型能力提升后可删除大部分系统提示和固定规则，把判断交给模型而未见编码评测损失。
+  - **适用条件**：升级模型后精简老旧系统提示、固定规则与流程指导时。
+  - **代价**：这是针对 Opus 5 / Fable 5 的 Claude Code 结果；原文提醒 harness 结构随模型能力变化，需用自己 harness 的 evals 验证，不是所有任务都适用。
+
+- **原话**（直接引语）：CLAUDE.md tells Claude what the project is: the stack, the conventions, the goals and the non-goals. Every review loads it, so in a large codebase we keep it short and point to other docs from there.
+  - **译文**：CLAUDE.md 告诉 Claude 这个项目是什么：技术栈、约定、目标和非目标。每次审查都会加载它，所以在大型代码库里我们保持它简短，并从那里指向其他文档。
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**：1. The work is verified before anyone else looks
+  - **证据分级**：`first-party`
+  - **含义**：CLAUDE.md 每次审查都会加载，所以只保留项目核心信息并指向其他文档，控制体积。
+  - **适用条件**：大型代码库需要让审查者了解项目约定时。
+  - **代价**：原文同时说审查器会标记违反约定或让 CLAUDE.md 过时的改动；文档仍需维护，过时内容会持续误导。
 
 - **原话**（直接引语）：Long conversations can cause the agent to lose focus. After many turns and summarizations, the context accumulates noise and the agent can get distracted or switch to unrelated tasks. If you notice the effectiveness of the agent decreasing, it's time to start a new conversation.
   - **译文**：长对话会让 Agent 失去焦点。经过多轮对话和摘要压缩后，上下文会积累噪声，Agent 可能分心或切换到无关任务。如果你注意到 Agent 的有效性下降，就是时候开始新对话了。
@@ -1706,10 +2081,37 @@
 
 - **共同问题**：一次让 Agent 做太大一块，出错后难定位、难回退。
 - **归并方法**：把工作拆成一个个可验证的小单元：每完成一个先跑检查确认通过，再进入下一个。
-- **来源覆盖**：来源 7 · 类别 3 · 主张 7
-- **证据构成**：first-party 6 · product 1
+- **来源覆盖**：来源 10 · 类别 3 · 主张 10
+- **证据构成**：first-party 9 · product 1
 
 ### ai-vendor
+
+- **原话**（直接引语）：I won't be around, so make the small decisions yourself and commit as you go.
+  - **译文**：我不在场，所以小决定你自己做，边做边提交。
+  - **来源**：[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)
+  - **定位**：ADD CHECKS CLAUDE HAS TO PASS — What to change / prompt.txt
+  - **证据分级**：`first-party`
+  - **含义**：无人值守长任务中让 Agent 自己做小决定并边走边提交，保持每步可回退、可检查。
+  - **适用条件**：把整块任务交给长时间运行的 Agent、人中途不在场时。
+  - **代价**：这是示例提示语，不是强制机制；仍需 CI、检查脚本与 PR 边界兜底，原文同时要求列明阻塞项而不是绕过。
+
+- **原话**（直接引语）：A helper that found a piece too big to tackle alone could split it, adding smaller tasks beneath it. The tree grew whenever a piece proved too hard for a single agent, ultimately reaching 2,418 tasks up to 10 levels deep (Figure 5).
+  - **译文**：helper 发现某个任务块太大、一个人做不了时，可以把它拆开，在下面添加更小的任务。每当某块对单个 Agent 太难，这棵树就会生长，最终达到 2,418 个任务、最深 10 层（图 5）。
+  - **来源**：[Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
+  - **定位**：The lead assigned the team to Langlands–Tunnell
+  - **证据分级**：`first-party`
+  - **含义**：遇到单个 Agent 做不完的大块任务就继续拆成更小任务挂在下面，形成任务树让多人并行。
+  - **适用条件**：任务可递归拆分、每个子任务有可检验的完成条件时。
+  - **代价**：来自数学证明专项实验；拆解与协调本身消耗大量 token 和时间，任务树的深度与规模有上限。
+
+- **原话**（直接引语）：Changes are small, so they're easy to review, debug and revert.
+  - **译文**：改动很小，因此容易审查、调试和回滚。
+  - **来源**：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+  - **定位**："YOU LAND IT, YOU OWN IT"
+  - **证据分级**：`first-party`
+  - **含义**：保持改动小，便于审查、调试和回滚，是安全分权的前提。
+  - **适用条件**：允许 Agent 大量提交改动、需要降低单次出错成本时。
+  - **代价**：原文把它列为团队规范与快速回滚体系的一环；小改动仍可能累积风险，需要配套的 flag、回滚与事故复盘。
 
 - **原话**（直接引语）：/update-deps: Check for outdated dependencies and update them one by one, running tests after each
   - **译文**：/update-deps：检查过时的依赖，逐项更新，每次更新后运行测试。

@@ -31,18 +31,6 @@
   accessed: 2026-12-24
   note: "腾讯官网英文公告。文中“超过 95% 腾讯工程师使用 CodeBuddy、整体编码时间减少 40%”为公司自报，未经独立验证；官网页面在部分网络环境会被 EdgeOne 拦截，本次通过 r.jina.ai 读取原文核对引文。"
 
-- id: kuaishou-ai-delivery-salon
-  group: china-company
-  org: 快手
-  author: 中国网
-  title: 从“一人多端”到“组织可托付”：快手技术沙龙探讨大前端AI交付实践路径
-  url: https://www.lukeji.com.cn/news/zx/66751.html
-  format: article
-  evidence: secondary
-  published: 2026-12-08
-  accessed: 2026-12-24
-  note: "鹿科技转载自中国网的报道（页面标注编辑：王大永），报道 2026-12-05 快手技术沙龙第 7 期；同文还包含蚂蚁集团与京东嘉宾的分享，本来源只引用快手嘉宾的说法，数据为演讲者自报。"
-
 - id: iqiyi-kiwi-dev-hub
   group: china-company
   org: 爱奇艺
