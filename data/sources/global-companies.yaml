@@ -1,0 +1,71 @@
+- id: google-gemini-code-assist
+  group: global-company
+  org: Google
+  author: Divyansh Chaturvedi, Nikhil Kapoor
+  title: "Unleash Your Development Superpowers: Refining the Core Coding Experience"
+  url: https://developers.googleblog.com/unleash-your-development-superpowers-refining-the-core-coding-experience/
+  format: article
+  evidence: product
+  published: 2026-03-10
+  accessed: 2026-12-24
+  note: Google Developers Blog 上由 Gemini Code Assist 团队发布的功能更新文章；只说明产品能力，不证明团队实际做法或效果。
+
+- id: google-cloud-code-samples
+  group: global-company
+  org: Google Cloud
+  author: Nim Jayawardena, Adam Ross
+  title: "7 Technical Takeaways from Using Gemini to Generate Code Samples at Scale"
+  url: https://cloud.google.com/blog/topics/developers-practitioners/7-technical-takeaways-from-using-gemini-to-generate-code-samples-at-scale
+  format: article
+  evidence: first-party
+  published: 2026-02-12
+  accessed: 2026-12-24
+  note: Google Cloud 开发者关系团队自述其内部代码样例生成系统；文中耗时与流程数字为团队自报。
+
+- id: meta-tribal-knowledge
+  group: global-company
+  org: Meta
+  author: Krishna Ganeriwal, Plawan Rath, Ashwini Verma
+  title: "How Meta Used AI to Map Tribal Knowledge in Large-Scale Data Pipelines"
+  url: https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/
+  format: article
+  evidence: first-party
+  published: 2026-04-06
+  accessed: 2026-12-24
+  note: Meta 工程团队自述内部数据管线的上下文文件系统；40% 工具调用下降等为团队自报的初步测试结果。
+
+- id: meta-forum-ai-native
+  group: global-company
+  org: Meta
+  author: Shengbo Guo, Bohou Luo, Shubhojeet Sarkar, Vivian Qu, Max (Xiangjun) Fan, Prerna Jain, Mike Plumpe, Chinmay Abhyankar, Rish Tandon
+  title: "How Meta Built Forum With AI-Native Engineering"
+  url: https://engineering.fb.com/2026/10/15/ml-applications/how-meta-built-forum-ai-native-engineering/
+  format: article
+  evidence: first-party
+  published: 2026-10-15
+  accessed: 2026-12-24
+  note: Meta 工程团队自述 Forum 应用的 AI 原生开发方式；八周功能对齐、内存约减半等为团队自报。
+
+- id: amazon-sde-role-guideline
+  group: global-company
+  org: Amazon
+  author: Terk Terkowitz
+  title: "An update from Amazon engineering leadership on the role of the developer in the age of AI"
+  url: https://www.aboutamazon.com/news/company-news/amazon-software-engineer-role-guideline-ai
+  format: article
+  evidence: company-official
+  published: 2026-10-27
+  accessed: 2026-12-24
+  note: About Amazon 发布的 Amazon 工程领导层备忘录（作者为 VP/Distinguished Engineer），代表公司官方口径，不是独立研究。
+
+- id: amazon-genai-dev-workflows
+  group: global-company
+  org: Amazon Web Services
+  author: Erin Kraemer, Joe Cudby
+  title: "How generative AI is transforming developer workflows at Amazon"
+  url: https://aws.amazon.com/blogs/devops/how-generative-ai-is-transforming-developer-workflows-at-amazon/
+  format: article
+  evidence: first-party
+  published: 2025-04-02
+  accessed: 2026-12-24
+  note: AWS DevOps 博客介绍 Amazon 内部使用 Amazon Q 的经验；450k 小时与 4,500 开发者年等为作者自报。
