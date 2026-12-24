@@ -3,6 +3,7 @@ import sys
 
 from .loader import DatasetError, load_dataset
 from .model import QuoteKind
+from .render_md import render_markdown
 
 
 def _validate(data_dir):
@@ -60,14 +61,48 @@ def _show(method_id, data_dir):
     return 0
 
 
+def _build(data_dir, out_path, check):
+    try:
+        dataset = load_dataset(data_dir)
+    except DatasetError as error:
+        for entry in error.errors:
+            print(entry, file=sys.stderr)
+        return 1
+    content = render_markdown(dataset).encode("utf-8")
+    if check:
+        try:
+            with open(out_path, "rb") as handle:
+                existing = handle.read()
+        except OSError:
+            print(f"错误: 无法读取 {out_path}，请先运行 python3 -m matrix build", file=sys.stderr)
+            return 1
+        if existing != content:
+            print(f"错误: {out_path} 与当前数据不一致，请运行 python3 -m matrix build 更新", file=sys.stderr)
+            return 1
+        print(f"OK: {out_path} 与当前数据一致")
+        return 0
+    try:
+        with open(out_path, "wb") as handle:
+            handle.write(content)
+    except OSError as error:
+        print(f"错误: 无法写入 {out_path}: {error}", file=sys.stderr)
+        return 1
+    print(f"已生成 {out_path}")
+    return 0
+
+
 def _build_parser():
-    parser = argparse.ArgumentParser(prog="matrix", description="AI 实践矩阵：数据校验与查看")
+    parser = argparse.ArgumentParser(prog="matrix", description="AI 实践矩阵：数据校验、查看与矩阵生成")
     subparsers = parser.add_subparsers(dest="command", required=True)
     validate = subparsers.add_parser("validate", help="校验数据目录")
     validate.add_argument("--data", default="data", help="数据目录，默认 data")
     show = subparsers.add_parser("show", help="查看一个方法及其主张")
     show.add_argument("method_id", help="方法 id")
     show.add_argument("--data", default="data", help="数据目录，默认 data")
+    build = subparsers.add_parser("build", help="生成 Markdown 总矩阵")
+    build.add_argument("--check", action="store_true", help="只检查输出是否与当前数据一致")
+    build.add_argument("--data", default="data", help="数据目录，默认 data")
+    build.add_argument("--out", default="MATRIX.md", help="输出路径，默认 MATRIX.md")
     return parser
 
 
@@ -75,4 +110,6 @@ def main(argv=None):
     args = _build_parser().parse_args(argv)
     if args.command == "validate":
         return _validate(args.data)
-    return _show(args.method_id, args.data)
+    if args.command == "show":
+        return _show(args.method_id, args.data)
+    return _build(args.data, args.out, args.check)
