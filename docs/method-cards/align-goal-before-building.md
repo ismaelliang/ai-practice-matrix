@@ -2,6 +2,8 @@
 
 本页由 `python3 -m matrix cards build` 从 `data/method_cards/` 生成，请勿手工编辑。
 
+## 概要
+
 - **方法 id**：`align-goal-before-building`
 - **状态**：草稿（`draft`）
 - **共同问题**：Agent 不清楚要做什么，容易直接写偏。

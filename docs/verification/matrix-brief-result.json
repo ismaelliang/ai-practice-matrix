@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "url": "http://127.0.0.1:8785/viewer/",
+  "url": "http://127.0.0.1:8783/viewer/",
   "checks": {
     "noErrors": true,
     "baseHrefRoot": true,
@@ -24,6 +24,15 @@
     "methodCardNodesPresent": true,
     "methodCardLinksCorrect": true,
     "methodCardClicksOpenDocs": true,
+    "expandableMethodCardLeaves": true,
+    "verifyCardExpandsFromLinkedMarkdown": true,
+    "alignCardExpandsFromLinkedMarkdown": true,
+    "methodCardMultiLevelDrill": true,
+    "elbowsAfterCardExpansion": true,
+    "cardCollapseAndReexpandUsesCache": true,
+    "levelButtonsAfterCardExpansion": true,
+    "sourceToggleKeepsExpansions": true,
+    "expandedScreenshotSaved": true,
     "screenshotSaved": true,
     "navigationUnder3s": true,
     "buildUnder1s": true,
@@ -54,8 +63,8 @@
   "levelCounts": {
     "1": 1,
     "2": 18,
-    "3": 101,
-    "all": 299
+    "3": 102,
+    "all": 300
   },
   "links": {
     "initial": {
@@ -100,7 +109,7 @@
         ]
       },
       "3": {
-        "paths": 100,
+        "paths": 101,
         "cubic": 0,
         "invalid": 0,
         "colors": [
@@ -117,7 +126,7 @@
         ]
       },
       "all": {
-        "paths": 298,
+        "paths": 299,
         "cubic": 0,
         "invalid": 0,
         "colors": [
@@ -152,7 +161,7 @@
       ]
     },
     "backToMap": {
-      "paths": 298,
+      "paths": 299,
       "cubic": 0,
       "invalid": 0,
       "colors": [
@@ -218,13 +227,13 @@
       "links": [
         {
           "href": "docs/method-cards/verify-inside-loop.md",
-          "resolvedHref": "http://127.0.0.1:8785/docs/method-cards/verify-inside-loop.md",
+          "resolvedHref": "http://127.0.0.1:8783/docs/method-cards/verify-inside-loop.md",
           "text": "verify-inside-loop 方法卡",
           "branch": "verify-inside-loop"
         },
         {
           "href": "docs/method-cards/align-goal-before-building.md",
-          "resolvedHref": "http://127.0.0.1:8785/docs/method-cards/align-goal-before-building.md",
+          "resolvedHref": "http://127.0.0.1:8783/docs/method-cards/align-goal-before-building.md",
           "text": "align-goal-before-building 方法卡",
           "branch": "align-goal-before-building"
         }
@@ -247,40 +256,641 @@
       ],
       "opened": [
         {
-          "url": "http://127.0.0.1:8785/docs/method-cards/verify-inside-loop.md",
+          "url": "http://127.0.0.1:8783/docs/method-cards/verify-inside-loop.md",
           "target": "_blank",
           "features": "noopener,noreferrer"
         },
         {
-          "url": "http://127.0.0.1:8785/docs/method-cards/align-goal-before-building.md",
+          "url": "http://127.0.0.1:8783/docs/method-cards/align-goal-before-building.md",
           "target": "_blank",
           "features": "noopener,noreferrer"
         }
       ],
-      "pageUrl": "http://127.0.0.1:8785/viewer/"
+      "pageUrl": "http://127.0.0.1:8783/viewer/"
     },
     "docs": [
       {
-        "url": "http://127.0.0.1:8785/docs/method-cards/verify-inside-loop.md",
+        "url": "http://127.0.0.1:8783/docs/method-cards/verify-inside-loop.md",
         "methodId": "verify-inside-loop",
         "status": 200,
         "contentType": "text/markdown; charset=utf-8",
-        "bytes": 24844,
+        "bytes": 24855,
         "hasHeading": true
       },
       {
-        "url": "http://127.0.0.1:8785/docs/method-cards/align-goal-before-building.md",
+        "url": "http://127.0.0.1:8783/docs/method-cards/align-goal-before-building.md",
         "methodId": "align-goal-before-building",
         "status": 200,
         "contentType": "text/markdown; charset=utf-8",
-        "bytes": 25094,
+        "bytes": 25105,
         "hasHeading": true
       }
     ]
   },
+  "expandedCards": {
+    "sections": [
+      "概要",
+      "来源与原文",
+      "可执行条目",
+      "共同点",
+      "对比",
+      "nstack 候选"
+    ],
+    "leaves": {
+      "verify": {
+        "found": true,
+        "text": "完整方法卡：verify-inside-loop 方法卡",
+        "chain": [
+          "AI 实践矩阵",
+          "1. verify-inside-loop · 在循环里自测并修正",
+          "可执行方法卡",
+          "完整方法卡：verify-inside-loop 方法卡"
+        ],
+        "hasCircle": true,
+        "expandHref": "docs/method-cards/verify-inside-loop.md",
+        "fold": 1,
+        "realChildCount": 0,
+        "placeholderCount": 1,
+        "childCount": 0,
+        "childTexts": [],
+        "children": {
+          "概要": false,
+          "来源与原文": false,
+          "可执行条目": false,
+          "共同点": false,
+          "对比": false,
+          "nstack 候选": false
+        }
+      },
+      "align": {
+        "found": true,
+        "text": "完整方法卡：align-goal-before-building 方法卡",
+        "chain": [
+          "AI 实践矩阵",
+          "3. align-goal-before-building · 先对齐目标再动手",
+          "可执行方法卡",
+          "完整方法卡：align-goal-before-building 方法卡"
+        ],
+        "hasCircle": true,
+        "expandHref": "docs/method-cards/align-goal-before-building.md",
+        "fold": 1,
+        "realChildCount": 0,
+        "placeholderCount": 1,
+        "childCount": 0,
+        "childTexts": [],
+        "children": {
+          "概要": false,
+          "来源与原文": false,
+          "可执行条目": false,
+          "共同点": false,
+          "对比": false,
+          "nstack 候选": false
+        }
+      }
+    },
+    "responses": [
+      {
+        "url": "http://127.0.0.1:8783/docs/method-cards/verify-inside-loop.md",
+        "status": 200,
+        "method": "GET",
+        "contentType": "text/markdown; charset=utf-8"
+      },
+      {
+        "url": "http://127.0.0.1:8783/docs/method-cards/align-goal-before-building.md",
+        "status": 200,
+        "method": "GET",
+        "contentType": "text/markdown; charset=utf-8"
+      }
+    ],
+    "expand": {
+      "verify": {
+        "clicked": true,
+        "state": {
+          "found": true,
+          "text": "完整方法卡：verify-inside-loop 方法卡",
+          "chain": [
+            "AI 实践矩阵",
+            "1. verify-inside-loop · 在循环里自测并修正",
+            "可执行方法卡",
+            "完整方法卡：verify-inside-loop 方法卡"
+          ],
+          "hasCircle": true,
+          "expandHref": "docs/method-cards/verify-inside-loop.md",
+          "fold": 0,
+          "realChildCount": 6,
+          "placeholderCount": 0,
+          "childCount": 6,
+          "childTexts": [
+            "概要",
+            "来源与原文",
+            "可执行条目",
+            "共同点",
+            "对比",
+            "nstack 候选"
+          ],
+          "children": {
+            "概要": true,
+            "来源与原文": true,
+            "可执行条目": true,
+            "共同点": true,
+            "对比": true,
+            "nstack 候选": true
+          }
+        },
+        "links": {
+          "paths": 48,
+          "cubic": 0,
+          "invalid": 0,
+          "colors": [
+            "rgb(101, 163, 13)",
+            "rgb(124, 58, 237)",
+            "rgb(13, 148, 136)",
+            "rgb(217, 119, 6)",
+            "rgb(219, 39, 119)",
+            "rgb(225, 29, 72)",
+            "rgb(234, 88, 12)",
+            "rgb(37, 99, 235)",
+            "rgb(5, 150, 105)",
+            "rgb(8, 145, 178)"
+          ]
+        }
+      },
+      "align": {
+        "clicked": true,
+        "state": {
+          "found": true,
+          "text": "完整方法卡：align-goal-before-building 方法卡",
+          "chain": [
+            "AI 实践矩阵",
+            "3. align-goal-before-building · 先对齐目标再动手",
+            "可执行方法卡",
+            "完整方法卡：align-goal-before-building 方法卡"
+          ],
+          "hasCircle": true,
+          "expandHref": "docs/method-cards/align-goal-before-building.md",
+          "fold": 0,
+          "realChildCount": 6,
+          "placeholderCount": 0,
+          "childCount": 6,
+          "childTexts": [
+            "概要",
+            "来源与原文",
+            "可执行条目",
+            "共同点",
+            "对比",
+            "nstack 候选"
+          ],
+          "children": {
+            "概要": true,
+            "来源与原文": true,
+            "可执行条目": true,
+            "共同点": true,
+            "对比": true,
+            "nstack 候选": true
+          }
+        },
+        "links": {
+          "paths": 54,
+          "cubic": 0,
+          "invalid": 0,
+          "colors": [
+            "rgb(101, 163, 13)",
+            "rgb(124, 58, 237)",
+            "rgb(13, 148, 136)",
+            "rgb(217, 119, 6)",
+            "rgb(219, 39, 119)",
+            "rgb(225, 29, 72)",
+            "rgb(234, 88, 12)",
+            "rgb(37, 99, 235)",
+            "rgb(5, 150, 105)",
+            "rgb(8, 145, 178)"
+          ]
+        }
+      }
+    },
+    "drill": {
+      "clickedSourceParent": true,
+      "sourceParent": {
+        "found": true,
+        "text": "来源与原文",
+        "chain": [
+          "AI 实践矩阵",
+          "1. verify-inside-loop · 在循环里自测并修正",
+          "可执行方法卡",
+          "完整方法卡：verify-inside-loop 方法卡",
+          "来源与原文"
+        ],
+        "hasCircle": true,
+        "expandHref": "",
+        "fold": 0,
+        "realChildCount": 4,
+        "placeholderCount": 0,
+        "childCount": 4,
+        "childTexts": [
+          "addy-osmani-outer-loop",
+          "anthropic-sdlc-playbook",
+          "cursor-agent-best-practices",
+          "meta-forum-ai-native"
+        ],
+        "children": {
+          "addy-osmani-outer-loop": true,
+          "anthropic-sdlc-playbook": true,
+          "cursor-agent-best-practices": true,
+          "meta-forum-ai-native": true
+        }
+      },
+      "sourceParentLinks": {
+        "paths": 58,
+        "cubic": 0,
+        "invalid": 0,
+        "colors": [
+          "rgb(101, 163, 13)",
+          "rgb(124, 58, 237)",
+          "rgb(13, 148, 136)",
+          "rgb(217, 119, 6)",
+          "rgb(219, 39, 119)",
+          "rgb(225, 29, 72)",
+          "rgb(234, 88, 12)",
+          "rgb(37, 99, 235)",
+          "rgb(5, 150, 105)",
+          "rgb(8, 145, 178)"
+        ]
+      },
+      "clickedSource": true,
+      "source": {
+        "found": true,
+        "text": "addy-osmani-outer-loop",
+        "chain": [
+          "AI 实践矩阵",
+          "1. verify-inside-loop · 在循环里自测并修正",
+          "可执行方法卡",
+          "完整方法卡：verify-inside-loop 方法卡",
+          "来源与原文",
+          "addy-osmani-outer-loop"
+        ],
+        "hasCircle": true,
+        "expandHref": "",
+        "fold": 0,
+        "realChildCount": 7,
+        "placeholderCount": 0,
+        "childCount": 7,
+        "childTexts": [
+          "标题：Own the Outer Loop",
+          "组织：Google",
+          "作者：Addy Osmani",
+          "类别：kol",
+          "证据分级：first-party",
+          "链接：https://addyosmani.com/blog/own-the-outer-loop/",
+          "主张：kol-addy-outer-independent-check"
+        ],
+        "children": {
+          "标题": true,
+          "组织": true,
+          "作者": true,
+          "类别": true,
+          "证据分级": true,
+          "链接": true,
+          "主张": true
+        }
+      },
+      "sourceLinks": {
+        "paths": 65,
+        "cubic": 0,
+        "invalid": 0,
+        "colors": [
+          "rgb(101, 163, 13)",
+          "rgb(124, 58, 237)",
+          "rgb(13, 148, 136)",
+          "rgb(217, 119, 6)",
+          "rgb(219, 39, 119)",
+          "rgb(225, 29, 72)",
+          "rgb(234, 88, 12)",
+          "rgb(37, 99, 235)",
+          "rgb(5, 150, 105)",
+          "rgb(8, 145, 178)"
+        ]
+      },
+      "clickedClaim": true,
+      "claim": {
+        "found": true,
+        "text": "主张：kol-addy-outer-independent-check",
+        "chain": [
+          "AI 实践矩阵",
+          "1. verify-inside-loop · 在循环里自测并修正",
+          "可执行方法卡",
+          "完整方法卡：verify-inside-loop 方法卡",
+          "来源与原文",
+          "addy-osmani-outer-loop",
+          "主张：kol-addy-outer-independent-check"
+        ],
+        "hasCircle": true,
+        "expandHref": "",
+        "fold": 0,
+        "realChildCount": 4,
+        "placeholderCount": 0,
+        "childCount": 4,
+        "childTexts": [
+          "原文：Wrap that harness in a repeatable cycle - investigate, implement, verify, repeat - where an independent check, not the model’s own say-so, decides when the work is done.",
+          "译文：把工具链包进一个可重复的循环：调查、实现、验证、重复；由独立检查而不是模型自报来决定工作何时完成。",
+          "引用方式：direct",
+          "定位：Own the Outer Loop, opening section (harness and loop definition)"
+        ],
+        "children": {
+          "原文": true,
+          "译文": true,
+          "引用方式": true,
+          "定位": true
+        }
+      },
+      "claimLinks": {
+        "paths": 69,
+        "cubic": 0,
+        "invalid": 0,
+        "colors": [
+          "rgb(101, 163, 13)",
+          "rgb(124, 58, 237)",
+          "rgb(13, 148, 136)",
+          "rgb(217, 119, 6)",
+          "rgb(219, 39, 119)",
+          "rgb(225, 29, 72)",
+          "rgb(234, 88, 12)",
+          "rgb(37, 99, 235)",
+          "rgb(5, 150, 105)",
+          "rgb(8, 145, 178)"
+        ]
+      }
+    },
+    "collapse": {
+      "beforeNodes": 70,
+      "clicked": true,
+      "afterNodes": 49,
+      "state": {
+        "found": true,
+        "text": "完整方法卡：verify-inside-loop 方法卡",
+        "chain": [
+          "AI 实践矩阵",
+          "1. verify-inside-loop · 在循环里自测并修正",
+          "可执行方法卡",
+          "完整方法卡：verify-inside-loop 方法卡"
+        ],
+        "hasCircle": true,
+        "expandHref": "docs/method-cards/verify-inside-loop.md",
+        "fold": 1,
+        "realChildCount": 6,
+        "placeholderCount": 0,
+        "childCount": 0,
+        "childTexts": [],
+        "children": {
+          "概要": false,
+          "来源与原文": false,
+          "可执行条目": false,
+          "共同点": false,
+          "对比": false,
+          "nstack 候选": false
+        }
+      }
+    },
+    "reexpand": {
+      "clicked": true,
+      "nodes": 70,
+      "state": {
+        "found": true,
+        "text": "完整方法卡：verify-inside-loop 方法卡",
+        "chain": [
+          "AI 实践矩阵",
+          "1. verify-inside-loop · 在循环里自测并修正",
+          "可执行方法卡",
+          "完整方法卡：verify-inside-loop 方法卡"
+        ],
+        "hasCircle": true,
+        "expandHref": "docs/method-cards/verify-inside-loop.md",
+        "fold": 0,
+        "realChildCount": 6,
+        "placeholderCount": 0,
+        "childCount": 6,
+        "childTexts": [
+          "概要",
+          "来源与原文",
+          "可执行条目",
+          "共同点",
+          "对比",
+          "nstack 候选"
+        ],
+        "children": {
+          "概要": true,
+          "来源与原文": true,
+          "可执行条目": true,
+          "共同点": true,
+          "对比": true,
+          "nstack 候选": true
+        }
+      },
+      "responses": [
+        {
+          "url": "http://127.0.0.1:8783/docs/method-cards/verify-inside-loop.md",
+          "status": 200,
+          "method": "GET",
+          "contentType": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    "levels": {
+      "two": {
+        "nodes": 18,
+        "links": {
+          "paths": 17,
+          "cubic": 0,
+          "invalid": 0,
+          "colors": [
+            "rgb(101, 163, 13)",
+            "rgb(124, 58, 237)",
+            "rgb(13, 148, 136)",
+            "rgb(217, 119, 6)",
+            "rgb(219, 39, 119)",
+            "rgb(225, 29, 72)",
+            "rgb(234, 88, 12)",
+            "rgb(37, 99, 235)",
+            "rgb(5, 150, 105)",
+            "rgb(8, 145, 178)"
+          ]
+        }
+      },
+      "all": {
+        "nodes": 797,
+        "links": {
+          "paths": 796,
+          "cubic": 0,
+          "invalid": 0,
+          "colors": [
+            "rgb(101, 163, 13)",
+            "rgb(124, 58, 237)",
+            "rgb(13, 148, 136)",
+            "rgb(217, 119, 6)",
+            "rgb(219, 39, 119)",
+            "rgb(225, 29, 72)",
+            "rgb(234, 88, 12)",
+            "rgb(37, 99, 235)",
+            "rgb(5, 150, 105)",
+            "rgb(8, 145, 178)"
+          ]
+        },
+        "card": {
+          "found": true,
+          "text": "完整方法卡：verify-inside-loop 方法卡",
+          "chain": [
+            "AI 实践矩阵",
+            "1. verify-inside-loop · 在循环里自测并修正",
+            "可执行方法卡",
+            "完整方法卡：verify-inside-loop 方法卡"
+          ],
+          "hasCircle": true,
+          "expandHref": "docs/method-cards/verify-inside-loop.md",
+          "fold": 0,
+          "realChildCount": 6,
+          "placeholderCount": 0,
+          "childCount": 6,
+          "childTexts": [
+            "概要",
+            "来源与原文",
+            "可执行条目",
+            "共同点",
+            "对比",
+            "nstack 候选"
+          ],
+          "children": {
+            "概要": true,
+            "来源与原文": true,
+            "可执行条目": true,
+            "共同点": true,
+            "对比": true,
+            "nstack 候选": true
+          }
+        }
+      }
+    },
+    "backToMap": {
+      "state": {
+        "mapVisible": true,
+        "sourceHidden": true,
+        "nodes": 797,
+        "status": "层级 全部 · 797 个节点 · 深度 8"
+      },
+      "links": {
+        "paths": 796,
+        "cubic": 0,
+        "invalid": 0,
+        "colors": [
+          "rgb(101, 163, 13)",
+          "rgb(124, 58, 237)",
+          "rgb(13, 148, 136)",
+          "rgb(217, 119, 6)",
+          "rgb(219, 39, 119)",
+          "rgb(225, 29, 72)",
+          "rgb(234, 88, 12)",
+          "rgb(37, 99, 235)",
+          "rgb(5, 150, 105)",
+          "rgb(8, 145, 178)"
+        ]
+      },
+      "card": {
+        "found": true,
+        "text": "完整方法卡：verify-inside-loop 方法卡",
+        "chain": [
+          "AI 实践矩阵",
+          "1. verify-inside-loop · 在循环里自测并修正",
+          "可执行方法卡",
+          "完整方法卡：verify-inside-loop 方法卡"
+        ],
+        "hasCircle": true,
+        "expandHref": "docs/method-cards/verify-inside-loop.md",
+        "fold": 0,
+        "realChildCount": 6,
+        "placeholderCount": 0,
+        "childCount": 6,
+        "childTexts": [
+          "概要",
+          "来源与原文",
+          "可执行条目",
+          "共同点",
+          "对比",
+          "nstack 候选"
+        ],
+        "children": {
+          "概要": true,
+          "来源与原文": true,
+          "可执行条目": true,
+          "共同点": true,
+          "对比": true,
+          "nstack 候选": true
+        }
+      },
+      "source": {
+        "found": true,
+        "text": "来源与原文",
+        "chain": [
+          "AI 实践矩阵",
+          "1. verify-inside-loop · 在循环里自测并修正",
+          "可执行方法卡",
+          "完整方法卡：verify-inside-loop 方法卡",
+          "来源与原文"
+        ],
+        "hasCircle": true,
+        "expandHref": "",
+        "fold": 0,
+        "realChildCount": 4,
+        "placeholderCount": 0,
+        "childCount": 4,
+        "childTexts": [
+          "addy-osmani-outer-loop",
+          "anthropic-sdlc-playbook",
+          "cursor-agent-best-practices",
+          "meta-forum-ai-native"
+        ],
+        "children": {
+          "addy-osmani-outer-loop": true,
+          "anthropic-sdlc-playbook": true,
+          "cursor-agent-best-practices": true,
+          "meta-forum-ai-native": true
+        }
+      },
+      "claim": {
+        "found": true,
+        "text": "主张：kol-addy-outer-independent-check",
+        "chain": [
+          "AI 实践矩阵",
+          "1. verify-inside-loop · 在循环里自测并修正",
+          "可执行方法卡",
+          "完整方法卡：verify-inside-loop 方法卡",
+          "来源与原文",
+          "addy-osmani-outer-loop",
+          "主张：kol-addy-outer-independent-check"
+        ],
+        "hasCircle": true,
+        "expandHref": "",
+        "fold": 0,
+        "realChildCount": 4,
+        "placeholderCount": 0,
+        "childCount": 4,
+        "childTexts": [
+          "原文：Wrap that harness in a repeatable cycle - investigate, implement, verify, repeat - where an independent check, not the model’s own say-so, decides when the work is done.",
+          "译文：把工具链包进一个可重复的循环：调查、实现、验证、重复；由独立检查而不是模型自报来决定工作何时完成。",
+          "引用方式：direct",
+          "定位：Own the Outer Loop, opening section (harness and loop definition)"
+        ],
+        "children": {
+          "原文": true,
+          "译文": true,
+          "引用方式": true,
+          "定位": true
+        }
+      }
+    },
+    "screenshot": "docs/verification/matrix-brief-expanded.png",
+    "screenshot_bytes": 231472
+  },
   "all": {
-    "status": "层级 全部 · 299 个节点 · 深度 4",
-    "nodes": 299,
+    "status": "层级 全部 · 300 个节点 · 深度 4",
+    "nodes": 300,
     "tables": 14,
     "images": [
       {
@@ -323,21 +933,21 @@
   "source": {
     "sourceVisible": true,
     "mapHidden": true,
-    "sourceLength": 25018,
+    "sourceLength": 25138,
     "hasTitle": true,
     "hasOverview": true
   },
   "backToMap": {
     "mapVisible": true,
     "sourceHidden": true,
-    "nodes": 299
+    "nodes": 300
   },
   "diagramNode": {
     "src": "diagrams/verify-inside-loop.png",
     "naturalWidth": 3200,
     "naturalHeight": 2026,
-    "renderedWidth": 625,
-    "renderedHeight": 396,
+    "renderedWidth": 593,
+    "renderedHeight": 376,
     "status": "层级 2 · 26 个节点 · 深度 4"
   },
   "lightbox": {
@@ -350,31 +960,31 @@
   },
   "navigation_ms": {
     "runs_ms": [
-      471.3,
-      343.9,
-      351.5,
-      422.4,
-      421.1
+      263.2,
+      267.5,
+      306.8,
+      259.9,
+      282.4
     ],
-    "median_ms": 421.1,
-    "min_ms": 343.9,
-    "max_ms": 471.3
+    "median_ms": 267.5,
+    "min_ms": 259.9,
+    "max_ms": 306.8
   },
   "build_ms": {
     "runs_ms": [
-      144.4,
-      149.9,
-      171.3,
-      130.3,
-      157.8
+      114.4,
+      156.4,
+      207.4,
+      150.7,
+      130.8
     ],
-    "median_ms": 149.9,
-    "min_ms": 130.3,
-    "max_ms": 171.3,
+    "median_ms": 150.7,
+    "min_ms": 114.4,
+    "max_ms": 207.4,
     "baseline_ms": null
   },
-  "brief_bytes": 43924,
+  "brief_bytes": 44158,
   "screenshot": "docs/verification/matrix-brief.png",
-  "screenshot_bytes": 254819,
+  "screenshot_bytes": 242237,
   "errors": []
 }

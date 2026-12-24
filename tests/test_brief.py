@@ -103,6 +103,33 @@ def test_brief_is_utf8_with_front_matter():
     assert body.lstrip().startswith("# AI 实践矩阵")
 
 
+def test_brief_declares_expandable_markdown_prefixes():
+    _, _, frontmatter, _ = read_brief()
+
+    expand = frontmatter["markbrief"]["expand"]
+    assert expand == ["docs/method-cards/"]
+    for prefix in expand:
+        assert prefix.endswith("/")
+        assert (REPO_ROOT / prefix).is_dir()
+
+
+def test_how_to_read_explains_expandable_method_cards():
+    _, _, _, body = read_brief()
+    how_to_read = h2_section(body, "## 怎么读")
+    bullets = [line.strip() for line in how_to_read.splitlines() if line.strip().startswith("- ")]
+
+    assert len(bullets) == 7
+    for phrase in ("每个方法一行", "四类来源", "证据分级", "点图看大图", "配图范围", "计数口径"):
+        assert phrase in how_to_read
+    bullet = next(line for line in bullets if "完整方法卡" in line)
+    assert "圆圈" in bullet
+    assert "原地" in bullet
+    assert "Markdown 方法卡" in bullet
+    assert "链接文字" in bullet
+    assert "新的标签页" in bullet
+    assert "原始文件" in bullet
+
+
 def test_image_links_exist_and_have_diagram_kit_specs():
     _, _, _, body = read_brief()
     dataset = load_dataset(str(DATA_DIR))
@@ -409,6 +436,32 @@ def test_viewer_entry_and_script_assets():
     assert "markmap-link" in script
     assert "MutationObserver" in script
     assert "background: #fff" in styles
+
+
+def test_viewer_script_supports_expandable_linked_markdown():
+    script = (REPO_ROOT / "viewer" / "viewer.js").read_text(encoding="utf-8")
+
+    for symbol in ("Transformer", "buildMarkmapOptions", "countTree", "labelOf"):
+        assert symbol in script
+    assert "renderer.markmap.state.data" in script
+    assert "renderer.markmap.setData" in script
+    assert (
+        "renderer.markmap.setData(renderer.markmap.state.data, { initialExpandLevel: -1 })"
+        in script
+    )
+    assert "initialExpandLevel: -1" in script
+    assert "renderer.render(" not in script
+    assert "markbrief" in script
+    assert "expandHref" in script
+    assert "expandPlaceholder: true" in script
+    assert "window.location.origin" in script
+    assert "decodeURIComponent" in script
+    assert "endsWith('.md')" in script
+    assert "cache: 'no-store'" in script
+    assert "正在读取" in script
+    assert "读取失败" in script
+    assert "setStatus('读取失败：" in script
+    assert "is-error" in script
 
 
 def test_resolve_core_dist_default_env_and_explicit(tmp_path, monkeypatch):
