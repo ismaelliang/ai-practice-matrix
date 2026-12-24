@@ -4,6 +4,7 @@ import sys
 from .loader import DatasetError, load_dataset
 from .model import QuoteKind
 from .render_md import render_markdown
+from .views import export_views, serve_views
 
 
 def _validate(data_dir):
@@ -113,6 +114,15 @@ def _build_parser():
     build.add_argument("--check", action="store_true", help="只检查输出是否与当前数据一致")
     build.add_argument("--data", default="data", help="数据目录，默认 data")
     build.add_argument("--out", default="MATRIX.md", help="输出路径，默认 MATRIX.md")
+    views = subparsers.add_parser("views", help="时间轴与知识图谱视图")
+    views_sub = views.add_subparsers(dest="views_command", required=True)
+    serve = views_sub.add_parser("serve", help="启动本地视图服务")
+    serve.add_argument("--host", default="127.0.0.1", help="监听地址，默认 127.0.0.1")
+    serve.add_argument("--port", type=int, default=8782, help="监听端口，默认 8782")
+    serve.add_argument("--data", default="data", help="数据目录，默认 data")
+    export = views_sub.add_parser("export", help="导出视图数据集 JSON")
+    export.add_argument("--data", default="data", help="数据目录，默认 data")
+    export.add_argument("--out", default=None, help="输出文件；省略时写到标准输出")
     preview = subparsers.add_parser("preview", help="启动本地 MarkBrief 简报预览")
     preview.add_argument("--port", type=int, default=8781, help="监听端口，默认 8781")
     preview.add_argument(
@@ -129,6 +139,10 @@ def main(argv=None):
         return _validate(args.data)
     if args.command == "show":
         return _show(args.method_id, args.data)
+    if args.command == "views":
+        if args.views_command == "export":
+            return export_views(args.data, args.out)
+        return serve_views(args.data, args.host, args.port)
     if args.command == "preview":
         return _preview(args.port, args.core_dist)
     return _build(args.data, args.out, args.check)

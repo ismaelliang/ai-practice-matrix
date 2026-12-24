@@ -1,0 +1,89 @@
+{
+  "baseline": "new feature; no trunk command (n/a)",
+  "fail_lines": {
+    "export_or_api_median_ms": 500,
+    "initial_render_median_ms": 3000
+  },
+  "environment": {
+    "python": "3.8.10",
+    "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.29",
+    "cores": 10,
+    "loadavg": [
+      0.46,
+      0.32,
+      0.32
+    ]
+  },
+  "export": {
+    "runs_ms": [
+      22.768,
+      23.297,
+      25.603,
+      25.827,
+      25.036
+    ],
+    "median_ms": 25.036,
+    "min_ms": 22.768,
+    "max_ms": 25.827,
+    "count": 5,
+    "fail_line_ms": 500,
+    "limiter_breakdown_ms": {
+      "load_dataset": 21.776,
+      "build_view_data": 5.721,
+      "dump_view_data": 3.217
+    },
+    "json_bytes": 333524,
+    "counts": {
+      "methods": 11,
+      "entities": 24,
+      "sources": 29,
+      "dated_sources": 26,
+      "quarter_dated_sources": 26,
+      "year_only_sources": 0,
+      "undated_sources": 3,
+      "claims": 186,
+      "dated_claims": 157,
+      "undated_claims": 29,
+      "source_method_edges": 151,
+      "method_scenario_edges": 56,
+      "scenarios": 9,
+      "scenario_tags": 229,
+      "tagged_claims": 174,
+      "untagged_claims": 12,
+      "sources_without_claims": 0
+    }
+  },
+  "api": {
+    "runs_ms": [
+      39.572,
+      31.737,
+      31.273,
+      38.163,
+      30.794
+    ],
+    "median_ms": 31.737,
+    "min_ms": 30.794,
+    "max_ms": 39.572,
+    "count": 5,
+    "fail_line_ms": 500,
+    "counts": {
+      "methods": 11,
+      "entities": 24,
+      "sources": 29,
+      "dated_sources": 26,
+      "quarter_dated_sources": 26,
+      "year_only_sources": 0,
+      "undated_sources": 3,
+      "claims": 186,
+      "dated_claims": 157,
+      "undated_claims": 29,
+      "source_method_edges": 151,
+      "method_scenario_edges": 56,
+      "scenarios": 9,
+      "scenario_tags": 229,
+      "tagged_claims": 174,
+      "untagged_claims": 12,
+      "sources_without_claims": 0
+    }
+  }
+}
