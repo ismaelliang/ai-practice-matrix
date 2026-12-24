@@ -200,6 +200,14 @@
     "label_overlap": {
       "ok": true,
       "failures": []
+    },
+    "content_overflow": {
+      "ok": true,
+      "failures": []
+    },
+    "content_bounds": {
+      "ok": true,
+      "failures": []
     }
   },
   "failures": [],

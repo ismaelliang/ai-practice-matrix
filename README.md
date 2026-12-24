@@ -155,15 +155,13 @@ python3 -m matrix build --data data --out MATRIX.md
 
 ## 方法图解（diagram_kit）
 
-`diagrams/` 下的方法图由代码生成。`diagram_kit/` 把配色、字体、间距、圆角、描边和图标尺寸收敛成一套设计令牌，按 spec 渲染 HTML 并截图，再用 Playwright 检查版式与样式。
+`diagrams/` 下的 7 张图（`matrix-overview` 与 6 张单方法图）全部由 diagram_kit 从代码生成，不再维护 `.excalidraw` 源文件；总览覆盖全部 11 条方法，单方法图覆盖初始 6 条，新增 5 条暂无配图。`diagram_kit/` 把配色、字体、间距、圆角、描边和图标尺寸收敛成一套设计令牌，按 spec 渲染 HTML 并截图，再用 Playwright 检查版式与样式。
 
-目前只有 `verify-inside-loop` 迁移到 diagram_kit；其余六张方法图仍由 `diagrams/*.excalidraw` 源文件维护，待风格确认后再迁移。
-
-- 设计令牌：`diagram_kit/tokens.py` 是唯一来源，定义雾蓝单色调色板（雾蓝页面底色 + 炭黑线条 + 雾蓝强调色）、DM Sans / Noto Sans SC 字体栈、8px 间距节奏、圆角、描边、图标尺寸和 1600px 画布；生成的 CSS 变量写入 `:root`，`diagram_kit/style.css` 只引用这些变量（不含原始色值）。
-- 新建 spec：在 `diagram_specs/<slug>.py` 中定义 `SPEC`（页眉与统计、问题与方法、流程图布局与节点、代表原话、适用边界、页脚），结构参考 `diagram_specs/verify_inside_loop.py`。
-- 构建：`python3 -m diagram_kit build diagram_specs.verify_inside_loop`，输出 `dist/diagrams/<slug>.html`，并用 1600px 宽、2x、整页截图生成 `diagrams/<slug>.png`（等待字体与网络空闲；当前 Python 没有 Playwright 时自动调用 conda 环境的浏览器 Python）。
-- 检查：`python3 -m diagram_kit check diagram_specs.verify_inside_loop`（或 `python3 tools/check_diagram.py dist/diagrams/<slug>.html`），检查画布宽度、水平溢出、文字裁切、卡片/节点重叠、字体栈、调色板、圆角、边框与描边宽度、字号和间距；输出 JSON 摘要，失败时退出码非 0。
-- 产物：`dist/diagrams/<slug>.html` 被 `.gitignore` 忽略；`diagrams/<slug>.png` 提交入库。
+- 设计令牌：`diagram_kit/tokens.py` 是唯一来源，定义雾蓝单色调色板（雾蓝页面底色 + 炭黑线条 + 雾蓝强调色）、DM Sans / Noto Sans SC 字体栈、8px 间距节奏、圆角、描边、图标尺寸、泳道宽度和 1600px 画布；生成的 CSS 变量写入 `:root`，`diagram_kit/style.css` 只引用这些变量（不含原始色值或字面 px）。
+- 新建 spec：在 `diagram_specs/<slug>.py` 中定义 `SPEC`。总览与方法图的新格式用 `sections` 区块列表（`diagram_specs/matrix_overview.py` 为参考），可用区块：`graph`（绝对值流程图/判定/回环，8px 网格）、`pipeline`（线性输入流）、`card_grid`（来源分组、方法卡、原则卡）、`compare`（两栏对照）、`swimlanes`（三方泳道与回流箭头）、`timeline`（注意力时间线）、`panel`（反例或清单）、`callouts`（提示/陷阱）、`quotes`（原话，须带 `claim_id`）、`limits`（适用边界）；旧的 `verify_inside_loop.py` 固定字段格式仍兼容。
+- 构建：`python3 -m diagram_kit build diagram_specs.<slug_module>`（如 `diagram_specs.verify_inside_loop`），输出 `dist/diagrams/<slug>.html`，并用 1600px 宽、2x、整页截图生成 `diagrams/<slug>.png`（等待字体与网络空闲；当前 Python 没有 Playwright 时自动调用 conda 环境的浏览器 Python）。
+- 检查：`python3 -m diagram_kit check diagram_specs.<slug_module>`（或 `python3 tools/check_diagram.py dist/diagrams/<slug>.html`），检查画布宽度、水平溢出、文字裁切、卡片/节点/泳道/面板/提示框重叠、内容溢出与边界、字体栈、调色板、圆角、边框与描边宽度、字号和间距；输出 JSON 摘要，失败时退出码非 0。
+- 产物：`dist/diagrams/<slug>.html` 被 `.gitignore` 忽略；`diagrams/<slug>.png` 提交入库；全部 7 张图的检查证据见 `docs/verification/diagram-kit-checks.json`。
 
 ## 运行测试
 
