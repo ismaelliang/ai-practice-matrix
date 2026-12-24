@@ -143,6 +143,28 @@ python3 -m matrix build --check
 python3 -m matrix build --data data --out MATRIX.md
 ```
 
+## 视图（时间轴与知识图谱）
+
+两个视图由同一份视图数据驱动，页面不内嵌矩阵数据。启动本地服务：
+
+```
+python3 -m matrix views serve --host 127.0.0.1 --port 8782 --data data
+```
+
+打开：
+
+- `http://127.0.0.1:8782/`：入口页。
+- `http://127.0.0.1:8782/timeline`：时间轴（累积演进阶段）。按方法显示有日期来源的累计曲线、每季新增来源、来源类别首次到达季度和阶段卡片；点击阶段卡片展开全部主张；未注明日期的来源单独列出。
+- `http://127.0.0.1:8782/graph`：知识图谱（星群网络）。方法枢纽在内圈，来源节点在外圈，连线粗细表示主张数；支持悬停高亮、点击查看主张、搜索、着色维度切换（来源分组、证据等级、临时场景）和场景筛选。
+
+页面从 `/api/matrix.json` 取数；服务端每次请求都通过 `matrix/view_data.py` 重新读取 `--data` 目录，所以修改 `data/` 后刷新页面即可看到新方法、来源与主张，不需要改前端或重新构建。页面只请求本地服务，不加载外部 CDN，也没有前端构建步骤。视图数据可以用命令导出，供测试和脚本复用：
+
+```
+python3 -m matrix views export --data data --out view-data.json
+```
+
+临时场景是视图层的分类，不是 `data/` 字段：`matrix/scenarios.py` 按 `applies_when` 关键词规则给每条主张最多 2 个标签，没有命中的主张保持未标记，页面上标注待负责人确认。设计取舍见 `docs/views-architecture.md`。
+
 ## 新增来源
 
 1. 打开来源 URL，确认内容与要引用的说法对得上。按内容选择 `group`、`format` 和 `evidence`。
