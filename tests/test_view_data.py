@@ -227,6 +227,8 @@ def test_missing_year_only_and_duplicate_dates():
 
     method = view["methods"][0]
     assert method["id"] == "m-one"
+    assert len(method["source_ids"]) == method["source_count"]
+    assert len(set(method["source_ids"])) == method["source_count"]
     # Year-only dates sort by their lower bound (start of year).
     assert method["first_dated"]["source_id"] == "s-year"
     assert method["first_dated"]["date"] == "2024"

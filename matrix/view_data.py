@@ -266,9 +266,6 @@ def build_view_data(dataset: Dataset) -> dict:
         ordered_source_ids = [
             source.id for source in dated_sorted if source.id in source_ids
         ] + [
-            source.id for source in year_only_sorted if source.id in source_ids
-        ]
-        ordered_source_ids += [
             source.id for source in undated_sorted if source.id in source_ids
         ]
 
