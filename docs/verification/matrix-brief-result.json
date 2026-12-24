@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "url": "http://127.0.0.1:8783/viewer/",
+  "url": "http://127.0.0.1:8784/viewer/",
   "checks": {
     "noErrors": true,
     "baseHrefRoot": true,
@@ -196,32 +196,32 @@
       {
         "src": "diagrams/verify-inside-loop.png",
         "naturalWidth": 3200,
-        "naturalHeight": 4084
+        "naturalHeight": 2026
       },
       {
         "src": "diagrams/align-goal-before-building.png",
         "naturalWidth": 3200,
-        "naturalHeight": 4862
+        "naturalHeight": 2202
       },
       {
         "src": "diagrams/human-owns-direction.png",
         "naturalWidth": 3200,
-        "naturalHeight": 4388
+        "naturalHeight": 1878
       },
       {
         "src": "diagrams/provide-project-context.png",
         "naturalWidth": 3200,
-        "naturalHeight": 3914
+        "naturalHeight": 1428
       },
       {
         "src": "diagrams/measure-outcomes-not-usage.png",
         "naturalWidth": 3200,
-        "naturalHeight": 4642
+        "naturalHeight": 1334
       },
       {
         "src": "diagrams/parallelize-after-boundaries.png",
         "naturalWidth": 3200,
-        "naturalHeight": 4924
+        "naturalHeight": 2122
       }
     ]
   },
@@ -240,46 +240,46 @@
   "diagramNode": {
     "src": "diagrams/verify-inside-loop.png",
     "naturalWidth": 3200,
-    "naturalHeight": 4084,
-    "renderedWidth": 433,
-    "renderedHeight": 552,
+    "naturalHeight": 2026,
+    "renderedWidth": 643,
+    "renderedHeight": 408,
     "status": "层级 2 · 25 个节点 · 深度 4"
   },
   "lightbox": {
     "open": true,
     "src": "diagrams/verify-inside-loop.png",
     "naturalWidth": 3200,
-    "renderedWidth": 705,
+    "renderedWidth": 1422,
     "renderedHeight": 900,
     "dialog": "dialog"
   },
   "navigation_ms": {
     "runs_ms": [
-      321.3,
-      280.1,
-      277.3,
-      271.5,
-      266.3
+      276.4,
+      257,
+      297.9,
+      268.6,
+      275.7
     ],
-    "median_ms": 277.3,
-    "min_ms": 266.3,
-    "max_ms": 321.3
+    "median_ms": 275.7,
+    "min_ms": 257,
+    "max_ms": 297.9
   },
   "build_ms": {
     "runs_ms": [
-      74.5,
-      71.9,
+      72.4,
+      101.3,
       74.6,
-      72.7,
-      70.8
+      73.7,
+      75
     ],
-    "median_ms": 72.7,
-    "min_ms": 70.8,
-    "max_ms": 74.6,
+    "median_ms": 74.6,
+    "min_ms": 72.4,
+    "max_ms": 101.3,
     "baseline_ms": null
   },
   "brief_bytes": 33476,
   "screenshot": "docs/verification/matrix-brief.png",
-  "screenshot_bytes": 155677,
+  "screenshot_bytes": 178852,
   "errors": []
 }
