@@ -53,7 +53,7 @@
   }
   function evidenceLabel(e) { return (data.labels.evidence && data.labels.evidence[e]) || e; }
   function formatLabel(f) { return (data.labels.formats && data.labels.formats[f]) || f; }
-  function who(s) { return s.author ? s.org + ' · ' + s.author : s.org; }
+  function who(s) { return s.author && s.author !== s.org ? s.org + ' · ' + s.author : (s.author || s.org); }
   function whoShort(s) { return s.author || s.org || ''; }
   function colorStyle(g) { return 'style="--gc:' + esc(groupColor(g)) + '"'; }
 

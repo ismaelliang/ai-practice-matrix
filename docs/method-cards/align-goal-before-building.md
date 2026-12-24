@@ -29,7 +29,7 @@
 
 - **标题**：The AI-Native SDLC Playbook
 - **组织**：Anthropic
-- **作者**：Louis Claxton
+- **作者**：Anthropic
 - **类别**：`ai-vendor`
 - **证据分级**：`first-party`
 - **链接**：https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf
@@ -64,7 +64,7 @@
 
 - **标题**：Best practices for coding with agents
 - **组织**：Cursor
-- **作者**：Lee Robinson
+- **作者**：Cursor
 - **类别**：`ai-vendor`
 - **证据分级**：`product`
 - **链接**：https://cursor.com/blog/agent-best-practices
@@ -104,7 +104,7 @@
 
 - **标题**：Unleash Your Development Superpowers: Refining the Core Coding Experience
 - **组织**：Google
-- **作者**：Divyansh Chaturvedi, Nikhil Kapoor
+- **作者**：Google
 - **类别**：`global-company`
 - **证据分级**：`product`
 - **链接**：https://developers.googleblog.com/unleash-your-development-superpowers-refining-the-core-coding-experience/
@@ -134,7 +134,7 @@
 
 - **标题**：How Meta Built Forum With AI-Native Engineering
 - **组织**：Meta
-- **作者**：Shengbo Guo, Bohou Luo, Shubhojeet Sarkar, Vivian Qu, Max (Xiangjun) Fan, Prerna Jain, Mike Plumpe, Chinmay Abhyankar, Rish Tandon
+- **作者**：Meta
 - **类别**：`global-company`
 - **证据分级**：`first-party`
 - **链接**：https://engineering.fb.com/2026/10/15/ml-applications/how-meta-built-forum-ai-native-engineering/
@@ -164,7 +164,7 @@
 
 - **标题**：How OpenAI uses Codex
 - **组织**：OpenAI
-- **作者**：未提供
+- **作者**：OpenAI
 - **类别**：`ai-vendor`
 - **证据分级**：`company-official`
 - **链接**：https://openai.com/business/learn/how-openai-uses-codex/

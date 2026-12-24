@@ -1,6 +1,7 @@
 - id: openai-codex-usage
   group: ai-vendor
   org: OpenAI
+  author: OpenAI
   title: How OpenAI uses Codex
   url: https://openai.com/business/learn/how-openai-uses-codex/
   format: article
@@ -11,7 +12,7 @@
 - id: anthropic-sdlc-playbook
   group: ai-vendor
   org: Anthropic
-  author: Louis Claxton
+  author: Anthropic
   title: The AI-Native SDLC Playbook
   url: https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf
   format: pdf
@@ -21,7 +22,7 @@
 - id: cursor-agent-best-practices
   group: ai-vendor
   org: Cursor
-  author: Lee Robinson
+  author: Cursor
   title: Best practices for coding with agents
   url: https://cursor.com/blog/agent-best-practices
   format: article

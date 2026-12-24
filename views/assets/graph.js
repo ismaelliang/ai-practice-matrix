@@ -963,7 +963,7 @@
   function sourceInfoHtml(source) {
     var parts = [];
     if (source.org) parts.push(esc(source.org));
-    if (source.author) parts.push(esc(source.author));
+    if (source.author && source.author !== source.org) parts.push(esc(source.author));
     parts.push(esc(source.published || '未注明日期'));
     return parts.join(' · ');
   }
@@ -1194,7 +1194,7 @@
       '<span class="badge"><i class="dot" style="background:' + MV.colorFor(DATA, 'evidence', source.evidence) + '"></i>' + esc(evidenceLabel(source.evidence)) + '</span>' +
       '<span class="badge">' + esc(formatLabel(source.format)) + '</span>' +
       (source.org ? '<span class="badge">' + esc(source.org) + '</span>' : '') +
-      (source.author ? '<span class="badge">' + esc(source.author) + '</span>' : '') +
+      (source.author && source.author !== source.org ? '<span class="badge">' + esc(source.author) + '</span>' : '') +
       '<span class="date-pill' + (source.published ? '' : ' date-pill--undated') + '">' + esc(source.published || '未注明日期') + '</span>' +
       '</div>';
     if (source.note) html += '<div class="note-box"><b>备注：</b>' + esc(source.note) + '</div>';
@@ -1358,7 +1358,7 @@
       var out = '<b>' + esc(source.label) + '</b>';
       var sub = [];
       if (source.org) sub.push(esc(source.org));
-      if (source.author) sub.push(esc(source.author));
+      if (source.author && source.author !== source.org) sub.push(esc(source.author));
       if (sub.length) out += '<div class="tip-sub">' + sub.join(' · ') + '</div>';
       if (source.title) out += '<div class="tip-line">' + esc(source.title) + '</div>';
       out += '<div class="tip-line">' + esc(groupLabel(source.group)) + ' · ' + esc(evidenceLabel(source.evidence)) +

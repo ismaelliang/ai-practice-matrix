@@ -1,7 +1,7 @@
 - id: claude-dev-verification
   group: ai-vendor
   org: Anthropic
-  author: Addy Osmani
+  author: Claude
   title: How the Claude Code team thinks about verification
   url: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/
   format: article
@@ -12,7 +12,7 @@
 - id: claude-dev-rethinking
   group: ai-vendor
   org: Anthropic
-  author: Lydia Hallie
+  author: Claude
   title: Rethinking Claude Code best practices
   url: https://claude.dev/blog/rethinking-claude-code-best-practices/
   format: article
@@ -23,7 +23,7 @@
 - id: claude-dev-prs-doubled
   group: ai-vendor
   org: Anthropic
-  author: Mohamed Hegazy
+  author: Claude
   title: Our PRs doubled every 45 days. Here's how code review kept up.
   url: https://claude.dev/blog/our-prs-doubled-every-45-days/
   format: article
@@ -34,7 +34,7 @@
 - id: claude-dev-unhobbling-harnesses
   group: ai-vendor
   org: Anthropic
-  author: Lance Martin
+  author: Claude
   title: Unhobbling agent harnesses
   url: https://claude.dev/blog/unhobbling-agent-harnesses/
   format: article
@@ -45,7 +45,7 @@
 - id: claude-dev-work-after-pr
   group: ai-vendor
   org: Anthropic
-  author: Addy Osmani
+  author: Claude
   title: A practical guide to shipping with Claude Code
   url: https://claude.dev/blog/the-work-after-you-open-a-pr/
   format: article
@@ -56,7 +56,7 @@
 - id: claude-dev-safely-scaling-agents
   group: ai-vendor
   org: Anthropic
-  author: Barry Zhang, Tianyi Peng, Elle Najt, Keller Scholl, and Lance Martin
+  author: Claude
   title: Safely scaling multi-agent teams with Claude Fable 5.2
   url: https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/
   format: article
@@ -67,7 +67,7 @@
 - id: claude-dev-code-review
   group: ai-vendor
   org: Anthropic
-  author: Addy Osmani, Morgan Westlee Lunt, and Qing Wang
+  author: Claude
   title: How the Claude Code team does code review
   url: https://claude.dev/blog/solving-code-review-at-anthropic/
   format: article

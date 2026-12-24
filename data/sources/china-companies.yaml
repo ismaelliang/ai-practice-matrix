@@ -1,7 +1,7 @@
 - id: alibaba-lingma-ai-programmer
   group: china-company
   org: 阿里云
-  author: 中间件小哥
+  author: 阿里云
   title: 通义灵码 AI 程序员正式上线！
   url: https://developer.aliyun.com/article/1610941
   format: article
@@ -13,6 +13,7 @@
 - id: alibaba-qoder-docs
   group: china-company
   org: 阿里云
+  author: 阿里云
   title: Qoder CN suite
   url: https://www.alibabacloud.com/help/en/lingma/introduction-of-lingma
   format: docs
@@ -23,6 +24,7 @@
 - id: tencent-codebuddy
   group: china-company
   org: 腾讯
+  author: 腾讯
   title: Tencent Cloud Debuts Productivity Agent Suite, Creating a New Gateway to AI for Users and Enterprises
   url: https://www.tencent.com/en-us/articles/2202350.html
   format: article
@@ -34,7 +36,7 @@
 - id: iqiyi-kiwi-dev-hub
   group: china-company
   org: 爱奇艺
-  author: 爱奇艺技术产品团队（CTV 技术团队）
+  author: 爱奇艺
   title: 爱奇艺以 Kiwi Dev Hub 组织 AI 编码交付的工作流、真机验收与切换盲评
   url: https://www.shaqiu.cn/tracking/practice%3Aiqiyi%3Akiwi-dev-hub%3A20261210
   format: article
@@ -46,7 +48,7 @@
 - id: bytedance-bitsai-cr
   group: china-company
   org: 字节跳动
-  author: Tao Sun, Jian Xu 等
+  author: 字节跳动
   title: "BitsAI-CR: Automated Code Review via LLM in Practice"
   url: https://arxiv.org/html/2501.15134v1
   format: article
@@ -58,7 +60,7 @@
 - id: tencent-testmate
   group: china-company
   org: 腾讯
-  author: 沙丘智库研究团队
+  author: 沙丘智库
   title: 测试智能体驱动质量工程范式革新，腾讯、小红书、58同城实践案例
   url: https://www.shaqiu.cn/article/58
   format: article
