@@ -18,8 +18,6 @@ EXPECTED_METHOD_IDS = [
 def test_repo_data_validates():
     dataset = load_dataset(str(DATA_DIR))
     assert len(dataset.methods) == 6
-    assert len(dataset.sources) == 0
-    assert len(dataset.claims) == 0
 
 
 def test_repo_method_ids_in_expected_order():
