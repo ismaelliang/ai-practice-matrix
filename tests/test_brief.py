@@ -255,14 +255,16 @@ def test_required_limits_counterexamples_and_new_methods_appear():
     parallel_limits = h3_section(
         method_section(body, "parallelize-after-boundaries"), "### 代价与反例"
     )
-    assert "覆盖面最低" in parallel_limits
-    assert "14 个来源" in parallel_limits
-    assert "17 条主张" in parallel_limits
+    assert "第二少" in parallel_limits
+    assert "19 个来源" in parallel_limits
+    assert "23 条主张" in parallel_limits
+    assert "sample-multiple-and-select" in parallel_limits
 
     outcome_limits = h3_section(
         method_section(body, "measure-outcomes-not-usage"), "### 代价与反例"
     )
-    assert "快手" in outcome_limits
+    assert "Anthropic Claude Dev" in outcome_limits
+    assert "回滚率" in outcome_limits
     assert "端到端交付周期" in outcome_limits
     assert "腾讯" in outcome_limits
     assert "自报" in outcome_limits

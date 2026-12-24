@@ -55,7 +55,7 @@
     "1": 1,
     "2": 18,
     "3": 101,
-    "all": 278
+    "all": 299
   },
   "links": {
     "initial": {
@@ -117,7 +117,7 @@
         ]
       },
       "all": {
-        "paths": 277,
+        "paths": 298,
         "cubic": 0,
         "invalid": 0,
         "colors": [
@@ -152,7 +152,7 @@
       ]
     },
     "backToMap": {
-      "paths": 277,
+      "paths": 298,
       "cubic": 0,
       "invalid": 0,
       "colors": [
@@ -279,14 +279,14 @@
     ]
   },
   "all": {
-    "status": "层级 全部 · 278 个节点 · 深度 4",
-    "nodes": 278,
+    "status": "层级 全部 · 299 个节点 · 深度 4",
+    "nodes": 299,
     "tables": 14,
     "images": [
       {
         "src": "diagrams/matrix-overview.png",
         "naturalWidth": 3200,
-        "naturalHeight": 4658
+        "naturalHeight": 4734
       },
       {
         "src": "diagrams/verify-inside-loop.png",
@@ -294,14 +294,14 @@
         "naturalHeight": 2026
       },
       {
-        "src": "diagrams/align-goal-before-building.png",
-        "naturalWidth": 3200,
-        "naturalHeight": 2202
-      },
-      {
         "src": "diagrams/human-owns-direction.png",
         "naturalWidth": 3200,
         "naturalHeight": 1878
+      },
+      {
+        "src": "diagrams/align-goal-before-building.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 2202
       },
       {
         "src": "diagrams/provide-project-context.png",
@@ -309,28 +309,28 @@
         "naturalHeight": 1428
       },
       {
-        "src": "diagrams/measure-outcomes-not-usage.png",
-        "naturalWidth": 3200,
-        "naturalHeight": 1334
-      },
-      {
         "src": "diagrams/parallelize-after-boundaries.png",
         "naturalWidth": 3200,
         "naturalHeight": 2122
+      },
+      {
+        "src": "diagrams/measure-outcomes-not-usage.png",
+        "naturalWidth": 3200,
+        "naturalHeight": 1334
       }
     ]
   },
   "source": {
     "sourceVisible": true,
     "mapHidden": true,
-    "sourceLength": 20346,
+    "sourceLength": 25018,
     "hasTitle": true,
     "hasOverview": true
   },
   "backToMap": {
     "mapVisible": true,
     "sourceHidden": true,
-    "nodes": 278
+    "nodes": 299
   },
   "diagramNode": {
     "src": "diagrams/verify-inside-loop.png",
@@ -350,31 +350,31 @@
   },
   "navigation_ms": {
     "runs_ms": [
-      314.7,
-      294.8,
-      331.1,
-      276.4,
-      273
+      471.3,
+      343.9,
+      351.5,
+      422.4,
+      421.1
     ],
-    "median_ms": 294.8,
-    "min_ms": 273,
-    "max_ms": 331.1
+    "median_ms": 421.1,
+    "min_ms": 343.9,
+    "max_ms": 471.3
   },
   "build_ms": {
     "runs_ms": [
-      96.8,
-      110.1,
-      105.6,
-      114.1,
-      112.8
+      144.4,
+      149.9,
+      171.3,
+      130.3,
+      157.8
     ],
-    "median_ms": 110.1,
-    "min_ms": 96.8,
-    "max_ms": 114.1,
+    "median_ms": 149.9,
+    "min_ms": 130.3,
+    "max_ms": 171.3,
     "baseline_ms": null
   },
-  "brief_bytes": 35150,
+  "brief_bytes": 43924,
   "screenshot": "docs/verification/matrix-brief.png",
-  "screenshot_bytes": 249493,
+  "screenshot_bytes": 254819,
   "errors": []
 }

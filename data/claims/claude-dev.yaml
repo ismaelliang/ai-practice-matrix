@@ -1,0 +1,520 @@
+- id: claude-dev-verification-loop-unlocks-parallel
+  source_id: claude-dev-verification
+  method_id: parallelize-after-boundaries
+  quote: Verification loops are the building block that lets you delegate more work to Claude. Without them, you can really only run one or two Claudes at a time, because you have to check everything yourself. With them, you can run dozens or hundreds in parallel.
+  quote_kind: direct
+  translation: 验证闭环是让你能委派更多工作的基础。没有它，你只能同时跑一两个 Claude，因为所有东西都得自己检查；有了它，你可以并行运行几十甚至上百个。
+  locator: Introduction / paragraph 2
+  meaning: 先建立可自动验证的闭环，才能把工作委派给多个 Agent 并行；否则人必须亲自检查一切，只能串行盯一两个。
+  applies_when: 准备同时运行多个 Agent 并行处理任务时。
+  limits: 文章谈的是 Claude Code 团队的做法，并行规模依赖验证层可靠；验证本身出错会放大错误。
+- id: claude-dev-verification-run-the-change
+  source_id: claude-dev-verification
+  method_id: verify-inside-loop
+  quote: Running the app end to end matters more than tests. You wouldn't ship an iOS change without trying it in a simulator, and the same goes for Claude.
+  quote_kind: direct
+  translation: 端到端把应用跑起来比测试更重要。你不会没在模拟器里试过就发布 iOS 改动，对 Claude 也一样。
+  locator: Verification means running the change
+  meaning: 验证以实际运行改动为主，测试之外还要像人一样启动应用、模拟器或走真实流程。
+  applies_when: 改动能在本地、模拟器、浏览器或可观察环境中实际运行验证时。
+  limits: 需要可启动的应用与操作工具（如浏览器扩展、移动模拟器或 computer use）；团队仍建议投资测试，不是只要跑一遍。
+- id: claude-dev-verification-three-rounds-human
+  source_id: claude-dev-verification
+  method_id: human-owns-direction
+  quote: If a check is still failing after three rounds, Claude stops and brings in a human.
+  quote_kind: direct
+  translation: 如果检查连续三轮仍然失败，Claude 会停下来交给人工处理。
+  locator: Failing tests require human attention
+  meaning: 限定自动修复轮数，检查连续失败三轮回退给人判断，而不是无限重试。
+  applies_when: Agent 自动跑检查并尝试修复失败时。
+  limits: 三轮是 Claude Code 团队的阈值，不是通用最佳值；前两轮仍可能反复试错消耗时间。
+- id: claude-dev-verification-checks-protected
+  source_id: claude-dev-verification
+  method_id: encode-lessons-in-guardrails
+  quote: If a change can modify the check that judges it, the check is broken. Code Review reads the REVIEW.md file from the base or default branch, never from the pull request's changes.
+  quote_kind: direct
+  translation: 如果一项改动能修改评判它自己的检查，这个检查就是坏的。Code Review 从基线或默认分支读取 REVIEW.md，绝不从拉取请求的改动里读。
+  locator: Changes can't modify their own checks
+  meaning: 审查规则和检查要放在改动改不到的位置（默认分支），否则被审的改动可以改掉裁判。
+  applies_when: 用自动审查、规则文件或门禁判断 Agent 改动是否可通过时。
+  limits: 需要分支保护与维护默认分支规则；原文另提醒批准只对某一提交有效，有新提交就要重审。
+- id: claude-dev-verification-eval-outcomes
+  source_id: claude-dev-verification
+  method_id: measure-outcomes-not-usage
+  quote: The Claude Code team also regularly reviews the reviewers. We track how many merged changes were reverted, how many changes a maintainer rejected before merging, and a size-matched subset of changes that have stayed clean.
+  quote_kind: direct
+  translation: Claude Code 团队也定期审查审查者。我们追踪有多少已合并改动被回滚、有多少改动在合并前被维护者拒绝，以及一个规模匹配、保持干净的改动手集。
+  locator: Test your checks on what actually matters
+  meaning: 用合并后被回滚数、合并前被维护者拒绝数和保持干净的对照子集衡量检查是否真的有效。
+  applies_when: 评估自动审查、验证门禁或测试套件是否值得投入时。
+  limits: 指标需要长期追踪历史记录与对照样本；原文也提醒要分阶段看召回率，避免单一总分掩盖问题。
+- id: claude-dev-verification-one-reviewer
+  source_id: claude-dev-verification
+  method_id: cross-model-review
+  quote: We don't try to improve reviews by stacking on more reviewers. Adding a second, more expensive, reviewer on top of the primary one is often a worse approach than tuning the primary. Instead, we have a REVIEW.md that says what the reviewer should pay attention to for this code.
+  quote_kind: direct
+  translation: 我们不靠叠加更多审查者来改进审查。在主审查者之上再加一个更贵的审查者，往往不如把主审查者调准。作为替代，我们用 REVIEW.md 说明这个审查者在该代码库该关注什么。
+  locator: One reviewer, multiple rounds
+  meaning: 与其叠加第二个更贵的审查者，不如把主要审查者调准，并用 REVIEW.md 告诉它该项目该关注什么。
+  applies_when: 自动审查效果不够好、考虑增加更多审查模型或轮次时。
+  limits: 这是 Claude Code 团队在已有基础审查与 REVIEW.md 前提下的经验；没有 REVIEW.md 或主审查者不可信时，换模型仍可能是必要的。
+- id: claude-dev-verification-job-shifts
+  source_id: claude-dev-verification
+  method_id: human-owns-direction
+  quote: Do that and your job shifts from reading every diff to defining what “done” looks like and reviewing the evidence, which is what lets you run many Claudes at once.
+  quote_kind: direct
+  translation: 做到这些后，你的工作会从逐个读 diff 转向定义“完成”是什么样并审阅证据，而这正是让你能同时运行许多 Claude 的原因。
+  locator: GOOD TESTS, GOOD RESULTS
+  meaning: 人的职责从逐行读 diff 转为定义“完成”标准和审阅证据，这样才能同时跑多个 Claude。
+  applies_when: 团队把更多验证交给自动检查、准备扩大 Agent 并行规模时。
+  limits: 前提是验证层可信且规则不被改动篡改；定义 done 与审阅证据仍需人来做。
+- id: claude-dev-verification-misses-to-rules
+  source_id: claude-dev-verification
+  method_id: encode-lessons-in-guardrails
+  quote: The first is extracting patterns in human code review comments and PR reverts to identify common issues. These must occur in at least two PRs and be identifiable from a diff to be considered a potential rule.
+  quote_kind: direct
+  translation: 第一种方法是从人工代码评审意见和 PR 回滚中提取模式，找出常见问题。它们必须至少在两个 PR 中出现，并且能从 diff 识别，才会被当作候选规则。
+  locator: Turn misses into rules
+  meaning: 从人工评审意见和回滚中找重复出现至少两次、且能从 diff 识别的问题，作为候选规则。
+  applies_when: 同一类问题在多个 PR 或多次人工评审里重复出现时。
+  limits: 原文还要求至少三个 Agent 尝试反驳、由人在 PR 里批准，规则也需定期清理；两个 PR 门槛是团队自定。
+- id: claude-dev-rethinking-acceptance-tests-first
+  source_id: claude-dev-rethinking
+  method_id: align-goal-before-building
+  quote: Before Claude changes any code, we can ask it to write down what "done" means as acceptance tests, which check the result like a user would (for example, that people stay logged in after the move). We do want to make sure we review those, but they're a lot shorter to review than the whole change at the end.
+  quote_kind: direct
+  translation: 在 Claude 修改任何代码前，我们可以让它把“完成”的含义写成验收测试，像用户一样检查结果（例如迁移后用户仍保持登录）。这些测试我们确实要审阅，但它们比最后审整个改动短得多。
+  locator: Write the tests first
+  meaning: 动手前先让 Agent 把“完成”定义写成面向用户的验收测试，人只需审更短的测试而非整份改动。
+  applies_when: 改动会触及用户可见流程、需要先明确完成标准时。
+  limits: 测试仍需人审；写测试本身也花时间，且单元测试可能全通过但功能仍坏，原文另建议优先端到端测试。
+- id: claude-dev-rethinking-claude-md-only-unseen
+  source_id: claude-dev-rethinking
+  method_id: provide-project-context
+  quote: Your CLAUDE.md file should really only include the things that Claude cannot see from your code, like a service that is still using the legacy source somewhere but it's not referenced directly in the code, or the exact command to run your tests. But everything else, like what stack you're using or where to look, can be removed.
+  quote_kind: direct
+  translation: 你的 CLAUDE.md 其实只应包含 Claude 从代码里看不到的信息，比如某个服务仍在使用遗留数据源但代码里没有直接引用，或者运行测试的确切命令。其余像技术栈是什么、去哪里找代码之类的内容都可以删掉。
+  locator: REMOVE UNNECESSARY INSTRUCTIONS
+  meaning: CLAUDE.md 只放代码里看不出的信息（隐性依赖、测试命令），目录结构或技术栈等能从代码看到的可删。
+  applies_when: 维护 CLAUDE.md 或其他 Agent 指令文件时。
+  limits: 需要团队判断哪些知识真的无法从代码推断；原文建议随模型换代重新审查。
+- id: claude-dev-rethinking-remove-outdated-emphasis
+  source_id: claude-dev-rethinking
+  method_id: context-economy
+  quote: If you followed our best practices from earlier this year, you may still have things like IMPORTANT or NEVER DO THIS in your CLAUDE.md file. If you keep pushing newer models as hard as before, it can even work against you.
+  quote_kind: direct
+  translation: 如果你沿用了我们今年早些时候的最佳实践，你的 CLAUDE.md 里可能还留着 IMPORTANT 或 NEVER DO THIS 这类内容。如果你还像以前那样使劲推动更新的模型，它甚至会反过来对你不利。
+  locator: REMOVE UNNECESSARY INSTRUCTIONS
+  meaning: 旧指令里的 IMPORTANT、NEVER DO THIS 等强调词会占用上下文，甚至让新模型跑偏，应定期清理。
+  applies_when: 升级模型后审查旧的 CLAUDE.md、规则与技能时。
+  limits: 原文针对 Opus 5.5 等较新模型；仍然成立的安全硬约束应改写成 deny rule、hook 或 CI，而不是整段删除。
+- id: claude-dev-rethinking-never-always-structure
+  source_id: claude-dev-rethinking
+  method_id: encode-lessons-in-guardrails
+  quote: A never or always in your CLAUDE.md is still up to the model. So if it really can't be broken, it should be a deny rule, a hook or a CI check.
+  quote_kind: direct
+  translation: CLAUDE.md 里的 never 或 always 仍然取决于模型。所以如果一条规则真的不能破，就应该写成 deny rule、hook 或 CI 检查。
+  locator: REMOVE UNNECESSARY INSTRUCTIONS
+  meaning: CLAUDE.md 里的 never/always 仍靠模型自觉；不能破的规则要写成 deny rule、hook 或 CI 检查。
+  applies_when: 有安全、权限或不可越过的工程约束需要稳定执行时。
+  limits: 并非所有规则都需要硬约束，只有越界代价不可接受时才值得上 deny/hook/CI；这些机制也需要维护。
+- id: claude-dev-rethinking-hooks-for-must-run
+  source_id: claude-dev-rethinking
+  method_id: encode-lessons-in-guardrails
+  quote: But again, prompting is not a guarantee that a model will do it, and in a long session your instructions can get lost after a compaction. So for the checks that have to run, you want to use hooks, which are just scripts that Claude Code runs at a certain point.
+  quote_kind: direct
+  translation: 但再强调一次，提示并不能保证模型会照做，而且在长会话里，你的指令可能在上下文压缩后丢失。所以对于那些必须运行的检查，应该使用 hook，也就是 Claude Code 在特定时点运行的脚本。
+  locator: RUN YOUR CHECKS IN A HOOK
+  meaning: 提示不能保证 Agent 在长会话中始终执行检查，必须跑的检查应放进 hook 等确定性机制。
+  applies_when: 长会话或无人值守运行，关键检查在上下文压缩后可能丢失时。
+  limits: hook 运行在沙箱外、有超时限制，且可能让失败代码通过，合并前仍需再跑一次；原文建议限制重试次数。
+- id: claude-dev-rethinking-orchestrator
+  source_id: claude-dev-rethinking
+  method_id: parallelize-after-boundaries
+  quote: Instead you have one main session that's really just an orchestrator. You tell it what needs to be done, it splits that up, starts another session for each task, and keeps track of what comes back.
+  quote_kind: direct
+  translation: 取而代之的是，你有一个主会话，它其实只是个编排者。你告诉它需要做什么，它把工作拆开，为每个任务启动另一个会话，并跟踪返回的结果。
+  locator: LET ONE SESSION START THE OTHERS
+  meaning: 用一个主会话做编排者，把任务拆开、为每项启动独立会话并跟踪回报。
+  applies_when: 有多个可并行任务、希望减少人工逐个开会话时。
+  limits: 原文示例要求最多同时跑三个且不同时碰同一批文件；Projects 仍是 beta，且没有硬性的线程数量限制。
+- id: claude-dev-rethinking-fresh-session-reviewer
+  source_id: claude-dev-rethinking
+  method_id: cross-model-review
+  quote: On our team, every PR gets reviewed by Claude first. It's a different session than the one that wrote the code, so it comes in with fresh context, and a separate group of agents double-checks every bug it finds.
+  quote_kind: direct
+  translation: 在我们团队，每个 PR 都会先由 Claude 审查。它是与写代码不同的会话，因此带着新鲜上下文进入，另有一组 Agent 复核它发现的每个 bug。
+  locator: LET CLAUDE REVIEW EVERY PR FIRST
+  meaning: 每个 PR 先由另一个全新会话的 Claude 审查，再由另一组 Agent 复核它发现的每个 bug。
+  applies_when: 代码由 Agent 大量产出、需要独立审查时。
+  limits: 原文另提醒审查轮次会无限循环（有 PR 一夜超过五十轮），需要限制轮数；且仍需人保留最终责任。
+- id: claude-dev-rethinking-commit-as-you-go
+  source_id: claude-dev-rethinking
+  method_id: small-verifiable-increments
+  quote: I won't be around, so make the small decisions yourself and commit as you go.
+  quote_kind: direct
+  translation: 我不在场，所以小决定你自己做，边做边提交。
+  locator: ADD CHECKS CLAUDE HAS TO PASS — What to change / prompt.txt
+  meaning: 无人值守长任务中让 Agent 自己做小决定并边走边提交，保持每步可回退、可检查。
+  applies_when: 把整块任务交给长时间运行的 Agent、人中途不在场时。
+  limits: 这是示例提示语，不是强制机制；仍需 CI、检查脚本与 PR 边界兜底，原文同时要求列明阻塞项而不是绕过。
+- id: claude-dev-prs-look-at-outcomes
+  source_id: claude-dev-prs-doubled
+  method_id: measure-outcomes-not-usage
+  quote: 'What we did instead is look at outcomes: issues that had user impact. The nice quality of these is that they usually have a single source of truth. We can tell whether a change was safe or not.'
+  quote_kind: direct
+  translation: 我们改为看结果：对用户产生影响的问题。它们的好处在于通常有单一事实来源，我们能判断一项改动是否安全。
+  locator: IDENTIFYING SAFE CHANGES BY LOOKING AT OUTCOMES
+  meaning: 用有用户影响的结果（事故、回滚、公开问题）判断改动是否安全，而不是靠主观评审意见。
+  applies_when: 想评估审查或门禁是否真正减少问题时。
+  limits: 原文先说评审意见主观且不一致、难做评估；结果数据仍需要长期收集并归因到具体改动。
+- id: claude-dev-prs-reverts-down-7x
+  source_id: claude-dev-prs-doubled
+  method_id: measure-outcomes-not-usage
+  quote: From June to October, the rate at which we revert changes went down by about two thirds, while we landed more than seven times as many changes.
+  quote_kind: direct
+  translation: 从六月到十月，我们回滚改动的比例下降了约三分之二，同时落地的改动是原来的七倍多。
+  locator: 'THE OUTER LOOP: CHECKING THAT QUALITY HOLDS'
+  meaning: 以回滚率与落地改动量等结果指标衡量流程改进，而不是只看审查通过率。
+  applies_when: 汇报或评估 AI 编码与代码审查流程的成效时。
+  limits: 这是 Anthropic 团队自报数据，统计范围限定 Claude Code CLI 与 Claude 应用；没有给出对照组或完整口径。
+- id: claude-dev-prs-approve-and-comment
+  source_id: claude-dev-prs-doubled
+  method_id: human-owns-direction
+  quote: You can approve a PR, leave a comment with the changes you want, and trust that the PR will land without you having to take another look, as long as the changes that follow stay within your comments and do not add risk or scope.
+  quote_kind: direct
+  translation: 你可以批准一个 PR、留言说明你想改的地方，然后相信它会落地而不用再看第二眼，只要后续改动不超出你的评论、不增加风险或范围。
+  locator: MAKING PR APPROVAL TUNABLE
+  meaning: 人给出批准和评论约束后，后续改动只要不超出评论范围、不增加风险或范围，就无需再看一遍。
+  applies_when: 审批流程中希望减少同一 PR 反复人工确认时。
+  limits: 依赖系统能判断 PR 的意图或形状是否变化；超出评论、增加风险或改动敏感路径时仍需人重新审批。
+- id: claude-dev-prs-96-percent-one-human
+  source_id: claude-dev-prs-doubled
+  method_id: measure-outcomes-not-usage
+  quote: By early November, 96% of our changes across our web and desktop, mobile and CLI repos went in with one human or fewer, and about a third went in with no human review at all, where policy allows.
+  quote_kind: direct
+  translation: 到十一月初，我们 web、桌面、移动和 CLI 仓库中 96% 的改动在只有一人或零人参与的情况下落地，约三分之一在政策允许的地方完全没有人工审查。
+  locator: From one to zero
+  meaning: 用人工审查投入比例衡量流程改进：绝大多数改动只需一人或无需人审，但仍受政策约束。
+  applies_when: 评估审批自动化程度或人工审查负担时。
+  limits: 团队自报数据；低风险路径自动化不代表敏感路径（计费、用户数据、安全、登录、凭据）也可放开。
+- id: claude-dev-prs-coding-standards-reviewer
+  source_id: claude-dev-prs-doubled
+  method_id: encode-lessons-in-guardrails
+  quote: We changed our coding standards to be more clear about what we expect to help Claude get it right the first time, and we optimized the reviewer to give fewer, more useful comments.
+  quote_kind: direct
+  translation: 我们修改了编码标准，把期望写得更清楚，帮助 Claude 一次就做对；同时优化了审查器，让它给出更少、更有用的意见。
+  locator: GETTING CODE REVIEW TO WHERE GREEN MEANS SOMETHING
+  meaning: 把编码标准写清楚让 Agent 一次做对，同时调优审查器少提无效意见。
+  applies_when: 审查意见数量多、同类问题反复出现时。
+  limits: 原文没有给出修改后的标准样例或量化效果；标准本身也需随实践维护。
+- id: claude-dev-harness-goal-reasons-criteria
+  source_id: claude-dev-unhobbling-harnesses
+  method_id: align-goal-before-building
+  quote: Give Claude the goal, the reasons behind it, and completion criteria.
+  quote_kind: direct
+  translation: 给 Claude 目标、目标背后的原因，以及完成标准。
+  locator: Overall guidance — Process guidance
+  meaning: 给 Agent 目标、目标背后的原因和完成标准，而不是逐步指令。
+  applies_when: 给 Agent 布置任务、写提示或 harness 指令时。
+  limits: 原文补充：只有步骤顺序或完整性确实重要时才规定步骤；复杂风险仍需边界与检查。
+- id: claude-dev-harness-remove-80-percent-prompt
+  source_id: claude-dev-unhobbling-harnesses
+  method_id: context-economy
+  quote: For models like Claude Opus 5 and Claude Fable 5, Claude Code removed over 80% of its system prompt, including many fixed rules, with no measurable loss on coding evaluations. The change moved judgment from the prompt to Claude.
+  quote_kind: direct
+  translation: 对 Claude Opus 5 和 Claude Fable 5 这类模型，Claude Code 删除了超过 80% 的系统提示，其中包括许多固定规则，编码评测上没有可测量的损失。变化把判断从提示交给了 Claude。
+  locator: Fixed process guidance
+  meaning: 新模型能力提升后可删除大部分系统提示和固定规则，把判断交给模型而未见编码评测损失。
+  applies_when: 升级模型后精简老旧系统提示、固定规则与流程指导时。
+  limits: 这是针对 Opus 5 / Fable 5 的 Claude Code 结果；原文提醒 harness 结构随模型能力变化，需用自己 harness 的 evals 验证，不是所有任务都适用。
+- id: claude-dev-harness-remove-outdated-structure
+  source_id: claude-dev-unhobbling-harnesses
+  method_id: encode-lessons-in-guardrails
+  quote: Harness engineering often involves adding structure, such as prescriptive instructions, to patch model limitations or fix observed agent failures. But, as Claude gets more capable, it’s important to get out of Claude’s way by removing structure that is no longer helpful (Figure 1).
+  quote_kind: direct
+  translation: Harness 工程常常添加结构化内容，比如规定性指令，来修补模型局限或修复观察到的 Agent 失败。但随着 Claude 能力提升，重要的是删掉不再有帮助的结构，别挡着 Claude。
+  locator: Introduction / paragraph 2
+  meaning: 为补模型短板加的指令和结构会过时；模型变强后应定期删除不再有用的护栏。
+  applies_when: 维护 AGENTS.md、CLAUDE.md、规则或自定义 harness 时。
+  limits: 原文说的是删除过时结构，不是取消所有约束；安全边界和仍有效的规则应保留并说明适用原因。
+- id: claude-dev-harness-checks-finished
+  source_id: claude-dev-unhobbling-harnesses
+  method_id: verify-inside-loop
+  quote: Run checks on finished work against clear completion criteria. Send specific verification failures back to Claude, and limit retries.
+  quote_kind: direct
+  translation: 对照清楚的完成标准检查已完成的工作。把具体的验证失败反馈给 Claude，并限制重试次数。
+  locator: Overall guidance — Verification
+  meaning: 对完成的工作按明确标准跑检查，把具体失败反馈回去并限制重试次数。
+  applies_when: 设计 Agent 的验证循环或审查流程时。
+  limits: 原文同段提醒避免冗余验证指令和中间质量审查步骤；限制重试需配合升级到人的规则，否则失败可能被放过。
+- id: claude-dev-harness-verification-ritual-cost
+  source_id: claude-dev-unhobbling-harnesses
+  method_id: verify-inside-loop
+  quote: To demonstrate the negative effects, we used a verification ritual on a toy support-desk benchmark. When we injected a ritual telling Claude Opus 5.5 to look an order up again after any refund or escalation, we saw cost increase ~23% due to unnecessary lookups without any gain in performance (Figure 2).
+  quote_kind: direct
+  translation: 为了演示负面影响，我们在一个玩具客服基准上使用了一条验证仪式指令。当我们注入一条仪式，让 Claude Opus 5.5 在每次退款或升级后再次查询订单时，因为不必要的查询，成本上升了约 23%，性能没有任何提升（图 2）。
+  locator: Verification rituals
+  meaning: 给已经会自检的新模型加“再检查一遍”的仪式化指令，可能只增加成本而没有性能收益。
+  applies_when: 想给 Agent 添加重复检查或自我复核指令时。
+  limits: 来自玩具客服基准与特定模型 Opus 5.5；不同任务、模型与验证复杂度下结论会变，原文建议用自己的评测验证。
+- id: claude-dev-harness-delegation-guidance
+  source_id: claude-dev-unhobbling-harnesses
+  method_id: parallelize-after-boundaries
+  quote: Tell Claude when sub-agent delegation is worthwhile. Avoid mandatory delegation. Let Claude divide work by the context each part needs. Avoid fixed sub-agent roles (e.g., roles that mirror your org chart).
+  quote_kind: direct
+  translation: 告诉 Claude 什么时候值得委派给子代理。避免强制委派。让 Claude 按各部分所需的上下文来划分工作。避免固定的子代理角色（例如照搬组织架构图的角色）。
+  locator: Overall guidance — Multi-agent
+  meaning: 告诉 Agent 何时值得委派子代理，但不要强制委派或按组织架构固化角色，让它按各部分所需上下文分工。
+  applies_when: 设计多 Agent 协作或子代理分工时。
+  limits: 原文基于新模型能力；仍需要显式的多 Agent 边界和安全控制，小团队未必需要复杂编排。
+- id: claude-dev-harness-redundant-review-cost
+  source_id: claude-dev-unhobbling-harnesses
+  method_id: cross-model-review
+  quote: On our support-desk benchmark, a reviewer that checks every tool call raised cost per ticket by ~89% and didn’t improve accuracy (Figure 3).
+  quote_kind: direct
+  translation: 在我们的客服基准上，一个检查每次工具调用的审查者把每张工单的成本提高了约 89%，准确性却没有改善（图 3）。
+  locator: Redundant review steps
+  meaning: 在每一步之间插入审查者检查所有工具调用，成本大幅上升却没有提高准确率。
+  applies_when: 考虑给 Agent 加逐步审查或中间评审环节时。
+  limits: 同一基准与特定模型设置下的结果；最终完成检查仍然有价值，原文建议只在完成的产出上做检查。
+- id: claude-dev-harness-match-surrounding-code
+  source_id: claude-dev-unhobbling-harnesses
+  method_id: provide-project-context
+  quote: The prompt that replaced it told Claude to match the surrounding code’s “comment density, naming, and idiom,” so Claude decided based on the codebase context.
+  quote_kind: direct
+  translation: 取代它的提示让 Claude 匹配周围代码的“注释密度、命名和惯用法”，于是 Claude 根据代码库上下文来做决定。
+  locator: Fixed process guidance
+  meaning: 用“参照周围代码”的上下文指令替代一刀切规则，让 Agent 根据代码库现状做决定。
+  applies_when: 代码风格或约定因目录而异、固定规则容易误伤时。
+  limits: 前提是代码库本身有可参照的一致约定；若周围代码质量差，匹配会比较照抄坏模式。
+- id: claude-dev-workafter-human-architect
+  source_id: claude-dev-work-after-pr
+  method_id: human-owns-direction
+  quote: You're still the architect of the process, so you're defining what to build, how to build it, and what the bar for merging is.
+  quote_kind: direct
+  translation: 你仍然是流程的架构师，因此你要定义做什么、怎么做，以及合并的门槛是什么。
+  locator: Introduction
+  meaning: 即使把 PR 后续交给 Agent，人仍是流程架构师，定义做什么、怎么做以及合并门槛。
+  applies_when: 引入 /ship、/steward 或自动审查代理处理 PR 后续时。
+  limits: 原文也说明有些步骤只能人决定；自动化工具会漏 bug，仍需保留现有测试、扫描器和审查。
+- id: claude-dev-workafter-person-responsible
+  source_id: claude-dev-work-after-pr
+  method_id: human-owns-direction
+  quote: I'd like to make it clear that for the Claude Code team, the person who called the agent is responsible for a change. It's as if they typed it themselves.
+  quote_kind: direct
+  translation: 我想明确一点：对 Claude Code 团队来说，调用 Agent 的人对改动负责，就好像代码是 ta 自己敲的一样。
+  locator: THINGS TO TRY THIS WEEK
+  meaning: 调用 Agent 的人对改动负责，等同于自己亲手写。
+  applies_when: 团队允许 Agent 开 PR 或自动修改代码时。
+  limits: 这是团队责任规范，不是自动检查；需要配合审查权限、分支保护与回滚机制。
+- id: claude-dev-workafter-repeat-comment-rule
+  source_id: claude-dev-work-after-pr
+  method_id: encode-lessons-in-guardrails
+  quote: Not every comment should be elevated. On our team, we have a principle that a pattern has to be repeated on at least 2 PRs to be considered for a rule. A person then approves the PR that adds the rule. That's a good bar to adopt. You should also be deleting rules as needed.
+  quote_kind: direct
+  translation: 不是每条评论都该升级成规则。在我们团队，有一条原则：一种模式必须在至少 2 个 PR 中重复出现，才会被考虑写成规则。然后由一个人批准添加这条规则的 PR。这是值得采用的门槛，同时也要按需删除规则。
+  locator: Repeat comments become review rules
+  meaning: 同一评审意见至少重复出现在 2 个 PR 才考虑固化成规则，由人批准加入，也要定期删除过时规则。
+  applies_when: 团队想把人肉评审意见转成 REVIEW.md、CLAUDE.md 或 lint 规则时。
+  limits: 两个 PR 门槛是团队经验值；规则增删仍需人判断，不是所有意见都值得升级。
+- id: claude-dev-workafter-verify-trust
+  source_id: claude-dev-work-after-pr
+  method_id: verify-inside-loop
+  quote: Have Claude run it a few times, and fix any flaky behaviors. People ignore verification they don't trust.
+  quote_kind: direct
+  translation: 让 Claude 跑几次，修掉任何不稳定的行为。人们会忽略自己不相信的验证。
+  locator: Repeat setup becomes verify skills
+  meaning: 验证脚本或技能要反复试跑并修掉不稳定行为，人才会信任并使用它。
+  applies_when: 编写应用启动与验证技能（如 .claude/skills/verify/SKILL.md）时。
+  limits: 信任是使用前提而非质量证明；验证本身仍可能漏检，需要专门维护与检查。
+- id: claude-dev-workafter-separate-worktree
+  source_id: claude-dev-work-after-pr
+  method_id: parallelize-after-boundaries
+  quote: Ensure that the watch has its own checkout. You need to leave the branch checked out. If you're just going to jump straight into your next task, then make sure to use a separate worktree for one of them.
+  quote_kind: direct
+  translation: 确保 watch 有自己独立的检出。你需要让那个分支保持检出状态。如果你打算直接进入下一个任务，就要给其中一个用单独的 worktree。
+  locator: Letting Claude watch the PR
+  meaning: 让 Agent 盯 PR 时给它独立检出/分支，自己继续下一任务时用单独 worktree，避免共享工作区冲突。
+  applies_when: 同时推进多个分支或让 Agent 在后台跟进 PR 时。
+  limits: 原文仍要求人在场保持会话开启（本机 watch 依赖机器不休眠），且 watch 只在受信仓库运行。
+- id: claude-dev-workafter-three-pushes-escalate
+  source_id: claude-dev-work-after-pr
+  method_id: verify-inside-loop
+  quote: It also pushes at most 3 times for a given issue, and then reports the attempted solutions.
+  quote_kind: direct
+  translation: 对同一个问题，它最多推送 3 次，然后会报告尝试过的解决方案。
+  locator: Claude escalates bigger calls to you
+  meaning: 对同一问题最多尝试 3 次推送，然后上报已尝试的方案并升级给人。
+  applies_when: Agent 自动修复失败检查或评审意见时。
+  limits: 原文说明这接近验证文章的三轮原则，仍是团队经验值；大改动与安全问题会直接升级给人。
+- id: claude-dev-scaling-separate-files
+  source_id: claude-dev-safely-scaling-agents
+  method_id: parallelize-after-boundaries
+  quote: Each statement and its proof were kept in a separate file that compiled independently, so many agents could work in parallel without editing the same files.
+  quote_kind: direct
+  translation: 每个命题及其证明都放在独立编译的单独文件里，因此许多 Agent 可以并行工作而不修改同一批文件。
+  locator: PROBLEM
+  meaning: 把工作拆到独立编译/运行的文件，多个 Agent 才能并行而不互相改同一批文件。
+  applies_when: 多个 Agent 并行处理可拆分的工作单元时。
+  limits: 这是 Prove2Me 平台的设计；后文实验用通用工具时仍需数据库与 Git 协调，文件隔离不等于依赖隔离。
+- id: claude-dev-scaling-shared-database
+  source_id: claude-dev-safely-scaling-agents
+  method_id: parallelize-after-boundaries
+  quote: We chose SQL because it offers general primitives for organizing information, its transactions handle concurrent writes from 1,000 agents, and Claude is already familiar with it.
+  quote_kind: direct
+  translation: 我们选择 SQL，因为它提供组织信息的通用原语，其事务能处理来自 1,000 个 Agent 的并发写入，而且 Claude 已经熟悉它。
+  locator: Collaboration
+  meaning: 用带事务的共享数据库让大量 Agent 安全地声明任务、共享笔记和记录完成。
+  applies_when: 多个 Agent 并行推进、需要共享任务状态与协调写入时。
+  limits: 需要为并发写入设计表和权限；原文是 1,000 个沙箱的特定实验，规模与成本不一定适用普通团队。
+- id: claude-dev-scaling-checker-accepted
+  source_id: claude-dev-safely-scaling-agents
+  method_id: verify-inside-loop
+  quote: Each statement started in Lean with a placeholder for its proof, and it counted as proved only once Lean’s checker accepted a finished proof.
+  quote_kind: direct
+  translation: 每个命题在 Lean 里先放一个证明占位符，只有 Lean 的检查器接受了完整证明，它才算被证明。
+  locator: Without Prove2Me, the team built its own coordination system
+  meaning: 任务是否完成由外部确定性检查器判定，而不是 Agent 自报。
+  applies_when: 任务有可自动运行的确定性校验器（编译、类型检查、测试、证明检查）时。
+  limits: 依赖 Lean 这类可自动判定的领域；日常任务往往只能部分自动化，原文也靠人工实验设定预算。
+- id: claude-dev-scaling-human-encouragement
+  source_id: claude-dev-safely-scaling-agents
+  method_id: human-owns-direction
+  quote: Agents tend to give up on hard problems and misjudge their difficulty. Early on, helpers judged 47 of the 60 statements infeasible within the run’s budget, yet the team went on to prove most of them. Human encouragement at such moments can keep agents from stopping too early.
+  quote_kind: direct
+  translation: Agent 容易在难题上放弃并误判难度。早期 helpers 判断 60 个命题中有 47 个在本次运行预算内不可行，但团队后来证明了其中大部分。在这种时刻，人的鼓励能让 Agent 不至于过早停止。
+  locator: CONCLUSIONS
+  meaning: Agent 容易低估自己、过早放弃；人可在困难节点介入鼓励与重定向，避免任务过早停止。
+  applies_when: 长时间无人值守任务中 Agent 报告“不可行”或想停下时。
+  limits: 这是单次玩具实验的观察；人持续介入会增加协调成本，原文也强调人的方向在特定节点有用而非全程。
+- id: claude-dev-scaling-human-review-block
+  source_id: claude-dev-safely-scaling-agents
+  method_id: human-owns-direction
+  quote: When the classifier blocks a tool call, the whole agent team stops and a person must review the block before the team can restart.
+  quote_kind: direct
+  translation: 当分类器拦截一次工具调用时，整个 Agent 团队都会停下，必须由人复核这次拦截后团队才能重启。
+  locator: Real-time monitoring
+  meaning: 安全分类器拦截工具调用时暂停整个 Agent 团队，等人工复核后才恢复。
+  applies_when: 多 Agent 自主运行需要安全边界与人工兜底时。
+  limits: 需要分类器和监控基础设施；原文实验中百万次调用没有一次达到拦截门槛，且拦截后全体暂停会损失进度。
+- id: claude-dev-scaling-sandbox-monitor
+  source_id: claude-dev-safely-scaling-agents
+  method_id: encode-lessons-in-guardrails
+  quote: Each agent worked in a sandbox with no internet access. A classifier checked every shell command and file edit before it ran, and an offline monitor reviewed each of the team’s actions.
+  quote_kind: direct
+  translation: 每个 Agent 都在无法访问互联网的沙箱里工作。分类器在执行前检查每条 shell 命令和文件编辑，另有一个离线监控审查团队的全部动作。
+  locator: Introduction / paragraph 1
+  meaning: 给自主 Agent 套上无网络沙箱、先检查每个命令与文件编辑，再加离线监控作为结构性护栏。
+  applies_when: 运行高自主或多 Agent 任务、担心越权或破坏性操作时。
+  limits: 原文承认没有单层防线足够；沙箱和分类器仍可能被绕过，需要多层监控与人工复核，且成本不低。
+- id: claude-dev-scaling-split-task-tree
+  source_id: claude-dev-safely-scaling-agents
+  method_id: small-verifiable-increments
+  quote: A helper that found a piece too big to tackle alone could split it, adding smaller tasks beneath it. The tree grew whenever a piece proved too hard for a single agent, ultimately reaching 2,418 tasks up to 10 levels deep (Figure 5).
+  quote_kind: direct
+  translation: helper 发现某个任务块太大、一个人做不了时，可以把它拆开，在下面添加更小的任务。每当某块对单个 Agent 太难，这棵树就会生长，最终达到 2,418 个任务、最深 10 层（图 5）。
+  locator: The lead assigned the team to Langlands–Tunnell
+  meaning: 遇到单个 Agent 做不完的大块任务就继续拆成更小任务挂在下面，形成任务树让多人并行。
+  applies_when: 任务可递归拆分、每个子任务有可检验的完成条件时。
+  limits: 来自数学证明专项实验；拆解与协调本身消耗大量 token 和时间，任务树的深度与规模有上限。
+- id: claude-dev-codereview-something-to-run
+  source_id: claude-dev-code-review
+  method_id: verify-inside-loop
+  quote: Most review now happens before a PR exists. We give Claude something it can run—like tests, a build or a screenshot to compare against the design—and ask it to show the output instead of saying it's done.
+  quote_kind: direct
+  translation: 现在大部分审查发生在 PR 存在之前。我们给 Claude 一些它能运行的东西——比如测试、构建，或用于和设计稿对比的截图——并要求它展示输出，而不是说“做完了”。
+  locator: 1. The work is verified before anyone else looks
+  meaning: 在 PR 出现前先给 Agent 可运行的东西（测试、构建、截图对比），并要求展示输出而不是口头说完成。
+  applies_when: 希望 Agent 在提交前自证工作结果时。
+  limits: 需要项目已有可运行的检查或设计对照；原文也说这只是第一层，后面还有自动审查、安全审查与 CI。
+- id: claude-dev-codereview-fresh-subagent
+  source_id: claude-dev-code-review
+  method_id: cross-model-review
+  quote: Then a subagent reviews the diff with fresh context.
+  quote_kind: direct
+  translation: 然后由一个子代理带着全新上下文审查 diff。
+  locator: 1. The work is verified before anyone else looks
+  meaning: 写完后由拥有全新上下文的子代理审查 diff，避免作者自评的盲区。
+  applies_when: Agent 完成改动、交付前需要独立检查时。
+  limits: 子代理仍是同一模型族，可能共享盲区；原文在后续环节还叠加多 Agent 找 bug 与投票，且人工仍负最终责任。
+- id: claude-dev-codereview-agent-votes
+  source_id: claude-dev-code-review
+  method_id: cross-model-review
+  quote: Findings get verified by other agents before humans review them. Several agents look for bugs at the same time. Then a separate group votes on each finding, and it only gets posted if enough of them agree it's real.
+  quote_kind: direct
+  translation: 在人类审查之前，发现会先由其他 Agent 核实。多个 Agent 同时查找 bug，然后由另一组对每条发现投票，只有足够多 Agent 认同它是真的，才会被发布。
+  locator: 2. AI review on every pull request
+  meaning: 多个 Agent 并行找 bug，再由另一组独立投票确认发现是否真实，才提交给人。
+  applies_when: 自动审查发现多、误报或幻觉会干扰人时。
+  limits: 投票机制需要调参与 A/B 测试；它过滤的是发现，不替代人对高风险改动的判断，也可能漏掉只有少数 Agent 发现的问题。
+- id: claude-dev-codereview-rounds-converge
+  source_id: claude-dev-code-review
+  method_id: cross-model-review
+  quote: Review has to converge. An agent author and an agent reviewer can keep each other busy indefinitely. One CLI PR went through more than fifty rounds of review and fixes overnight before its author stopped it.
+  quote_kind: direct
+  translation: 审查必须收敛。Agent 作者和 Agent 审查者可以无限地互相折腾。有一个 CLI PR 一夜之间经历了五十多轮审查和修复，直到作者叫停。
+  locator: HOW WE MAKE THE REVIEWER BETTER
+  meaning: Agent 作者与审查者会无限互刷；需要让审查收敛、限制轮数，否则一夜可跑五十多轮。
+  applies_when: 自动审查反馈会触发 Agent 自动修复并再次审查时。
+  limits: 原文随后给出轮数上限、只重审新 diff 等做法，但仍是团队调整中的实践；上限阈值未必通用。
+- id: claude-dev-codereview-fix-at-source
+  source_id: claude-dev-code-review
+  method_id: encode-lessons-in-guardrails
+  quote: 'When the automated reviewer keeps flagging the same thing, we fix it at the source: in the skill, with a lint rule, or with updates to instructional files such as:'
+  quote_kind: direct
+  translation: 当自动审查器反复指出同一件事，我们会在源头修掉：改技能、加 lint 规则，或更新说明文件，例如：
+  locator: 1. The work is verified before anyone else looks
+  meaning: 自动审查反复指出同一问题时，回到源头修技能、加 lint 规则或更新说明文件，而不是逐次改代码。
+  applies_when: 同一类审查意见反复出现时。
+  limits: 需要一个可沉淀规则的仓库与评审流程；原文提醒 CLAUDE.md、REVIEW.md 等也要保持简短并定期清理。
+- id: claude-dev-codereview-person-accountable
+  source_id: claude-dev-code-review
+  method_id: human-owns-direction
+  quote: Owning the outcome. A person is accountable for every change that ships, whoever typed it.
+  quote_kind: direct
+  translation: 对结果负责。每个上线的改动都由一个人负责，无论代码是谁敲的。
+  locator: WHERE HUMANS STAY IN THE LOOP
+  meaning: 无论代码是谁写的，每个上线改动都由一个人负责。
+  applies_when: 团队让 Agent 直接提交或合并代码时。
+  limits: 这是责任规范，不能替代检查；原文同节列出人仍负责方向、风险评审、架构与读证据。
+- id: claude-dev-codereview-human-time-guardrail
+  source_id: claude-dev-code-review
+  method_id: measure-outcomes-not-usage
+  quote: 'To measure human time, we track human approvals per PR (median and 95th percentile), human comments, and how long a PR waits on a person. Revert and incident rates are the guardrail: if they rise, we haven''t saved human time, we''ve only moved it.'
+  quote_kind: direct
+  translation: 为了衡量人工时间，我们追踪每个 PR 的人工批准数（中位数和 95 分位）、人工评论数，以及 PR 等人等了多久。回滚率和事故率是护栏：如果它们上升，我们就没有省下人工时间，只是把时间挪到了别处。
+  locator: 'THE SCARCE RESOURCE: HUMAN TIME AND ATTENTION'
+  meaning: 用每 PR 人工批准数、评论数、等待时长衡量节省的人工时间，并把回滚率和事故率作为护栏：升高说明时间只是转移没省下来。
+  applies_when: 评估审批自动化或 AI 审查是否真的减少人工投入时。
+  limits: 需要长期的可观测数据与口径；原文承认还要结合中位数与 95 分位、等待时间一起看，单一指标会被绕过。
+- id: claude-dev-codereview-small-changes
+  source_id: claude-dev-code-review
+  method_id: small-verifiable-increments
+  quote: Changes are small, so they're easy to review, debug and revert.
+  quote_kind: direct
+  translation: 改动很小，因此容易审查、调试和回滚。
+  locator: '"YOU LAND IT, YOU OWN IT"'
+  meaning: 保持改动小，便于审查、调试和回滚，是安全分权的前提。
+  applies_when: 允许 Agent 大量提交改动、需要降低单次出错成本时。
+  limits: 原文把它列为团队规范与快速回滚体系的一环；小改动仍可能累积风险，需要配套的 flag、回滚与事故复盘。
+- id: claude-dev-codereview-claude-md-short
+  source_id: claude-dev-code-review
+  method_id: context-economy
+  quote: 'CLAUDE.md tells Claude what the project is: the stack, the conventions, the goals and the non-goals. Every review loads it, so in a large codebase we keep it short and point to other docs from there.'
+  quote_kind: direct
+  translation: CLAUDE.md 告诉 Claude 这个项目是什么：技术栈、约定、目标和非目标。每次审查都会加载它，所以在大型代码库里我们保持它简短，并从那里指向其他文档。
+  locator: 1. The work is verified before anyone else looks
+  meaning: CLAUDE.md 每次审查都会加载，所以只保留项目核心信息并指向其他文档，控制体积。
+  applies_when: 大型代码库需要让审查者了解项目约定时。
+  limits: 原文同时说审查器会标记违反约定或让 CLAUDE.md 过时的改动；文档仍需维护，过时内容会持续误导。
+- id: claude-dev-codereview-review-md
+  source_id: claude-dev-code-review
+  method_id: provide-project-context
+  quote: The good ones are short. They say what failure looks like in that repo (for docs it's "it lies," for config it's "it misroutes"), cap the nits, list paths to skip, and ask for a file and line as evidence instead of a guess from a name.
+  quote_kind: direct
+  translation: 写得好的 REVIEW.md 都很短。它们说明该仓库里失败长什么样（对文档是“它撒谎”，对配置是“它路由错了”），限制吹毛求疵的数量，列出要跳过的路径，并要求用文件和行号作证据，而不是凭名字猜。
+  locator: 1. The work is verified before anyone else looks
+  meaning: 好的 REVIEW.md 短而具体：写清该仓库失败长什么样、限制吹毛求疵、列出跳过路径并要求给文件和行号证据。
+  applies_when: 为代码所有者的模块编写审查规则文件 REVIEW.md 时。
+  limits: 原文提醒要单独检查审查器是否真的遵守 REVIEW.md；且它放在默认分支，PR 改不到。
