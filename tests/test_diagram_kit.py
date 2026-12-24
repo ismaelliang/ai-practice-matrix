@@ -22,29 +22,33 @@ def body_of(html):
     return html.split("<body>", 1)[1].split("</body>", 1)[0]
 
 
-def test_palette_matches_owner_decisions_and_has_no_orange():
+def test_palette_is_misty_blue_with_no_warm_cream_or_orange():
     expected = {
-        "bg": "#FAF8F4",
-        "paper": "#FFFEFB",
-        "ink": "#272623",
-        "ink-soft": "#4A4741",
-        "muted": "#7B756C",
-        "line": "#D8D2C7",
-        "line-soft": "#E9E4DA",
+        "bg": "#E9F1F7",
+        "paper": "#FBFDFF",
+        "ink": "#22282D",
+        "ink-soft": "#43505B",
+        "muted": "#667682",
+        "line": "#C4D5E1",
+        "line-soft": "#DCE7F0",
         "accent": "#5B84A6",
         "accent-strong": "#3F6A8F",
-        "accent-soft": "#E9F1F7",
-        "accent-tint": "#F3F8FB",
+        "accent-soft": "#D7E7F2",
+        "accent-tint": "#F3F8FC",
         "accent-line": "#B8CEDF",
         "mix-secondary": "#8FA9BE",
-        "mix-neutral": "#C9C6BE",
+        "mix-neutral": "#C3D2DD",
     }
     assert dict(tokens.PALETTE) == expected
     for value in tokens.PALETTE.values():
         assert re.match(r"^#[0-9A-F]{6}$", value), value
         red, green, blue = tokens.hex_to_rgb(value)
-        # Warm neutrals stay close to grey; accents lean blue. Nothing leans orange.
+        # Every neutral leans cool (blue >= red), never warm cream or orange.
+        assert blue >= red and green >= red, value
         assert not (red > green + 12 and red > blue + 24), value
+    # The page background itself must read as misty blue, not warm cream.
+    bg_red, bg_green, bg_blue = tokens.hex_to_rgb(tokens.PALETTE["bg"])
+    assert bg_blue > bg_red + 10 and bg_green > bg_red, tokens.PALETTE["bg"]
 
 
 def test_scales_canvas_and_css_variables_match_the_design_system():

@@ -8,23 +8,24 @@ by :func:`css_variables`; nothing else may hardcode a raw colour.
 
 from collections import OrderedDict
 
-# Misty-blue accent family on the approved warm paper base. No orange.
+# Misty-blue monochrome palette: cool page background, charcoal ink, misty-blue
+# accent. No warm cream or orange.
 PALETTE = OrderedDict(
     [
-        ("bg", "#FAF8F4"),
-        ("paper", "#FFFEFB"),
-        ("ink", "#272623"),
-        ("ink-soft", "#4A4741"),
-        ("muted", "#7B756C"),
-        ("line", "#D8D2C7"),
-        ("line-soft", "#E9E4DA"),
+        ("bg", "#E9F1F7"),
+        ("paper", "#FBFDFF"),
+        ("ink", "#22282D"),
+        ("ink-soft", "#43505B"),
+        ("muted", "#667682"),
+        ("line", "#C4D5E1"),
+        ("line-soft", "#DCE7F0"),
         ("accent", "#5B84A6"),
         ("accent-strong", "#3F6A8F"),
-        ("accent-soft", "#E9F1F7"),
-        ("accent-tint", "#F3F8FB"),
+        ("accent-soft", "#D7E7F2"),
+        ("accent-tint", "#F3F8FC"),
         ("accent-line", "#B8CEDF"),
         ("mix-secondary", "#8FA9BE"),
-        ("mix-neutral", "#C9C6BE"),
+        ("mix-neutral", "#C3D2DD"),
     ]
 )
 

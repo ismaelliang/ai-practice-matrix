@@ -61,20 +61,20 @@
       "count": 0,
       "violations": [],
       "colors_seen": [
-        "#272623",
+        "#22282D",
         "#3F6A8F",
-        "#4A4741",
+        "#43505B",
         "#5B84A6",
-        "#7B756C",
+        "#667682",
         "#8FA9BE",
         "#B8CEDF",
-        "#C9C6BE",
-        "#D8D2C7",
-        "#E9E4DA",
+        "#C3D2DD",
+        "#C4D5E1",
+        "#D7E7F2",
+        "#DCE7F0",
         "#E9F1F7",
-        "#F3F8FB",
-        "#FAF8F4",
-        "#FFFEFB"
+        "#F3F8FC",
+        "#FBFDFF"
       ]
     },
     "radii": {

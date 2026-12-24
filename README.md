@@ -159,7 +159,7 @@ python3 -m matrix build --data data --out MATRIX.md
 
 目前只有 `verify-inside-loop` 迁移到 diagram_kit；其余六张方法图仍由 `diagrams/*.excalidraw` 源文件维护，待风格确认后再迁移。
 
-- 设计令牌：`diagram_kit/tokens.py` 是唯一来源，定义暖白纸底 + 雾蓝强调色的调色板、DM Sans / Noto Sans SC 字体栈、8px 间距节奏、圆角、描边、图标尺寸和 1600px 画布；生成的 CSS 变量写入 `:root`，`diagram_kit/style.css` 只引用这些变量（不含原始色值）。
+- 设计令牌：`diagram_kit/tokens.py` 是唯一来源，定义雾蓝单色调色板（雾蓝页面底色 + 炭黑线条 + 雾蓝强调色）、DM Sans / Noto Sans SC 字体栈、8px 间距节奏、圆角、描边、图标尺寸和 1600px 画布；生成的 CSS 变量写入 `:root`，`diagram_kit/style.css` 只引用这些变量（不含原始色值）。
 - 新建 spec：在 `diagram_specs/<slug>.py` 中定义 `SPEC`（页眉与统计、问题与方法、流程图布局与节点、代表原话、适用边界、页脚），结构参考 `diagram_specs/verify_inside_loop.py`。
 - 构建：`python3 -m diagram_kit build diagram_specs.verify_inside_loop`，输出 `dist/diagrams/<slug>.html`，并用 1600px 宽、2x、整页截图生成 `diagrams/<slug>.png`（等待字体与网络空闲；当前 Python 没有 Playwright 时自动调用 conda 环境的浏览器 Python）。
 - 检查：`python3 -m diagram_kit check diagram_specs.verify_inside_loop`（或 `python3 tools/check_diagram.py dist/diagrams/<slug>.html`），检查画布宽度、水平溢出、文字裁切、卡片/节点重叠、字体栈、调色板、圆角、边框与描边宽度、字号和间距；输出 JSON 摘要，失败时退出码非 0。
