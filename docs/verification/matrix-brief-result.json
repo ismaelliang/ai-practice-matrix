@@ -1,0 +1,143 @@
+{
+  "ok": true,
+  "url": "http://127.0.0.1:8781/viewer/",
+  "checks": {
+    "noErrors": true,
+    "baseHrefRoot": true,
+    "rootAndSixBranches": true,
+    "initialNodes": true,
+    "depthButtonsChangeNodes": true,
+    "allSevenImagesLoad": true,
+    "richTablesPresent": true,
+    "sourceToggleShowsMarkdown": true,
+    "mapToggleReturnsToMap": true,
+    "oneDiagramNodeExpanded": true,
+    "lightboxOpensFullSize": true,
+    "lightboxCloses": true,
+    "screenshotSaved": true,
+    "navigationUnder3s": true,
+    "buildUnder1s": true,
+    "buildUnder2xBaseline": true
+  },
+  "initial": {
+    "title": "AI 实践矩阵 · MarkBrief 简报",
+    "status": "层级 2 · 13 个节点 · 深度 4",
+    "nodes": 13,
+    "root": true,
+    "methodBranches": [
+      "verify-inside-loop",
+      "align-goal-before-building",
+      "human-owns-direction",
+      "provide-project-context",
+      "measure-outcomes-not-usage",
+      "parallelize-after-boundaries"
+    ],
+    "levelOn": "2",
+    "hasBase": true
+  },
+  "levelCounts": {
+    "1": 1,
+    "2": 13,
+    "3": 64,
+    "all": 156
+  },
+  "all": {
+    "status": "层级 全部 · 156 个节点 · 深度 4",
+    "nodes": 156,
+    "tables": 9,
+    "images": [
+      {
+        "src": "diagrams/matrix-overview.png",
+        "naturalWidth": 6600,
+        "naturalHeight": 3352
+      },
+      {
+        "src": "diagrams/verify-inside-loop.png",
+        "naturalWidth": 6480,
+        "naturalHeight": 3936
+      },
+      {
+        "src": "diagrams/align-goal-before-building.png",
+        "naturalWidth": 7120,
+        "naturalHeight": 4752
+      },
+      {
+        "src": "diagrams/human-owns-direction.png",
+        "naturalWidth": 6500,
+        "naturalHeight": 4812
+      },
+      {
+        "src": "diagrams/provide-project-context.png",
+        "naturalWidth": 7120,
+        "naturalHeight": 5432
+      },
+      {
+        "src": "diagrams/measure-outcomes-not-usage.png",
+        "naturalWidth": 6440,
+        "naturalHeight": 3712
+      },
+      {
+        "src": "diagrams/parallelize-after-boundaries.png",
+        "naturalWidth": 6400,
+        "naturalHeight": 4980
+      }
+    ]
+  },
+  "source": {
+    "sourceVisible": true,
+    "mapHidden": true,
+    "sourceLength": 11401,
+    "hasTitle": true,
+    "hasOverview": true
+  },
+  "backToMap": {
+    "mapVisible": true,
+    "sourceHidden": true,
+    "nodes": 156
+  },
+  "diagramNode": {
+    "src": "diagrams/verify-inside-loop.png",
+    "naturalWidth": 6480,
+    "naturalHeight": 3936,
+    "renderedWidth": 733,
+    "renderedHeight": 446,
+    "status": "层级 2 · 20 个节点 · 深度 4"
+  },
+  "lightbox": {
+    "open": true,
+    "src": "diagrams/verify-inside-loop.png",
+    "naturalWidth": 6480,
+    "renderedWidth": 1482,
+    "renderedHeight": 900,
+    "dialog": "dialog"
+  },
+  "navigation_ms": {
+    "runs_ms": [
+      337.5,
+      267.2,
+      332.6,
+      311.9,
+      332.4
+    ],
+    "median_ms": 332.4,
+    "min_ms": 267.2,
+    "max_ms": 337.5
+  },
+  "build_ms": {
+    "runs_ms": [
+      81.5,
+      81.6,
+      80.1,
+      135.1,
+      111.4
+    ],
+    "median_ms": 81.6,
+    "min_ms": 80.1,
+    "max_ms": 135.1,
+    "baseline_ms": 73.5
+  },
+  "brief_bytes": 18931,
+  "screenshot": "docs/verification/matrix-brief.png",
+  "screenshot_bytes": 238875,
+  "errors": []
+}
