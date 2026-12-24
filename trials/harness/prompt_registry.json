@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "base_template": {
+    "path": "trials/harness/prompts/base_task.txt",
+    "sha256": "e9bb3b9361109c3e274168ab020649c7d58d783e6b7996159188c04afeb691df"
+  },
+  "arms": {
+    "baseline": {
+      "kind": "none"
+    },
+    "sham": {
+      "kind": "sham_file",
+      "path": "trials/harness/prompts/sham_addendum.txt",
+      "sha256": "9849ce143dc85282f442f8b553cf5d5063b2ca48b22141a0a77fdd28c5e7cb00"
+    },
+    "method": {
+      "kind": "method_card",
+      "card_path": "data/method_cards/verify-inside-loop.yaml",
+      "card_sha256": "b10bf91f7df3a764d9546e3d49afd0e63a27047ea867b88d78445dd8f70c121c",
+      "method_id": "verify-inside-loop",
+      "generator": "method-card-addendum-v1",
+      "addendum_sha256": "24cdc2c65fa4ea0aa1a1ee04290768912de73582493de64c9bf063ffe72d25cf",
+      "addendum_chars": 4272
+    }
+  }
+}

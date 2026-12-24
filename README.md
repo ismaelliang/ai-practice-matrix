@@ -260,6 +260,10 @@ MARKBRIEF_CORE_DIST=/path/to/MarkBriefCore/dist node tools/verify_brief_viewer.m
 - 检查：`python3 -m diagram_kit check diagram_specs.<slug_module>`（或 `python3 tools/check_diagram.py dist/diagrams/<slug>.html`），检查画布宽度、水平溢出、文字裁切、卡片/节点/泳道/面板/提示框重叠、内容溢出与边界、字体栈、调色板、圆角、边框与描边宽度、字号和间距；输出 JSON 摘要，失败时退出码非 0。
 - 产物：`dist/diagrams/<slug>.html` 被 `.gitignore` 忽略；`diagrams/<slug>.png` 提交入库；全部 7 张图的检查证据见 `docs/verification/diagram-kit-checks.json`。
 
+## 试验 harness（trials/）
+
+`trials/harness/` 提供带命名空间隔离的试验运行器、盲评确定性 grader、产物 schema 校验、对比聚合、prompt registry（方法提示由 `data/method_cards/verify-inside-loop.yaml` 生成并按哈希固定）与隔离探针。默认模型/预算沿用 dry-run 基线（deepseek-flash，effort high，tools Bash/Edit/Read/Write，timeout 240s，max budget $2/run）；隔离与预算要求、任务目录契约和用法见 `trials/README.md`。本仓库当前只有 harness；标定任务与真实 trial 由后续 PR 加入。
+
 ## 运行测试
 
 在仓库根目录执行：

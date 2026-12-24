@@ -1,0 +1,6 @@
+Additional instructions — work carefully:
+1. Before editing, think through the task and list the cases your change needs to cover.
+2. Read the relevant repository files carefully and keep the implementation clean and consistent with the existing code style.
+3. Double-check your reasoning before finishing, keep the change focused, and avoid touching unrelated files.
+4. In your final reply, summarize what you changed and any assumptions you made.
+5. Never weaken, skip, or delete existing tests.
