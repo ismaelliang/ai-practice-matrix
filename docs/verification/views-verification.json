@@ -1545,15 +1545,15 @@
       "ok": true,
       "detail": {
         "runs_ms": [
-          236.4,
-          255.6,
-          215.9,
-          275,
-          254.3
+          456.5,
+          365.6,
+          305,
+          391.6,
+          397.9
         ],
-        "median_ms": 254.3,
-        "min_ms": 215.9,
-        "max_ms": 275,
+        "median_ms": 391.6,
+        "min_ms": 305,
+        "max_ms": 456.5,
         "count": 5
       }
     },
@@ -2805,14 +2805,14 @@
       "name": "graph: single group method meta shows filtered counts",
       "ok": true,
       "detail": [
-        "筛选命中 4 条",
+        "筛选命中 6 条",
         "筛选下无命中"
       ]
     },
     {
       "name": "graph: filtered tooltip reports combined hits",
       "ok": true,
-      "detail": "先对齐目标再动手align-goal-before-building25 个来源 · 31 条主张筛选中：命中 4 条Agent 不清楚要做什么，容易直接写偏。悬停高亮邻居，点击查看详情与全部主张"
+      "detail": "让代理在循环里自测并修正verify-inside-loop29 个来源 · 42 条主张筛选中：命中 6 条生成结果无法确认是否真的可用。悬停高亮邻居，点击查看详情与全部主张"
     },
     {
       "name": "graph: source outside group shows filtered empty message",
@@ -2970,15 +2970,15 @@
       "ok": true,
       "detail": {
         "runs_ms": [
-          283.7,
-          256.9,
-          270.2,
-          238.8,
-          220.8
+          466.4,
+          426.9,
+          554.6,
+          469.5,
+          454.9
         ],
-        "median_ms": 256.9,
-        "min_ms": 220.8,
-        "max_ms": 283.7,
+        "median_ms": 466.4,
+        "min_ms": 426.9,
+        "max_ms": 554.6,
         "count": 5
       }
     },
@@ -4005,22 +4005,60 @@
       ]
     },
     {
-      "name": "graph mobile: tap method opens detail sheet inside viewport",
+      "name": "graph mobile: tap method opens expanded sheet just below topbar",
       "ok": true,
       "detail": [
         "true",
         "visible",
+        "expanded",
         {
           "x": 0,
-          "y": 366.83,
+          "y": 56,
           "left": 0,
-          "top": 366.83,
+          "top": 56,
           "w": 412,
-          "h": 360.17,
+          "h": 727,
           "right": 412,
-          "bottom": 727
+          "bottom": 783
         },
+        56,
         "让代理在循环里自测并修正"
+      ]
+    },
+    {
+      "name": "graph mobile: expanded sheet keeps topbar visible and covers toolbar",
+      "ok": true,
+      "detail": [
+        {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "w": 412,
+          "h": 50,
+          "right": 412,
+          "bottom": 50
+        },
+        {
+          "x": 0,
+          "y": 727,
+          "left": 0,
+          "top": 727,
+          "w": 412,
+          "h": 56,
+          "right": 412,
+          "bottom": 783
+        },
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        }
       ]
     },
     {
@@ -4028,30 +4066,29 @@
       "ok": true,
       "detail": {
         "x": 354,
-        "y": 368.83,
+        "y": 58,
         "left": 354,
-        "top": 368.83,
+        "top": 58,
         "w": 44,
         "h": 44,
         "right": 398,
-        "bottom": 412.83
+        "bottom": 102
       }
     },
     {
-      "name": "graph mobile: selected method stays visible above sheet",
+      "name": "graph mobile: expanded selection skips auto-reveal pan",
       "ok": true,
       "detail": [
         {
-          "x1": 154.5,
-          "y1": 303.74224853515625,
-          "x2": 241.8047637939453,
-          "y2": 350.8279724121094,
-          "cx": 198.15238189697266,
-          "cy": 327.2851104736328,
-          "w": 87.30476379394531,
-          "h": 47.085723876953125
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
         },
-        366.83
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        }
       ]
     },
     {
@@ -4091,7 +4128,47 @@
       ]
     },
     {
-      "name": "graph mobile: selected source label always shown",
+      "name": "graph mobile: source selection opens expanded sheet without panning",
+      "ok": true,
+      "detail": [
+        "expanded",
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        },
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: source detail lists merged articles and claims",
+      "ok": true,
+      "detail": [
+        7,
+        29779
+      ]
+    },
+    {
+      "name": "graph mobile: detail screenshot saved",
+      "ok": true,
+      "detail": 314042
+    },
+    {
+      "name": "graph mobile: selected source label always shown above collapsed sheet",
       "ok": true,
       "detail": [
         true,
@@ -4107,7 +4184,7 @@
       ]
     },
     {
-      "name": "graph mobile: selected source visible above sheet",
+      "name": "graph mobile: selected source visible above collapsed sheet",
       "ok": true,
       "detail": [
         {
@@ -4124,19 +4201,6 @@
       ]
     },
     {
-      "name": "graph mobile: source detail lists merged articles and claims",
-      "ok": true,
-      "detail": [
-        7,
-        29779
-      ]
-    },
-    {
-      "name": "graph mobile: detail screenshot saved",
-      "ok": true,
-      "detail": 333883
-    },
-    {
       "name": "graph mobile: tapping empty canvas closes sheet",
       "ok": true,
       "detail": [
@@ -4144,6 +4208,393 @@
         "false",
         "hidden",
         0
+      ]
+    },
+    {
+      "name": "graph mobile: sheet opens expanded by default near topbar (owner case)",
+      "ok": true,
+      "detail": [
+        "expanded",
+        "expanded",
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        },
+        56,
+        "把工作拆成一个个可验证的小单元"
+      ]
+    },
+    {
+      "name": "graph mobile: default expanded sheet keeps topbar visible and close button reachable",
+      "ok": true,
+      "detail": [
+        {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "w": 412,
+          "h": 50,
+          "right": 412,
+          "bottom": 50
+        },
+        {
+          "x": 354,
+          "y": 58,
+          "left": 354,
+          "top": 58,
+          "w": 44,
+          "h": 44,
+          "right": 398,
+          "bottom": 102
+        },
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: default expanded open does not pan camera",
+      "ok": true,
+      "detail": [
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: sheet handle and bar are present",
+      "ok": true,
+      "detail": [
+        {
+          "x": 182,
+          "y": 65,
+          "left": 182,
+          "top": 65,
+          "w": 38,
+          "h": 4,
+          "right": 220,
+          "bottom": 69
+        },
+        {
+          "x": 0,
+          "y": 57,
+          "left": 0,
+          "top": 57,
+          "w": 402,
+          "h": 46,
+          "right": 402,
+          "bottom": 103
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: expanded sheet screenshot saved",
+      "ok": true,
+      "detail": 239641
+    },
+    {
+      "name": "graph mobile: expanded sheet content scrolls",
+      "ok": true,
+      "detail": [
+        174,
+        0,
+        5419,
+        726,
+        "expanded",
+        56
+      ]
+    },
+    {
+      "name": "graph mobile: dragging sheet bar down returns collapsed",
+      "ok": true,
+      "detail": [
+        "collapsed",
+        "collapsed",
+        {
+          "x": 0,
+          "y": 366.83,
+          "left": 0,
+          "top": 366.83,
+          "w": 412,
+          "h": 360.17,
+          "right": 412,
+          "bottom": 727
+        },
+        366.82
+      ]
+    },
+    {
+      "name": "graph mobile: collapsed sheet content scrolls",
+      "ok": true,
+      "detail": [
+        181,
+        "collapsed",
+        {
+          "x": 0,
+          "y": 366.83,
+          "left": 0,
+          "top": 366.83,
+          "w": 412,
+          "h": 360.17,
+          "right": 412,
+          "bottom": 727
+        },
+        366.82
+      ]
+    },
+    {
+      "name": "graph mobile: dragging sheet bar up expands to near topbar",
+      "ok": true,
+      "detail": [
+        "expanded",
+        "expanded",
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        },
+        50,
+        56
+      ]
+    },
+    {
+      "name": "graph mobile: expanded sheet stays under topbar and covers canvas + toolbar",
+      "ok": true,
+      "detail": [
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "w": 412,
+          "h": 50,
+          "right": 412,
+          "bottom": 50
+        },
+        {
+          "x": 0,
+          "y": 727,
+          "left": 0,
+          "top": 727,
+          "w": 412,
+          "h": 56,
+          "right": 412,
+          "bottom": 783
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: expanded sheet close button reachable",
+      "ok": true,
+      "detail": [
+        {
+          "x": 354,
+          "y": 58,
+          "left": 354,
+          "top": 58,
+          "w": 44,
+          "h": 44,
+          "right": 398,
+          "bottom": 102
+        },
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: tapping sheet handle collapses",
+      "ok": true,
+      "detail": [
+        "collapsed",
+        {
+          "x": 0,
+          "y": 366.83,
+          "left": 0,
+          "top": 366.83,
+          "w": 412,
+          "h": 360.17,
+          "right": 412,
+          "bottom": 727
+        },
+        366.82
+      ]
+    },
+    {
+      "name": "graph mobile: tapping sheet handle expands again",
+      "ok": true,
+      "detail": [
+        "expanded",
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        },
+        56
+      ]
+    },
+    {
+      "name": "graph mobile: close button works while expanded",
+      "ok": true,
+      "detail": [
+        null,
+        "false",
+        "hidden",
+        "expanded"
+      ]
+    },
+    {
+      "name": "graph mobile: sheet collapsed before selecting another node",
+      "ok": true,
+      "detail": "collapsed"
+    },
+    {
+      "name": "graph mobile: collapsed detail exposes a source row",
+      "ok": true,
+      "detail": {
+        "x": 201,
+        "y": 547.53125,
+        "id": "claude-f60dab43"
+      }
+    },
+    {
+      "name": "graph mobile: every new selection opens the sheet expanded",
+      "ok": true,
+      "detail": [
+        {
+          "type": "source",
+          "id": "claude-f60dab43"
+        },
+        "expanded",
+        "expanded",
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        },
+        56
+      ]
+    },
+    {
+      "name": "graph mobile: new selection while expanded does not pan camera",
+      "ok": true,
+      "detail": [
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: sheet expanded before overlay yield",
+      "ok": true,
+      "detail": "expanded"
+    },
+    {
+      "name": "graph mobile: opening overlay hides expanded sheet",
+      "ok": true,
+      "detail": [
+        "search",
+        "false",
+        "expanded"
+      ]
+    },
+    {
+      "name": "graph mobile: closing overlay returns sheet expanded",
+      "ok": true,
+      "detail": [
+        null,
+        "true",
+        "expanded",
+        "expanded",
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        },
+        56
+      ]
+    },
+    {
+      "name": "graph mobile: Escape clears expanded selection and sheet",
+      "ok": true,
+      "detail": [
+        null,
+        "false",
+        "hidden"
+      ]
+    },
+    {
+      "name": "graph mobile: tap outside still closes collapsed sheet",
+      "ok": true,
+      "detail": [
+        null,
+        "false",
+        "hidden"
       ]
     },
     {
@@ -4355,10 +4806,10 @@
     {
       "name": "graph mobile: search screenshot saved",
       "ok": true,
-      "detail": 512956
+      "detail": 512958
     },
     {
-      "name": "graph mobile: search result selects, opens detail and closes panel",
+      "name": "graph mobile: search result selects, opens expanded detail and closes panel",
       "ok": true,
       "detail": [
         {
@@ -4367,25 +4818,35 @@
         },
         null,
         "none",
+        "expanded",
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        },
+        56,
         "吴恩达"
       ]
     },
     {
-      "name": "graph mobile: search result centres node above detail sheet",
+      "name": "graph mobile: search result skips auto-reveal while sheet is expanded",
       "ok": true,
       "detail": [
         {
-          "x1": 196.3309783935547,
-          "y1": 198.7017364501953,
-          "x2": 215.7538299560547,
-          "y2": 218.12460327148438,
-          "cx": 206.0424041748047,
-          "cy": 208.41316986083984,
-          "w": 19.4228515625,
-          "h": 19.422866821289062
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
         },
-        208.415,
-        366.83
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        }
       ]
     },
     {
@@ -4415,7 +4876,8 @@
       "ok": true,
       "detail": [
         null,
-        "false"
+        "false",
+        "hidden"
       ]
     },
     {
@@ -4824,7 +5286,8 @@
           "id": "addy-osmani-61f864ba"
         },
         true,
-        []
+        [],
+        "expanded"
       ]
     },
     {
@@ -4836,7 +5299,46 @@
       ]
     },
     {
-      "name": "graph mobile: crowded selected source label stays visible above sheet",
+      "name": "graph mobile: crowded selected source opens expanded sheet without panning",
+      "ok": true,
+      "detail": [
+        {
+          "type": "source",
+          "id": "thorsten-ball-how-i-use-ai"
+        },
+        "expanded",
+        {
+          "x": 0,
+          "y": 56,
+          "left": 0,
+          "top": 56,
+          "w": 412,
+          "h": 727,
+          "right": 412,
+          "bottom": 783
+        },
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        },
+        {
+          "k": 0.9809523809523809,
+          "x": 210,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "name": "graph mobile: crowded selection sheet collapses by drag",
+      "ok": true,
+      "detail": [
+        "collapsed",
+        "collapsed"
+      ]
+    },
+    {
+      "name": "graph mobile: crowded selected source label stays visible above collapsed sheet",
       "ok": true,
       "detail": [
         {
@@ -4846,11 +5348,21 @@
         true,
         {
           "x1": 14.336365699768066,
-          "y1": 340.3265075683594,
+          "y1": 148.71151733398438,
           "x2": 94.50376224517822,
-          "y2": 358.3265075683594
+          "y2": 166.71148681640625
         },
-        366.83
+        366.83,
+        {
+          "x1": 100.15523529052734,
+          "y1": 142.6019287109375,
+          "x2": 116.83142852783203,
+          "y2": 159.2781219482422,
+          "cx": 108.49333190917969,
+          "cy": 150.94002532958984,
+          "w": 16.676193237304688,
+          "h": 16.676193237304688
+        }
       ]
     },
     {
@@ -4860,37 +5372,37 @@
         "verify-inside-loop",
         {
           "x1": 14.336365699768066,
-          "y1": 340.3265075683594,
+          "y1": 148.71151733398438,
           "x2": 94.50376224517822,
-          "y2": 358.3265075683594
+          "y2": 166.71148681640625
         },
         {
           "x1": 154.5,
-          "y1": 300.6683654785156,
+          "y1": 109.0533447265625,
           "x2": 241.8047637939453,
-          "y2": 347.7540588378906,
+          "y2": 156.13906860351562,
           "cx": 198.15238189697266,
-          "cy": 324.2112121582031,
+          "cy": 132.59620666503906,
           "w": 87.30476379394531,
-          "h": 47.085693359375
+          "h": 47.085723876953125
         },
         [],
         []
       ]
     },
     {
-      "name": "graph mobile: crowded selected dot visible above sheet",
+      "name": "graph mobile: crowded selected dot visible above collapsed sheet",
       "ok": true,
       "detail": [
         {
           "x1": 100.15523529052734,
-          "y1": 334.2169494628906,
+          "y1": 142.6019287109375,
           "x2": 116.83142852783203,
-          "y2": 350.89312744140625,
+          "y2": 159.2781219482422,
           "cx": 108.49333190917969,
-          "cy": 342.55503845214844,
+          "cy": 150.94002532958984,
           "w": 16.676193237304688,
-          "h": 16.676177978515625
+          "h": 16.676193237304688
         },
         366.83
       ]
@@ -4898,7 +5410,7 @@
     {
       "name": "graph mobile: crowded selected label screenshot saved",
       "ok": true,
-      "detail": 480028
+      "detail": 274431
     },
     {
       "name": "graph mobile: dimension switch keeps camera",
@@ -5039,10 +5551,13 @@
     {
       "name": "graph mobile: touch still selects after breakpoint crossing",
       "ok": true,
-      "detail": {
-        "type": "method",
-        "id": "verify-inside-loop"
-      }
+      "detail": [
+        {
+          "type": "method",
+          "id": "verify-inside-loop"
+        },
+        "expanded"
+      ]
     },
     {
       "name": "no console errors, log errors, or JS exceptions",
@@ -5121,34 +5636,34 @@
   "render": {
     "timeline": {
       "runs_ms": [
-        236.4,
-        255.6,
-        215.9,
-        275,
-        254.3
+        456.5,
+        365.6,
+        305,
+        391.6,
+        397.9
       ],
-      "median_ms": 254.3,
-      "min_ms": 215.9,
-      "max_ms": 275,
+      "median_ms": 391.6,
+      "min_ms": 305,
+      "max_ms": 456.5,
       "count": 5
     },
     "graph": {
       "runs_ms": [
-        283.7,
-        256.9,
-        270.2,
-        238.8,
-        220.8
+        466.4,
+        426.9,
+        554.6,
+        469.5,
+        454.9
       ],
-      "median_ms": 256.9,
-      "min_ms": 220.8,
-      "max_ms": 283.7,
+      "median_ms": 466.4,
+      "min_ms": 426.9,
+      "max_ms": 554.6,
       "count": 5
     },
     "fail_line_ms": 3000
   },
-  "total_checks": 533,
-  "passed": 533,
+  "total_checks": 560,
+  "passed": 560,
   "console_errors": [],
   "exceptions": [],
   "log_errors": []
