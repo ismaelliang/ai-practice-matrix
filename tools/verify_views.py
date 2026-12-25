@@ -1625,12 +1625,17 @@ MOBILE_SNAPSHOT_JS = r"""(function(){
       var close = detail.querySelector('#detailClose');
       return {
         open: detail.dataset.open || '',
+        detent: detail.dataset.detent || '',
+        dragging: detail.dataset.dragging || 'false',
         visibility: getComputedStyle(detail).visibility,
         rect: box,
+        sheetBar: r(detail.querySelector('.sheet-bar')),
+        handle: r(detail.querySelector('.sheet-handle')),
         title: (detail.querySelector('.d-title') || {}).textContent || '',
         text: detail.textContent,
         close: r(close),
         closeVisible: !!(close && getComputedStyle(close).visibility === 'visible' && close.getBoundingClientRect().width > 0),
+        scrollTop: detail.scrollTop,
         scrollH: detail.scrollHeight,
         clientH: detail.clientHeight
       };
@@ -1656,6 +1661,7 @@ MOBILE_SNAPSHOT_JS = r"""(function(){
     fitK: st.fitK,
     overlay: st.overlay || null,
     labelsShown: st.labelsShown || 0,
+    sheetDetent: st.sheetDetent || 'collapsed',
     state: {dim: st.dim, query: st.query, selected: st.selected, filter: st.filter, groups: st.groups, hovered: st.hovered, matchCount: st.matchCount},
     counts: {methods: methods.length, sources: sources.length, edges: document.querySelectorAll('.edge').length, faded: document.querySelectorAll('.node.faded').length, hot: document.querySelectorAll('.node.hot').length},
     methods: methods,
@@ -1770,6 +1776,40 @@ def mobile_empty_point(cdp, min_y=None, max_y=None, margin=30):
     if not point:
         raise RuntimeError("no empty canvas point found (y range %s..%s)" % (min_y, max_y))
     return point
+
+
+def wait_sheet(cdp, want_open=None, want_detent=None, timeout=3.0):
+    """Wait until the compact detail sheet finishes its transform/snap transition."""
+    deadline = time.time() + timeout
+    started = time.time()
+    last = None
+    stable = 0
+    st = None
+    while time.time() < deadline:
+        st = cdp.evaluate(
+            "(function(){var d=document.getElementById('detail');var r=d.getBoundingClientRect();"
+            "return {open:d.dataset.open||'',vis:getComputedStyle(d).visibility,top:+r.top.toFixed(1),"
+            "h:+r.height.toFixed(1),innerH:innerHeight,detent:d.dataset.detent||'',dragging:d.dataset.dragging||'',"
+            "inlineTop:d.style.top||'',inlineH:d.style.height||''};})()"
+        )
+        ok = True
+        if st["inlineTop"] or st["inlineH"]:
+            ok = False
+        if want_open is True and not (st["open"] == "true" and st["vis"] == "visible" and st["top"] < st["innerH"] - 20):
+            ok = False
+        if want_open is False and not (st["open"] == "false" and st["vis"] == "hidden"):
+            ok = False
+        if want_detent and st["detent"] != want_detent:
+            ok = False
+        if ok and last and st["top"] == last["top"] and st["h"] == last["h"]:
+            stable += 1
+        else:
+            stable = 0
+        last = st
+        if stable >= 6 and (time.time() - started) >= 0.3:
+            return st
+        time.sleep(0.05)
+    return st
 
 
 def mobile_compact_layout(cdp, api):
@@ -1978,47 +2018,195 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     size = screenshot(cdp, os.path.join(out_dir, "graph-mobile.png"))
     chk.check("graph mobile: overview screenshot saved", size > 20000, size)
 
-    # 2. Tap method -> selection + bottom sheet above the fold; close button clears.
+    # 2. Tap method -> expanded bottom sheet (near topbar); close button clears.
+    fit_btn = mobile_center(cdp, "document.querySelector('[data-toolbar=\"fit\"]')")
+    fit_cam = s["camera"]
     method_tap = method_by_id.get("verify-inside-loop") or methods[0]
     box = method_center(s, method_tap["id"])
     touch_tap(cdp, box["cx"], box["cy"] - 0.0)
-    time.sleep(0.45)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
     s = mobile_snapshot(cdp)
+    expected_exp_top = s["topbar"]["bottom"] + 6
     chk.check("graph mobile: tap method selects node", s["state"]["selected"] == {"type": "method", "id": method_tap["id"]} and any(m["id"] == method_tap["id"] and m["selected"] for m in s["methods"]), (s["state"]["selected"], [m["id"] for m in s["methods"] if m["selected"]]))
-    chk.check("graph mobile: tap method opens detail sheet inside viewport", s["detail"]["open"] == "true" and s["detail"]["visibility"] == "visible" and s["detail"]["rect"]["top"] >= s["svg"]["top"] and s["detail"]["rect"]["bottom"] <= s["viewport"]["h"] + 0.5 and s["detail"]["title"] == method_tap["label"], (s["detail"]["open"], s["detail"]["visibility"], s["detail"]["rect"], s["detail"]["title"]))
+    chk.check("graph mobile: tap method opens expanded sheet just below topbar", s["detail"]["open"] == "true" and s["detail"]["visibility"] == "visible" and s["sheetDetent"] == "expanded" and s["detail"]["detent"] == "expanded" and abs(s["detail"]["rect"]["top"] - expected_exp_top) <= 2.0 and s["detail"]["rect"]["bottom"] >= s["viewport"]["h"] - 1.5 and s["detail"]["rect"]["h"] >= 0.8 * s["viewport"]["h"] and s["detail"]["title"] == method_tap["label"], (s["detail"]["open"], s["detail"]["visibility"], s["sheetDetent"], s["detail"]["rect"], expected_exp_top, s["detail"]["title"]))
+    chk.check("graph mobile: expanded sheet keeps topbar visible and covers toolbar", s["topbar"]["h"] > 0 and s["topbar"]["top"] >= -0.5 and s["detail"]["rect"]["top"] >= s["topbar"]["bottom"] + 3 and s["detail"]["rect"]["bottom"] >= s["toolbar"]["bottom"] - 1.5, (s["topbar"], s["toolbar"], s["detail"]["rect"]))
     chk.check("graph mobile: detail close button >= 44px and visible", s["detail"]["closeVisible"] and s["detail"]["close"]["w"] >= 44 and s["detail"]["close"]["h"] >= 44 and s["detail"]["close"]["top"] >= s["detail"]["rect"]["top"] - 0.5 and s["detail"]["close"]["bottom"] <= s["viewport"]["h"], s["detail"]["close"])
-    pill = method_center(s, method_tap["id"])
-    chk.check("graph mobile: selected method stays visible above sheet", pill["y1"] >= s["svg"]["top"] and pill["y2"] <= s["detail"]["rect"]["top"] - 2 and pill["x1"] >= 0 and pill["x2"] <= s["viewport"]["w"], (pill, s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: expanded selection skips auto-reveal pan", abs(s["camera"]["k"] - fit_cam["k"]) < 0.002 and abs(s["camera"]["x"] - fit_cam["x"]) < 0.6 and abs(s["camera"]["y"] - fit_cam["y"]) < 0.6, (fit_cam, s["camera"]))
     chk.check("graph mobile: selection highlights ego network without tooltip", s["counts"]["hot"] > 0 and s["state"]["hovered"] is None and s["tooltipDisplay"] == "none", (s["counts"]["hot"], s["tooltipDisplay"]))
     close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
-    touch_tap(cdp, close_box["x"], close_box["y"])
-    time.sleep(0.4)
+    touch_tap(cdp, close_box["x"], close_box["y"], settle=0.05)
+    wait_sheet(cdp, want_open=False)
     s = mobile_snapshot(cdp)
     chk.check("graph mobile: close button clears selection and sheet", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden" and not any(m["selected"] for m in s["methods"]), (s["state"]["selected"], s["detail"]["open"], s["detail"]["visibility"]))
     chk.check("graph mobile: closing selection clears focus", s["counts"]["hot"] == 0 and s["counts"]["faded"] == 0, (s["counts"]["hot"], s["counts"]["faded"]))
-    fit_btn = mobile_center(cdp, "document.querySelector('[data-toolbar=\"fit\"]')")
     touch_tap(cdp, fit_btn["x"], fit_btn["y"])
     time.sleep(0.2)
     s = mobile_snapshot(cdp)
 
-    # 3. Tap source at fit -> selected label + sheet; empty tap closes.
+    # 3. Tap source at fit -> expanded sheet; collapse to see label + dot; empty tap closes.
     pick_source = next(n for n in node_list if n["claim_count"] > 0 and n["id"] == "claude-f60dab43") if "claude-f60dab43" in nodes else next(n for n in node_list if n["claim_count"] > 0)
     dot = source_center(s, pick_source["id"])
+    cam_before = s["camera"]
     touch_tap(cdp, dot["cx"], dot["cy"])
-    time.sleep(0.45)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
     s = mobile_snapshot(cdp)
     picked = next(sr for sr in s["sources"] if sr["id"] == pick_source["id"])
     chk.check("graph mobile: tap source selects clean base label", s["state"]["selected"] == {"type": "source", "id": pick_source["id"]} and s["detail"]["open"] == "true" and s["detail"]["title"] == pick_source["base_label"], (s["state"]["selected"], s["detail"]["title"]))
-    chk.check("graph mobile: selected source label always shown", picked["selected"] and picked["labelShown"] and picked["labelVisible"] and picked["labelBox"] is not None and picked["labelText"] == pick_source["base_label"] and picked["labelBox"]["x1"] >= s["svg"]["x"] and picked["labelBox"]["x2"] <= s["svg"]["right"] and picked["labelBox"]["y1"] >= s["svg"]["y"] and picked["labelBox"]["y2"] <= s["detail"]["rect"]["top"] - 2, (picked["labelShown"], picked["labelVisible"], picked["labelText"], picked["labelBox"], s["detail"]["rect"]["top"]))
-    chk.check("graph mobile: selected source visible above sheet", picked["dot"]["y2"] <= s["detail"]["rect"]["top"] - 2 and picked["dot"]["y1"] >= s["svg"]["top"], (picked["dot"], s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: source selection opens expanded sheet without panning", s["sheetDetent"] == "expanded" and abs(s["detail"]["rect"]["top"] - (s["topbar"]["bottom"] + 6)) <= 2.0 and s["detail"]["rect"]["bottom"] >= s["viewport"]["h"] - 1.5 and abs(s["camera"]["k"] - cam_before["k"]) < 0.002 and abs(s["camera"]["x"] - cam_before["x"]) < 0.6 and abs(s["camera"]["y"] - cam_before["y"]) < 0.6, (s["sheetDetent"], s["detail"]["rect"], cam_before, s["camera"]))
     chk.check("graph mobile: source detail lists merged articles and claims", all(t in s["detail"]["text"] for t in (pick_source.get("titles") or [])) and len(s["detail"]["text"]) > 80, (len(pick_source.get("titles") or []), len(s["detail"]["text"])))
     size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-detail.png"))
     chk.check("graph mobile: detail screenshot saved", size > 20000, size)
+    # Drag down to collapsed to expose the canvas and check the selected label/dot.
+    handle = s["detail"]["handle"]
+    touch_drag(cdp, handle["x"], handle["y"], handle["x"], handle["y"] + 320, steps=8, settle=0.1)
+    wait_sheet(cdp, want_open=True, want_detent="collapsed")
+    s = mobile_snapshot(cdp)
+    picked = next(sr for sr in s["sources"] if sr["id"] == pick_source["id"])
+    chk.check("graph mobile: selected source label always shown above collapsed sheet", picked["selected"] and picked["labelShown"] and picked["labelVisible"] and picked["labelBox"] is not None and picked["labelText"] == pick_source["base_label"] and picked["labelBox"]["x1"] >= s["svg"]["x"] and picked["labelBox"]["x2"] <= s["svg"]["right"] and picked["labelBox"]["y1"] >= s["svg"]["y"] and picked["labelBox"]["y2"] <= s["detail"]["rect"]["top"] - 2, (picked["labelShown"], picked["labelVisible"], picked["labelText"], picked["labelBox"], s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: selected source visible above collapsed sheet", picked["dot"]["y2"] <= s["detail"]["rect"]["top"] - 2 and picked["dot"]["y1"] >= s["svg"]["top"], (picked["dot"], s["detail"]["rect"]["top"]))
     empty = mobile_empty_point(cdp, max_y=s["detail"]["rect"]["top"] - 12)
-    touch_tap(cdp, empty["x"], empty["y"])
-    time.sleep(0.4)
+    touch_tap(cdp, empty["x"], empty["y"], settle=0.05)
+    wait_sheet(cdp, want_open=False)
     s = mobile_snapshot(cdp)
     chk.check("graph mobile: tapping empty canvas closes sheet", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden" and s["labelsShown"] == 0 and not any(sr["labelVisible"] for sr in s["sources"]), (s["state"]["selected"], s["detail"]["open"], s["detail"]["visibility"], s["labelsShown"]))
+    touch_tap(cdp, fit_btn["x"], fit_btn["y"])
+    time.sleep(0.2)
+    s = mobile_snapshot(cdp)
+
+    # 3b. Expanded default sheet: owner case screenshot, scroll, drag detents, handle toggle, reset, overlay yield, Escape.
+    sheet_method = next((m for m in methods if m["label"] == "把工作拆成一个个可验证的小单元"), None) or method_by_id.get("small-verifiable-increments") or methods[0]
+    sheet_collapsed_h = min(783 * 0.46, 380)
+    cam_fit = s["camera"]
+    touch_tap(cdp, method_center(s, sheet_method["id"])["cx"], method_center(s, sheet_method["id"])["cy"])
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    collapsed_top = s["layoutRect"]["bottom"] - sheet_collapsed_h
+    expected_exp_top = s["topbar"]["bottom"] + 6
+    chk.check("graph mobile: sheet opens expanded by default near topbar (owner case)", s["state"]["selected"] == {"type": "method", "id": sheet_method["id"]} and s["detail"]["title"] == sheet_method["label"] and s["sheetDetent"] == "expanded" and s["detail"]["detent"] == "expanded" and abs(s["detail"]["rect"]["top"] - expected_exp_top) <= 2.0 and s["detail"]["rect"]["bottom"] >= s["viewport"]["h"] - 1.5 and s["detail"]["rect"]["h"] >= 0.8 * s["viewport"]["h"] and s["detail"]["rect"]["top"] >= s["topbar"]["bottom"] + 3, (s["sheetDetent"], s["detail"]["detent"], s["detail"]["rect"], expected_exp_top, s["detail"]["title"]))
+    chk.check("graph mobile: default expanded sheet keeps topbar visible and close button reachable", s["topbar"]["h"] > 0 and s["topbar"]["top"] >= -0.5 and s["detail"]["closeVisible"] and s["detail"]["close"]["w"] >= 44 and s["detail"]["close"]["h"] >= 44 and s["detail"]["close"]["top"] >= s["detail"]["rect"]["top"] - 1 and s["detail"]["close"]["bottom"] <= s["detail"]["rect"]["top"] + 58, (s["topbar"], s["detail"]["close"], s["detail"]["rect"]))
+    chk.check("graph mobile: default expanded open does not pan camera", abs(s["camera"]["k"] - cam_fit["k"]) < 0.002 and abs(s["camera"]["x"] - cam_fit["x"]) < 0.6 and abs(s["camera"]["y"] - cam_fit["y"]) < 0.6, (cam_fit, s["camera"]))
+    handle = s["detail"]["handle"]
+    chk.check("graph mobile: sheet handle and bar are present", handle is not None and s["detail"]["sheetBar"] is not None and handle["w"] >= 20 and s["detail"]["sheetBar"]["h"] >= 40, (handle, s["detail"]["sheetBar"]))
+    size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-sheet-expanded.png"))
+    chk.check("graph mobile: expanded sheet screenshot saved", size > 20000, size)
+    # Content scrolls inside the expanded sheet.
+    scroll_before = s["detail"]["scrollTop"]
+    scroll_x = 206
+    scroll_y = expected_exp_top + 180
+    touch_drag(cdp, scroll_x, scroll_y, scroll_x, scroll_y - 140, steps=8, settle=0.45)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: expanded sheet content scrolls", s["detail"]["scrollH"] > s["detail"]["clientH"] and s["detail"]["scrollTop"] > scroll_before + 15 and s["sheetDetent"] == "expanded" and abs(s["detail"]["rect"]["top"] - expected_exp_top) <= 2.0, (s["detail"]["scrollTop"], scroll_before, s["detail"]["scrollH"], s["detail"]["clientH"], s["sheetDetent"], s["detail"]["rect"]["top"]))
+    # Drag the bar down to return to the collapsed detent.
+    bar = s["detail"]["sheetBar"]
+    drag_down_x = bar["left"] + 80
+    drag_down_y = bar["top"] + bar["h"] * 0.5
+    touch_drag(cdp, drag_down_x, drag_down_y, drag_down_x, drag_down_y + 300, steps=8, settle=0.1)
+    wait_sheet(cdp, want_open=True, want_detent="collapsed")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: dragging sheet bar down returns collapsed", s["sheetDetent"] == "collapsed" and s["detail"]["detent"] == "collapsed" and abs(s["detail"]["rect"]["h"] - sheet_collapsed_h) <= 1.5 and abs(s["detail"]["rect"]["top"] - collapsed_top) <= 1.5 and s["detail"]["rect"]["bottom"] <= s["toolbar"]["top"] + 1, (s["sheetDetent"], s["detail"]["detent"], s["detail"]["rect"], collapsed_top))
+    # Content scrolls in the collapsed state too.
+    cdp.evaluate("document.getElementById('detail').scrollTop = 0")
+    time.sleep(0.12)
+    s = mobile_snapshot(cdp)
+    touch_drag(cdp, 206, s["detail"]["rect"]["top"] + 180, 206, s["detail"]["rect"]["top"] + 40, steps=8, settle=0.45)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: collapsed sheet content scrolls", s["detail"]["scrollTop"] > 15 and s["sheetDetent"] == "collapsed" and abs(s["detail"]["rect"]["top"] - collapsed_top) <= 1.5, (s["detail"]["scrollTop"], s["sheetDetent"], s["detail"]["rect"], collapsed_top))
+    # Drag the bar up to return to expanded.
+    handle = s["detail"]["handle"]
+    touch_drag(cdp, handle["x"], handle["y"], handle["x"], handle["y"] - 320, steps=8, settle=0.1)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    sheet_expanded_top = s["detail"]["rect"]["top"]
+    chk.check("graph mobile: dragging sheet bar up expands to near topbar", s["sheetDetent"] == "expanded" and s["detail"]["detent"] == "expanded" and abs(sheet_expanded_top - expected_exp_top) <= 2.0 and s["detail"]["rect"]["top"] >= s["topbar"]["bottom"] + 3, (s["sheetDetent"], s["detail"]["detent"], s["detail"]["rect"], s["topbar"]["bottom"], expected_exp_top))
+    chk.check("graph mobile: expanded sheet stays under topbar and covers canvas + toolbar", s["detail"]["rect"]["bottom"] >= s["viewport"]["h"] - 1.5 and s["detail"]["rect"]["h"] >= 0.8 * s["viewport"]["h"] and s["detail"]["rect"]["top"] >= s["topbar"]["bottom"] and s["detail"]["rect"]["top"] <= s["topbar"]["bottom"] + 9 and s["topbar"]["h"] > 0 and s["topbar"]["top"] >= -0.5, (s["detail"]["rect"], s["topbar"], s["toolbar"]))
+    chk.check("graph mobile: expanded sheet close button reachable", s["detail"]["closeVisible"] and s["detail"]["close"]["w"] >= 44 and s["detail"]["close"]["h"] >= 44 and s["detail"]["close"]["top"] >= s["detail"]["rect"]["top"] - 1 and s["detail"]["close"]["bottom"] <= s["detail"]["rect"]["top"] + 58 and s["detail"]["close"]["bottom"] <= s["viewport"]["h"], (s["detail"]["close"], s["detail"]["rect"]))
+    # Tap the handle toggles collapsed <-> expanded.
+    handle = s["detail"]["handle"]
+    touch_tap(cdp, handle["x"], handle["y"], settle=0.05)
+    wait_sheet(cdp, want_open=True, want_detent="collapsed")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: tapping sheet handle collapses", s["sheetDetent"] == "collapsed" and s["detail"]["detent"] == "collapsed" and abs(s["detail"]["rect"]["top"] - collapsed_top) <= 1.5 and s["detail"]["rect"]["bottom"] <= s["toolbar"]["top"] + 1, (s["sheetDetent"], s["detail"]["rect"], collapsed_top))
+    handle = s["detail"]["handle"]
+    touch_tap(cdp, handle["x"], handle["y"], settle=0.05)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: tapping sheet handle expands again", s["sheetDetent"] == "expanded" and s["detail"]["detent"] == "expanded" and abs(s["detail"]["rect"]["top"] - expected_exp_top) <= 2.0 and s["detail"]["rect"]["bottom"] >= s["viewport"]["h"] - 1.5, (s["sheetDetent"], s["detail"]["rect"], expected_exp_top))
+    # Close button works while expanded and clears selection.
+    close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
+    touch_tap(cdp, close_box["x"], close_box["y"], settle=0.05)
+    wait_sheet(cdp, want_open=False)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: close button works while expanded", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden" and s["sheetDetent"] == "expanded", (s["state"]["selected"], s["detail"]["open"], s["detail"]["visibility"], s["sheetDetent"]))
+    # New selection opens expanded; selecting another node from a collapsed sheet resets to expanded.
+    touch_tap(cdp, method_center(s, sheet_method["id"])["cx"], method_center(s, sheet_method["id"])["cy"])
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    handle = s["detail"]["handle"]
+    touch_drag(cdp, handle["x"], handle["y"], handle["x"], handle["y"] + 320, steps=8, settle=0.1)
+    wait_sheet(cdp, want_open=True, want_detent="collapsed")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: sheet collapsed before selecting another node", s["sheetDetent"] == "collapsed", s["sheetDetent"])
+    cam_before_row = s["camera"]
+    row_selector = "document.querySelector('#detail .src-head[data-select-source]')"
+    row = cdp.evaluate(
+        "(function(){var el=%s; if(!el) return null; el.scrollIntoView({block:'center'}); var r=el.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2, id:el.getAttribute('data-select-source')};})()" % row_selector
+    )
+    chk.check("graph mobile: collapsed detail exposes a source row", row is not None, row)
+    for attempt in range(3):
+        time.sleep(0.2)
+        point = cdp.evaluate(
+            "(function(){var el=%s; var b=el.getBoundingClientRect(); var x=b.left+b.width/2, y=b.top+b.height/2;"
+            "var e=document.elementFromPoint(x,y); return {x:x, y:y, id:el.getAttribute('data-select-source'), inside:!!(e&&el.contains(e))};})()" % row_selector
+        )
+        row = point
+        if point["inside"]:
+            touch_tap(cdp, point["x"], point["y"], settle=0.15)
+        else:
+            cdp.evaluate("(function(){var el=%s; el.scrollIntoView({block:'center'});})()" % row_selector)
+        time.sleep(0.15)
+        if cdp.evaluate("(function(){var sel=window.__graphState.selected; return !!(sel && sel.type==='source');})()"):
+            break
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: every new selection opens the sheet expanded", s["state"]["selected"] == {"type": "source", "id": row["id"]} and s["sheetDetent"] == "expanded" and s["detail"]["detent"] == "expanded" and abs(s["detail"]["rect"]["top"] - expected_exp_top) <= 2.0 and s["detail"]["rect"]["bottom"] >= s["viewport"]["h"] - 1.5, (s["state"]["selected"], s["sheetDetent"], s["detail"]["detent"], s["detail"]["rect"], expected_exp_top))
+    chk.check("graph mobile: new selection while expanded does not pan camera", abs(s["camera"]["k"] - cam_before_row["k"]) < 0.002 and abs(s["camera"]["x"] - cam_before_row["x"]) < 0.6 and abs(s["camera"]["y"] - cam_before_row["y"]) < 0.6, (cam_before_row, s["camera"]))
+    close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
+    touch_tap(cdp, close_box["x"], close_box["y"], settle=0.05)
+    wait_sheet(cdp, want_open=False)
+    # Overlay yields the expanded sheet and returns it expanded on close.
+    s = mobile_snapshot(cdp)
+    touch_tap(cdp, method_center(s, sheet_method["id"])["cx"], method_center(s, sheet_method["id"])["cy"])
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: sheet expanded before overlay yield", s["sheetDetent"] == "expanded", s["sheetDetent"])
+    cdp.evaluate("document.querySelector('.mobile-toolbar [data-toolbar=\"search\"]').click()")
+    wait_sheet(cdp, want_open=False)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: opening overlay hides expanded sheet", s["overlay"] == "search" and s["detail"]["open"] == "false" and s["sheetDetent"] == "expanded", (s["overlay"], s["detail"]["open"], s["sheetDetent"]))
+    search_close = mobile_center(cdp, "document.querySelector('#searchClose')")
+    touch_tap(cdp, search_close["x"], search_close["y"], settle=0.05)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: closing overlay returns sheet expanded", s["overlay"] is None and s["detail"]["open"] == "true" and s["sheetDetent"] == "expanded" and s["detail"]["detent"] == "expanded" and abs(s["detail"]["rect"]["top"] - expected_exp_top) <= 2.0 and s["detail"]["rect"]["bottom"] >= s["viewport"]["h"] - 1.5, (s["overlay"], s["detail"]["open"], s["sheetDetent"], s["detail"]["detent"], s["detail"]["rect"], expected_exp_top))
+    # Escape clears selection and hides the expanded sheet.
+    press_escape(cdp)
+    wait_sheet(cdp, want_open=False)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: Escape clears expanded selection and sheet", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden", (s["state"]["selected"], s["detail"]["open"], s["detail"]["visibility"]))
+    # Tap-outside still closes the sheet when it is collapsed.
+    touch_tap(cdp, method_center(s, sheet_method["id"])["cx"], method_center(s, sheet_method["id"])["cy"])
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    handle = s["detail"]["handle"]
+    touch_drag(cdp, handle["x"], handle["y"], handle["x"], handle["y"] + 320, steps=8, settle=0.1)
+    wait_sheet(cdp, want_open=True, want_detent="collapsed")
+    s = mobile_snapshot(cdp)
+    empty = mobile_empty_point(cdp, max_y=s["detail"]["rect"]["top"] - 12)
+    touch_tap(cdp, empty["x"], empty["y"], settle=0.05)
+    wait_sheet(cdp, want_open=False)
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: tap outside still closes collapsed sheet", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden", (s["state"]["selected"], s["detail"]["open"], s["detail"]["visibility"]))
     touch_tap(cdp, fit_btn["x"], fit_btn["y"])
     time.sleep(0.2)
     s = mobile_snapshot(cdp)
@@ -2056,13 +2244,13 @@ def verify_mobile(cdp, chk, base, api, out_dir):
         })(%s)""" % json.dumps(small_source["id"])
     )
     chk.check("graph mobile: source hit radius >= 18px measured", small_snap["hitR"] * s["scale"] >= 18, round(small_snap["hitR"] * s["scale"], 1))
-    touch_tap(cdp, offset_point["x"], offset_point["y"])
-    time.sleep(0.45)
+    touch_tap(cdp, offset_point["x"], offset_point["y"], settle=0.05)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
     s = mobile_snapshot(cdp)
     chk.check("graph mobile: enlarged hit radius taps source reliably", s["state"]["selected"] == {"type": "source", "id": small_source["id"]}, (offset_point, s["state"]["selected"]))
     close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
-    touch_tap(cdp, close_box["x"], close_box["y"])
-    time.sleep(0.4)
+    touch_tap(cdp, close_box["x"], close_box["y"], settle=0.05)
+    wait_sheet(cdp, want_open=False)
     touch_tap(cdp, fit_btn["x"], fit_btn["y"])
     time.sleep(0.2)
     s = mobile_snapshot(cdp)
@@ -2139,14 +2327,15 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     chk.check("graph mobile: search highlights and fades non-matches", s["counts"]["faded"] == s["counts"]["methods"] + s["counts"]["sources"] - s["state"]["matchCount"] and s["counts"]["faded"] > 0, (s["counts"]["faded"], s["state"]["matchCount"]))
     size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-search.png"))
     chk.check("graph mobile: search screenshot saved", size > 20000, size)
+    cam_before_result = s["camera"]
     result_box = mobile_center(cdp, "document.querySelector('#searchResults [data-result-id=\"%s\"]')" % expected_ng["id"], scroll=True)
-    touch_tap(cdp, result_box["x"], result_box["y"])
-    time.sleep(0.5)
+    touch_tap(cdp, result_box["x"], result_box["y"], settle=0.05)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
     s = mobile_snapshot(cdp)
     ng_snap = next(sr for sr in s["sources"] if sr["id"] == expected_ng["id"])
-    visible_center_y = (s["svg"]["y"] + s["detail"]["rect"]["top"]) / 2
-    chk.check("graph mobile: search result selects, opens detail and closes panel", s["state"]["selected"] == {"type": "source", "id": expected_ng["id"]} and s["overlay"] is None and s["searchDisplay"] == "none" and s["detail"]["open"] == "true" and s["detail"]["title"] == expected_ng["base_label"], (s["state"]["selected"], s["overlay"], s["searchDisplay"], s["detail"]["title"]))
-    chk.check("graph mobile: search result centres node above detail sheet", ng_snap["dot"]["y2"] <= s["detail"]["rect"]["top"] - 2 and abs(ng_snap["dot"]["cy"] - visible_center_y) <= 18 and abs(ng_snap["dot"]["cx"] - (s["svg"]["x"] + s["svg"]["w"] / 2)) <= 14 and ng_snap["labelShown"], (ng_snap["dot"], visible_center_y, s["detail"]["rect"]["top"]))
+    expected_exp_top = s["topbar"]["bottom"] + 6
+    chk.check("graph mobile: search result selects, opens expanded detail and closes panel", s["state"]["selected"] == {"type": "source", "id": expected_ng["id"]} and s["overlay"] is None and s["searchDisplay"] == "none" and s["detail"]["open"] == "true" and s["sheetDetent"] == "expanded" and s["detail"]["detent"] == "expanded" and s["detail"]["title"] == expected_ng["base_label"] and abs(s["detail"]["rect"]["top"] - expected_exp_top) <= 2.0 and s["detail"]["rect"]["bottom"] >= s["viewport"]["h"] - 1.5, (s["state"]["selected"], s["overlay"], s["searchDisplay"], s["sheetDetent"], s["detail"]["rect"], expected_exp_top, s["detail"]["title"]))
+    chk.check("graph mobile: search result skips auto-reveal while sheet is expanded", abs(s["camera"]["k"] - cam_before_result["k"]) < 0.002 and abs(s["camera"]["x"] - cam_before_result["x"]) < 0.6 and abs(s["camera"]["y"] - cam_before_result["y"]) < 0.6, (cam_before_result, s["camera"]))
     chk.check("graph mobile: search query and fade persist after result tap", s["state"]["query"] == "吴恩达" and s["state"]["matchCount"] == 1 and s["counts"]["faded"] == s["counts"]["methods"] + s["counts"]["sources"] - 1, (s["state"]["query"], s["state"]["matchCount"], s["counts"]["faded"]))
     press_escape(cdp)
     time.sleep(0.25)
@@ -2155,9 +2344,9 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     ng_faded_focus = s["counts"]["methods"] + s["counts"]["sources"] - 1 - ng_connected_methods
     chk.check("graph mobile: Escape clears search query before selection", s["state"]["query"] == "" and s["state"]["selected"] == {"type": "source", "id": expected_ng["id"]} and s["detail"]["open"] == "true" and s["counts"]["faded"] == ng_faded_focus, (s["state"]["query"], s["state"]["selected"], s["counts"]["faded"], ng_faded_focus))
     press_escape(cdp)
-    time.sleep(0.4)
+    wait_sheet(cdp, want_open=False)
     s = mobile_snapshot(cdp)
-    chk.check("graph mobile: second Escape closes selection and sheet", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden", (s["state"]["selected"], s["detail"]["open"]))
+    chk.check("graph mobile: second Escape closes selection and sheet", s["state"]["selected"] is None and s["detail"]["open"] == "false" and s["detail"]["visibility"] == "hidden", (s["state"]["selected"], s["detail"]["open"], s["detail"]["visibility"]))
     touch_tap(cdp, fit_btn["x"], fit_btn["y"])
     time.sleep(0.2)
     s = mobile_snapshot(cdp)
@@ -2211,8 +2400,8 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     chk.check("graph mobile: closing filter overlay keeps state and badge", s["overlay"] is None and s["controlsDisplay"] == "none" and s["state"]["filter"] == scenario_m["id"] and s["state"]["groups"] == [g1["value"], g2["value"]] and s["badge"]["text"] == "3" and not s["filterBannerHidden"] and s["filterBanner"]["top"] >= s["svg"]["y"] and s["filterBanner"]["bottom"] <= s["svg"]["y"] + 140 and abs(s["svg"]["h"] - summary["canvas_height"]) < 0.6, (s["overlay"], s["state"], s["badge"], s["filterBanner"], s["svg"]["h"]))
     if s["detail"]["open"] == "true" and s["detail"]["closeVisible"]:
         close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
-        touch_tap(cdp, close_box["x"], close_box["y"])
-        time.sleep(0.4)
+        touch_tap(cdp, close_box["x"], close_box["y"], settle=0.05)
+        wait_sheet(cdp, want_open=False)
         s = mobile_snapshot(cdp)
     chk.check("graph mobile: filter banner stays over canvas without shrinking it", not s["filterBannerHidden"] and abs(s["svg"]["h"] - summary["canvas_height"]) < 0.6 and s["svg"]["h"] >= 620, (s["filterBanner"], s["svg"]["h"]))
     touch_tap(cdp, filter_btn["x"], filter_btn["y"])
@@ -2328,26 +2517,42 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-zoom.png"))
     chk.check("graph mobile: zoom screenshot saved", size > 20000, size)
     anchor_now = next(sr for sr in s["sources"] if sr["id"] == anchor_source["id"])
-    touch_tap(cdp, anchor_now["dot"]["cx"], anchor_now["dot"]["cy"])
-    time.sleep(0.45)
+    touch_tap(cdp, anchor_now["dot"]["cx"], anchor_now["dot"]["cy"], settle=0.05)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
     s = mobile_snapshot(cdp)
     selected_snap = next((sr for sr in s["sources"] if s["state"]["selected"] and sr["id"] == s["state"]["selected"]["id"]), None)
-    chk.check("graph mobile: selected source label wins collisions when zoomed", s["state"]["selected"] == {"type": "source", "id": anchor_source["id"]} and selected_snap is not None and selected_snap["labelShown"] and selected_snap["labelVisible"] and not s["labelOverlaps"] and s["detail"]["open"] == "true", (s["state"]["selected"], selected_snap and selected_snap["labelShown"], s["labelOverlaps"]))
+    chk.check("graph mobile: selected source label wins collisions when zoomed", s["state"]["selected"] == {"type": "source", "id": anchor_source["id"]} and selected_snap is not None and selected_snap["labelShown"] and selected_snap["labelVisible"] and not s["labelOverlaps"] and s["detail"]["open"] == "true" and s["sheetDetent"] == "expanded", (s["state"]["selected"], selected_snap and selected_snap["labelShown"], s["labelOverlaps"], s["sheetDetent"]))
     close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
-    touch_tap(cdp, close_box["x"], close_box["y"])
-    time.sleep(0.4)
+    touch_tap(cdp, close_box["x"], close_box["y"], settle=0.05)
+    wait_sheet(cdp, want_open=False)
     touch_tap(cdp, fit_btn["x"], fit_btn["y"])
     time.sleep(0.25)
     s = mobile_snapshot(cdp)
     chk.check("graph mobile: source labels hide again after 全览", s["labelsShown"] == 0 and not any(sr["labelVisible"] for sr in s["sources"]), (s["labelsShown"], [sr["id"] for sr in s["sources"] if sr["labelVisible"]][:4]))
 
-    # 11b. Crowded selected source (Thorsten Ball at bottom left): label stays visible but avoids pills and dots.
+    # 11b. Crowded selected source (Thorsten Ball at bottom left): collapse the sheet and pan it into view to check label avoidance.
     crowded_node = next((n for n in node_list if any(sid.startswith("thorsten-ball-") for sid in n.get("source_ids", []))), None)
     if crowded_node is None:
         crowded_node = next(n for n in node_list if n["claim_count"] > 0)
     crowded_dot = next(sr["dot"] for sr in s["sources"] if sr["id"] == crowded_node["id"])
-    touch_tap(cdp, crowded_dot["cx"], crowded_dot["cy"])
-    time.sleep(0.5)
+    cam_before = s["camera"]
+    touch_tap(cdp, crowded_dot["cx"], crowded_dot["cy"], settle=0.05)
+    wait_sheet(cdp, want_open=True, want_detent="expanded")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: crowded selected source opens expanded sheet without panning", s["state"]["selected"] == {"type": "source", "id": crowded_node["id"]} and s["detail"]["open"] == "true" and s["sheetDetent"] == "expanded" and abs(s["detail"]["rect"]["top"] - (s["topbar"]["bottom"] + 6)) <= 2.0 and abs(s["camera"]["x"] - cam_before["x"]) < 0.6 and abs(s["camera"]["y"] - cam_before["y"]) < 0.6, (s["state"]["selected"], s["sheetDetent"], s["detail"]["rect"], cam_before, s["camera"]))
+    handle = s["detail"]["handle"]
+    touch_drag(cdp, handle["x"], handle["y"], handle["x"], handle["y"] + 320, steps=8, settle=0.1)
+    wait_sheet(cdp, want_open=True, want_detent="collapsed")
+    s = mobile_snapshot(cdp)
+    chk.check("graph mobile: crowded selection sheet collapses by drag", s["sheetDetent"] == "collapsed" and s["detail"]["detent"] == "collapsed", (s["sheetDetent"], s["detail"]["detent"]))
+    for _ in range(4):
+        s = mobile_snapshot(cdp)
+        cur = next(sr for sr in s["sources"] if sr["id"] == crowded_node["id"])
+        if cur["dot"]["y2"] <= s["detail"]["rect"]["top"] - 24:
+            break
+        ep = mobile_empty_point(cdp, min_y=max(s["svg"]["y"] + 40, s["detail"]["rect"]["top"] - 60), max_y=s["detail"]["rect"]["top"] - 12)
+        end_y = max(20, ep["y"] - 340)
+        touch_drag(cdp, ep["x"], ep["y"], ep["x"], end_y, steps=8, settle=0.35)
     s = mobile_snapshot(cdp)
     crowded_snap = next(sr for sr in s["sources"] if sr["id"] == crowded_node["id"])
     verify_method = next((m for m in s["methods"] if m["id"] == "verify-inside-loop"), None)
@@ -2356,14 +2561,14 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     pill_overlap = bool(selected_label and verify_pill and
                         selected_label["x1"] < verify_pill["x2"] and selected_label["x2"] > verify_pill["x1"] and
                         selected_label["y1"] < verify_pill["y2"] and selected_label["y2"] > verify_pill["y1"])
-    chk.check("graph mobile: crowded selected source label stays visible above sheet", s["state"]["selected"] == {"type": "source", "id": crowded_node["id"]} and s["detail"]["open"] == "true" and crowded_snap["labelShown"] and crowded_snap["labelVisible"] and selected_label is not None and selected_label["x1"] >= s["svg"]["x"] - 1 and selected_label["x2"] <= s["svg"]["right"] + 1 and selected_label["y1"] >= s["svg"]["y"] - 1 and selected_label["y2"] <= s["detail"]["rect"]["top"] - 1, (s["state"]["selected"], crowded_snap["labelShown"], selected_label, s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: crowded selected source label stays visible above collapsed sheet", s["state"]["selected"] == {"type": "source", "id": crowded_node["id"]} and s["detail"]["open"] == "true" and crowded_snap["labelShown"] and crowded_snap["labelVisible"] and selected_label is not None and selected_label["x1"] >= s["svg"]["x"] - 1 and selected_label["x2"] <= s["svg"]["right"] + 1 and selected_label["y1"] >= s["svg"]["y"] - 1 and selected_label["y2"] <= s["detail"]["rect"]["top"] - 1, (s["state"]["selected"], crowded_snap["labelShown"], selected_label, s["detail"]["rect"]["top"], crowded_snap["dot"]))
     chk.check("graph mobile: crowded selected source label avoids pills and dots", not pill_overlap and not s["labelPillOverlaps"] and not s["labelDotOverlaps"], (verify_method and verify_method["id"], selected_label, verify_pill, s["labelPillOverlaps"], s["labelDotOverlaps"]))
-    chk.check("graph mobile: crowded selected dot visible above sheet", crowded_snap["dot"]["y2"] <= s["detail"]["rect"]["top"] - 2 and crowded_snap["dot"]["y1"] >= s["svg"]["top"], (crowded_snap["dot"], s["detail"]["rect"]["top"]))
+    chk.check("graph mobile: crowded selected dot visible above collapsed sheet", crowded_snap["dot"]["y2"] <= s["detail"]["rect"]["top"] - 2 and crowded_snap["dot"]["y1"] >= s["svg"]["top"], (crowded_snap["dot"], s["detail"]["rect"]["top"]))
     size = screenshot(cdp, os.path.join(out_dir, "graph-mobile-selected-label.png"))
     chk.check("graph mobile: crowded selected label screenshot saved", size > 20000, size)
     close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
-    touch_tap(cdp, close_box["x"], close_box["y"])
-    time.sleep(0.4)
+    touch_tap(cdp, close_box["x"], close_box["y"], settle=0.05)
+    wait_sheet(cdp, want_open=False)
     touch_tap(cdp, fit_btn["x"], fit_btn["y"])
     time.sleep(0.25)
     s = mobile_snapshot(cdp)
@@ -2418,10 +2623,10 @@ def verify_mobile(cdp, chk, base, api, out_dir):
     touch_tap(cdp, tap_method["cx"], tap_method["cy"])
     time.sleep(0.4)
     s = mobile_snapshot(cdp)
-    chk.check("graph mobile: touch still selects after breakpoint crossing", s["state"]["selected"] == {"type": "method", "id": method_tap["id"]} and s["detail"]["open"] == "true", s["state"]["selected"])
+    chk.check("graph mobile: touch still selects after breakpoint crossing", s["state"]["selected"] == {"type": "method", "id": method_tap["id"]} and s["detail"]["open"] == "true" and s["sheetDetent"] == "expanded", (s["state"]["selected"], s["sheetDetent"]))
     close_box = mobile_center(cdp, "document.querySelector('#detailClose')")
-    touch_tap(cdp, close_box["x"], close_box["y"])
-    time.sleep(0.35)
+    touch_tap(cdp, close_box["x"], close_box["y"], settle=0.05)
+    wait_sheet(cdp, want_open=False)
 
     summary["zoom_k"] = round(zoom_k, 3)
     summary["zoom_labels_shown"] = len(shown_ids)

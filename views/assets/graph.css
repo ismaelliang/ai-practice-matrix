@@ -411,7 +411,7 @@ svg#graph { width: 100%; height: 100%; display: block; user-select: none; }
     -webkit-tap-highlight-color: transparent;
   }
   .graph-empty {
-    z-index: 23;
+    z-index: 45;
     padding: 18px;
     background: rgba(251, 253, 255, 0.97);
   }
@@ -511,7 +511,7 @@ svg#graph { width: 100%; height: 100%; display: block; user-select: none; }
   /* Search panel at the top of the canvas so the keyboard cannot cover it */
   .search-panel {
     position: absolute;
-    z-index: 30;
+    z-index: 50;
     top: 8px;
     left: 8px;
     right: 8px;
@@ -602,7 +602,7 @@ svg#graph { width: 100%; height: 100%; display: block; user-select: none; }
   .controls {
     display: none;
     position: absolute;
-    z-index: 30;
+    z-index: 50;
     top: calc(50px + env(safe-area-inset-top) + 8px);
     left: 8px;
     right: 8px;
@@ -644,7 +644,7 @@ svg#graph { width: 100%; height: 100%; display: block; user-select: none; }
   .legend-bar {
     display: none;
     position: absolute;
-    z-index: 30;
+    z-index: 50;
     top: calc(50px + env(safe-area-inset-top) + 8px);
     left: 8px;
     right: 8px;
@@ -670,8 +670,9 @@ svg#graph { width: 100%; height: 100%; display: block; user-select: none; }
   .legend-help .section-title { margin: 0 0 4px; font-size: 12px; }
   .legend-help .hint-list { font-size: 12px; line-height: 1.7; }
 
-  /* Filter banner floats over the canvas instead of shrinking it */
-  .filter-banner {
+  /* The canvas filter banner floats over the graph instead of shrinking it.
+     Banners rendered inside the detail sheet keep the base in-flow styles. */
+  #filterBanner {
     position: absolute;
     z-index: 24;
     top: 8px;
@@ -685,18 +686,18 @@ svg#graph { width: 100%; height: 100%; display: block; user-select: none; }
     border-radius: 10px;
     box-shadow: var(--shadow);
   }
-  .filter-banner .btn { min-height: 32px; padding: 4px 10px; font-size: 11px; }
+  #filterBanner .btn { min-height: 32px; padding: 4px 10px; font-size: 11px; }
 
   /* Detail bottom sheet */
   .detail-panel {
     position: absolute;
-    z-index: 22;
+    z-index: 40;
     left: 0;
     right: 0;
     bottom: 0;
     height: 46vh;
-    height: min(46dvh, 380px);
-    max-height: 86%;
+    height: var(--sheet-collapsed-h, min(46dvh, 380px));
+    max-height: none;
     min-height: 0;
     padding: 0;
     border: 0;
@@ -715,6 +716,11 @@ svg#graph { width: 100%; height: 100%; display: block; user-select: none; }
     transform: translateY(0);
     visibility: visible;
   }
+  .detail-panel[data-detent="expanded"] {
+    top: 6px;
+    bottom: auto;
+    height: calc(100% + 56px + env(safe-area-inset-bottom) - 6px);
+  }
   .sheet-bar {
     display: flex;
     align-items: center;
@@ -727,7 +733,13 @@ svg#graph { width: 100%; height: 100%; display: block; user-select: none; }
     background: var(--paper);
     border-radius: 18px 18px 0 0;
     border-bottom: 1px solid var(--line-soft);
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: grab;
   }
+  .detail-panel[data-dragging="true"] .sheet-bar { cursor: grabbing; }
+  .detail-panel[data-dragging="true"] .sheet-handle { background: var(--accent); }
   .sheet-handle {
     position: absolute;
     top: 8px;

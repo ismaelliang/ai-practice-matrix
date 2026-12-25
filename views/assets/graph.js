@@ -20,6 +20,7 @@
   var COMPACT_MAX_WIDTH = 980;
   var MAX_K = 2.2;
   var LABEL_ZOOM_K = 1.35;
+  var SHEET_TOP_GAP = 6;
 
   var state = {
     dim: 'group',
@@ -33,7 +34,8 @@
     mode: 'desktop',
     camera: { k: 1, x: 0, y: 0 },
     fitK: 1,
-    labelsShown: 0
+    labelsShown: 0,
+    sheetDetent: 'expanded'
   };
   window.__graphState = state;
 
@@ -41,6 +43,8 @@
   var resizeObserver = null;
   var resizeRaf = null;
   var cameraAnim = null;
+  var sheetAnim = null;
+  var sheetDrag = null;
   var gesture = null;
   var pointers = new Map();
 
@@ -1337,9 +1341,14 @@
   function chooseSelectedLabelPlacement(sl, cam, cw, ch, methodBoxes, dotCircles) {
     var detail = $('detail');
     var sheetBox = null;
-    if (detail && detail.dataset.open === 'true') {
-      var sh = detail.getBoundingClientRect().height || 0;
-      if (sh > 0) sheetBox = { x1: 0, y1: ch - sh - 2, x2: cw, y2: ch };
+    var svgEl = $('graph');
+    if (detail && detail.dataset.open === 'true' && svgEl) {
+      var dr = detail.getBoundingClientRect();
+      var sr = svgEl.getBoundingClientRect();
+      if (dr.height > 0) {
+        var sheetTopRel = Math.max(0, dr.top - sr.top);
+        sheetBox = { x1: 0, y1: sheetTopRel - 2, x2: cw, y2: ch };
+      }
     }
     var candidates = labelPlacementCandidates(sl);
     for (var i = 0; i < candidates.length; i++) {
@@ -1493,10 +1502,238 @@
     return null;
   }
 
+  function collapsedSheetHeight() {
+    var vh = window.innerHeight || 0;
+    return Math.max(120, Math.min(vh * 0.46, 380));
+  }
+
+  // Auto-reveal always measures against the collapsed detent, even while the sheet is expanded.
   function sheetHeight() {
+    return collapsedSheetHeight();
+  }
+
+  function sheetGeometry() {
+    var layout = document.querySelector('.layout');
+    var toolbar = $('mobileToolbar');
+    if (!layout) return null;
+    var layoutH = layout.clientHeight || 0;
+    var toolbarH = toolbar ? (toolbar.getBoundingClientRect().height || 0) : 0;
+    var collapsedH = collapsedSheetHeight();
+    var expTop = SHEET_TOP_GAP;
+    var expHeight = Math.max(collapsedH, layoutH + toolbarH - expTop);
+    var colTop = Math.max(expTop, layoutH - collapsedH);
+    return { layoutH: layoutH, toolbarH: toolbarH, collapsedH: collapsedH, expTop: expTop, expHeight: expHeight, colTop: colTop };
+  }
+
+  function currentSheetFrame() {
     var detail = $('detail');
-    if (!detail) return 0;
-    return detail.getBoundingClientRect().height || 0;
+    var layout = document.querySelector('.layout');
+    if (!detail || !layout) return null;
+    var dr = detail.getBoundingClientRect();
+    var lr = layout.getBoundingClientRect();
+    return { top: dr.top - lr.top, height: dr.height };
+  }
+
+  function setSheetFrame(top, height) {
+    var detail = $('detail');
+    if (!detail) return;
+    detail.style.top = top + 'px';
+    detail.style.height = height + 'px';
+    detail.style.bottom = 'auto';
+  }
+
+  function clearSheetFrame() {
+    var detail = $('detail');
+    if (!detail) return;
+    detail.style.top = '';
+    detail.style.height = '';
+    detail.style.bottom = '';
+    detail.style.maxHeight = '';
+  }
+
+  function stopSheetAnim() {
+    if (sheetAnim) {
+      cancelAnimationFrame(sheetAnim);
+      sheetAnim = null;
+    }
+  }
+
+  function updateSheetMetrics() {
+    var detail = $('detail');
+    if (!detail) return;
+    if (isCompact()) {
+      detail.style.setProperty('--sheet-collapsed-h', collapsedSheetHeight() + 'px');
+    } else {
+      detail.style.removeProperty('--sheet-collapsed-h');
+    }
+  }
+
+  function resetSheetDetent(keepDomDetent) {
+    stopSheetAnim();
+    sheetDrag = null;
+    state.sheetDetent = 'expanded';
+    clearSheetFrame();
+    var detail = $('detail');
+    if (detail) {
+      detail.dataset.dragging = 'false';
+      if (!keepDomDetent && isCompact()) detail.dataset.detent = 'expanded';
+    }
+    updateDebug();
+  }
+
+  function animateSheetTo(detent, immediate) {
+    stopSheetAnim();
+    var detail = $('detail');
+    var geo = sheetGeometry();
+    if (!detail || !geo || !isCompact()) return;
+    var target = detent === 'expanded' ? 'expanded' : 'collapsed';
+    state.sheetDetent = target;
+    detail.dataset.detent = target;
+    var targetTop = target === 'expanded' ? geo.expTop : geo.colTop;
+    var targetHeight = target === 'expanded' ? geo.expHeight : geo.collapsedH;
+    var frame = currentSheetFrame();
+    var startTop = frame ? frame.top : targetTop;
+    var startHeight = frame ? frame.height : targetHeight;
+    var finish = function () {
+      clearSheetFrame();
+      detail.dataset.dragging = 'false';
+      detail.dataset.detent = state.sheetDetent;
+      if (isCompact() && LAYOUT && LAYOUT.compact) updateSourceLabels();
+      updateDebug();
+    };
+    if (immediate || prefersReducedMotion() || (Math.abs(startTop - targetTop) < 0.5 && Math.abs(startHeight - targetHeight) < 0.5)) {
+      finish();
+      return;
+    }
+    var started = performance.now();
+    var duration = 200;
+    setSheetFrame(startTop, startHeight);
+    var step = function (now) {
+      var t = Math.min(1, (now - started) / duration);
+      var ease = 1 - Math.pow(1 - t, 3);
+      var top = startTop + (targetTop - startTop) * ease;
+      var height = startHeight + (targetHeight - startHeight) * ease;
+      setSheetFrame(top, height);
+      if (t < 1) {
+        sheetAnim = requestAnimationFrame(step);
+      } else {
+        sheetAnim = null;
+        finish();
+      }
+    };
+    sheetAnim = requestAnimationFrame(step);
+  }
+
+  function toggleSheetDetent() {
+    if (!isCompact()) return;
+    var detail = $('detail');
+    if (!detail || detail.dataset.open !== 'true') return;
+    animateSheetTo(state.sheetDetent === 'expanded' ? 'collapsed' : 'expanded', false);
+  }
+
+  function prepareSheetForNewSelection() {
+    if (!isCompact()) return;
+    var detail = $('detail');
+    if (detail && detail.dataset.open === 'true') {
+      if (state.sheetDetent !== 'expanded') animateSheetTo('expanded', false);
+    } else {
+      resetSheetDetent();
+    }
+  }
+
+  function detachSheetDragListeners(drag) {
+    if (!drag || !drag.bar) return;
+    drag.bar.removeEventListener('pointermove', onSheetPointerMove);
+    drag.bar.removeEventListener('pointerup', onSheetPointerUp);
+    drag.bar.removeEventListener('pointercancel', onSheetPointerUp);
+  }
+
+  function onSheetPointerDown(event) {
+    if (!isCompact() || sheetDrag) return;
+    var detail = $('detail');
+    if (!detail || detail.dataset.open !== 'true') return;
+    var bar = event.target.closest ? event.target.closest('.sheet-bar') : null;
+    if (!bar) return;
+    if (event.target.closest && event.target.closest('#detailClose, .sheet-close')) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    var geo = sheetGeometry();
+    var frame = currentSheetFrame();
+    if (!geo || !frame) return;
+    stopSheetAnim();
+    if (event.preventDefault) event.preventDefault();
+    sheetDrag = {
+      pointerId: event.pointerId,
+      bar: bar,
+      startY: event.clientY,
+      startTop: frame.top,
+      geo: geo,
+      moved: false,
+      samples: [{ t: performance.now(), y: event.clientY }]
+    };
+    setSheetFrame(frame.top, frame.height);
+    detail.dataset.dragging = 'true';
+    try {
+      if (bar.setPointerCapture) bar.setPointerCapture(event.pointerId);
+    } catch (error) { /* ignore capture errors */ }
+    bar.addEventListener('pointermove', onSheetPointerMove);
+    bar.addEventListener('pointerup', onSheetPointerUp);
+    bar.addEventListener('pointercancel', onSheetPointerUp);
+  }
+
+  function onSheetPointerMove(event) {
+    var drag = sheetDrag;
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (event.preventDefault) event.preventDefault();
+    var now = performance.now();
+    drag.samples.push({ t: now, y: event.clientY });
+    if (drag.samples.length > 6) drag.samples.shift();
+    var dy = event.clientY - drag.startY;
+    if (Math.abs(dy) > 8) drag.moved = true;
+    var geo = drag.geo;
+    var top = clamp(drag.startTop + dy, geo.expTop, geo.colTop);
+    var span = Math.max(1, geo.colTop - geo.expTop);
+    var progress = clamp((geo.colTop - top) / span, 0, 1);
+    var height = geo.collapsedH + progress * (geo.expHeight - geo.collapsedH);
+    setSheetFrame(top, height);
+  }
+
+  function onSheetPointerUp(event) {
+    var drag = sheetDrag;
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    sheetDrag = null;
+    var detail = $('detail');
+    if (detail) detail.dataset.dragging = 'false';
+    detachSheetDragListeners(drag);
+    try {
+      if (drag.bar.releasePointerCapture && drag.bar.hasPointerCapture && drag.bar.hasPointerCapture(event.pointerId)) {
+        drag.bar.releasePointerCapture(event.pointerId);
+      }
+    } catch (error) { /* ignore */ }
+    if (event.type === 'pointercancel') {
+      animateSheetTo(state.sheetDetent, false);
+      return;
+    }
+    if (!drag.moved) {
+      toggleSheetDetent();
+      return;
+    }
+    var geo = drag.geo;
+    var frame = currentSheetFrame();
+    var top = frame ? frame.top : drag.startTop;
+    var span = Math.max(1, geo.colTop - geo.expTop);
+    var progress = clamp((geo.colTop - top) / span, 0, 1);
+    var velocity = 0;
+    if (drag.samples.length >= 2) {
+      var first = drag.samples[0];
+      var last = drag.samples[drag.samples.length - 1];
+      var dt = last.t - first.t;
+      if (dt > 0) velocity = (last.y - first.y) / dt;
+    }
+    var target = progress >= 0.5 ? 'expanded' : 'collapsed';
+    if (Math.abs(progress - 0.5) < 0.12 && Math.abs(velocity) > 0.25) {
+      target = velocity < 0 ? 'expanded' : 'collapsed';
+    }
+    animateSheetTo(target, false);
   }
 
   function nodeHalfExtent(entity) {
@@ -1517,7 +1754,21 @@
     if (!point) return;
     var canvas = canvasSize();
     if (!canvas.w || !canvas.h) return;
-    var visibleH = Math.max(120, canvas.h - sheetHeight());
+    var detailEl = $('detail');
+    var sheetOpen = detailEl && detailEl.dataset.open === 'true';
+    var visibleH;
+    if (sheetOpen && state.sheetDetent === 'expanded') {
+      // The expanded sheet covers almost the whole canvas; do not pan the graph into a hidden area.
+      return;
+    }
+    if (sheetOpen) {
+      var svgEl = $('graph');
+      var exposed = svgEl ? detailEl.getBoundingClientRect().top - svgEl.getBoundingClientRect().top : 0;
+      if (exposed < 120) return;
+      visibleH = Math.max(120, exposed);
+    } else {
+      visibleH = Math.max(120, canvas.h - collapsedSheetHeight());
+    }
     var cam = state.camera;
     var sx = (point.x - cam.x) * cam.k + canvas.w / 2;
     var sy = (point.y - cam.y) * cam.k + canvas.h / 2;
@@ -2497,9 +2748,15 @@
     document.body.dataset.overlay = compact && state.overlay ? state.overlay : '';
     var detail = $('detail');
     if (detail) {
-      // On a phone the sheet yields to an open overlay; it returns when the overlay closes.
-      if (compact) detail.dataset.open = state.selected && !state.overlay ? 'true' : 'false';
-      else delete detail.dataset.open;
+      // On a phone the sheet yields to an open overlay; it returns collapsed when the overlay closes.
+      if (compact) {
+        var sheetOpen = !!(state.selected && !state.overlay);
+        detail.dataset.open = sheetOpen ? 'true' : 'false';
+        if (sheetOpen) detail.dataset.detent = state.sheetDetent;
+      } else {
+        delete detail.dataset.open;
+        delete detail.dataset.detent;
+      }
     }
     var count = filterActiveCount();
     var badge = $('filterBadge');
@@ -2529,6 +2786,7 @@
     }
     var next = state.overlay === name ? null : name;
     state.overlay = next || null;
+    if (next) resetSheetDetent(true);
     syncChrome();
     if (state.overlay === 'search') {
       renderSearchResults();
@@ -2577,6 +2835,8 @@
     if (type === 'method' && !IDX.methods.has(id)) return;
     if (type === 'source' && !NODES.has(id)) return;
     if (type === 'scenario' && !IDX.scenarios.has(id)) return;
+    var prev = state.selected;
+    if (!prev || prev.type !== type || prev.id !== id) prepareSheetForNewSelection();
     state.selected = { type: type, id: id };
     state.hovered = null;
     hideTooltip();
@@ -2594,6 +2854,7 @@
     state.selected = null;
     state.hovered = null;
     stopCameraAnim();
+    resetSheetDetent(true);
     hideTooltip();
     applyFocusClasses();
     renderDetail(true);
@@ -2910,6 +3171,7 @@
       } else {
         clampCameraTo(state.camera);
       }
+      updateSheetMetrics();
       applyCameraView();
     });
   }
@@ -2920,6 +3182,8 @@
     var nextMode = compact ? 'compact' : 'desktop';
     if (state.mode === nextMode && LAYOUT && (!!LAYOUT.compact) === compact) return;
     stopCameraAnim();
+    stopSheetAnim();
+    sheetDrag = null;
     gesture = null;
     pointers.clear();
     state.mode = nextMode;
@@ -2928,6 +3192,10 @@
     state.matches = computeMatches(state.query);
     hideTooltip();
     blurSearchInput();
+    resetSheetDetent();
+    var modeDetail = $('detail');
+    if (modeDetail && !compact) delete modeDetail.dataset.detent;
+    updateSheetMetrics();
     LAYOUT = computeLayout(DATA, compact ? { compact: true } : undefined);
     placeSearchWrap();
     if (compact) fitCamera();
@@ -3026,6 +3294,7 @@
 
     var detail = $('detail');
     if (detail) {
+      detail.addEventListener('pointerdown', onSheetPointerDown);
       detail.addEventListener('click', function (event) {
         var el = event.target.closest ? event.target.closest('[data-select-source],[data-select-method]') : null;
         if (!el) return;
@@ -3169,9 +3438,11 @@
     METHOD_RANK = new Map((data.methods || []).map(function (method, index) { return [method.id, index]; }));
     GROUP_RANK = new Map(((data.labels && data.labels.group_order) || []).map(function (value, index) { return [value, index]; }));
     state.mode = isCompact() ? 'compact' : 'desktop';
+    state.sheetDetent = 'expanded';
     LAYOUT = computeLayout(data, state.mode === 'compact' ? { compact: true } : undefined);
     placeSearchWrap();
     wireEvents();
+    updateSheetMetrics();
     if (state.mode === 'compact') fitCamera();
     renderAll();
     if (state.mode === 'compact' && state.selected) ensureSelectionVisible('minimal');
