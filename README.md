@@ -229,7 +229,7 @@ python3 -m matrix views export --data data --out view-data.json
 
 ```
 python3 -m matrix preview --port 8781 --core-dist /path/to/MarkBriefCore/dist
-# 未传 --core-dist 时读取 MARKBRIEF_CORE_DIST；再没有就找仓库根目录的 ../../MarkBriefCore/dist
+# 未传 --core-dist 时读取 MARKBRIEF_CORE_DIST；再没有就找仓库根目录上两级的 MarkBriefCore/dist（即 ../../MarkBriefCore/dist）
 ```
 
 启动后打开 `http://127.0.0.1:8781/viewer/`。预览服务托管仓库根目录，并把 `/markbrief-core/` 指向 MarkBriefCore 的 `dist/`；`viewer/index.html` 用 `<base href="/">` 让 `diagrams/x.png` 等相对图片从仓库根解析。导图在白底上使用亮色多色分支配色，渲染后的连线会转成直角折线；页面支持层级 `1`/`2`/`3`/全部、适应窗口、导图/原文切换，以及点击导图里的图片打开大图。
